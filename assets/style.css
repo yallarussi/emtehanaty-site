@@ -1,0 +1,76 @@
+:root{
+  --ink:#12211c; --muted:#5b6b64; --brand:#0b6b4f; --brand-d:#08503b;
+  --sand:#fbf9f4; --card:#fff; --line:#e7e2d6; --accent:#c9a227;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--sand); color:var(--ink);
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.75;
+}
+a{color:var(--brand); text-decoration:none; text-underline-offset:3px}
+footer a{color:var(--brand); text-decoration:none}
+.sub{color:var(--muted);font-size:15px;margin:-2px 0 14px;letter-spacing:.1px}
+.skeleton{background:#fff3cd;color:#6b5300;text-align:center;font-size:13px;padding:6px 10px;border-bottom:1px solid #efe0a6}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink)}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;
+  background:var(--brand);color:#fff;font-weight:700;font-size:19px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:28px;line-height:1.4;margin:14px 0 6px;letter-spacing:-.2px;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 12px}
+.lede{color:var(--muted);font-size:17px;margin:0 0 22px}
+.crumbs2{font-size:14px;color:var(--muted);margin-bottom:6px}
+.crumbs2 a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 16px;min-height:74px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--brand);transform:translateY(-1px)}
+.card-t{display:block;font-weight:700;font-size:18px;color:var(--ink)}
+.card-s{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.files{display:flex;flex-direction:column;gap:10px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.file-t{font-weight:700}
+.file-m{color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:var(--brand);color:#fff;font-weight:700;
+  padding:12px 26px;border-radius:11px;font-size:16px;white-space:nowrap}
+.btn:hover{background:var(--brand-d)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+.faq p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.how ol{display:flex;gap:10px;list-style:none;padding:0;flex-wrap:wrap}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700}
+.hero{padding:8px 0 4px}
+footer{max-width:860px;margin:0 auto;padding:22px 18px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .small{font-size:13px}
+@media(max-width:520px){
+  h1{font-size:23px} body{font-size:16px}
+  .file{flex-direction:column;align-items:stretch;gap:10px}
+  .btn{text-align:center}
+}
+
+/* --- v1 additions --- */
+.nav{display:flex;gap:14px;align-items:center;font-size:15px;flex-wrap:wrap}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--brand)}
+.nav a.lang{border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--brand);font-weight:700}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:#f2f7f4;border:1px solid #cfe3d8;border-radius:16px;padding:18px;margin:18px 0 8px}
+.dl-t{font-weight:700;font-size:18px}
+.dl-m{color:var(--muted);font-size:14px;margin-top:2px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+ol.prev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 34px 14px 14px;margin:0}
+ol.prev li{padding:6px 0;border-bottom:1px dashed var(--line)}
+ol.prev li:last-child{border-bottom:0}
+.dim{color:var(--muted)}
+.small{font-size:14px}
+.rights-line{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:520px){
+  .dl{flex-direction:column;align-items:stretch}
+  .nav{gap:10px;font-size:14px}
+}
