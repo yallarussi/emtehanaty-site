@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare Pages
 
 # Pushing to main publishes the site in this repo to the Cloudflare Pages
-# project emtehanaty. Requires the repository secret CLOUDFLARE_API_TOKEN
+# project emtehanaty-1g8. Requires the repository secret CLOUDFLARE_API_TOKEN
 # with Account > Cloudflare Pages > Edit on the account that holds it.
 
 on:
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Ensure the Pages project exists
-        run: npx --yes wrangler@3 pages project create emtehanaty --production-branch=main || true
+        run: npx --yes wrangler@3 pages project create emtehanaty-1g8 --production-branch=main || true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 8c551e84b4d76e31e0f0634dee2ad4a7
@@ -33,5 +33,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 8c551e84b4d76e31e0f0634dee2ad4a7
-          command: pages deploy . --project-name=emtehanaty --branch=main
+          command: pages deploy . --project-name=emtehanaty-1g8 --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
