@@ -51,6 +51,12 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: Check the gate scripts are the reviewed versions
+        # اسم الملف واحد والنسخ بتختلف — الـhash هو اللي يحدد أنهي نسخة شغالة.
+        run: |
+          echo "9e6980a9dab482552d7cbd50f13dfca207ff23014b7f42af6211fcfcb07567e5  scripts/check_paper_years.py" | sha256sum -c -
+          echo "97dc2e84081d79a26f0174e9885c8d8a402cd75761db44dca6379e42dee4dd22  scripts/fix_paper_year_row.py" | sha256sum -c -
+
       - name: Check the year row on every paper that appears on a year page
         run: python3 scripts/gate_paper_years.py dist
 
