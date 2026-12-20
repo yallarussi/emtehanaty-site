@@ -177,4 +177,5 @@ table.cell td{font-weight:700}
 .ad-slot{display:none}
 .ad-slot:has(> .ad-inner > script),.ad-slot.ad-slot--live{display:flex;justify-content:center;align-items:center;margin:1.8rem auto;max-width:300px;min-height:250px;overflow:hidden}
 .ad-inner{width:300px;min-height:250px;display:flex;justify-content:center;align-items:center}
+.ad-inner:not(:has(iframe)) { background: #f7f7f7; border: 1px solid #ececec; border-radius: 8px; }
 .ad-inner:not(:has(iframe)){background:#f7f7f7;border:1px solid #ececec;border-radius:8px}

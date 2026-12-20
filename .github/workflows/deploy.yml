@@ -38,8 +38,8 @@ jobs:
           rm -rf dist && mkdir dist
           tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
                   --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
-                  --exclude=./.gitignore . | tar -x -C dist
-          for p in .git .github .assetsignore DECISIONS.md README.md; do
+                  --exclude=./.gitignore --exclude=./scripts . | tar -x -C dist
+          for p in .git .github .assetsignore DECISIONS.md README.md scripts; do
             if [ -e "dist/$p" ]; then
               echo "refusing to publish: $p is in the staging directory"
               exit 1
@@ -50,6 +50,13 @@ jobs:
             exit 1
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
+
+      - name: Check the ad unit on the tree that is about to ship
+        # Last step before the upload, and it runs on dist: a rebuild that drops the
+        # slot must stop the deploy rather than be found on the live site afterwards.
+        run: |
+          python3 scripts/ad-slot.py check dist \
+            --key 48ccd67ad2223a1a03cfc9fc9bf06224
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
