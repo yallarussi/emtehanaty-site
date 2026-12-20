@@ -51,6 +51,9 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: Check the year pages on the tree that is about to ship
+        run: python3 scripts/check_years.py dist
+
       - name: Check the ad unit on the tree that is about to ship
         # Last step before the upload, and it runs on dist: a rebuild that drops the
         # slot must stop the deploy rather than be found on the live site afterwards.
