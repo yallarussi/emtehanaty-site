@@ -19,9 +19,9 @@ CELL_LINK = re.compile(r'<a[^>]+href="([^"]+)"')
 YEAR = re.compile(r'^\d{4}(-\d{4})?$')
 
 
-def fix(html):
+def fix(html, forced=''):
     chips = CHIP.findall(html)
-    chip = chips[0] if chips else ''
+    chip = chips[0] if chips else forced
     m = ROW.search(html)
     if not m:
         return html, None
@@ -38,15 +38,38 @@ def fix(html):
 
 
 def main(argv):
-    target = argv[0]
+    sets = {}
     write = '--write' in argv
+    target = None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--write':
+            i += 1; continue
+        if a == '--set':
+            for pair in argv[i + 1].split(','):
+                k, v = pair.split('=', 1)
+                sets[k.strip()] = v.strip()
+            i += 2; continue
+        if a.startswith('--set='):
+            for pair in a.split('=', 1)[1].split(','):
+                k, v = pair.split('=', 1)
+                sets[k.strip()] = v.strip()
+            i += 1; continue
+        if target is None:
+            target = a
+        i += 1
     n = 0
     for f in sorted(os.listdir(target)):
         if not f.endswith('.html'):
             continue
         p = os.path.join(target, f)
         html = open(p, encoding='utf-8', errors='replace').read()
-        new, change = fix(html)
+        forced = ''
+        for k, v in sets.items():
+            if k in f:
+                forced = v
+        new, change = fix(html, forced)
         if change:
             n += 1
             print('%s  «%s» → «%s» + لينك' % (f, change[0], change[1]))

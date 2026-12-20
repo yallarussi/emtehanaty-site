@@ -43,7 +43,7 @@ def check(html):
     if chip and not value:
         problems.append('الجدول فاضي والـchip=%s' % chip)
     if not chip and not value:
-        return 'WARN', 'مفيش سنة في الـchip ولا في الجدول'
+        return 'FAIL', 'مفيش سنة في الـchip ولا في الجدول'
     if value:
         want = '/year/%s/' % value
         if not link:
@@ -78,18 +78,20 @@ def main(argv):
     if target and not os.path.isdir(target) and not urls_file:
         pages.append((target, read_page(url=target)))
 
-    bad = warn = ok = 0
+    bad = ok = 0
     for name, html in pages:
         status, note = check(html)
         if status == 'FAIL':
             bad += 1
             print('FAIL  %s  %s' % (name, note))
-        elif status == 'WARN':
-            warn += 1
-            print('WARN  %s  %s' % (name, note))
         elif status == 'OK':
             ok += 1
-    print('--- %d صفحة · سليم %d · فاشل %d · تحذير %d' % (len(pages), ok, bad, warn))
+    print('--- %d صفحة · سليم %d · فاشل %d' % (len(pages), ok, bad))
+    if '--expect' in argv:
+        want = int(argv[argv.index('--expect') + 1])
+        if len(pages) != want:
+            print('FAIL  عدد الصفحات %d مش %d' % (len(pages), want))
+            bad += 1
     print('RESULT: %s' % ('FAIL' if bad else 'PASS'))
     return 1 if bad else 0
 

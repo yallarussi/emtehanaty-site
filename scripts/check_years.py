@@ -3,7 +3,7 @@
 import re, sys, os, glob, collections
 
 YEARS = ['2016-2017', '2017-2018', '2018-2019', '2019', '2019-2020', '2022', '2022-2023']
-TOTAL = 512
+TOTAL = 513
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 bad = []
 
