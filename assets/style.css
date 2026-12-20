@@ -172,3 +172,9 @@ table.cell td{font-weight:700}
 .h2sub{margin:.25rem 0 .6rem;color:var(--muted);font-size:.88rem}
 .notice-t{font-weight:800;color:var(--accent);font-size:.9rem;margin:0 0 .3rem}
 .notice p+p{margin-top:.4rem}
+
+/* ad slot — hidden until the Adsterra scripts are pasted inside .ad-inner */
+.ad-slot{display:none}
+.ad-slot:has(> .ad-inner > script),.ad-slot.ad-slot--live{display:flex;justify-content:center;align-items:center;margin:1.8rem auto;max-width:300px;min-height:250px;overflow:hidden}
+.ad-inner{width:300px;min-height:250px;display:flex;justify-content:center;align-items:center}
+.ad-inner:not(:has(iframe)){background:#f7f7f7;border:1px solid #ececec;border-radius:8px}
