@@ -51,6 +51,9 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: Check the year link on every paper that appears on a year page
+        run: python3 scripts/check_year_links.py dist
+
       - name: Check the year pages on the tree that is about to ship
         run: python3 scripts/check_years.py dist
 
