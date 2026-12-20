@@ -28,10 +28,33 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 8c551e84b4d76e31e0f0634dee2ad4a7
 
+      - name: Build the staging directory
+        # A copy, never a move. The Pages uploader ignores .assetsignore on this
+        # project (measured 2026-12-20: 1709 files uploaded including
+        # DECISIONS.md and .github/), so the repo's internal paths are left out
+        # of the directory that gets uploaded at all.
+        run: |
+          set -e
+          rm -rf dist && mkdir dist
+          tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
+                  --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
+                  --exclude=./.gitignore . | tar -x -C dist
+          for p in .git .github .assetsignore DECISIONS.md README.md; do
+            if [ -e "dist/$p" ]; then
+              echo "refusing to publish: $p is in the staging directory"
+              exit 1
+            fi
+          done
+          if [ ! -e dist/index.html ]; then
+            echo "refusing to publish: index.html is missing"
+            exit 1
+          fi
+          echo "files to upload: $(find dist -type f | wc -l)"
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 8c551e84b4d76e31e0f0634dee2ad4a7
-          command: pages deploy . --project-name=emtehanaty --branch=main
+          command: pages deploy dist --project-name=emtehanaty --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
