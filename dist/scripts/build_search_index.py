@@ -126,6 +126,19 @@ def main():
             if subj and subj != (e.get('s') or '').strip():
                 e['s'] = subj
                 refreshed += 1
+        # النوع كمان بيتقرا من الصفحة. `k` = النوع — الفئة — الصف، والنوع هو
+        # الجزء الأول. الأرشيف بيفضل مصدر الفئة والصف، لكن النوع لازم يطابق
+        # اللي الزائر شايفه في خانة «نوع الملف»، وإلا البحث بيلاقي الصفحة بكلمة
+        # مش مكتوبة عليها.
+        mt = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
+        if mt:
+            typ = clean(re.sub('<[^>]+>', '', mt.group(1)))
+            old_k = (e.get('k') or '').strip()
+            tail = old_k.split(' — ', 1)[1] if ' — ' in old_k else ''
+            new_k = typ + (' — ' + tail if tail else '')
+            if typ and new_k != old_k:
+                e['k'] = new_k
+                refreshed += 1
 
     # ١) أرشيف نماذج امتحانات المدارس: أدق وصف موجود للورقة
     for p in json.load(open('scripts/pages.json', encoding='utf-8')):
