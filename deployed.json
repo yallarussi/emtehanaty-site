@@ -1,12 +1,13 @@
 {
-  "commit": "e357f337",
-  "deployed_at": "2026-12-21T14:15:00+02:00",
+  "commit": "f6c4901",
+  "deployed_at": "2026-12-21T14:19:00+02:00",
   "by": "deploy lane",
-  "targets": ["emtehanaty.com"],
+  "targets": [
+    "emtehanaty.com"
+  ],
   "gates": {
-    "check_page_loss.py dist": "1720 in sitemap, 1720 in tree, 0 gone",
-    "apply_lastmod.py": "857 lastmod written from 857 known dates",
-    "live sitemap": "857 lastmod of 1720 URLs"
+    "check_page_loss.py dist": "1720 sitemap / 1720 tree",
+    "ad-slot.py check dist": "every page one unit"
   },
-  "note": "lastmod comes only from the ministry Last-Modified map; the other 863 URLs carry none by design."
+  "note": "special-needs categories link their grade subpages; library-skills links its five books; music-primary 301 to /g/ and out of the sitemap (1719 urls)."
 }
