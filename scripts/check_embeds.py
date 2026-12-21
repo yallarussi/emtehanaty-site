@@ -14,12 +14,15 @@ SKIP = {'.git', 'dist', 'docs', 'scripts', '.github'}
 STORES = ('blob.core.windows.net',)
 LIMIT = 25 * 1000 * 1000   # حد العارض المدمج: فوقه بيرفض الملف (اتجرّب على ٢٥.١ ميجا)
 
-with_iframe = without = ministry = 0
+with_iframe = on_demand = without = ministry = 0
 unexplained = []
 for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
     t = open(f, encoding='utf-8', errors='replace').read()
     rel = os.path.relpath(f, root).replace(os.sep, '/')
-    has_if = '<iframe' in t
+    # الإطار اللي جوه سكربت مش إطار: بيتشال السكربت قبل العد
+    body = re.sub(r'<script[^>]*>.*?</script>', '', t, flags=re.S)
+    has_if = '<iframe' in body
+    has_button = 'id="show-here"' in t
     m = re.search(r'<a class="openbtn" href="([^"]+)"', t) or re.search(r'<iframe[^>]*src="([^"]+)"', t)
     url = m.group(1) if m else ''
     if 'moe.gov.eg' in url:
@@ -29,6 +32,8 @@ for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
         continue
     if has_if:
         with_iframe += 1
+    elif has_button:
+        on_demand += 1
     else:
         without += 1
         # السبب لازم يكون مكتوب ومقروء: عنوان بانل + شرح تحته. الصياغة مش مهمة،
@@ -37,8 +42,8 @@ for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
         if not panel or len(re.sub(r'<[^>]+>', '', panel.group(2)).strip()) < 30:
             unexplained.append(rel)
 
-print('paper pages on a store we can embed: %d | showing the file inside the page: %d | link only: %d'
-      % (with_iframe + without, with_iframe, without))
+print('paper pages on a store we can embed: %d | shown straight away: %d | shown when the reader asks: %d | link only: %d'
+      % (with_iframe + on_demand + without, with_iframe, on_demand, without))
 print('paper pages on the ministry host (mirror work, not this check): %d' % ministry)
 for u in unexplained[:20]:
     print('  - %s: on a store, no iframe, and the page does not say why' % u)

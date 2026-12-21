@@ -55,11 +55,28 @@
 <p class="h2sub">العلوم باللغة العربية — الصف الثالث الإعدادي</p>
 <ul class="chips paper-chips"><li class="chip"><bdi dir="ltr">2026-2027</bdi></li><li class="chip chip--plain">كتاب الوزارة</li><li class="chip chip--plain">PDF</li></ul>
 <section class="panel">
-  <p class="panel__t">الملف ده كبير على العرض جوه الصفحة</p>
-  <p>حجم الملف 81.6 ميجا (PDF)، وعارض العرض المدمج بيرفض الملفات بالحجم ده. الملف نفسه شغال ومتاح على لينك الوزارة، وهيتفتح عادي في تاب لوحده.</p>
-  <a class="openbtn" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf" target="_blank" rel="noopener">افتح الملف عند الوزارة</a>
-  <p class="small">هيفتح في تاب جديد على elearnningcontent.blob.core.windows.net.</p>
+  <p class="panel__t">الملف ده كبير على العرض التلقائي</p>
+  <p>حجمه 81.55 ميجا (PDF). عرض الملف جوّه الصفحة بيحمّله كله على جهازك، فبنخليه على طلبك: دوس «اعرضه هنا» لو عايز تشوفه من غير ما تسيب الموقع، أو افتحه في تاب لوحده على طول.</p>
+  <button class="openbtn" type="button" id="show-here" data-src="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf">اعرضه هنا</button>
+  <a class="openbtn" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf" target="_blank" rel="noopener">افتح الملف في تاب جديد</a>
+  <p class="small">التاب الجديد بيفتح على elearnningcontent.blob.core.windows.net.</p>
 </section>
+<script>
+(function () {
+  var b = document.getElementById('show-here');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var box = document.createElement('div');
+    box.className = 'reader__frame';
+    box.id = 'rf';
+    box.innerHTML = '<iframe id="pdf" src="' + b.getAttribute('data-src') +
+      '" title="عارض الملف" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+      '<div class="reader__load">بنحمّل الملف… ممكن ياخد دقايق على نت بطيء</div>';
+    b.parentNode.replaceChild(box, b);
+    box.scrollIntoView({block: 'center'});
+  });
+})();
+</script>
 <h2>بيانات الملف</h2>
 <table class="facts"><tr><th>الصف</th><td>الثالث الإعدادي</td></tr><tr><th>المادة</th><td>العلوم باللغة العربية</td></tr><tr><th>نوع الملف</th><td>كتاب الوزارة</td></tr><tr><th>العام الدراسي</th><td><bdi dir="ltr">2026-2027</bdi></td></tr><tr><th>اسم الملف</th><td><bdi dir="ltr">Science_AR_Prp3_Tr1.pdf</bdi></td></tr><tr><th>المصدر</th><td>موقع وزارة التربية والتعليم</td></tr></table>
 <h2>ورق تاني من نفس المادة</h2><ul class="rel"><li><a href="/w/emt-g1p-413847/">مواصفات امتحان العلوم باللغة العربية</a><span class="meta">مواصفات مطابقة — اتأكدت بالعين من نص الـPDF: العلوم باللغة الفرنسية · العلوم باللغة العربية</span></li></ul><p class="dim"><a href="https://emtehanaty.com/g/g3p/science-arabic/">كل أوراق العلوم باللغة العربية — الصف الثالث الإعدادي</a></p>
