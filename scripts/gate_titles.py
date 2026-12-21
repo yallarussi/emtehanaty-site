@@ -22,8 +22,16 @@ def main(root):
     if os.path.exists(bp):
         base = {l.strip() for l in open(bp, encoding='utf-8') if l.strip()}
 
-    # صفحة بترد ٣٠١ لصفحة تانية مش صفحة: عنوانها مش بيوصل لحد
+    # صفحة بترد ٣٠١ لصفحة تانية مش صفحة: عنوانها مش بيوصل لحد.
+    # مسموح بس اللي في redirect-exempt.txt وبسبب مكتوب.
     gone = set()
+    ex = os.path.join(here, 'redirect-exempt.txt')
+    exempt = set()
+    if os.path.exists(ex):
+        for line in open(ex, encoding='utf-8'):
+            line = line.split('#')[0].strip()
+            if line:
+                exempt.add(line.split()[0])
     rp = os.path.join(root, '_redirects')
     if os.path.exists(rp):
         for line in open(rp, encoding='utf-8'):
@@ -40,6 +48,8 @@ def main(root):
         if not os.path.exists(p):
             continue
         if d in gone:
+            if d not in exempt:
+                bad['redirects away'].append((d, ''))
             continue
         s = open(p, encoding='utf-8').read()
         t = re.search(r'<title>(.*?)</title>', s, re.S)
