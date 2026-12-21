@@ -73,14 +73,19 @@
   var b = document.getElementById('show-here');
   if (!b) return;
   b.addEventListener('click', function () {
+    var url = b.getAttribute('data-src');
     var box = document.createElement('div');
     box.className = 'reader__frame';
     box.id = 'rf';
-    box.innerHTML = '<iframe id="pdf" src="' + b.getAttribute('data-src') +
-      '" title="عارض الملف" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
-      '<div class="reader__load">بنحمّل الملف… ممكن ياخد دقايق على نت بطيء</div>';
+    box.innerHTML = '<iframe id="pdf" src="' + url + '" title="عارض الملف" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+      '<div class="reader__load" id="rl" style="pointer-events:none">بنحمّل الملف… ممكن ياخد دقايق على نت بطيء</div>';
     b.parentNode.replaceChild(box, b);
     box.scrollIntoView({block: 'center'});
+    var fr = box.querySelector('iframe'), done = false, rl = box.querySelector('#rl');
+    fr.addEventListener('load', function () { done = true; box.classList.add('is-loaded'); });
+    setTimeout(function () {
+      if (!done && rl) rl.textContent = 'الملف لسه بيتحمّل — ممكن تفتحه في تاب لوحده في أي وقت';
+    }, 12000);
   });
 })();
 </script>
