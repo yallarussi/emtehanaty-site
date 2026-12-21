@@ -78,6 +78,13 @@ jobs:
         # _redirects sends its URL on, and only a handful may.
         run: python3 scripts/check_page_loss.py dist
 
+      - name: Every page has its own title, with no dangling separator
+        # 122 pages shared 38 titles (eight of them one chemistry title) and three
+        # were titled 'اقرأ المزيد'. The '·' at the end came from the builder joining
+        # an empty field, so the rule is checked here: no title ends with a
+        # separator, no title is a link text, and no two indexed pages share one.
+        run: python3 scripts/check_titles.py dist
+
       - name: Every page in the sitemap is searchable
         # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب
         # ومش موجودين في assets/data/search-index.json، فالبحث مكانش بيلاقيهم.
