@@ -5,7 +5,7 @@
 والبحث مكانش بيعرفها، وعيلة intellectual-disability كلها كمان. الفهرس بيتبني من
 scripts/build_search_index.py، والاستثناءات الوحيدة هي اللي مكتوبة هناك بالاسم.
 """
-import json, re, sys, urllib.parse, os
+import json, re, sys, urllib.parse, os, html, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_search_index import EXCEPT
 
@@ -28,6 +28,33 @@ if empty:
     print('FAIL: %d entries have no title' % len(empty))
     for p in empty[:10]:
         print('  -', p)
-if missing or empty:
+# العنوان في الفهرس لازم يطابق <title> الصفحة. العناوين اتصلحت ١٢٢ مرة والفهرس فضل
+# بالعناوين القديمة، فالزائر كان بيدوّر ويشوف عناوين مكررة على صفحات اتصلحت.
+title_mismatch = []
+groups = collections.defaultdict(set)
+for e in idx:
+    pth = e.get('p', '')
+    f = os.path.join(ROOT, pth.strip('/'), 'index.html') if pth.endswith('/') else os.path.join(ROOT, pth.strip('/'))
+    if not os.path.exists(f):
+        continue
+    t = open(f, encoding='utf-8', errors='replace').read()
+    m = re.search(r'<title>(.*?)</title>', t, re.S)
+    if not m:
+        continue
+    short = re.sub(r'\s*\|\s*امتحاناتي\s*$', '', html.unescape(m.group(1)).strip()).strip()
+    if (e.get('t') or '').strip() != short:
+        title_mismatch.append('%s: index %r != page %r' % (pth, (e.get('t') or '')[:40], short[:40]))
+    groups[short].add(pth)
+dups = {k: v for k, v in groups.items() if len(v) > 1}
+print('index titles that do not match their page: %d | titles shared by two pages: %d' % (len(title_mismatch), len(dups)))
+if title_mismatch:
+    print('FAIL: the index carries a title the page no longer has')
+    for x in title_mismatch[:10]:
+        print('  -', x)
+if dups:
+    print('FAIL: the index gives two pages one title')
+    for k, v in list(dups.items())[:5]:
+        print('  - %r: %s' % (k[:50], ', '.join(sorted(v)[:3])))
+if missing or empty or title_mismatch or dups:
     sys.exit(1)
 print('OK: every sitemap page except the documented exceptions is in the search index')
