@@ -1,0 +1,12 @@
+{
+  "commit": "e357f337",
+  "deployed_at": "2026-12-21T14:15:00+02:00",
+  "by": "deploy lane",
+  "targets": ["emtehanaty.com"],
+  "gates": {
+    "check_page_loss.py dist": "1720 in sitemap, 1720 in tree, 0 gone",
+    "apply_lastmod.py": "857 lastmod written from 857 known dates",
+    "live sitemap": "857 lastmod of 1720 URLs"
+  },
+  "note": "lastmod comes only from the ministry Last-Modified map; the other 863 URLs carry none by design."
+}
