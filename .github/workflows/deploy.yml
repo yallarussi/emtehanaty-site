@@ -63,12 +63,9 @@ jobs:
       - name: Check the year pages on the tree that is about to ship
         run: python3 scripts/check_years.py dist
 
-      - name: Check the ad unit on the tree that is about to ship
-        # Last step before the upload, and it runs on dist: a rebuild that drops the
-        # slot must stop the deploy rather than be found on the live site afterwards.
-        run: |
-          python3 scripts/ad-slot.py check dist \
-            --key 48ccd67ad2223a1a03cfc9fc9bf06224
+      - name: No ad code anywhere in the tree
+        # القرار (٢١ ديسمبر): الإعلانات اتشالت من المواقع التلاتة. البوابة بتمنع رجوعها.
+        run: python3 scripts/check_no_ads.py dist
 
       - name: Refuse to publish a tree that loses live pages
         # The pages the live sitemap advertises are the promise this deploy keeps.
