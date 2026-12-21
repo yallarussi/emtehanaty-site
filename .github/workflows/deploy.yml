@@ -63,6 +63,11 @@ jobs:
       - name: Check the year pages on the tree that is about to ship
         run: python3 scripts/check_years.py dist
 
+      - name: How many papers show their file inside the page
+        # تحذير مش فشل: الملفات الكبيرة بيصرّح العارض إنه مش بيعرضها، والصفحة بتقول
+        # كده. اللي بيفشل هو صفحة ساكتة عن السبب.
+        run: python3 scripts/check_embeds.py dist
+
       - name: No page sends its reader to a host that answers 403
         # moeadminportal.moe.gov.eg answers 403 to a browser and to curl; the same
         # file id works on moe.gov.eg/media/<id>/. Three pages had their "open the
