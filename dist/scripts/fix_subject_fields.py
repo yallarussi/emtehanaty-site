@@ -33,7 +33,7 @@ def hubs():
 
 def main(dry):
     H = hubs()
-    fixed = nohub = 0
+    fixed = nohub = plain = 0
     missing = collections.Counter()
     for d in sorted(os.listdir('w')):
         p = os.path.join('w', d, 'index.html')
@@ -50,16 +50,26 @@ def main(dry):
         grade = gm.group(1)
         subject = norm(re.sub('<[^>]+>', '', sub.group(1)))
         hub = H.get((grade, subject))
-        if not hub:
-            nohub += 1
-            missing[subject] += 1
-            continue
         links = list(re.finditer(r'<a[^>]*href="([^"]*)"[^>]*>(.*?)</a>', m.group(2), re.S))
         if not links:
             continue
         last = links[-1]
         cur_text = norm(re.sub('<[^>]+>', '', last.group(2)))
         cur_href = last.group(1)
+        if not hub:
+            # المادة مالهاش صفحة تصنيف: آخر عنصر في الـbreadcrumb يبقى نص عادي
+            # بنفس مادة الصفحة، مش رابط لمكان تاني ومش كلمة مختلفة.
+            nohub += 1
+            missing[subject] += 1
+            if cur_text == subject:
+                continue
+            repl = html.escape(subject, quote=False)
+            body = m.group(2)[:last.start()] + repl + m.group(2)[last.end():]
+            s = s[:m.start(2)] + body + s[m.end(2):]
+            if not dry:
+                open(p, 'w', encoding='utf-8').write(s)
+            plain += 1
+            continue
         want_href = 'https://emtehanaty.com' + hub + '/'
         if cur_text == subject and cur_href.rstrip('/').endswith(hub.rstrip('/')):
             continue
@@ -69,8 +79,8 @@ def main(dry):
         if not dry:
             open(p, 'w', encoding='utf-8').write(s)
         fixed += 1
-    print('breadcrumb fixed: %d%s | pages whose subject has no category page: %d (%d subjects)'
-          % (fixed, ' (dry)' if dry else '', nohub, len(missing)))
+    print('breadcrumb relinked: %d | set to plain text (no category page): %d%s | no category page: %d (%d subjects)'
+          % (fixed, plain, ' (dry)' if dry else '', nohub, len(missing)))
     if missing:
         print('  top:', missing.most_common(6))
 

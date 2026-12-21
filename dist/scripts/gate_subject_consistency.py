@@ -1,74 +1,78 @@
 #!/usr/bin/env python3
-"""المادة في العنوان = المادة في الـbreadcrumb = المادة في فهرس البحث.
+"""المادة في الصفحة = المادة في الـbreadcrumb = المادة في فهرس البحث = المادة في العنوان.
 
-تلات حقول على نفس الصفحة لازم يقولوا نفس الحاجة. لو اختلفوا، الصفحة بتقول
-للزائر حاجة وللبحث حاجة تانية، وده تناقض داخلي مش مسألة رأي.
+المادة بتيجي من حقل «المادة» في الصفحة، وكل حاجة تانية بتقرا منه:
+- فهرس البحث: حقل «s» لازم يساوي المادة.
+- الـbreadcrumb: آخر عنصر لازم يقول المادة.
+- العنوان: لازم يحمل المادة جوّاه (العنوان بيحمل النوع والصف والمادة واللغة،
+  فالمادة مش لازم تكون في خانة واحدة ثابتة — لازم تكون موجودة).
+
+المقارنة بالمعنى مش بالحروف: راجع subject_canon.py.
 
     python3 scripts/gate_subject_consistency.py <site-dir>
 """
-import json, os, re, sys, html
+import html, json, os, re, sys
+
+from subject_canon import canon, contains, same
 
 
-GRADE = r'(?:الصف\s+)?(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس)\s*(?:الابتدائي|الإعدادي|الثانوي|الاعدادي|الثانوى)'
+def field_of(s):
+    m = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', s, re.S)
+    return re.sub('<[^>]+>', '', m.group(1)).strip() if m else None
 
 
-def clean(s):
-    """الفرق اللي مش فرق مادة: الشرطة · الصف · السنة · «باللغة X» · «لغة أجنبية أولى/ثانية»."""
-    s = re.sub(r'[\u2010-\u2015\-]', ' ', html.unescape(s or ''))
-    s = re.sub(r'\b(?:19|20)\d\d\s*/\s*(?:19|20)?\d\d\b', ' ', s)
-    s = re.sub(r'\b(?:19|20)\d\d\b', ' ', s)
-    s = re.sub(GRADE, ' ', s)
-    s = re.sub(r'لغة\s+أجنبية\s+(?:أولى|ثانية|اولي|ثانيه)', ' ', s)
-    s = re.sub(r'لغة\s+(?:أولى|ثانية|اولي|ثانيه)', ' ', s)
-    s = re.sub(r'باللغة\s+\S+', ' ', s)
-    return re.sub(r'\s+', ' ', s).strip()
-
-
-def title_subject(title):
-    t = re.sub(r'\s*\|\s*امتحاناتي\s*$', '', title).strip()
-    if '·' in t:
-        return clean(t.rsplit('·', 1)[1])
-    if ' — ' in t:
-        return clean(t.split(' — ', 1)[0])
-    return ''
+def crumb_last(s):
+    """آخر عنصر في الـbreadcrumb — نص أو رابط، المهم إنه آخر حاجة."""
+    m = re.search(r'<div class="crumbs2">(.*?)</div>', s, re.S)
+    if not m:
+        return None
+    text = re.sub('<[^>]+>', '', m.group(1))
+    parts = [p.strip() for p in re.split(r'\s+/\s+', text)]
+    parts = [p for p in parts if p]
+    return parts[-1] if parts else None
 
 
 def main(root):
     idx = {}
     try:
         for e in json.load(open(os.path.join(root, 'assets/data/search-index.json'), encoding='utf-8')):
-            idx[e.get('p', '')] = clean(e.get('s', ''))
+            idx[e.get('p', '')] = e.get('s', '')
     except OSError:
         pass
-    bad = []
+    bad = {'index': [], 'breadcrumb': [], 'title': []}
     for d in sorted(os.listdir(os.path.join(root, 'w'))):
         p = os.path.join(root, 'w', d, 'index.html')
         if not os.path.exists(p):
             continue
         s = open(p, encoding='utf-8').read()
+        field = field_of(s)
+        if not field:
+            bad['index'].append((d, 'no المادة field', ''))
+            continue
+        isub = idx.get('/w/%s/' % d)
+        if isub is not None and not same(isub, field):
+            bad['index'].append((d, isub, field))
+        bc = crumb_last(s)
+        if bc and not same(bc, field):
+            bad['breadcrumb'].append((d, bc, field))
         t = re.search(r'<title>(.*?)</title>', s, re.S)
-        crumbs = re.findall(r'<div class="crumbs2">(.*?)</div>', s, re.S)
-        bc = ''
-        if crumbs:
-            links = re.findall(r'<a[^>]*>(.*?)</a>', crumbs[0], re.S)
-            if links:
-                bc = clean(re.sub('<[^>]+>', '', links[-1]))
-        ts = title_subject(clean(t.group(1))) if t else ''
-        isub = idx.get('/w/%s/' % d, '')
-        reasons = []
-        if bc and isub and bc != isub:
-            reasons.append('breadcrumb "%s" != index "%s"' % (bc, isub))
-        if bc and ts and bc not in ts and ts not in bc:
-            reasons.append('breadcrumb "%s" != title "%s"' % (bc, ts))
-        if reasons:
-            bad.append((d, reasons))
-    if bad:
-        print('FAIL: %d pages disagree with themselves about the subject' % len(bad))
-        for d, r in bad[:10]:
-            print('  /w/%s/  %s' % (d, ' | '.join(r)))
-        return 1
-    print('OK: title, breadcrumb and search index agree on the subject for every paper')
-    return 0
+        if t:
+            title = re.sub(r'\s*\|\s*امتحاناتي\s*$', '', t.group(1))
+            if not contains(title, field):
+                bad['title'].append((d, title, field))
+    total = sum(len(v) for v in bad.values())
+    if not total:
+        print('OK: المادة واحدة في الصفحة والفهرس والـbreadcrumb والعنوان لكل ورقة')
+        return 0
+    print('FAIL: %d disagreement(s) about the subject' % total)
+    names = {'index': 'فهرس البحث', 'breadcrumb': 'الـbreadcrumb', 'title': 'العنوان'}
+    for k in ('index', 'breadcrumb', 'title'):
+        if not bad[k]:
+            continue
+        print('  %s: %d' % (names[k], len(bad[k])))
+        for d, got, want in bad[k][:8]:
+            print('    /w/%s/  %r != المادة %r' % (d, got[:70], want[:70]))
+    return 1
 
 
 if __name__ == '__main__':
