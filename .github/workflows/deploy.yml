@@ -63,6 +63,11 @@ jobs:
       - name: Check the year pages on the tree that is about to ship
         run: python3 scripts/check_years.py dist
 
+      - name: Every paper links the other years of its own subject
+        # البلوك بيتحسب من الصفحات نفسها (مادة + صف + نوع + عادي/دمج)، والبوابة بتعيد
+        # الحساب من الـHTML المنشور وتقارن اللينكات بالظبط — عددها وسنينها وترتيبها.
+        run: python3 scripts/gate_year_block.py dist
+
       - name: How many papers show their file inside the page
         # تحذير مش فشل: الملفات الكبيرة بيصرّح العارض إنه مش بيعرضها، والصفحة بتقول
         # كده. اللي بيفشل هو صفحة ساكتة عن السبب.
