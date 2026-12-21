@@ -79,6 +79,9 @@ jobs:
         # file" button pointing at it, and an index page carried three more links.
         run: python3 scripts/check_dead_hosts.py dist
 
+      - name: A file type has a verified source, never a guess
+        run: python3 scripts/gate_doctype.py dist
+
       - name: Every page that should carry the ad unit has it
         # القرار (٢١ ديسمبر، أمر المالك): الإعلانات راجعة على المواقع التلاتة.
         # البوابة بتمنع صفحة تفقد الوحدة من غير ما حد ياخد باله.
