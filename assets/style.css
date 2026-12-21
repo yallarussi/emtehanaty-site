@@ -206,3 +206,7 @@ table.cell td{font-weight:600}
 .subjects-empty__list .subject:hover{transform:none;box-shadow:none}
 .subjects-empty__list .subject__name{font-weight:600;color:var(--muted)}
 .subjects-empty__list .subject__count{display:none}
+
+/* الصفحات الإنجليزية بتقرا من الشمال — body في الملف ده مفروض عليه rtl للعربي */
+html[dir="ltr"] body, html[lang="en"] body { direction: ltr; text-align: left; }
+html[dir="ltr"] .nav, html[lang="en"] .nav { margin-inline-start: auto; }
