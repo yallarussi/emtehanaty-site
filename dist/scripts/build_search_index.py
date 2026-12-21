@@ -127,24 +127,6 @@ def main():
                 e['s'] = subj
                 refreshed += 1
 
-    # ٠) كل صفحة ورقة: المادة في الفهرس = حقل «المادة» في الصفحة نفسها.
-    #    أي مسار تاني (عنوان، مسار ملف، أرشيف) بيشتق المادة من حاجة تانية،
-    #    فأي حقل فيه شرطة كان بيتقصّ ويطلع فهرس يقول حاجة والصفحة تقول تانية.
-    for e in by_path.values():
-        path = e.get('p') or ''
-        if not path.startswith('/w/'):
-            continue
-        t = read_page(path)
-        if not t:
-            continue
-        ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
-        if not ms:
-            continue
-        subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
-        if subj and subj != (e.get('s') or '').strip():
-            e['s'] = subj
-            refreshed += 1
-
     # ١) أرشيف نماذج امتحانات المدارس: أدق وصف موجود للورقة
     for p in json.load(open('scripts/pages.json', encoding='utf-8')):
         path = p['url_path']
@@ -181,6 +163,24 @@ def main():
         added.append(e)
 
     out = sorted(by_path.values(), key=lambda e: (e.get('p', ''), e.get('t', '')))
+    # ٠) كل صفحة ورقة: المادة في الفهرس = حقل «المادة» في الصفحة نفسها.
+    #    أي مسار تاني (عنوان، مسار ملف، أرشيف) بيشتق المادة من حاجة تانية،
+    #    فأي حقل فيه شرطة كان بيتقصّ ويطلع فهرس يقول حاجة والصفحة تقول تانية.
+    for e in by_path.values():
+        path = e.get('p') or ''
+        if not path.startswith('/w/'):
+            continue
+        t = read_page(path)
+        if not t:
+            continue
+        ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
+        if not ms:
+            continue
+        subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
+        if subj and subj != (e.get('s') or '').strip():
+            e['s'] = subj
+            refreshed += 1
+
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d'
           % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed))
