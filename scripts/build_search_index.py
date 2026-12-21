@@ -75,6 +75,23 @@ def derive(path):
             'u': u, 'p': path, 'v': '', 'a': ''}
 
 
+def redirect_sources():
+    """مسارات ليها ٣٠١ في _redirects. مدخل في البحث بيقفز لمكان تاني أسوأ من
+    مدخل مش موجود: النتيجة بتبان شغالة وبتنقل الزائر. المصدر واحد: _redirects."""
+    out = set()
+    try:
+        for line in open('_redirects', encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            parts = line.split()
+            if len(parts) >= 2 and parts[0].startswith('/') and '301' in parts:
+                out.add(parts[0].rstrip('/') + '/')
+    except OSError:
+        pass
+    return out
+
+
 def main():
     entries = json.load(open(OUT, encoding='utf-8'))
     by_path = {}
@@ -85,6 +102,9 @@ def main():
     # ٠) الفهرس بيحتفظ بالمدخل القديم، فعنوان صفحة اتصلح بعد بناء الفهرس بيفضل
     #    في البحث بالعنوان القديم. العنوان بيتقرا من الصفحة نفسها كل مرة.
     #    scripts/check_search_index.py بيفشل النشر على الفرق ده.
+    gone = redirect_sources()
+    for path in [p for p in by_path if p in gone]:
+        del by_path[path]
     refreshed = 0
     for e in by_path.values():
         path = e.get('p', '')

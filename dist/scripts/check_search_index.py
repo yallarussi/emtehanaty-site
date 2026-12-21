@@ -16,6 +16,20 @@ idx = json.load(open(os.path.join(ROOT, 'assets/data/search-index.json'), encodi
 covered = {e.get('p', '') for e in idx}
 
 missing = [p for p in paths if p not in covered and p not in EXCEPT]
+# مسار ليه ٣٠١ في الفهرس = نتيجة بتقفز لمكان تاني. البناء بيستثنيهم، والبوابة
+# بتفشل لو واحد رجع تاني (فهرس قديم، أو تحويل اتضاف بعد البناء).
+redir = set()
+try:
+    for line in open(os.path.join(ROOT, '_redirects'), encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split()
+        if len(parts) >= 2 and parts[0].startswith('/') and '301' in parts:
+            redir.add(parts[0].rstrip('/') + '/')
+except OSError:
+    pass
+redirected = sorted(covered & redir)
 empty = [e.get('p', '?') for e in idx if not (e.get('t') or '').strip()]
 
 print('sitemap pages: %d | exceptions: %d | index entries: %d | pages covered: %d'
@@ -55,6 +69,10 @@ if dups:
     print('FAIL: the index gives two pages one title')
     for k, v in list(dups.items())[:5]:
         print('  - %r: %s' % (k[:50], ', '.join(sorted(v)[:3])))
-if missing or empty or title_mismatch or dups:
+if redirected:
+    print('FAIL: %d index entries point at a 301 redirect' % len(redirected))
+    for x in redirected[:10]:
+        print('  -', x)
+if missing or empty or title_mismatch or dups or redirected:
     sys.exit(1)
 print('OK: every sitemap page except the documented exceptions is in the search index')
