@@ -8,7 +8,8 @@
 """
 import glob, json, os, re, sys
 
-MIRROR_HOST = 'files.emtehanaty.com'
+MIRROR_HOST = 'emtehanaty.com'
+MIRROR_PREFIX = '/files'
 
 def cell(t, label):
     m = re.search(r'<tr><th>%s</th><td>(.*?)</td></tr>' % label, t, re.S)
@@ -32,7 +33,7 @@ for f in sorted(glob.glob('w/*/index.html')):
         id=pid,
         source=src,
         key=key,
-        mirror='https://%s/%s' % (MIRROR_HOST, key),
+        mirror='https://%s%s/%s' % (MIRROR_HOST, MIRROR_PREFIX, key),
         type=cell(t, 'نوع الملف'),
         year=cell(t, 'العام الدراسي'),
     ))

@@ -79,9 +79,10 @@ jobs:
         # file" button pointing at it, and an index page carried three more links.
         run: python3 scripts/check_dead_hosts.py dist
 
-      - name: No ad code anywhere in the tree
-        # القرار (٢١ ديسمبر): الإعلانات اتشالت من المواقع التلاتة. البوابة بتمنع رجوعها.
-        run: python3 scripts/check_no_ads.py dist
+      - name: Every page that should carry the ad unit has it
+        # القرار (٢١ ديسمبر، أمر المالك): الإعلانات راجعة على المواقع التلاتة.
+        # البوابة بتمنع صفحة تفقد الوحدة من غير ما حد ياخد باله.
+        run: python3 scripts/ad-slot.py check dist --key 48ccd67ad2223a1a03cfc9fc9bf06224
 
       - name: Refuse to publish a tree that loses live pages
         # The pages the live sitemap advertises are the promise this deploy keeps.
