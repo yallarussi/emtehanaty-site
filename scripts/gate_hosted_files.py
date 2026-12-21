@@ -8,7 +8,7 @@
     python3 scripts/gate_hosted_files.py <site-dir> [--paths FILE]
     python3 scripts/gate_hosted_files.py <site-dir> --report   # صورة الموقع كله
 """
-import glob, os, re, sys
+import glob, json, os, re, sys
 
 PDF = re.compile(r'(?:href|src|content)="(https?://[^"]+?\.pdf)"', re.I)
 OK_HOST = re.compile(r'\.blob\.core\.windows\.net$')
@@ -16,6 +16,14 @@ EXEMPT = set()
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hosted-exempt.txt')
 if os.path.exists(_p):
     EXEMPT = {l.split()[0] for l in open(_p, encoding='utf-8') if l.strip() and not l.startswith('#')}
+# الصفحات اللي ملفها مش موجود في أي أرشيف: سجلها في data/unarchived.json
+# (pid + العناوين اللي اتجربت + السبب). الاستثناء بيتقرا من السجل ده نفسه،
+# فمفيش قائمة يدوية بتخفي حاجة، والعدد بيتطبع كل تشغيل.
+_un = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'unarchived.json')
+if os.path.exists(_un):
+    for _r in json.load(open(_un, encoding='utf-8')):
+        if _r.get('pid'):
+            EXEMPT.add(_r['pid'])
 
 
 def pages(root, paths_file):
@@ -60,7 +68,9 @@ def main(root):
     for h, c in sorted(hosts.items(), key=lambda x: -x[1]):
         print('  %-42s %d' % (h, c))
     if EXEMPT:
-        print('  exempt (no copy exists anywhere): %d — %s' % (len(EXEMPT), ', '.join(sorted(EXEMPT))))
+        _ex = sorted(EXEMPT)
+        print('  exempt (no copy exists anywhere): %d — %s%s'
+              % (len(_ex), ', '.join(_ex[:5]), ' …' if len(_ex) > 5 else ''))
     for pid, h in bad[:4]:
         print('   e.g.', pid, h)
     return 0 if report else 1
