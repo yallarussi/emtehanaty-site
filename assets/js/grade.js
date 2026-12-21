@@ -114,6 +114,37 @@
   var api = { GRADES: GRADES, get: get, set: set, clear: clear, grade: grade,
               daysUntil: daysUntil, nextSession: nextSession,
               countdownHTML: countdownHTML, homeHTML: homeHTML, subjectsFor: subjectsFor };
+  /* ---------- صفحة الصف: اللي فيه ملفات الأول، والفاضي في سطر واحد ----------
+     الحالة الفاضية كانت سبع كروت بتقول صفر، فالصفحة بتبان فاضية وهي مش فاضية. */
+  function tidySubjects() {
+    var list = document.querySelector('.subjects');
+    if (!list) return;
+    var items = [].slice.call(list.children).filter(function (li) { return li.querySelector('.subject'); });
+    if (!items.length) return;
+    var filled = [], empty = [];
+    items.forEach(function (li) {
+      var c = li.querySelector('.subject__count');
+      var n = c ? parseInt(String(c.textContent).replace(/[^0-9]/g, ''), 10) : 0;
+      (n > 0 ? filled : empty).push(li);
+    });
+    if (!empty.length) return;
+    filled.forEach(function (li) { list.appendChild(li); });
+    var box = document.createElement('li');
+    box.className = 'subjects-empty';
+    var det = document.createElement('details');
+    var sum = document.createElement('summary');
+    sum.textContent = empty.length === 1 ? 'مادة واحدة لسه من غير ملفات' : empty.length + ' مواد لسه من غير ملفات';
+    var ul = document.createElement('ul');
+    ul.className = 'subjects-empty__list';
+    empty.forEach(function (li) { ul.appendChild(li); });
+    det.appendChild(sum); det.appendChild(ul); box.appendChild(det);
+    list.appendChild(box);
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidySubjects);
+    else tidySubjects();
+  }
+
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EmGrade = api;
 })(this);
