@@ -78,6 +78,13 @@ jobs:
         # _redirects sends its URL on, and only a handful may.
         run: python3 scripts/check_page_loss.py dist
 
+      - name: Every page in the sitemap is searchable
+        # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب
+        # ومش موجودين في assets/data/search-index.json، فالبحث مكانش بيلاقيهم.
+        # الفهرس بيتبني بـscripts/build_search_index.py؛ الاستثناءات المكتوبة
+        # (صفحات تنقّل/قانونية) بس هي اللي مسموح تغيب.
+        run: python3 scripts/check_search_index.py dist
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
