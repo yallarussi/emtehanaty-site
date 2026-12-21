@@ -1,0 +1,14 @@
+{
+  "commit": "1036671",
+  "deployed_at": "2026-12-21T14:36:00+02:00",
+  "by": "deploy lane",
+  "targets": [
+    "emtehanaty.com"
+  ],
+  "gates": {
+    "check_page_loss.py dist": "1720 sitemap / 1720 tree",
+    "ad-slot.py check dist": "every page one unit",
+    "gate_doctype.py dist": "pass: 72 verified pages, 1388 marked unknown"
+  },
+  "note": "The file type was derived from file names and archive labels three times today and was wrong every time (a philosophy paper called an exam that was a guidance sheet; three index pages called ministry books that were merged exams with codes 1305/1316/1321; four 2017 papers called exam sheets that were practice tests). The type now comes only from data/doctype-verified.json, built from header reads, and anything unverified reads 'ورقة'."
+}

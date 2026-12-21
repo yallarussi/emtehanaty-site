@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""يبني assets/data/search-index.json من الشجرة نفسها.
+
+الفهرس اللي كان في الموقع اتبنى من أرشيف الملفات بس، فصفحات زي نماذج امتحانات
+المدارس (٢٢ ورقة) وصفحات ذوي الاحتياجات وصفحات الصفوف كانت لايف ومش موجودة فيه،
+والبحث مكانش بيلاقيها. السكربت ده بياخد الأرشيف (pages.json و special-needs.json)
+كأدق مصدر، وبعدين يكمّل أي صفحة في السيتماب لسه ناقصة من الـHTML بتاعها هي.
+
+قائمة الاستثناءات مكتوبة هنا بالاسم: صفحات تنقّل/قانونية مالهاش ملف ولا محتوى
+يبحث عنه الزائر. أي صفحة تانية في السيتماب لازم تبقى في الفهرس، و
+scripts/check_search_index.py بيفشل النشر لو واحدة غابت.
+"""
+import json, os, re, glob, html, urllib.parse
+
+ROOT = '.'
+OUT = 'assets/data/search-index.json'
+SITEMAP = 'sitemap.xml'
+EXCEPT = {
+    '/',          # صفحة الصفوف: البوابة نفسها
+    '/about/',    # عن الموقع
+    '/contact/',  # اتصل بنا
+    '/rights/',   # حقوق الملفات
+    '/dates/',    # مواعيد الامتحانات
+}
+
+GRADE_RX = re.compile(r'/(?:.*-)?(g\d+p|g\d+s|p\d+)(?:/|-)')
+YEAR_RX = re.compile(r'(20\d\d)\s*[-–]\s*(20\d\d)')
+
+
+def clean(s):
+    return re.sub(r'\s+', ' ', html.unescape(s or '')).strip()
+
+
+def page_file(path):
+    f = path.strip('/')
+    return os.path.join(ROOT, f, 'index.html') if f else os.path.join(ROOT, 'index.html')
+
+
+def read_page(path):
+    try:
+        return open(page_file(path), encoding='utf-8', errors='replace').read()
+    except OSError:
+        return ''
+
+
+def derive(path):
+    """مدخل من الصفحة نفسها لما مفيش أرشيف يوصفه."""
+    t = read_page(path)
+    m = re.search(r'<title>(.*?)</title>', t, re.S)
+    title = clean(m.group(1)).replace('| امتحاناتي', '').strip() if m else path
+    title = re.sub(r'\s*\|\s*$', '', title)
+    gm = GRADE_RX.search(path)
+    grade = gm.group(1) if gm else ''
+    ym = YEAR_RX.search(title)
+    year = '%s-%s' % ym.groups() if ym else ''
+    parts = [clean(x) for x in re.split(r'\s+—\s+', title) if clean(x)]
+    subject = parts[0] if len(parts) > 1 else ''
+    if path.startswith('/g/'):
+        kind = 'صفحة صف'
+    elif path.startswith('/special-needs/'):
+        kind = 'صفحة ذوي احتياجات'
+    elif path.startswith('/bac/'):
+        kind = 'صفحة بكالوريا'
+    elif path.startswith('/en/'):
+        kind = 'Page'
+    elif len(parts) > 1:
+        kind = parts[-1]
+    else:
+        kind = 'صفحة'
+    u = ''
+    um = re.search(r'href="(https://[^"]*(?:moe\.gov\.eg|blob\.core\.windows\.net)[^"]*)"', t)
+    if um:
+        u = um.group(1)
+    return {'t': title, 's': subject, 'g': grade, 'y': year, 'k': kind,
+            'u': u, 'p': path, 'v': '', 'a': ''}
+
+
+def main():
+    entries = json.load(open(OUT, encoding='utf-8'))
+    by_path = {}
+    for e in entries:
+        by_path.setdefault(e.get('p', ''), e)
+    added = []
+
+    # ٠) الفهرس بيحتفظ بالمدخل القديم، فعنوان صفحة اتصلح بعد بناء الفهرس بيفضل
+    #    في البحث بالعنوان القديم. العنوان بيتقرا من الصفحة نفسها كل مرة.
+    #    scripts/check_search_index.py بيفشل النشر على الفرق ده.
+    refreshed = 0
+    for e in by_path.values():
+        path = e.get('p', '')
+        if not path:
+            continue
+        t = read_page(path)
+        m = re.search(r'<title>(.*?)</title>', t, re.S)
+        if not m:
+            continue
+        short = clean(m.group(1)).replace('| امتحاناتي', '').strip().rstrip('|').strip()
+        if short and short != (e.get('t') or '').strip():
+            e['t'] = short
+            refreshed += 1
+
+    # ١) أرشيف نماذج امتحانات المدارس: أدق وصف موجود للورقة
+    for p in json.load(open('scripts/pages.json', encoding='utf-8')):
+        path = p['url_path']
+        if path in by_path:
+            continue
+        e = {'t': clean(p['title']).replace('| امتحاناتي', '').strip().rstrip('|').strip(),
+             's': p.get('subject_label', ''), 'g': p.get('grade', ''),
+             'y': p.get('school_year', ''), 'k': 'نموذج امتحان مدرسة',
+             'u': p.get('file_url', ''), 'p': path, 'v': '',
+             'a': ' '.join(x for x in (p.get('school'), p.get('governorate'), p.get('admin')) if x)}
+        by_path[path] = e
+        added.append(e)
+
+    # ٢) أرشيف ذوي الاحتياجات
+    sn = json.load(open('scripts/special-needs.json', encoding='utf-8'))
+    for it in sn.get('items', []):
+        path = it['url_path']
+        if path in by_path:
+            continue
+        e = {'t': '%s — %s — %s' % (it.get('subject', ''), it.get('grade_label', ''), it.get('category', '')),
+             's': it.get('subject', ''), 'g': it.get('grade', ''), 'y': '', 'k': 'ذوي احتياجات',
+             'u': '', 'p': path, 'v': 'special_needs', 'a': it.get('variant_printed', '')}
+        by_path[path] = e
+        added.append(e)
+
+    # ٣) أي صفحة في السيتماب لسه ناقصة
+    sm = open(SITEMAP, encoding='utf-8').read()
+    paths = [urllib.parse.urlparse(u).path for u in re.findall(r'<loc>([^<]+)', sm)]
+    for path in paths:
+        if path in by_path or path in EXCEPT:
+            continue
+        e = derive(path)
+        by_path[path] = e
+        added.append(e)
+
+    out = sorted(by_path.values(), key=lambda e: (e.get('p', ''), e.get('t', '')))
+    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d'
+          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed))
+
+
+if __name__ == '__main__':
+    main()

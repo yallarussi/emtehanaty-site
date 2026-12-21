@@ -1,0 +1,66 @@
+{
+ "base_url": "https://emtehanaty.com/special-needs/",
+ "added": 4,
+ "deltas": [
+  {
+   "category": "إعاقة سمعية",
+   "before": 75,
+   "after": 76
+  },
+  {
+   "category": "دمج",
+   "before": 35,
+   "after": 36
+  },
+  {
+   "category": "إعاقة ذهنية",
+   "before": 0,
+   "after": 2
+  }
+ ],
+ "new_categories": [
+  "إعاقة ذهنية"
+ ],
+ "items": [
+  {
+   "id": "emt-g6p-s02",
+   "url_path": "/w/emt-g6p-s02/",
+   "category": "إعاقة ذهنية",
+   "variant_printed": "الإعاقة الذهنية البسيطة",
+   "grade": "g6p",
+   "grade_label": "السادس الابتدائي",
+   "subject": "دراسات اجتماعية"
+  },
+  {
+   "id": "emt-g6p-s03",
+   "url_path": "/w/emt-g6p-s03/",
+   "category": "إعاقة ذهنية",
+   "variant_printed": "لذوى الإعاقة العقلية",
+   "grade": "g6p",
+   "grade_label": "السادس الابتدائي",
+   "subject": "علوم"
+  },
+  {
+   "id": "emt-g6p-s04",
+   "url_path": "/w/emt-g6p-s04/",
+   "category": "إعاقة سمعية",
+   "variant_printed": "ضعاف السمع",
+   "grade": "g6p",
+   "grade_label": "السادس الابتدائي",
+   "subject": "تربية إسلامية"
+  },
+  {
+   "id": "emt-g5p-s01",
+   "url_path": "/w/emt-g5p-s01/",
+   "category": "دمج",
+   "variant_printed": "للمدمجين",
+   "grade": "g5p",
+   "grade_label": "الخامس الابتدائي",
+   "subject": "تربية إسلامية"
+  }
+ ],
+ "total_before": 442,
+ "total_after": 446,
+ "category_slug_new": "intellectual-disability",
+ "wording_note": "الوزارة كتبت الفئة بصيغتين على ورقتين مختلفتين: «الإعاقة الذهنية البسيطة» و«لذوى الإعاقة العقلية». الاتنين فئة واحدة، والصيغة المطبوعة بتتكتب على صفحة كل ورقة زي ما هي."
+}

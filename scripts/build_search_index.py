@@ -82,6 +82,23 @@ def main():
         by_path.setdefault(e.get('p', ''), e)
     added = []
 
+    # ٠) الفهرس بيحتفظ بالمدخل القديم، فعنوان صفحة اتصلح بعد بناء الفهرس بيفضل
+    #    في البحث بالعنوان القديم. العنوان بيتقرا من الصفحة نفسها كل مرة.
+    #    scripts/check_search_index.py بيفشل النشر على الفرق ده.
+    refreshed = 0
+    for e in by_path.values():
+        path = e.get('p', '')
+        if not path:
+            continue
+        t = read_page(path)
+        m = re.search(r'<title>(.*?)</title>', t, re.S)
+        if not m:
+            continue
+        short = clean(m.group(1)).replace('| امتحاناتي', '').strip().rstrip('|').strip()
+        if short and short != (e.get('t') or '').strip():
+            e['t'] = short
+            refreshed += 1
+
     # ١) أرشيف نماذج امتحانات المدارس: أدق وصف موجود للورقة
     for p in json.load(open('scripts/pages.json', encoding='utf-8')):
         path = p['url_path']
@@ -119,8 +136,8 @@ def main():
 
     out = sorted(by_path.values(), key=lambda e: (e.get('p', ''), e.get('t', '')))
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d'
-          % (len(paths), len(out), len({e['p'] for e in out}), len(added)))
+    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d'
+          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed))
 
 
 if __name__ == '__main__':
