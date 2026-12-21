@@ -28,7 +28,7 @@ for f in sorted(glob.glob('w/*/index.html')):
         continue
     key = 'moe/%s/%s' % (mm.group(1), mm.group(2))
     out.append(dict(
-        page='/%s/' % pid,
+        page='/w/%s/' % pid,
         id=pid,
         source=src,
         key=key,
