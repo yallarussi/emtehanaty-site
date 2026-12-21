@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقوق الملفات — امتحاناتي</title>
+<meta name="description" content="الملفات مملوكة لوزارة التربية والتعليم. نضع روابط إليها فقط ولا نستضيفها ولا نعدّلها.">
+<link rel="canonical" href="https://emtehanaty.com/rights/">
+<link rel="stylesheet" href="/assets/style.css?v=bea9b993">
+
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "683b8ec3cae1435eb88e68a5fa929f69"}'></script>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="امتحاناتي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حقوق الملفات — امتحاناتي">
+<meta property="og:description" content="الملفات مملوكة لوزارة التربية والتعليم. نضع روابط إليها فقط ولا نستضيفها ولا نعدّلها.">
+<meta property="og:url" content="https://emtehanaty.com/rights/">
+<meta property="og:image" content="https://emtehanaty.com/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حقوق الملفات — امتحاناتي">
+<meta name="twitter:description" content="الملفات مملوكة لوزارة التربية والتعليم. نضع روابط إليها فقط ولا نستضيفها ولا نعدّلها.">
+<meta name="twitter:image" content="https://emtehanaty.com/og-card.png">
+<link rel="stylesheet" href="/assets/css/emt.css?v=e962a25c">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="mark">ا</span> امتحاناتي</a>
+  <nav class="nav"><a href="/">الصفوف</a><a href="/year/">امتحانات الوزارة بالسنة</a><a href="/dates/">مواعيد الامتحانات</a><a href="/rights/">حقوق الملفات</a><a href="/about/">عن الموقع</a><a href="/contact/">اتصل بنا</a><a href="/en/" class="lang">English</a></nav>
+</div></header>
+<main>
+<div class="wrap"><h1>حقوق الملفات</h1>
+<p>كل ورقة على هذا الموقع مملوكة لوزارة التربية والتعليم المصرية ومنشورة على موقعها الرسمي. نحن نضع رابطاً إليها فقط.</p>
+<ul><li>لا نستضيف نسخة من أي ملف على نطاقنا.</li><li>لا نعدّل في أي ملف ولا نعيد كتابته.</li>
+<li>لا نضيف إجابات من عندنا على أوراق الوزارة.</li><li>كل صفحة تذكر جهة النشر كما وردت في الملف.</li></ul>
+<p>مفيش إعلانات على الموقع دلوقتي. لو رجعت يوم من الأيام، هيتكتب هنا مين بيبيعها وإيه الكوكيز اللي بتستخدمها قبل ما تظهر.</p>
+<p>لو كنت من الوزارة وتريد رفع رابط، <a href="/cdn-cgi/l/email-protection#a3cbc6cfcfcce3c6ced7c6cbc2cdc2d7da8dc0ccce">راسلنا</a> وسنزيله فوراً.</p></div>
+</div>
+
+</main>
+<div class="wrap emt-wrap">
+  <div class="emt-search" role="search">
+    <label class="visually-hidden" for="emt-q">ابحث في كل ملفات الوزارة</label>
+    <input id="emt-q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على أي ملف: «امتحان أحياء ٢٠١٩»، «مواصفات فيزياء»…">
+    <p id="emt-hint" class="emt-hint" aria-live="polite">اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.</p>
+  </div>
+  <ul id="emt-results" class="emt-results"></ul>
+  <div class="emt-picker" id="emt-picker"></div>
+  
+</div>
+<script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/grade.js?v=c59302e8" defer></script>
+<script defer>
+document.addEventListener('DOMContentLoaded', function () {
+  var q = document.getElementById('emt-q'), out = document.getElementById('emt-results'),
+      hint = document.getElementById('emt-hint'), home = document.getElementById('emt-home'),
+      picker = document.getElementById('emt-picker');
+  if (!q || !window.EmSearch) return;
+  Promise.all([
+    fetch('/assets/data/search-index.json').then(function (r) { return r.json(); }),
+    fetch('/assets/data/exams.json').then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var index = new EmSearch.Index(res[0]), exams = res[1];
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function render() {
+      var v = q.value;
+      if (!v.trim()) { out.innerHTML = ''; hint.textContent = 'اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.'; return; }
+      var docs = index.live(v, { grade: EmGrade.get() || null, limit: 20 });
+      if (!docs.length) {
+        if (EmGrade.get()) {
+          out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.emptyFiltered +
+            ' <button type="button" class="emt-dropgrade" id="emt-dropgrade">' + EmSearch.STR.dropGrade + '</button></li>';
+          hint.textContent = '';
+          var b = document.getElementById('emt-dropgrade');
+          if (b) b.addEventListener('click', function () { EmGrade.clear(); });
+          return;
+        }
+        out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.empty + '</li>'; hint.textContent = ''; return;
+      }
+      out.innerHTML = docs.map(function (d) {
+        return '<li><div><a href="' + esc(d.p || d.u) + '">' + esc(d.t) + '</a>' +
+               '<span class="emt-meta"><bdi dir="ltr">' + esc(d.y) + '</bdi> · ' + esc(d.k) + '</span></div>' +
+               (d.v === 'special_needs' ? '<span class="emt-badge">ذوي احتياجات</span>' : '') + '</li>';
+      }).join('');
+      hint.textContent = docs.length + ' نتيجة';
+    }
+    function drawPicker() {
+      var cur = EmGrade.get();
+      picker.innerHTML = EmGrade.GRADES.map(function (g) {
+        return '<button type="button" data-g="' + g.id + '" aria-pressed="' + (cur === g.id) + '">' + g.short + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(picker.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          var id = this.getAttribute('data-g');
+          if (EmGrade.get() === id) { EmGrade.clear(); } else { EmGrade.set(id); }
+        });
+      });
+    }
+    function drawHome() {
+      if (!home) return;
+      var id = EmGrade.get();
+      home.innerHTML = id ? EmGrade.homeHTML(index, exams, id) : '';
+      Array.prototype.forEach.call(home.querySelectorAll('[data-q]'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault(); q.value = this.getAttribute('data-q'); render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+    q.addEventListener('input', render);
+    document.addEventListener('grade:change', function () { drawPicker(); drawHome(); render(); });
+    drawPicker(); drawHome();
+  }).catch(function () {});
+});
+</script>
+<footer><div class="wrap"><div class="fnav"><a href="/">الصفوف</a><a href="/dates/">مواعيد الامتحانات</a><a href="/rights/">حقوق الملفات</a><a href="/about/">عن الموقع</a><a href="/contact/">اتصل بنا</a><a href="/cdn-cgi/l/email-protection#3b535e5757547b5e564f5e535a555a4f421558545604484e59515e584f061e7f031e7a031e7f021e030f1e7f021e020a1e7f031e797a1e090b1e7f031e79021e7f021e030d1e090b1e7f031e7a7e1e7f031e790c1e7f031e7a081d59545f42061e7f031e7a0c1e7f021e030f1e7f031e790e1e7f021e030a1e7f031e7a7f1e7f031e7a021e087a1e090b534f4f4b481e087a14145e564f5e535a555a4f42155854561449525c534f48141e0b7a">بلّغ عن خطأ</a><a href="/en/">English</a></div><p>الملفات مملوكة لوزارة التربية والتعليم، تنشرها الوزارة وتستضيفها على تخزينها. نحن نضع روابط إليها فقط، ولا نستضيف نسخة منها ولا نعدّل فيها.</p></div></footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4e5d6c39f459497b80632b430cef2449","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+</body>
+</html>

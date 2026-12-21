@@ -1,0 +1,35 @@
+
+.emt-wrap{margin:1.6rem 0 .4rem}
+.emt-search{position:relative;margin:.2rem 0 .4rem}
+.emt-search input{width:100%;padding:.85rem 1rem;font-size:1rem;border:1px solid var(--line-2);
+ border-radius:var(--r-sm);background:var(--card);font-family:inherit;color:inherit}
+.emt-search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(30,91,69,.16)}
+.emt-hint{color:var(--muted);font-size:.8rem;margin:.4rem .2rem 0;min-height:1.1em}
+.emt-results{list-style:none;padding:0;margin:.6rem 0 0}
+.emt-results li{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:var(--r-sm);margin-bottom:.5rem;
+ padding:.7rem .85rem;display:flex;justify-content:space-between;gap:.7rem;align-items:center;flex-wrap:wrap}
+.emt-results a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.emt-results a:hover{color:var(--brand-d)}
+.emt-meta{color:var(--faint);font-size:.75rem;display:block;margin-top:.15rem}
+.emt-empty{color:var(--muted);font-size:.9rem;padding:.6rem .2rem;border:0;background:none}
+.emt-badge{background:#fde68a;color:#78350f;border-radius:999px;padding:.1rem .55rem;font-size:.72rem}
+.emt-picker{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}
+.emt-picker button{border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:999px;
+ padding:.4rem .8rem;font-family:inherit;font-size:.82rem;cursor:pointer}
+.emt-picker button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+#emt-home .home{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:var(--r);padding:1rem;margin:.4rem 0 1rem}
+#emt-home .home__title{margin:0 0 .2rem;font-size:1.15rem}
+#emt-home .home__meta{margin:0 0 .8rem;color:var(--muted);font-size:.82rem}
+#emt-home .home__subs{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
+#emt-home .home__subs a{display:inline-flex;gap:.35rem;align-items:center;background:var(--brand-t);border-radius:10px;
+ padding:.4rem .7rem;color:var(--ink);text-decoration:none;font-size:.85rem}
+#emt-home .cd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;background:var(--brand-t);
+ border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.7rem .9rem}
+#emt-home .cd__num{font-size:2rem;font-weight:800;color:var(--brand-d);line-height:1}
+#emt-home .cd__unit{font-size:.85rem;color:var(--brand-d)}
+#emt-home .cd__sub{margin:0;width:100%;font-size:.85rem}
+#emt-home .cd__src{margin:0;width:100%;font-size:.72rem;color:var(--muted)}
+#emt-home .cd--press,#emt-home .cd--none{display:block;background:#fff7ed;border-color:#fdba74;font-size:.85rem}
+#emt-home .cd__tag{background:#fdba74;color:#7c2d12;border-radius:6px;padding:.05rem .45rem;font-size:.7rem;margin-inline-start:.4rem}
+#emt-home .pill{background:#eef2f7;color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.72rem}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

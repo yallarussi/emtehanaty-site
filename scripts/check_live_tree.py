@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""بعد النشر: عدد صفحات اللايف = عدد صفحات الشجرة، وعيّنة صفحات مطابقة بايت ببايت.
+
+امتحاناتي صفحاتها بتتولّد بأداة برّه، فأول حاجة بتتقارن هي العدد: سيتماب اللايف
+مقابل سيتماب الشجرة. بعد كده ٣ صفحات عيّنة بتتقارن بايت ببايت بعد شيل سكربت
+Cloudflare. لو الرفع نزل ناقص أو الـCDN رجّع نسخة قديمة، واحد من الاتنين هيمسكها.
+
+الفحص ده بيمسك الحالة اللي حصلت فعلًا على موقع تاني: حد نشر من كلون قديم، أو من مسار
+تاني، فاللايف بقى فيه ملفات مش في الريبو وأرقام إصدار قديمة في الصفحات. المقارنة
+بتشيل سكربت Cloudflare اللي بيتحقن في الاستجابة (beacon) لأنه مش من الموقع.
+
+    python3 check_live_tree.py https://yallarussi.com dist [عدد الصفحات]
+"""
+import sys, re, os, time, urllib.request, urllib.parse
+
+BASE = sys.argv[1].rstrip('/')
+DIST = sys.argv[2] if len(sys.argv) > 2 else 'dist'
+N = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+# UA مش بتاع متصفح: Cloudflare بيحقن سكربت البيكن في استجابة المتصفح، وده مش من الموقع.
+UA = {'User-Agent': 'live-tree-check/1.0'}
+# سكربت البيكن اللي Cloudflare بيحقنه في الاستجابة (type=module + integrity) مش من
+# الموقع؛ سكربت الموقع نفسه (defer + token) جزء من الشجرة ومينفعش يتشال.
+CF = re.compile(r'<script[^>]*src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[^"]*"[^>]*>\s*</script>\s*', re.S)
+
+
+def get(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as f:
+        return f.read().decode('utf-8', 'replace')
+
+
+def local(path, page='/'):
+    if path.startswith('..') or path.startswith('.'):
+        path = urllib.parse.urljoin(page, path)
+    p = path.strip('/')
+    f = os.path.join(DIST, p, 'index.html') if (p == '' or path.endswith('/')) else os.path.join(DIST, p)
+    if not os.path.exists(f) and os.path.exists(f + '.html'):
+        f += '.html'
+    return f
+
+
+locs = re.findall(r'<loc>([^<]+)</loc>', get(BASE + '/sitemap.xml'))
+counts_bad = []
+live_count = len(locs)
+tree_sitemap = os.path.join(DIST, 'sitemap.xml')
+if os.path.exists(tree_sitemap):
+    tree_count = len(re.findall(r'<loc>([^<]+)</loc>', open(tree_sitemap, encoding='utf-8').read()))
+    print('sitemap urls: live %d | tree %d' % (live_count, tree_count))
+    if live_count != tree_count:
+        counts_bad.append('sitemap count: live %d, tree %d' % (live_count, tree_count))
+else:
+    counts_bad.append('the tree has no sitemap.xml to compare against')
+step = max(1, len(locs) // N)
+sample = locs[::step][:N]
+bad, assets, missing_assets = [], set(), []
+for u in sample:
+    path = urllib.parse.unquote(urllib.parse.urlparse(u).path)
+    live = CF.sub('', get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
+    f = local(path)
+    if not os.path.exists(f):
+        bad.append('%s: live page has no file in the tree' % path)
+        continue
+    # السكربت ده موجود جوه الشجرة كمان، والحدّ بيحقن واحد تاني. الاتنين مش من
+    # الصفحة، فبيتشالوا من الطرفين — وإلا الصفحة اللي فيها سكربت بيبان مختلف عن نفسه.
+    tree = CF.sub('', open(f, encoding='utf-8', errors='replace').read())
+    if live != tree:
+        for _ in range(3):
+            time.sleep(4)
+            live = CF.sub('', get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
+            if live == tree:
+                break
+    if live != tree:
+        bad.append('%s: live page differs from the tree (%d vs %d bytes)' % (path, len(live), len(tree)))
+    for a in re.findall(r'(?:src|href)="([^"]*/assets/[^"]+|assets/[^"]+)"', live):
+        a = a.split('?')[0]
+        assets.add(a)
+        if not os.path.exists(local(a, path)):
+            missing_assets.append('%s: %s' % (path, a))
+print('pages compared: %d | assets referenced: %d | page mismatches: %d | assets missing from the tree: %d'
+      % (len(sample), len(assets), len(bad), len(missing_assets)))
+bad = counts_bad + bad
+for b in (bad + missing_assets)[:20]:
+    print('  -', b)
+if bad or missing_assets:
+    print('FAIL: the live site and the tree disagree')
+    sys.exit(1)
+print('OK: the live site is the tree, and every asset it asks for exists in it')
