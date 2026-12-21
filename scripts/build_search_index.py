@@ -118,6 +118,14 @@ def main():
         if short and short != (e.get('t') or '').strip():
             e['t'] = short
             refreshed += 1
+        # المادة في الفهرس بتتاخد من حقل «المادة» في الصفحة — مش من مسار الملف.
+        # الاشتقاق من المسار (_AR/_EN) كان بيحط اللغة مكان المادة.
+        ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
+        if ms:
+            subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
+            if subj and subj != (e.get('s') or '').strip():
+                e['s'] = subj
+                refreshed += 1
 
     # ١) أرشيف نماذج امتحانات المدارس: أدق وصف موجود للورقة
     for p in json.load(open('scripts/pages.json', encoding='utf-8')):
