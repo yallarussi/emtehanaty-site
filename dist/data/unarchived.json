@@ -399,5 +399,2306 @@
   ],
   "tried": "2026-12-21",
   "why": "no snapshot in the Internet Archive"
+ },
+ {
+  "pid": "emt-sng3s-6325ae",
+  "urls": [
+   "https://moe.gov.eg/media/vdnhkmsq/6016-2-05192018004452.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-635089",
+  "urls": [
+   "https://moe.gov.eg/media/vhibbrb0/6008-5-e-05192018002254.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-790d85",
+  "urls": [
+   "https://moe.gov.eg/media/gyugzxt2/low_vision_3sec_e.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-805266",
+  "urls": [
+   "https://moe.gov.eg/media/smkj1gkd/6005-5-11202022212957.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-80e12d",
+  "urls": [
+   "https://moe.gov.eg/media/nrmjker5/6003-4-11202022212129.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-813ea1",
+  "urls": [
+   "https://moe.gov.eg/media/cy2bz5xv/6023-4-05192018010432.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-860590",
+  "urls": [
+   "https://moe.gov.eg/media/t4nknvtb/6005-3-e-11202022212548.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-864c3a",
+  "urls": [
+   "https://moe.gov.eg/media/ksiduato/6005-5-e-11202022212731.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-873cb4",
+  "urls": [
+   "https://moe.gov.eg/media/so1hzvb1/geography_brain-palsy_autism_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-88ad27",
+  "urls": [
+   "https://moe.gov.eg/media/cvrc4z2t/6012-3-e-11202022200004.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-894135",
+  "urls": [
+   "https://moe.gov.eg/media/hh2do2x5/blind_3sec_e.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-89cc41",
+  "urls": [
+   "https://moe.gov.eg/media/4mlpvcuh/6010-2-11202022201829.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8af71e",
+  "urls": [
+   "https://moe.gov.eg/media/5vhn34tt/6019-4-05192018014223.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8ca2cc",
+  "urls": [
+   "https://moe.gov.eg/media/dlzps1me/economy_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8d3831",
+  "urls": [
+   "https://moe.gov.eg/media/mvyfs5sz/chemistry_brain-palsy_autism_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8d6b48",
+  "urls": [
+   "https://moe.gov.eg/media/hatc1yw5/%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8f41a2",
+  "urls": [
+   "https://moe.gov.eg/media/il5jtng4/physics_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-8f66fa",
+  "urls": [
+   "https://moe.gov.eg/media/szijatma/6010-5-e-11202022201939.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9007c9",
+  "urls": [
+   "https://moe.gov.eg/media/0wrfyewe/6013-3-11202022200706.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-91a648",
+  "urls": [
+   "https://moe.gov.eg/media/2enpmvv5/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%B3%D9%85%D8%B9%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-94a1eb",
+  "urls": [
+   "https://moe.gov.eg/media/uhrbujbo/6010-5-11202022201706.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-94c6e0",
+  "urls": [
+   "https://moe.gov.eg/media/fnhb2adp/6008-4-05192018003021.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-95db9d",
+  "urls": [
+   "https://moe.gov.eg/media/fdwfzhrg/6008-3-e-05192018001719.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-962c47",
+  "urls": [
+   "https://moe.gov.eg/media/ryrfjn3l/6010-3-e-11202022202055.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-97898a",
+  "urls": [
+   "https://moe.gov.eg/media/omzb30wy/chemistry_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-97c7c6",
+  "urls": [
+   "https://moe.gov.eg/media/bjjdnaoi/6016-4-05192018004813.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-98ffe3",
+  "urls": [
+   "https://moe.gov.eg/media/zztjstvm/6015-4-05192018005601.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-996351",
+  "urls": [
+   "https://moe.gov.eg/media/unpds0df/6018-2-11202022213443.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9a09f7",
+  "urls": [
+   "https://moe.gov.eg/media/dqylltsi/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9a827a",
+  "urls": [
+   "https://moe.gov.eg/media/i52mgoob/biolgy_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9ca015",
+  "urls": [
+   "https://moe.gov.eg/media/0g2htfkq/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%AD%D8%B1%D9%83%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9ce330",
+  "urls": [
+   "https://moe.gov.eg/media/mqopv2r2/6009-4-05192018202938.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9f1b0b",
+  "urls": [
+   "https://moe.gov.eg/media/4bdbo2ou/6011-3-11202022201341.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9f2694",
+  "urls": [
+   "https://moe.gov.eg/media/r5cjjnyp/6009-3-05192018202349.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9f5e43",
+  "urls": [
+   "https://moe.gov.eg/media/1lvc4pkt/dutch_movement_disability_guide_19_final.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-9fb67c",
+  "urls": [
+   "https://moe.gov.eg/media/c3yntu3q/statics_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a047b4",
+  "urls": [
+   "https://moe.gov.eg/media/1doh5mje/6017-3-05192018005034.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a1ee0f",
+  "urls": [
+   "https://moe.gov.eg/media/e1ah3egi/%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%B3%D9%85%D8%B9%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a3210e",
+  "urls": [
+   "https://moe.gov.eg/media/vmcnjlf2/6010-4-e-11202022202018.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a443fb",
+  "urls": [
+   "https://moe.gov.eg/media/sx5kp3bl/6001-2-11202022212302.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a4687b",
+  "urls": [
+   "https://moe.gov.eg/media/romjnvn0/6008-5-f-11202022002152.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a5255d",
+  "urls": [
+   "https://moe.gov.eg/media/0uih02ok/6010-3-11202022004639.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a585e6",
+  "urls": [
+   "https://moe.gov.eg/media/ax2hkdqu/6019-5-11202022002635.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a6dd0b",
+  "urls": [
+   "https://moe.gov.eg/media/2pzeeosy/6004-1-11202022213120.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a75bc9",
+  "urls": [
+   "https://moe.gov.eg/media/0slmukmk/6013-2-11202022004937.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a7688a",
+  "urls": [
+   "https://moe.gov.eg/media/iuibxro2/6012-2-11202022200455.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a85064",
+  "urls": [
+   "https://moe.gov.eg/media/czcoacqb/spanish_movement_disability_guide_19_final.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-a8a41d",
+  "urls": [
+   "https://moe.gov.eg/media/xpajqb01/6008-4-05192018002627.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-aa47e4",
+  "urls": [
+   "https://moe.gov.eg/media/ifjhirzs/economy_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-aadb12",
+  "urls": [
+   "https://moe.gov.eg/media/oefgclln/%D9%81%D9%84%D8%B3%D9%81%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-abbce1",
+  "urls": [
+   "https://moe.gov.eg/media/4vbpzxej/6010-3-11202022201857.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ad02db",
+  "urls": [
+   "https://moe.gov.eg/media/xoskl1g5/6014-4-05192018003807.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-adb0d2",
+  "urls": [
+   "https://moe.gov.eg/media/1rih4ctx/6006-3-05192018204425.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-aeacd6",
+  "urls": [
+   "https://moe.gov.eg/media/kcill3ll/6006-5-05192018204320.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-af3de8",
+  "urls": [
+   "https://moe.gov.eg/media/l3ppdrb2/6007-4-11202022003837.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-af55ec",
+  "urls": [
+   "https://moe.gov.eg/media/ei5cogum/6-22-2-05192018014547.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-afd048",
+  "urls": [
+   "https://moe.gov.eg/media/y1hdk03m/history_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b08baf",
+  "urls": [
+   "https://moe.gov.eg/media/gz1lg2hb/%D8%AC%D8%A8%D8%B1-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b1083c",
+  "urls": [
+   "https://moe.gov.eg/media/wynpjmxr/6005-5-e-11202022011157.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b1cdf5",
+  "urls": [
+   "https://moe.gov.eg/media/2mzjntln/6004-4-11202022213058.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b23287",
+  "urls": [
+   "https://moe.gov.eg/media/za1an15h/6004-5-11202022010826.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b26be7",
+  "urls": [
+   "https://moe.gov.eg/media/lpnnxuvz/6006-4-e-05192018203906.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b289bd",
+  "urls": [
+   "https://moe.gov.eg/media/vwhgd0ez/6024-5-05192018012628.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b3e3c2",
+  "urls": [
+   "https://moe.gov.eg/media/gudeap5e/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b4113a",
+  "urls": [
+   "https://moe.gov.eg/media/gpkbflbm/6007-3-05192018200743.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b419a1",
+  "urls": [
+   "https://moe.gov.eg/media/oleldmom/6015-1-11202022003328.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b64cb8",
+  "urls": [
+   "https://moe.gov.eg/media/21jkrfbg/6022-5-11202022005412.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b6d50f",
+  "urls": [
+   "https://moe.gov.eg/media/z3dewo4f/%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3_%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9_%D8%AF%D9%88%D8%B1_%D8%AB%D8%A7%D9%86-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b75199",
+  "urls": [
+   "https://moe.gov.eg/media/xndcbfw3/history_brain-palsy_autism_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b78a21",
+  "urls": [
+   "https://moe.gov.eg/media/z2adiv3z/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b7fe28",
+  "urls": [
+   "https://moe.gov.eg/media/e3gp21ol/الأحياء-ضعاف_البصر.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b80fad",
+  "urls": [
+   "https://moe.gov.eg/media/wmjnrflx/6013-2-11202022200736.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b840e6",
+  "urls": [
+   "https://moe.gov.eg/media/ojhcnfg0/6007-4-05192018202039.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b8ff98",
+  "urls": [
+   "https://moe.gov.eg/media/ht0fenrw/6021-05192018011452.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b93a10",
+  "urls": [
+   "https://moe.gov.eg/media/z0ho2c3j/italian_brain_paralysis.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-b9c88d",
+  "urls": [
+   "https://moe.gov.eg/media/mu2nuueb/6023-3-05192018010648.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ba2d28",
+  "urls": [
+   "https://moe.gov.eg/media/3z4liik2/christian_chemistry_brain-palsy_guide19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ba5fa2",
+  "urls": [
+   "https://moe.gov.eg/media/fkbiiryb/6006-4-05192018204530.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-baf76b",
+  "urls": [
+   "https://moe.gov.eg/media/yzpfdmde/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%83%D9%81%D9%8A%D9%81.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bd1abf",
+  "urls": [
+   "https://moe.gov.eg/media/vo4orzux/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%AD%D8%B1%D9%83%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bd789a",
+  "urls": [
+   "https://moe.gov.eg/media/qaplg0ir/6018-1-11202022213534.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bda162",
+  "urls": [
+   "https://moe.gov.eg/media/ttwil5dm/islamic_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bde9ff",
+  "urls": [
+   "https://moe.gov.eg/media/kvqdj5rf/6018-560184-11202022002538.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-be26ca",
+  "urls": [
+   "https://moe.gov.eg/media/ejgh5sm3/6001-1-11202022212326.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-be8a44",
+  "urls": [
+   "https://moe.gov.eg/media/m3ab5ptu/6008-3-05192018001548.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bec787",
+  "urls": [
+   "https://moe.gov.eg/media/gkchgb5o/statics_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-bf1ab6",
+  "urls": [
+   "https://moe.gov.eg/media/ldxh0mki/6016-3-05192018004714.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c08629",
+  "urls": [
+   "https://moe.gov.eg/media/m34b50md/6022-3-11202022005351.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c26c8c",
+  "urls": [
+   "https://moe.gov.eg/media/2inedqw0/6002-5-11202022211927.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c2917f",
+  "urls": [
+   "https://moe.gov.eg/media/2g4jkdz3/6002-4-11202022211844.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c38a9b",
+  "urls": [
+   "https://moe.gov.eg/media/52bl32kc/6004-5-11202022213311.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c3c183",
+  "urls": [
+   "https://moe.gov.eg/media/tdapuwye/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c53d8d",
+  "urls": [
+   "https://moe.gov.eg/media/g2pmayxs/6015-5-05192018005419.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c66472",
+  "urls": [
+   "https://moe.gov.eg/media/cs0pzodn/dynamics_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c6788f",
+  "urls": [
+   "https://moe.gov.eg/media/c5qeddne/6012-4-e-11202022200114.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c72265",
+  "urls": [
+   "https://moe.gov.eg/media/ylgpzvsh/6005-1-11202022212804.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-c8f4fa",
+  "urls": [
+   "https://moe.gov.eg/media/hgvemohc/physics2018.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ca8c76",
+  "urls": [
+   "https://moe.gov.eg/media/gu5b0nau/biolgy_brain-palsy_autism_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cb0b99",
+  "urls": [
+   "https://moe.gov.eg/media/lljpctx2/6024-2-05192018012055.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cb32b0",
+  "urls": [
+   "https://moe.gov.eg/media/gfabxsiz/6016-3-11202022004006.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cb8f11",
+  "urls": [
+   "https://moe.gov.eg/media/ingj1tkv/6019-1-05192018014119.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cbac6d",
+  "urls": [
+   "https://moe.gov.eg/media/4rimlapw/6005-1-11202022010933.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cc5a2f",
+  "urls": [
+   "https://moe.gov.eg/media/ismacz4b/6005-4-e-11202022212652.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cd551d",
+  "urls": [
+   "https://moe.gov.eg/media/s0lohkwi/6023-2-11202022005236.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ce75ca",
+  "urls": [
+   "https://moe.gov.eg/media/ftcbyg1d/6008-5-05192018003337.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-cf1f63",
+  "urls": [
+   "https://moe.gov.eg/media/ea3mj2nw/psychology.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d06a0a",
+  "urls": [
+   "https://moe.gov.eg/media/s1zg4srx/6002-1-11202022211823.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d0dbef",
+  "urls": [
+   "https://moe.gov.eg/media/sh5lfevy/%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3_%D8%AF%D9%88%D8%B1_%D8%AB%D8%A7%D9%86%D9%89-%D8%B4%D9%84%D9%84.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d13c47",
+  "urls": [
+   "https://moe.gov.eg/media/32dn1x2x/6005-5-f-11202022212510.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d1b396",
+  "urls": [
+   "https://moe.gov.eg/media/fwfhfb3y/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D8%AD%D8%B1%D9%83%D9%8A%D9%87.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d38e1c",
+  "urls": [
+   "https://moe.gov.eg/media/bw0ir21q/6018-5-11202022213556.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d3c1e4",
+  "urls": [
+   "https://moe.gov.eg/media/gccg11mx/6009-2-05192018202811.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d3ded7",
+  "urls": [
+   "https://moe.gov.eg/media/y5mjsbg4/6011-5-11202022201440.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d4d15c",
+  "urls": [
+   "https://moe.gov.eg/media/0vzbyl4z/6023-2-05192018010803.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d54ca6",
+  "urls": [
+   "https://moe.gov.eg/media/bvnitfiz/6004-2-11202022010703.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d54ff1",
+  "urls": [
+   "https://moe.gov.eg/media/qfufufou/6025-5-11202022005501.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d58b29",
+  "urls": [
+   "https://moe.gov.eg/media/x2fbyvid/6016-2-11202022004037.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d5c5e4",
+  "urls": [
+   "https://moe.gov.eg/media/5g1jd0eq/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d7dfe8",
+  "urls": [
+   "https://moe.gov.eg/media/uxqbfb4k/6014-1-05192018004054.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d7e707",
+  "urls": [
+   "https://moe.gov.eg/media/y4ohnwks/6008-1-05192018003456.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-d8aa6b",
+  "urls": [
+   "https://moe.gov.eg/media/uw5jwkeu/6011-3-11202022004801.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-db753e",
+  "urls": [
+   "https://moe.gov.eg/media/oxaffbxk/6008-2-e-05192018001927.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-dbd594",
+  "urls": [
+   "https://moe.gov.eg/media/lp2fvm52/6009-5-05192018203054.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-dd0fbe",
+  "urls": [
+   "https://moe.gov.eg/media/qkdh10mw/6025-5-05192018013510.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-dd4432",
+  "urls": [
+   "https://moe.gov.eg/media/52ra22lr/6002-3-11202022211732.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-dd4b1a",
+  "urls": [
+   "https://moe.gov.eg/media/kzdl0a24/6018-4-11202022213508.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-dda3cf",
+  "urls": [
+   "https://moe.gov.eg/media/yijn2dhn/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-de833a",
+  "urls": [
+   "https://moe.gov.eg/media/djtktyd2/6003-2-11202022212044.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-df43c0",
+  "urls": [
+   "https://moe.gov.eg/media/nlneg5dd/6016-5-05192018004857.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-df800b",
+  "urls": [
+   "https://moe.gov.eg/media/n5zfocnm/slow_learners_3sec_e.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e2edac",
+  "urls": [
+   "https://moe.gov.eg/media/rxyelegz/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B3%D9%85%D8%B9%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e2f03e",
+  "urls": [
+   "https://moe.gov.eg/media/y4aa4wct/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e340cd",
+  "urls": [
+   "https://moe.gov.eg/media/gi5ejgqh/christian_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e39b07",
+  "urls": [
+   "https://moe.gov.eg/media/hqulicqq/history_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e45a85",
+  "urls": [
+   "https://moe.gov.eg/media/03ujn1et/6005-2-11202022212859.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e4f048",
+  "urls": [
+   "https://moe.gov.eg/media/qhtibkll/6020-5-05192018013723.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e6e689",
+  "urls": [
+   "https://moe.gov.eg/media/xrfjnejs/6018-5-11202022002439.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e722ea",
+  "urls": [
+   "https://moe.gov.eg/media/jiia14z5/6004-1-11202022010640.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e7db15",
+  "urls": [
+   "https://moe.gov.eg/media/2x1futth/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%AF%D9%85%D8%AC_%D8%B6%D8%B9%D8%A7%D9%81_%D8%A8%D8%B5%D8%B1.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e7ff7f",
+  "urls": [
+   "https://moe.gov.eg/media/kvupy5so/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%AD%D8%B1%D9%83%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e81150",
+  "urls": [
+   "https://moe.gov.eg/media/auihykah/6012-5-11202022001536.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-e92de4",
+  "urls": [
+   "https://moe.gov.eg/media/qtdluubo/arabic_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ea4e9f",
+  "urls": [
+   "https://moe.gov.eg/media/phujq1n0/6014-4-11202022003429.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ebacfb",
+  "urls": [
+   "https://moe.gov.eg/media/wuqcxde1/6002-5-11202022010554.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ebb334",
+  "urls": [
+   "https://moe.gov.eg/media/ixujwlp2/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ebf4c9",
+  "urls": [
+   "https://moe.gov.eg/media/lqwnj3in/6006-5-f-11202022011542.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ec1f4a",
+  "urls": [
+   "https://moe.gov.eg/media/ru0csir5/6024-4-05192018012312.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ec588e",
+  "urls": [
+   "https://moe.gov.eg/media/uedlyc3o/differentiation-integration_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ee8779",
+  "urls": [
+   "https://moe.gov.eg/media/rnkh43k0/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B6%D8%B9%D8%A7%D9%81_%D8%B3%D9%85%D8%B9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ee9a9f",
+  "urls": [
+   "https://moe.gov.eg/media/i23nnv4s/6015-3-05192018005741.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-eed2cb",
+  "urls": [
+   "https://moe.gov.eg/media/zqzlvrim/6017-4-05192018005117.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ef4b3e",
+  "urls": [
+   "https://moe.gov.eg/media/gkol3rux/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-efec42",
+  "urls": [
+   "https://moe.gov.eg/media/w4kaikfr/french_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f04fb3",
+  "urls": [
+   "https://moe.gov.eg/media/woxio3um/dynamics_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f07228",
+  "urls": [
+   "https://moe.gov.eg/media/klkfo1eq/6024-5-11202022005322.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f11b90",
+  "urls": [
+   "https://moe.gov.eg/media/sy1j2pkj/6025-4-05192018013122.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f17454",
+  "urls": [
+   "https://moe.gov.eg/media/qe3gh11k/6-22-3-05192018014646.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f1db33",
+  "urls": [
+   "https://moe.gov.eg/media/z0jhmmqc/6023-1-05192018010919.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f1f927",
+  "urls": [
+   "https://moe.gov.eg/media/qfxd0vpl/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f2665c",
+  "urls": [
+   "https://moe.gov.eg/media/recpx2xg/geography_movement_disability_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f32142",
+  "urls": [
+   "https://moe.gov.eg/media/klskhvty/statistics_hearing_weakness_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f41317",
+  "urls": [
+   "https://moe.gov.eg/media/uasjyvne/6005-3-11202022212830.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f51196",
+  "urls": [
+   "https://moe.gov.eg/media/ny3pn4cp/6014-3-05192018004144.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f5805a",
+  "urls": [
+   "https://moe.gov.eg/media/ac3kaiut/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%B6%D8%B9%D9%8A%D9%81_%D8%A7%D9%84%D8%B3%D9%85%D8%B9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f765e6",
+  "urls": [
+   "https://moe.gov.eg/media/kwibovuy/dutch_brain-palsy_autism_guide_19_final.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f7ad30",
+  "urls": [
+   "https://moe.gov.eg/media/0i1nseve/6014-2-11202022003452.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f80c83",
+  "urls": [
+   "https://moe.gov.eg/media/sx4bazis/6005-5-11202022011052.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f863a2",
+  "urls": [
+   "https://moe.gov.eg/media/b24k1epg/6011-4-11202022201410.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f87c0a",
+  "urls": [
+   "https://moe.gov.eg/media/02sboybn/statics_weak-sight_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f9814c",
+  "urls": [
+   "https://moe.gov.eg/media/fa2ld0ok/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-f9b61f",
+  "urls": [
+   "https://moe.gov.eg/media/gynbsmob/french_brain-palsy_autism_guide_19.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-fb163f",
+  "urls": [
+   "https://moe.gov.eg/media/goglphpo/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1_%D8%A7%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-fc088a",
+  "urls": [
+   "https://moe.gov.eg/media/qitbbb1h/6010-5-11202022004718.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-fc7e88",
+  "urls": [
+   "https://moe.gov.eg/media/c3oojw13/6007-5-11202022003640.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-fd852f",
+  "urls": [
+   "https://moe.gov.eg/media/5yrpayck/6017-3-11202022003119.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-fdf5fb",
+  "urls": [
+   "https://moe.gov.eg/media/navcn55l/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
+ },
+ {
+  "pid": "emt-sng3s-ffa14a",
+  "urls": [
+   "https://moe.gov.eg/media/a5kabsnl/%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf"
+  ],
+  "tried": "2026-12-21",
+  "why": "outside our control: no copy on our side and none in the archive; the link is on the ministry host; 5 of 216 were checked in a real browser and returned 200 application/pdf",
+  "checked": {
+   "sampled": 5,
+   "of": 216,
+   "result": "200 application/pdf"
+  }
  }
 ]
