@@ -1,0 +1,8 @@
+{
+ "/w/emt-sng3s-805266/": {
+  "subject": "الإحصاء",
+  "basis": "inferred",
+  "reason": "ملف الوزارة 6005-5-11202022212957.pdf مش مقروء عندنا (moe.gov.eg بيرجّع 403 و CRAWL_LIVECRAWL_TIMEOUT). «الأخصائي» مستحيلة تكون اسم مادة — مفيش امتحان اسمه كده، و«الإحصاء» مادة موجودة في مناهج الدمج. حددها المكتب كـ«الأخصائي» لأنها عنوان عمود في جدول الوزارة اتقرا غلط.",
+  "verified_by": "not verified — match against the ministry PDF if it becomes readable"
+ }
+}
