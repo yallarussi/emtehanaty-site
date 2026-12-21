@@ -13,6 +13,21 @@ TEMPLATE = os.path.join(ROOT, 'w', 'emt-g1p-033dce', 'index.html')
 HUBS = os.path.join(ROOT, 'scripts', 'subject-hubs.json')
 
 
+UNKNOWN = ('مش معروف', 'غير معروف', 'غير محدد', '')
+
+
+def contents_html(r):
+    c = contents_of(r)
+    note = (r.get('contents_note') or '').strip()
+    return '%s<br><span class="small">%s</span>' % (esc(c), esc(note)) if note else esc(c)
+
+
+def contents_of(r):
+    """المحتوى بالحرف زي الحزمة، و«مش معروف» بتتكتب «غير محدد» ومبتتعمّمش."""
+    c = (r.get('contents') or '').strip()
+    return 'غير محدد' if c in UNKNOWN else c
+
+
 def esc(s):
     return html.escape(s or '', quote=True)
 
@@ -32,11 +47,27 @@ def hub_for(grade_code, subject):
     return (hubs().get(grade_code) or {}).get(subject)
 
 
-def grade_label_of(grade_code):
+ORDINAL = {'أولى': 'الأول', 'اولى': 'الأول', 'تانية': 'الثاني', 'ثانية': 'الثاني',
+           'تالتة': 'الثالث', 'ثالثة': 'الثالث', 'رابعة': 'الرابع', 'رابع': 'الرابع',
+           'خامسة': 'الخامس', 'خامس': 'الخامس', 'سادسة': 'السادس', 'سادس': 'السادس'}
+
+
+def normalize_grade(label):
+    """«أولى ابتدائي» و«الأول الابتدائي» صف واحد — نستخدم صيغة الموقع."""
+    for w, rep in ORDINAL.items():
+        if label.startswith(w + ' '):
+            rest = label[len(w) + 1:]
+            if not rest.startswith('ال'):
+                rest = 'ال' + rest
+            return rep + ' ' + rest
+    return label
+
+
+def grade_label_of(grade_code, fallback=''):
     for x in json.load(open(os.path.join(ROOT, 'scripts', 'hubs.json'), encoding='utf-8')):
         if x.get('grade') == grade_code:
-            return x.get('grade_label') or grade_code
-    return grade_code
+            return x.get('grade_label') or fallback or grade_code
+    return fallback or grade_code
 
 
 def replace_head(head, title, desc, url):
@@ -66,9 +97,13 @@ def jsonld(r, title, url):
 def page_html(r, head, tail, prev_row, next_row, siblings):
     path = r['p'].rstrip('/') + '/'
     url = 'https://emtehanaty.com' + path
-    grade_label = grade_label_of(r['grade_code'])
+    grade_label = normalize_grade(grade_label_of(r['grade_code'], r['grade']))
     pkg_title = r['new'].replace(r['grade'], grade_label)
+    pkg_title = re.sub(r'\s*—\s*' + re.escape(normalize_grade(r['grade'])) + r'\s*·', ' — %s ·' % grade_label, pkg_title)
     grade_hub = '/g/%s/' % r['grade_code']
+    hub_exists = os.path.isdir(os.path.join(ROOT, 'g', r['grade_code']))
+    if not hub_exists:
+        grade_label = normalize_grade(r['grade'])
     shub = hub_for(r['grade_code'], r['subject'])
     plain_title = re.sub(r'\s*—\s*%s' % re.escape(grade_label), '', pkg_title).strip()
     plain_title = re.sub(r'\s*·\s*\d{4}/\d{4}$', '', plain_title).strip()
@@ -82,8 +117,9 @@ def page_html(r, head, tail, prev_row, next_row, siblings):
               if shub else esc(r['subject']))
     src = r['source_url']
     body = []
-    body.append('<div class="crumbs2"><a href="/">الصفوف</a> / <a href="%s">%s</a> / %s</div>'
-                % (grade_hub, esc(grade_label), sub_el))
+    grade_el = ('<a href="%s">%s</a>' % (grade_hub, esc(grade_label))
+                if hub_exists else esc(grade_label))
+    body.append('<div class="crumbs2"><a href="/">الصفوف</a> / %s / %s</div>' % (grade_el, sub_el))
     body.append('<h1 class="paper-title">%s</h1>' % esc(plain_title))
     body.append('<p class="h2sub">%s — %s</p>' % (esc(r['subject']), esc(grade_label)))
     body.append('<ul class="chips paper-chips"><li class="chip"><bdi dir="ltr">%s</bdi></li>'
@@ -97,7 +133,7 @@ def page_html(r, head, tail, prev_row, next_row, siblings):
     body.append('<h2>بيانات الملف</h2><table class="facts">')
     for label, val in (('الصف', grade_label), ('المادة', r['subject']),
                        ('نوع الملف', r['doc_type']), ('الأسبوع', str(r['week'])),
-                       ('المحتوى', r.get('contents') or 'غير محدد'),
+                       ('المحتوى', contents_html(r)),
                        ('الفصل الدراسي', r.get('term') or ''),
                        ('العام الدراسي', r['year'].replace('/', '-')),
                        ('اسم الملف', (r.get('files') or [''])[0]),
@@ -106,7 +142,9 @@ def page_html(r, head, tail, prev_row, next_row, siblings):
             continue
         cell = ('<a href="%s" target="_blank" rel="noopener">موقع وزارة التربية والتعليم</a>' % esc(src)
                 if label == 'المصدر' else
-                ('<bdi dir="ltr">%s</bdi>' % esc(val) if label == 'اسم الملف' else esc(val)))
+                val if label == 'المحتوى' else
+                ('<bdi dir="ltr" style="overflow-wrap:anywhere;word-break:break-all">%s</bdi>' % esc(val)
+                 if label == 'اسم الملف' else esc(val)))
         body.append('<tr><th>%s</th><td>%s</td></tr>' % (esc(label), cell))
     body.append('</table>')
     nav = []
@@ -138,6 +176,12 @@ def main(pkg, dry):
         by.setdefault((r['grade_code'], r['subject']), []).append(r)
     for k in by:
         by[k].sort(key=lambda r: (r.get('term', ''), int(r['week']) if str(r['week']).isdigit() else 0))
+    # السنة: العنوان بيحملها دايمًا، ومصدرها في الداتا. لو المصدرين اختلفوا، وقف.
+    for r in rows:
+        cy = r.get('cover_year')
+        if cy and r.get('year') and cy != r['year']:
+            print('STOP: year sources disagree on %s — %r vs %r' % (r['p'], r['year'], cy))
+            return
     written = 0
     for r in rows:
         sib = by[(r['grade_code'], r['subject'])]

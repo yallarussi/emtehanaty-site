@@ -105,10 +105,11 @@ h1.paper-title{font-size:1.35rem;font-weight:600;margin:.3rem 0 .35rem;line-heig
 .btn-note{margin:0 0 1rem;font-size:.78rem;color:var(--muted);text-align:center}
 
 /* facts table */
-.facts{width:100%;border-collapse:collapse;margin:.4rem 0 0;font-size:.92rem}
+.facts{width:100%;max-width:100%;table-layout:fixed;min-width:0;border-collapse:collapse;margin:.4rem 0 0;font-size:.92rem}
 .facts th,.facts td{padding:.55rem .6rem;border:1px solid var(--line);text-align:right;vertical-align:top}
 .facts th{color:var(--muted);font-weight:600;width:42%;background:#fdfcf9}
-.facts td{font-weight:600}
+.facts bdi{white-space:normal}
+.facts td{font-weight:600;overflow-wrap:anywhere;word-break:break-all;min-width:0}
 
 /* verification block */
 .verify{

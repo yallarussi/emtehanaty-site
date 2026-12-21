@@ -14,6 +14,8 @@ SLUG = {
     'التربية الدينية المسيحية': 'christian-education', 'الكمبيوتر': 'ict-arabic',
     'الكمبيوتر (إنجليزي)': 'ict-english',
     'الفرنسية (لغة أولى)': 'french-first', 'الفرنسية (لغة ثانية)': 'french-second',
+    'الثقافة المالية': 'financial-literacy',
+    'الثقافة المالية (إنجليزي)': 'financial-literacy-english',
 }
 
 
