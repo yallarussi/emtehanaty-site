@@ -214,3 +214,7 @@ html[dir="ltr"] .nav, html[lang="en"] .nav { margin-inline-start: auto; }
 
 /* سطر الأمانة على صفحات الأوراق: الملف نسخة مراجعة منشورة، مش أصل الورقة */
 .version-note{margin:.6rem 0 0;padding:.5rem .7rem;border:1px solid var(--line,#e6e1d8);border-radius:8px;background:var(--card,#fffdf8);font-size:.88rem;color:var(--muted,#6b665c)}
+
+.intro{margin:18px 0 6px;padding:16px 18px;border:1px solid #e6e2d8;border-radius:12px;background:#fbfaf6}
+.intro p{margin:0 0 10px;line-height:1.9;font-size:16px;color:#2a2a28}
+.intro p:last-child{margin-bottom:0}
