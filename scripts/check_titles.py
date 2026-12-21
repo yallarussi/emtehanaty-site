@@ -10,9 +10,8 @@ import re, sys, os, glob, collections
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 SKIP = {'.git', 'dist', 'docs', 'scripts', '.github'}
-# صفحتين ورقتين مختلفتين لنفس المادة والصف والسنة، والفرق الحقيقي في اسم الملف
-# المصدر (chemistry_16-17.pdf و chemistry2017.pdf) — مش في العنوان.
-SAME_TITLE_OK = {'w/emt-g3s-0352/index.html', 'w/emt-g3s-0356/index.html'}
+# مفيش استثناءات: أي عنوانين متطابقين على صفحتين مفهرستين بيفشلوا النشر.
+SAME_TITLE_OK = set()
 titles = collections.defaultdict(list)
 aliases = set()   # صفحات canonical بتاعها بيشاور على صفحة تانية: مش نسخة تانية للفهرسة
 bad = []
