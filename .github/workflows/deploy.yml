@@ -70,6 +70,14 @@ jobs:
           python3 scripts/ad-slot.py check dist \
             --key 48ccd67ad2223a1a03cfc9fc9bf06224
 
+      - name: Refuse to publish a tree that loses live pages
+        # The pages the live sitemap advertises are the promise this deploy keeps.
+        # A branch built from a stale clone, or a rebuild that skips a folder, takes
+        # hundreds of them away silently: they answer 200 today and 404 after the
+        # upload, with nothing pointing at them. A page may only disappear when
+        # _redirects sends its URL on, and only a handful may.
+        run: python3 scripts/check_page_loss.py dist
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
