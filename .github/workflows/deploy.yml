@@ -63,6 +63,12 @@ jobs:
       - name: Check the year pages on the tree that is about to ship
         run: python3 scripts/check_years.py dist
 
+      - name: No page sends its reader to a host that answers 403
+        # moeadminportal.moe.gov.eg answers 403 to a browser and to curl; the same
+        # file id works on moe.gov.eg/media/<id>/. Three pages had their "open the
+        # file" button pointing at it, and an index page carried three more links.
+        run: python3 scripts/check_dead_hosts.py dist
+
       - name: No ad code anywhere in the tree
         # القرار (٢١ ديسمبر): الإعلانات اتشالت من المواقع التلاتة. البوابة بتمنع رجوعها.
         run: python3 scripts/check_no_ads.py dist
