@@ -54,8 +54,9 @@ def main(root):
     if not bad:
         print('OK: كل ملف على مضيف الوزارة أو على ملفاتنا')
         return 0
+    pages_hit = len({pid for pid, _ in bad})
     print('%s: %d link(s) on %d page(s) point at a host that is not a ministry blob'
-          % ('REPORT' if report else 'FAIL', len(bad), len(bad)))
+          % ('REPORT' if report else 'FAIL', len(bad), pages_hit))
     for h, c in sorted(hosts.items(), key=lambda x: -x[1]):
         print('  %-42s %d' % (h, c))
     if EXEMPT:
