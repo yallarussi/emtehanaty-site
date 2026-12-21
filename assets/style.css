@@ -210,3 +210,6 @@ table.cell td{font-weight:600}
 /* الصفحات الإنجليزية بتقرا من الشمال — body في الملف ده مفروض عليه rtl للعربي */
 html[dir="ltr"] body, html[lang="en"] body { direction: ltr; text-align: left; }
 html[dir="ltr"] .nav, html[lang="en"] .nav { margin-inline-start: auto; }
+
+/* سطر الأمانة على صفحات الأوراق: الملف نسخة مراجعة منشورة، مش أصل الورقة */
+.version-note{margin:.6rem 0 0;padding:.5rem .7rem;border:1px solid var(--line,#e6e1d8);border-radius:8px;background:var(--card,#fffdf8);font-size:.88rem;color:var(--muted,#6b665c)}
