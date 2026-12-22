@@ -118,6 +118,29 @@ def main():
         if short and short != (e.get('t') or '').strip():
             e['t'] = short
             refreshed += 1
+
+    # ٠ب) النوع كمان بيتقرا من الصفحة، زي العنوان بالظبط. الفهرس كان بيسيب `k`
+    #     زي ما هو للأبد، فصفحة اتصلّح نوعها تفضل في البحث بنوع مش مكتوب عليها.
+    #     المصدر هو خانة «نوع الملف» في الصفحة نفسها. scripts/gate_index_type.py
+    #     بيفشل النشر لو الفهرس اختلف عن الصفحة.
+    kfixed = 0
+    for e in by_path.values():
+        path = e.get('p', '')
+        if not path.startswith('/w/'):
+            continue
+        t = read_page(path)
+        m = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
+        if not m:
+            continue
+        cell = clean(re.sub('<[^>]+>', '', m.group(1)))
+        if not cell:
+            continue
+        old_k = e.get('k') or ''
+        suffix = ' — ' + old_k.split(' — ', 1)[1] if ' — ' in old_k else ''
+        new_k = cell + suffix
+        if new_k != old_k:
+            e['k'] = new_k
+            kfixed += 1
         # المادة في الفهرس بتتاخد من حقل «المادة» في الصفحة — مش من مسار الملف.
         # الاشتقاق من المسار (_AR/_EN) كان بيحط اللغة مكان المادة.
         ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
@@ -211,8 +234,8 @@ def main():
             refreshed += 1
 
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d'
-          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed))
+    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'
+          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed, kfixed))
 
 
 if __name__ == '__main__':
