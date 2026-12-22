@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""يبني sitemap.xml من الشجرة نفسها.
+
+السيتماب كان بيتعدّل بكوميتات يدوية، فأي صفحة تتضاف بعد آخر تعديل كانت تغيب —
+وبعدها تغيب من فهرس البحث كمان، لأن الفهرس بيتبني من السيتماب. النتيجة: صفحة
+شغالة مالهاش طريق لا للزائر ولا لجوجل.
+
+القواعد:
+  - كل صفحة على الديسك (index.html) ومالهاش `noindex` بتدخل السيتماب.
+  - أي صفحة `noindex` بتخرج منه.
+  - `lastmod` بيتاخد من التاريخ اللي كان مكتوب للرابط قبل كده، أو من تاريخ آخر
+    كوميت للملف. مفيش تاريخ حقيقي = مفيش `lastmod` خالص (قيمة كدابة أسوأ من غيابها).
+
+الاستخدام: python3 scripts/build_sitemap.py dist [--dry]
+"""
+import os, re, subprocess, sys
+
+BASE = 'https://emtehanaty.com'
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def pages(root):
+    out = []
+    for dp, dn, fn in os.walk(root):
+        if 'index.html' not in fn:
+            continue
+        rel = os.path.relpath(dp, root)
+        path = '/' if rel == '.' else '/' + rel.replace(os.sep, '/') + '/'
+        html = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
+        m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
+        robots = (m.group(1) if m else '').lower()
+        out.append((path, 'noindex' not in robots, os.path.join(dp, 'index.html')))
+    return sorted(out)
+
+
+def old_lastmod(path):
+    try:
+        sm = open(path, encoding='utf-8').read()
+    except OSError:
+        return {}
+    out = {}
+    for m in re.finditer(r'<url><loc>([^<]+)</loc>(?:<lastmod>([^<]*)</lastmod>)?', sm):
+        out[m.group(1).replace(BASE, '')] = m.group(2) or ''
+    return out
+
+
+def git_date(rel):
+    try:
+        d = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%cI', '--', rel],
+                           capture_output=True, text=True).stdout.strip()
+        return d
+    except Exception:
+        return ''
+
+
+def main():
+    root = sys.argv[1] if len(sys.argv) > 1 else 'dist'
+    dry = '--dry' in sys.argv
+    prev = old_lastmod(os.path.join(root, 'sitemap.xml'))
+    rows, added, dropped, dated = [], [], [], 0
+    for path, indexable, disk in pages(root):
+        if not indexable:
+            if path in prev:
+                dropped.append(path)
+            continue
+        lm = prev.get(path, '')
+        if not lm:
+            lm = git_date(os.path.join(root, disk).replace(root + os.sep, ''))
+        if lm:
+            dated += 1
+        rows.append((path, lm))
+        if path not in prev:
+            added.append(path)
+    body = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, lm in rows:
+        if lm:
+            body.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, path, lm))
+        else:
+            body.append('  <url><loc>%s%s</loc></url>' % (BASE, path))
+    body.append('</urlset>')
+    xml = '\n'.join(body) + '\n'
+    print('صفحات في السيتماب: %d | اتضاف: %d | اتشال (noindex): %d | عندها lastmod: %d'
+          % (len(rows), len(added), len(dropped), dated))
+    if added:
+        print('  اتضاف:', ', '.join(added[:10]), '...' if len(added) > 10 else '')
+    if dropped:
+        print('  اتشال:', ', '.join(dropped[:10]))
+    if dry:
+        return
+    open(os.path.join(root, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
+    if os.path.abspath(root) == os.path.join(HERE, 'dist'):
+        open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
+
+
+if __name__ == '__main__':
+    main()

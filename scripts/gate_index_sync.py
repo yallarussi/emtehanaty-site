@@ -32,6 +32,9 @@ def main(root):
         if not os.path.exists(f):
             continue
         s = open(f, encoding='utf-8').read()
+        # صفحة noindex مالهاش صف في البحث بقصد — مش عيب.
+        if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', s):
+            continue
         t = re.search(r'<title>(.*?)</title>', s, re.S)
         m = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', s, re.S)
         if not t:

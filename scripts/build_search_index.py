@@ -79,6 +79,12 @@ def derive(path):
         kind = 'صفحة بكالوريا'
     elif path.startswith('/en/'):
         kind = 'Page'
+    elif path.startswith('/w/'):
+        # صفحة ورقة: النوع من خانة «نوع الملف» في الصفحة نفسها، مش من العنوان.
+        # العنوان بيفصل بكلمة «·» مش بشرطة، فالصفحات دي كانت بتاخد نوع «صفحة» —
+        # يعني الفهرس يقول «صفحة» والصفحة تقول «ورقة امتحان».
+        km = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
+        kind = clean(re.sub('<[^>]+>', '', km.group(1))) if km else 'صفحة'
     elif len(parts) > 1:
         kind = parts[-1]
     else:
@@ -254,6 +260,20 @@ def main():
         if subj and subj != (e.get('s') or '').strip():
             e['s'] = subj
             refreshed += 1
+
+    # صفحة `noindex` مبتظهرش في البحث. الصفحة اللي بنقول لجوجل متفهرسهاش
+    # مينفعش تبقى نتيجة بحث عند الزائر — التناقض بيضر الاتنين.
+    kept, dropped = [], []
+    for e in out:
+        t = read_page(e.get('p') or '')
+        if t and 'noindex' in (re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', t).group(1).lower()
+                               if re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', t) else ''):
+            dropped.append(e.get('p'))
+            continue
+        kept.append(e)
+    out = kept
+    if dropped:
+        print('اتشال من البحث (noindex): %d — %s' % (len(dropped), ', '.join(dropped[:6])))
 
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'
