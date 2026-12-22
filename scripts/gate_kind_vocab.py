@@ -31,6 +31,48 @@ def bad_shape(head):
     return ''
 
 
+TOKENS = ['ورقة استرشادية', 'ورقة امتحان', 'نموذج استرشادي (غير رسمي)', 'نموذج استرشادي',
+          'نموذج امتحان', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي', 'مواصفات الورقة',
+          'كتاب الطالب', 'امتحان']
+
+
+def verified_map(root):
+    try:
+        return json.load(open(os.path.join(root, 'data/doctype-verified.json'), encoding='utf-8'))
+    except OSError:
+        return {}
+
+
+def desc_kind_mismatch(root, idx):
+    """صفحة نوعها متحقق ووصفها بيقول نوع تاني = فشل.
+    الصفحة اللي نوعها مش متحقق ملهاش وصف نوعي، فمفيش تعارض تتوقف عليه."""
+    ver = verified_map(root)
+    bad = []
+    for e in idx:
+        p = e.get('p', '')
+        if not p.startswith('/w/'):
+            continue
+        f = os.path.join(root, p.strip('/'), 'index.html')
+        if not os.path.exists(f):
+            continue
+        s = open(f, encoding='utf-8').read()
+        m = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', s, re.S)
+        if not m:
+            continue
+        kind = re.sub('<[^>]+>', '', m.group(1)).strip()
+        if ver.get(p.rstrip('/')) != kind:
+            continue
+        dm = re.search(r'<meta name="description" content="([^"]*)"', s)
+        if not dm:
+            continue
+        desc = dm.group(1)
+        segs = [x.strip() for x in re.split(r'\s*[·—]\s*', desc) if x.strip()]
+        other = [x for x in segs if x in TOKENS and x != kind]
+        if other:
+            bad.append((p, kind, other[0]))
+    return bad
+
+
 def main(root):
     idx = json.load(open(os.path.join(root, 'assets/data/search-index.json'), encoding='utf-8'))
     bad = []
@@ -48,6 +90,12 @@ def main(root):
         why = bad_shape(head)
         if why:
             bad.append((e.get('p', ''), head, why))
+    dm = desc_kind_mismatch(root, idx)
+    if dm:
+        print('FAIL: %d صفحة نوعها متحقق ووصفها بيقول نوع تاني' % len(dm))
+        for p, k, o in dm[:8]:
+            print('  %-45s kind=%s desc=%s' % (p, k, o))
+        bad.extend(dm)
     if not bad:
         print('OK: كل نوع في الفهرس من القايمة المعتمدة (%d مدخل)' % len(idx))
         return 0
