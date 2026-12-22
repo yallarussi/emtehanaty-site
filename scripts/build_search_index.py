@@ -23,6 +23,11 @@ EXCEPT = {
     '/dates/',    # مواعيد الامتحانات
 }
 
+SECTION_KIND = [
+    ('/assessments/', 'تقييم أسبوعي'),
+    ('/prep/specs/', 'مواصفات الورقة'),
+]
+
 GRADE_RX = re.compile(r'/(?:.*-)?(g\d+p|g\d+s|p\d+)(?:/|-)')
 YEAR_RX = re.compile(r'(20\d\d)\s*[-–]\s*(20\d\d)')
 
@@ -126,13 +131,17 @@ def main():
     kfixed = 0
     for e in by_path.values():
         path = e.get('p', '')
-        if not path.startswith('/w/'):
-            continue
         t = read_page(path)
         m = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
-        if not m:
-            continue
-        cell = clean(re.sub('<[^>]+>', '', m.group(1)))
+        cell = clean(re.sub('<[^>]+>', '', m.group(1))) if m else ''
+        if not cell:
+            # صفحات مالهاش خانة نوع في الصفحة: النوع بيتحدد من القسم، مش من
+            # آخر جزء في العنوان. العنوان «تقييمات الصينية — الأول الإعدادي»
+            # آخر جزء فيه «الأول الإعدادي» — صف مش نوع، وكان بيتحط في خانة النوع.
+            for pref, kind in SECTION_KIND:
+                if path.startswith(pref):
+                    cell = kind
+                    break
         if not cell:
             continue
         old_k = e.get('k') or ''
