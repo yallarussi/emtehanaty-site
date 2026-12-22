@@ -57,6 +57,22 @@
     return best;
   }
 
+  /* ---------- أرقام عربية-هندية، ومفصولة عن الكلمة، وبمفرد/جمع صح ----------
+     «23يوم» بتتقرا كلمة واحدة، و«16 مواد» غلط نحوي (١١ لفوق بياخد مفرد).
+     الموقع بيستخدم ٢٣ في باقي صفحاته، فالاتنين مش يتخلطوا. */
+  var AR_DIGITS = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+  }
+  function arCount(n, one, two, few, many) {
+    var word;
+    if (n === 1) word = one;
+    else if (n === 2) word = two || few;
+    else if (n >= 3 && n <= 10) word = few;
+    else word = many || one;
+    return '<bdi dir="ltr">' + arNum(n) + '</bdi> ' + word;
+  }
+
   function countdownHTML(exams, id) {
     var g = exams.grades[id];
     if (!g) return '';
@@ -71,7 +87,7 @@
     }
     var d = daysUntil(s.date);
     var when = d === 0 ? 'امتحانك النهاردة' : (d === 1 ? 'امتحانك بكرة' : 'يوم على امتحانك');
-    return '<div class="cd"><span class="cd__num">' + d + '</span>' +
+    return '<div class="cd"><span class="cd__num">' + arNum(d) + '</span> ' +
            '<span class="cd__unit">' + when + '</span>' +
            '<p class="cd__sub">' + s.subject + ' · ' + s.time + '</p>' +
            '<p class="cd__src">مواعيد رسمية — ' + g.status_note + '</p></div>';
@@ -96,7 +112,7 @@
     var subs = subjectsFor(index, id);
     var total = index.docs.filter(function (d) { return d.g === id; }).length;
     var meta = total
-      ? total + ' ملف · ' + subs.length + ' مادة'
+      ? arCount(total, 'ملف', 'ملفان', 'ملفات', 'ملف') + ' · ' + arCount(subs.length, 'مادة', 'مادتان', 'مواد', 'مادة')
       : 'ملفات الصف ده لسه مش منزّلة — <a href="/g/' + id + '/">شوف صفحة الصف</a>';
     var h = '<section class="home">' +
       '<h2 class="home__title">' + g.label + '</h2>' +
@@ -133,7 +149,9 @@
     box.className = 'subjects-empty';
     var det = document.createElement('details');
     var sum = document.createElement('summary');
-    sum.textContent = empty.length === 1 ? 'مادة واحدة لسه من غير ملفات' : empty.length + ' مواد لسه من غير ملفات';
+    sum.textContent = empty.length === 1
+      ? 'مادة واحدة لسه من غير ملفات'
+      : arCount(empty.length, 'مادة', 'مادتان', 'مواد', 'مادة') + ' لسه من غير ملفات';
     var ul = document.createElement('ul');
     ul.className = 'subjects-empty__list';
     empty.forEach(function (li) { ul.appendChild(li); });
