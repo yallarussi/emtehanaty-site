@@ -113,8 +113,18 @@ def page_html(r, head, tail, prev_row, next_row, siblings):
     plain_title = re.sub(r'\s*—\s*%s' % re.escape(grade_label), '', pkg_title).strip()
     plain_title = re.sub(r'\s*·\s*\d{4}/\d{4}$', '', plain_title).strip()
     title = '%s | امتحاناتي' % pkg_title
-    desc = '%s — %s · %s · %s · الملف الرسمي من وزارة التربية والتعليم' % (
-        plain_title, grade_label, r['year'].replace('/', '-'), r['doc_type'])
+    # الوصف جملة من الحقول مرة واحدة. الشكل القديم كان يحط plain_title (وفيه
+    # المادة والقسم) وبعده grade_label وdoc_type تانيين، فيطلع قسم مكرر مرتين
+    # و«ورقة ورقة امتحان». scripts/gate_desc_quality.py بيفشل النشر على الأشكال دي.
+    _parts = [r['doc_type'].strip(), r['subject'].strip()]
+    desc = ' '.join(x for x in _parts if x)
+    if grade_label:
+        desc += ' — %s' % grade_label
+    if r.get('year'):
+        desc += '، العام الدراسي %s' % r['year'].replace('/', '-')
+    desc += '. الملف الرسمي من وزارة التربية والتعليم مع رابط التحميل.'
+    if len(desc) > 155:
+        desc = ' '.join(x for x in _parts if x) + ((' — %s' % grade_label) if grade_label else '') + '. الملف الرسمي من وزارة التربية والتعليم.'
     head = replace_head(head, title, desc, url)
     head = head.replace('</head>', jsonld(r, title, url) + '\n</head>')
 
