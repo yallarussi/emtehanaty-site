@@ -52,7 +52,11 @@ def main(root, limit):
         pid = p.split(os.sep)[-2]
         s = open(p, encoding='utf-8').read()
         f = page_facts(s)
-        if 'امتحان' not in (f.get('نوع الملف') or ''):
+        kind = f.get('نوع الملف') or ''
+        if 'امتحان' not in kind:
+            continue
+        # النموذج الاسترشادي مش بيوعد بسنة: الورقة نفسها ممكن تكون من غير سنة وده طبيعي.
+        if 'استرشاد' in kind:
             continue
         year = norm_digits(f.get('العام الدراسي') or '')
         if not year:
@@ -71,12 +75,13 @@ def main(root, limit):
             continue
         seen = {''.join(sorted(x)) for x in re.findall(r'(?<!\d)(\d{4})(?!\d)', text)}
         if not any(''.join(sorted(y)) in seen for y in years):
-            rows.append((pid, year, f.get('المادة', ''), f.get('اسم الملف', ''), len(text.strip())))
+            hint = 'الملف بيقول «استرشادي» — النوع على الصفحة غلط' if 'استرشاد' in text else ''
+            rows.append((pid, year, f.get('المادة', ''), f.get('اسم الملف', ''), hint))
     print('%d pages with a hosted exam PDF and a text layer checked · %d skipped as scans · %d without a hosted file'
           % (checked, skipped_scan, no_file))
     print('%d pages claim a year their own file does not show:' % len(rows))
-    for pid, year, subj, fname, n in rows[:limit]:
-        print('  %-22s %-12s %-28s %s' % (pid, year, subj[:26], fname[:40]))
+    for pid, year, subj, fname, hint in rows[:limit]:
+        print('  %-22s %-12s %-28s %-38s %s' % (pid, year, subj[:26], fname[:38], hint))
     return rows
 
 
