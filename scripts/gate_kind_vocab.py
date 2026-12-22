@@ -31,9 +31,20 @@ def bad_shape(head):
     return ''
 
 
-TOKENS = ['ورقة استرشادية', 'ورقة امتحان', 'نموذج استرشادي (غير رسمي)', 'نموذج استرشادي',
-          'نموذج امتحان', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي', 'مواصفات الورقة',
-          'كتاب الطالب', 'امتحان']
+def _vocab():
+    """قايمة الأنواع بتتولّد من البيانات (scripts/build_kind_vocab.py)، مش من إيد هنا.
+
+    قايمة مكتوبة بالإيد بتخلف عن البيانات: نوع جديد يتولد في الخانة ويغيب عن
+    المقارنة، فالبوابة تعدّي التعارض اللي المفروض تمسكه.
+    """
+    f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data/kind-vocab.json')
+    try:
+        return set(json.load(open(f, encoding='utf-8'))['kinds'])
+    except (OSError, KeyError):
+        raise SystemExit('STOP: data/kind-vocab.json مش موجود — شغّل scripts/build_kind_vocab.py')
+
+
+TOKENS = _vocab()
 
 
 def verified_map(root):
