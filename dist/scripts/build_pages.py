@@ -5,6 +5,11 @@
 (الهيدر والفوتر والـCSS والبحث)، والوسط بيتبني من بيانات الصف.
 
     python3 scripts/build_pages.py <package-dir> [--dry]
+
+JSON-LD (application/ld+json) بيتحقن من هنا — من `replace_head`/البناء — مش مكتوب في HTML
+الصفحات. يعني البحث في ملفات `.html` في الريبو عن `application/ld+json` بيرجّع صفر وهو غلط:
+السكيما موجودة على ٢٣٠٤ صفحة من ٢٧٤٠ في `dist/`. لو بتفحص «هل الصفحة فيها سكيما»، افحص الـHTML
+المرندر من اللايف أو `dist/`، مش المصدر.
 """
 import html, json, os, re, sys
 
