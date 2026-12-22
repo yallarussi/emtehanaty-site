@@ -178,11 +178,25 @@ document.addEventListener('DOMContentLoaded', function () {
       gradesBtn.hidden = !has;
       gradesBtn.textContent = document.documentElement.classList.contains('emt-grades-open') ? 'اطوي القايمة' : 'شوف كل الصفوف';
     }
+    placeHome(has);
+  }
+  // الزائر العائد: بلوك صفه فوق قسم الجدول. النقل بنفس العقدة، والمحتوى بيتملى
+  // الأول لأن البلوك ارتفاعه ٠ قبل ما يتملى ومش هيبان لو اتحرك وهو فاضي.
+  function placeHome(has) {
+    if (!home) return;
+    var quick = document.querySelector('.quick');
+    var ask = document.querySelector('h2.emt-ask');
+    if (has && quick && quick.parentNode && home.nextElementSibling !== quick) {
+      quick.parentNode.insertBefore(home, quick);
+    } else if (!has && ask && ask.parentNode && home.nextElementSibling !== ask) {
+      ask.parentNode.insertBefore(home, ask);
+    }
   }
   function drawHome() {
     if (!home || !index || !exams || !window.EmGrade) return;
     var id = EmGrade.get();
     home.innerHTML = id ? EmGrade.homeHTML(index, exams, id) : '';
+    placeHome(!!id);
     Array.prototype.forEach.call(home.querySelectorAll('[data-q]'), function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault(); q.value = this.getAttribute('data-q'); render();
