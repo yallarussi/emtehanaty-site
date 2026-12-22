@@ -47,7 +47,11 @@ def main(slugs):
         if MARK in s:
             skipped.append((slug, 'already has text'))
             continue
-        lines = clean(extract(pdf))
+        try:
+            lines = clean(extract(pdf))
+        except Exception as e:
+            skipped.append((slug, 'unreadable pdf: ' + type(e).__name__))
+            continue
         words = sum(len(re.findall(r'\S+', l)) for l in lines)
         if words < 150:
             skipped.append((slug, f'only {words} words'))
