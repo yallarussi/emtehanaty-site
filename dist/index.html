@@ -25,6 +25,15 @@
 <meta name="twitter:description" content="أرشيف ملفات وزارة التربية والتعليم لكل الصفوف: أوراق امتحانات، نماذج استرشادية، مواصفات الورقة الامتحانية، كتب رسمية وتقييمات أسبوعية — كلها بروابطها الرسمية. 365 صفحة تغطي 12 صف.">
 <meta name="twitter:image" content="https://emtehanaty.com/og-card.png">
 <link rel="stylesheet" href="/assets/css/emt.css?v=e962a25c">
+<style>
+/* الرئيسية: الاختيار الأول، والقايمة بعديه. الزائر العائد يلاقي صفه فوق، والقايمة مطوية. */
+.emt-ask{margin:1.4rem 0 .5rem;font-size:1.05rem}
+#emt-home:empty{display:none}
+.emt-show-grades{display:inline-block;margin:.2rem 0 1rem;padding:.5rem .9rem;border:1px solid var(--line-2);
+  background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.emt-show-grades[hidden]{display:none}
+html.emt-has-grade:not(.emt-grades-open) #emt-grades{display:none}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -42,9 +51,25 @@
     <li class="chip chip--plain">بدون تسجيل</li>
   </ul>
 </section>
-<h2>اختار الصف</h2>
+<div class="emt-wrap" id="emt-top">
+  <div id="emt-home"></div>
+  <h2 class="emt-ask">اختار صفك</h2>
+  <div class="emt-picker" id="emt-picker"></div>
+  <div class="emt-search" role="search">
+    <label class="visually-hidden" for="emt-q">ابحث في كل ملفات الوزارة</label>
+    <input id="emt-q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على أي ملف: «امتحان أحياء ٢٠١٩»، «مواصفات فيزياء»…">
+    <p id="emt-hint" class="emt-hint" aria-live="polite">اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.</p>
+  </div>
+  <ul id="emt-results" class="emt-results"></ul>
+</div>
+
+<button type="button" id="emt-show-grades" class="emt-show-grades" hidden>شوف كل الصفوف</button>
+<div id="emt-grades">
+<h2>كل الصفوف</h2>
 <ul class="grades"><li><a class="subject" href="/g/library-skills/">المكتبات ومهارات البحث</a>
 <a class="grade" href="/g/p1/"><span class="grade__name">الأول الابتدائي</span><span class="grade__meta">7 كتب · <bdi dir="ltr">2026/2027</bdi></span></a></li><li><a class="grade" href="/g/p2/"><span class="grade__name">الثاني الابتدائي</span><span class="grade__meta">6 كتب · <bdi dir="ltr">2026/2027</bdi></span></a></li><li><a class="grade" href="/g/p3/"><span class="grade__name">الثالث الابتدائي</span><span class="grade__meta">6 كتب · <bdi dir="ltr">2026/2027</bdi></span></a></li><li><a class="grade" href="/g/p4/"><span class="grade__name">الرابع الابتدائي</span><span class="grade__meta">15 كتاب · <bdi dir="ltr">2026/2027</bdi></span></a></li><li><a class="grade" href="/g/g5p/"><span class="grade__name">الخامس الابتدائي</span><span class="grade__meta">22 ملف</span></a></li><li><a class="grade" href="/g/g6p/"><span class="grade__name">السادس الابتدائي</span><span class="grade__meta">23 ملف</span></a></li><li><a class="grade" href="/g/g1p/"><span class="grade__name">الأول الإعدادي</span><span class="grade__meta">29 ملف</span></a></li><li><a class="grade" href="/g/g2p/"><span class="grade__name">الثاني الإعدادي</span><span class="grade__meta">30 ملف</span></a></li><li><a class="grade" href="/g/g3p/"><span class="grade__name">الثالث الإعدادي</span><span class="grade__meta">23 ملف</span></a></li><li><a class="grade" href="/g/g1s/"><span class="grade__name">الأول الثانوي</span><span class="grade__meta">10 ورقات امتحان · 13 نموذج استرشادي · 17 مواصفة · 3 كتب · 231 تقييم أسبوعي · 32 مستند لذوي الاحتياجات · <bdi dir="ltr">2017/2027</bdi></span></a></li><li><a class="grade" href="/g/g2s/"><span class="grade__name">الثاني الثانوي</span><span class="grade__meta">37 نموذج استرشادي · 5 مواصفات · 34 كتاب · 300 تقييم أسبوعي · 7 مستند لذوي الاحتياجات · <bdi dir="ltr">2020/2027</bdi></span></a></li><li><a class="grade grade--top" href="/g/g3s/"><span class="grade__name">الثالث الثانوي</span><span class="grade__meta">98 ورقة امتحان · 5 نماذج إجابة · 446 ورقة لذوي الاحتياجات · <bdi dir="ltr">2016/2023</bdi></span></a></li></ul>
+</div>
+
 
 <h2>صفحات تانية</h2><ul class="subjects"><li><a class="subject" href="/bac/"><span class="subject__body"><span class="subject__name">البكالوريا المصرية — الثاني الثانوي</span><span class="subject__meta">18 مادة</span></span><span class="subject__count">18<small>مادة</small></span></a></li><li><a class="subject" href="/g/abroad-specs/"><span class="subject__body"><span class="subject__name">مواصفات أوراق المصريين بالخارج</span><span class="subject__meta">الأول والثاني الثانوي</span></span></a></li><li><a class="subject" href="/prep/specs/"><span class="subject__body"><span class="subject__name">مواصفات الورقة الامتحانية — الإعدادية</span><span class="subject__meta">2023/2024 — أحدث ما نشرته الوزارة</span></span></a></li></ul>
 <div class="verify"><p class="verify__t">كيف نتحقق</p><p>كل ورقة بننشرها بتعدي فحص آلي كامل — الملف موجود وبيرجع PDF سليم، والمادة والسنة مأخوذين من صفحة الوزارة نفسها. وبنفتح عيّنة عشوائية 10٪ بالعين في كل دفعة. ما لا يقوله الملف أو صفحة الوزارة لا نضيفه.</p></div>
@@ -65,85 +90,92 @@
 </ul>
 <p class="empty-note"><a href="/dates/">مواعيد الامتحانات</a> · <a href="/rights/">حقوق الملفات</a></p>
 </div>
-</div>
 
 <div class="ad-slot"><div class="ad-inner"><script>
   atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224"></script></div></div>
 </main>
-<div class="wrap emt-wrap">
-  <div class="emt-search" role="search">
-    <label class="visually-hidden" for="emt-q">ابحث في كل ملفات الوزارة</label>
-    <input id="emt-q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على أي ملف: «امتحان أحياء ٢٠١٩»، «مواصفات فيزياء»…">
-    <p id="emt-hint" class="emt-hint" aria-live="polite">اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.</p>
-  </div>
-  <ul id="emt-results" class="emt-results"></ul>
-  <div class="emt-picker" id="emt-picker"></div>
-  <div id="emt-home"></div>
-</div>
 <script src="/assets/js/search.js" defer></script>
 <script src="/assets/js/grade.js?v=01308455" defer></script>
 <script defer>
 document.addEventListener('DOMContentLoaded', function () {
   var q = document.getElementById('emt-q'), out = document.getElementById('emt-results'),
       hint = document.getElementById('emt-hint'), home = document.getElementById('emt-home'),
-      picker = document.getElementById('emt-picker');
+      picker = document.getElementById('emt-picker'), gradesBtn = document.getElementById('emt-show-grades'),
+      index = null, exams = null;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render() {
+    if (!q || !out || !hint || !index) return;
+    var v = q.value;
+    if (!v.trim()) { out.innerHTML = ''; hint.textContent = 'اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.'; return; }
+    var docs = index.live(v, { grade: (window.EmGrade && EmGrade.get()) || null, limit: 20 });
+    if (!docs.length) {
+      if (window.EmGrade && EmGrade.get()) {
+        out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.emptyFiltered +
+          ' <button type="button" class="emt-dropgrade" id="emt-dropgrade">' + EmSearch.STR.dropGrade + '</button></li>';
+        hint.textContent = '';
+        var b = document.getElementById('emt-dropgrade');
+        if (b) b.addEventListener('click', function () { EmGrade.clear(); });
+        return;
+      }
+      out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.empty + '</li>'; hint.textContent = ''; return;
+    }
+    out.innerHTML = docs.map(function (d) {
+      return '<li><div><a href="' + esc(d.p || d.u) + '">' + esc(d.t) + '</a>' +
+             '<span class="emt-meta"><bdi dir="ltr">' + esc(d.y) + '</bdi> · ' + esc(d.k) + '</span></div>' +
+             (d.v === 'special_needs' ? '<span class="emt-badge">ذوي احتياجات</span>' : '') + '</li>';
+    }).join('');
+    hint.textContent = docs.length + ' نتيجة';
+  }
+  function drawPicker() {
+    if (!picker || !window.EmGrade) return;
+    var cur = EmGrade.get();
+    picker.innerHTML = EmGrade.GRADES.map(function (g) {
+      return '<button type="button" data-g="' + g.id + '" aria-pressed="' + (cur === g.id) + '">' + g.short + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(picker.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-g');
+        if (EmGrade.get() === id) { EmGrade.clear(); } else { EmGrade.set(id); }
+      });
+    });
+  }
+  function syncGrades() {
+    var has = !!(window.EmGrade && EmGrade.get());
+    document.documentElement.classList.toggle('emt-has-grade', has);
+    if (!has) document.documentElement.classList.remove('emt-grades-open');
+    if (gradesBtn) {
+      gradesBtn.hidden = !has;
+      gradesBtn.textContent = document.documentElement.classList.contains('emt-grades-open') ? 'اطوي القايمة' : 'شوف كل الصفوف';
+    }
+  }
+  function drawHome() {
+    if (!home || !index || !exams || !window.EmGrade) return;
+    var id = EmGrade.get();
+    home.innerHTML = id ? EmGrade.homeHTML(index, exams, id) : '';
+    Array.prototype.forEach.call(home.querySelectorAll('[data-q]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); q.value = this.getAttribute('data-q'); render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+  // الاختيار مش محتاج الفهرس: بيرسم على طول، حتى لو ملف البحث فشل تحميله.
+  drawPicker(); syncGrades();
+  if (gradesBtn) gradesBtn.addEventListener('click', function () {
+    document.documentElement.classList.toggle('emt-grades-open');
+    syncGrades();
+  });
+  document.addEventListener('grade:change', function () { drawPicker(); syncGrades(); drawHome(); render(); });
   if (!q || !window.EmSearch) return;
   Promise.all([
     fetch('/assets/data/search-index.json').then(function (r) { return r.json(); }),
     fetch('/assets/data/exams.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
-    var index = new EmSearch.Index(res[0]), exams = res[1];
-    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-    function render() {
-      var v = q.value;
-      if (!v.trim()) { out.innerHTML = ''; hint.textContent = 'اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.'; return; }
-      var docs = index.live(v, { grade: EmGrade.get() || null, limit: 20 });
-      if (!docs.length) {
-        if (EmGrade.get()) {
-          out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.emptyFiltered +
-            ' <button type="button" class="emt-dropgrade" id="emt-dropgrade">' + EmSearch.STR.dropGrade + '</button></li>';
-          hint.textContent = '';
-          var b = document.getElementById('emt-dropgrade');
-          if (b) b.addEventListener('click', function () { EmGrade.clear(); });
-          return;
-        }
-        out.innerHTML = '<li class="emt-empty">' + EmSearch.STR.empty + '</li>'; hint.textContent = ''; return;
-      }
-      out.innerHTML = docs.map(function (d) {
-        return '<li><div><a href="' + esc(d.p || d.u) + '">' + esc(d.t) + '</a>' +
-               '<span class="emt-meta"><bdi dir="ltr">' + esc(d.y) + '</bdi> · ' + esc(d.k) + '</span></div>' +
-               (d.v === 'special_needs' ? '<span class="emt-badge">ذوي احتياجات</span>' : '') + '</li>';
-      }).join('');
-      hint.textContent = docs.length + ' نتيجة';
-    }
-    function drawPicker() {
-      var cur = EmGrade.get();
-      picker.innerHTML = EmGrade.GRADES.map(function (g) {
-        return '<button type="button" data-g="' + g.id + '" aria-pressed="' + (cur === g.id) + '">' + g.short + '</button>';
-      }).join('');
-      Array.prototype.forEach.call(picker.querySelectorAll('button'), function (b) {
-        b.addEventListener('click', function () {
-          var id = this.getAttribute('data-g');
-          if (EmGrade.get() === id) { EmGrade.clear(); } else { EmGrade.set(id); }
-        });
-      });
-    }
-    function drawHome() {
-      if (!home) return;
-      var id = EmGrade.get();
-      home.innerHTML = id ? EmGrade.homeHTML(index, exams, id) : '';
-      Array.prototype.forEach.call(home.querySelectorAll('[data-q]'), function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault(); q.value = this.getAttribute('data-q'); render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-    }
+    index = new EmSearch.Index(res[0]); exams = res[1];
+    drawHome(); render();
     q.addEventListener('input', render);
-    document.addEventListener('grade:change', function () { drawPicker(); drawHome(); render(); });
-    drawPicker(); drawHome();
   }).catch(function () {});
 });
 </script>
