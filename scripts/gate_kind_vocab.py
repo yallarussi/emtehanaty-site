@@ -42,6 +42,9 @@ def main(root):
         if head not in ALLOWED:
             bad.append((e.get('p', ''), head, 'برّه القايمة'))
             continue
+        if e.get('p', '').count('/') == 2 and not head.startswith('صفحة'):
+            bad.append((e.get('p', ''), head, 'صفحة فهرس لازم نوعها يبدأ بـ«صفحة»'))
+            continue
         why = bad_shape(head)
         if why:
             bad.append((e.get('p', ''), head, why))
