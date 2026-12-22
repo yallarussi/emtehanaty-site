@@ -28,15 +28,17 @@ def main():
         if desc != ogd:
             bad.append((os.path.relpath(p, ROOT), 'og != description'))
             continue
-        # الوصف بيبدأ بالنوع. المقارنة على البداية مش على substring:
-        # «امتحان» جزء من «ورقة امتحان»، فالبحث الجوّه بيعطي تعارض وهمي.
+        # الوصف بيبدأ بنوع الصفحة نفسه. المقارنة على النوع كامل، مش أول كلمة:
+        # «ورقة امتحان» و«ورقة إجابة» بيبدأوا بـ«ورقة»، فمقارنة الكلمة الأولى
+        # كانت بتعدّي نوع غلط. الاستثناء الوحيد: «غير محدد» — نوعها إن مفيش نوع،
+        # فالوصف بيدخل على المادة مباشرة.
         head = ogd.strip()
-        starts_ok = kind and head.startswith(kind)
-        if starts_ok or not kind:
+        if kind == 'غير محدد':
+            if any(head.startswith(t) for t in TOKENS if t != kind):
+                bad.append((os.path.relpath(p, ROOT), 'الخانة «غير محدد» والوصف بيقول نوع'))
             continue
-        lead = [t for t in TOKENS if t != kind and head.startswith(t)]
-        if lead:
-            bad.append((os.path.relpath(p, ROOT), 'og بيبدأ بنوع تاني: %s (الخانة %s)' % (lead[0], kind)))
+        if not kind.startswith('صفحة') and not head.startswith(kind):
+            bad.append((os.path.relpath(p, ROOT), 'الوصف مش بيبدأ بنوع الخانة (%s): %s' % (kind, head[:32])))
     if bad:
         print('FAIL: %d صفحة وصفها الاجتماعي مختلف عن الصفحة' % len(bad))
         for p, why in bad[:10]:
