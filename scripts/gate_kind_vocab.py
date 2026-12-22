@@ -7,14 +7,28 @@
 
     python3 scripts/gate_kind_vocab.py <site-dir>
 """
-import json, os, sys
+import json, os, re, sys
 
 ALLOWED = {
     'تقييم أسبوعي', 'ورقة امتحان', 'امتحان', 'نموذج امتحان', 'نموذج استرشادي',
     'نموذج استرشادي (غير رسمي)', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي',
     'مواصفات الورقة', 'كتاب الطالب', 'صفحة صف', 'صفحة بكالوريا',
-    'صفحة ذوي احتياجات', 'صفحة تقييمات',
+    'صفحة ذوي احتياجات', 'صفحة تقييمات', 'صفحة سنة', 'صفحة', 'دليل الورقة',
 }
+
+# أشكال الغلط اللي شفناها فعلاً: النوع بيبقى فيه سنة، أو اسم صف، أو جملة.
+GRADE_WORDS = ('ابتدائي', 'إعدادي', 'اعدادي', 'ثانوي', 'البكالوريا')
+YEAR_RX = re.compile(r'\d{4}\s*/\s*\d{4}|\b20\d\d\b')
+
+
+def bad_shape(head):
+    if YEAR_RX.search(head):
+        return 'فيه سنة'
+    if any(w in head for w in GRADE_WORDS) or re.fullmatch(r'p\d', head):
+        return 'اسم صف'
+    if len(head.split()) > 6:
+        return 'أكتر من ٦ كلمات'
+    return ''
 
 
 def main(root):
@@ -26,13 +40,17 @@ def main(root):
             continue
         head = k.split(' — ')[0].strip()
         if head not in ALLOWED:
-            bad.append((e.get('p', ''), head))
+            bad.append((e.get('p', ''), head, 'برّه القايمة'))
+            continue
+        why = bad_shape(head)
+        if why:
+            bad.append((e.get('p', ''), head, why))
     if not bad:
         print('OK: كل نوع في الفهرس من القايمة المعتمدة (%d مدخل)' % len(idx))
         return 0
     print('FAIL: %d مدخل نوعه برّه القايمة المعتمدة' % len(bad))
-    for p, k in bad[:10]:
-        print('  %-45s %s' % (p, k))
+    for p, k, why in bad[:10]:
+        print('  %-45s %-28s (%s)' % (p, k, why))
     return 1
 
 

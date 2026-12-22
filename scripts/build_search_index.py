@@ -26,6 +26,9 @@ EXCEPT = {
 SECTION_KIND = [
     ('/assessments/', 'تقييم أسبوعي'),
     ('/prep/specs/', 'مواصفات الورقة'),
+    ('/year/', 'صفحة سنة'),
+    ('/en/', 'صفحة'),
+    ('/study/', 'دليل الورقة'),
 ]
 
 GRADE_RX = re.compile(r'/(?:.*-)?(g\d+p|g\d+s|p\d+)(?:/|-)')
