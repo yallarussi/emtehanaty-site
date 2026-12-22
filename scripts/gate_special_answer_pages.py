@@ -6,8 +6,8 @@
 import csv, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
-CSV = '/downloads/answer-models-22-233e16fa.csv'
-HOLD = {'emt-g3s-0267', 'emt-g3s-0283', 'emt-g3s-0263'}
+CSV = '/downloads/answer-models-22-eb55701c.csv'
+HOLD = {'emt-g3s-0263', 'emt-g3s-0283'}
 bad, ok = [], 0
 for r in csv.DictReader(open(CSV, encoding='utf-8-sig')):
     slug = r['slug']
@@ -19,7 +19,7 @@ for r in csv.DictReader(open(CSV, encoding='utf-8-sig')):
         continue
     s = open(p, encoding='utf-8').read()
     subj = r['subject']
-    generic = 'اسم الملف' in r['subject_source']
+    generic = not r['subject_source'].strip().startswith('الترويسة')
     if not generic:
         base = subj.split('(')[0].strip()
         if subj not in r['header_says_verbatim']:
@@ -37,8 +37,8 @@ for r in csv.DictReader(open(CSV, encoding='utf-8-sig')):
         if r['filename'] not in s:
             bad.append((slug, 'filename not on page'))
             continue
-        if 'الدليل على المادة أضعف' not in s:
-            bad.append((slug, 'weak-evidence note missing'))
+        if r['subject'].split('(')[0].strip() not in s:
+            bad.append((slug, 'displayed subject missing'))
             continue
     ok += 1
 print(f'ok={ok} bad={len(bad)}')

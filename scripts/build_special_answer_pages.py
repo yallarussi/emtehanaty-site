@@ -8,9 +8,9 @@
 """
 import csv, html, os, re, sys
 
-CSV = '/downloads/answer-models-22-233e16fa.csv'
+CSV = '/downloads/answer-models-22-eb55701c.csv'
 TPL = 'w/emt-g3s-9f1923/index.html'
-HOLD = {'emt-g3s-0267', 'emt-g3s-0283', 'emt-g3s-0263'}   # محبوسين بأمر باسل
+HOLD = {'emt-g3s-0263', 'emt-g3s-0283'}   # ٠٢٦٣ نفس بايت ٠٢٦١ · ٠٢٨٣ مكرّر لـ٠٣٦٧
 WEAK_MARK = 'الدليل على المادة أضعف: الترويسة عامة، والمادة مأخوذة من اسم ملف الوزارة.'
 YEAR = '2018-2019'
 GRADE = 'الثالث الثانوي'
@@ -27,10 +27,9 @@ def main(dry):
     for r in rows:
         slug, subj, fn = r['slug'], r['subject'], r['filename']
         # المادة المعروضة لازم تكون نص الترويسة نفسه؛ الشرح العربي بين قوسين مش منها
-        if 'اسم الملف' not in r['subject_source'] and subj not in r['header_says_verbatim']:
-            base = subj.split('(')[0].strip()
-            if base and base in r['header_says_verbatim']:
-                subj = base
+        base = subj.split('(')[0].strip()
+        if base:
+            subj = base   # الشرح بين قوسين إثبات مصدر، مكانه الملاحظة مش العنوان
         weak = 'اسم الملف' in r['subject_source']
         disc = 'شلل دماغي' if r['disability'] == 'شلل دماغي' else 'دمج'
         hosted = os.path.exists(f'files/moe/{slug}.pdf')
@@ -54,7 +53,7 @@ def main(dry):
                       f'  <p class="small">الملف لسه مش مستضاف عندنا؛ اللينك بيروح لموقع الوزارة مباشرة.</p>')
         main = f'''<main>
 <div class="wrap">
-<div class="crumbs2"><a href="/">الصفوف</a> / <a href="/g/g3s/">الصف الثالث الثانوي</a> / <a href="/special-needs/">ذوو الاحتياجات</a> / <a href="/special-needs/integration/g3s/">دمج — الثالث الثانوي</a></div>
+<div class="crumbs2"><a href="/">الصفوف</a> / <a href="/g/g3s/">الصف الثالث الثانوي</a> / <a href="/special-needs/">ذوو الاحتياجات</a> / {html.escape(subj)}</div>
 <h1 class="paper-title">{html.escape(subj)}، نموذج إجابة، 2018، {disc}</h1>
 <p class="h2sub">{html.escape(subj)} — الصف الثالث الثانوي</p>
 <ul class="chips paper-chips"><li class="chip"><bdi dir="ltr">2018/2019</bdi></li><li class="chip chip--plain">الصف الثالث الثانوي</li><li class="chip chip--plain">{disc}</li><li class="chip chip--plain">PDF</li></ul>
