@@ -217,7 +217,7 @@
 <div class="ad-slot"><div class="ad-inner"><script>
   atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224"></script></div></div>
+<script async data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224"></script></div></div>
 </main>
 <div class="wrap emt-wrap">
   <div class="emt-search" role="search">
@@ -237,15 +237,30 @@ document.addEventListener('DOMContentLoaded', function () {
       hint = document.getElementById('emt-hint'), home = document.getElementById('emt-home'),
       picker = document.getElementById('emt-picker');
   if (!q || !window.EmSearch) return;
-  Promise.all([
-    fetch('/assets/data/search-index.json').then(function (r) { return r.json(); }),
-    fetch('/assets/data/exams.json').then(function (r) { return r.json(); })
-  ]).then(function (res) {
-    var index = new EmSearch.Index(res[0]), exams = res[1];
+  // exams.json: طلب واحد للصفحة كلها. grade.js بياخد نفس الـpromise من window.__emExams.
+  var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 1200); };
+  var examsP = window.__emExams || (window.__emExams = fetch('/assets/data/exams.json').then(function (r) { return r.json(); }));
+  // search-index.json (٨٤ ك.ب): مبيتحمّلش مع الصفحة. بيتحمّل أول ما الزائر يلمس البحث، ومرة واحدة.
+  var indexP = null;
+  function indexReady() {
+    if (!indexP) {
+      indexP = fetch('/assets/data/search-index.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { return new EmSearch.Index(d); });
+    }
+    return indexP;
+  }
+  ['focus', 'pointerdown', 'keydown'].forEach(function (ev) { q.addEventListener(ev, indexReady, { once: true }); });
+  examsP.then(function (exams) {
     function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function render() {
       var v = q.value;
       if (!v.trim()) { out.innerHTML = ''; hint.textContent = 'اكتب حاجة من العنوان أو المادة أو السنة أو نوع الملف.'; return; }
+      indexReady().then(function (index) { renderWith(index); });
+    }
+    function renderWith(index) {
+      var v = q.value;
+      if (!v.trim()) { return; }
       var docs = index.live(v, { grade: EmGrade.get() || null, limit: 20 });
       if (!docs.length) {
         if (EmGrade.get()) {
@@ -280,7 +295,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function drawHome() {
       if (!home) return;
       var id = EmGrade.get();
-      home.innerHTML = id ? EmGrade.homeHTML(index, exams, id) : '';
+      if (!id) { home.innerHTML = ''; return; }
+      idle(function () {
+        indexReady().then(function (index) { homeWith(index, id); });
+      });
+    }
+    function homeWith(index, id) {
+      home.innerHTML = EmGrade.homeHTML(index, exams, id);
       Array.prototype.forEach.call(home.querySelectorAll('[data-q]'), function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault(); q.value = this.getAttribute('data-q'); render();

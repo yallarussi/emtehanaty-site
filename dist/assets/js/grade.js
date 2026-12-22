@@ -198,8 +198,8 @@
     var h1 = document.querySelector('main h1') || document.querySelector('h1');
     var host = (h1 && h1.closest('.wrap')) || document.querySelector('main .wrap') || document.querySelector('main');
     if (!host || host.querySelector('.cd')) return;
-    fetch('/assets/data/exams.json', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
+    // طلب واحد للصفحة: لو الصفحة طلبت الملف قبل كده، بناخد نفس الـpromise.
+    (window.__emExams || (window.__emExams = fetch('/assets/data/exams.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })))
       .then(function (exams) {
         if (!exams || !exams.grades || !exams.grades[id]) return;
         var html = countdownHTML(exams, id);
