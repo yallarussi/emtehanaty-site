@@ -73,6 +73,31 @@ def desc_kind_mismatch(root, idx):
     return bad
 
 
+CHIP_KINDS = TOKENS
+
+
+def chip_mismatch(root):
+    """الشيب اللي بيعرض النوع لازم يقول نفس اللي الخانة بتقوله.
+
+    الصفحة اللي بتعرض نوعين مختلفين على الزائر غلط مهما كان النوع الصح.
+    سكربت مرة واحدة عدّل الخانة والعنوان وساب الشيب — ١٣٧ صفحة بقيت متناقضة.
+    """
+    bad = []
+    for dp, dn, fn in os.walk(os.path.join(root, 'w')):
+        if 'index.html' not in fn:
+            continue
+        s = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
+        m = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', s, re.S)
+        if not m:
+            continue
+        cell = re.sub('<[^>]+>', '', m.group(1)).strip()
+        chips = [c.strip() for c in re.findall(r'<li class="chip chip--plain">([^<]*)</li>', s)
+                 if c.strip() in CHIP_KINDS]
+        if chips and chips[0] != cell:
+            bad.append((os.path.relpath(dp, root), cell, chips[0]))
+    return bad
+
+
 def main(root):
     idx = json.load(open(os.path.join(root, 'assets/data/search-index.json'), encoding='utf-8'))
     bad = []
@@ -90,18 +115,25 @@ def main(root):
         why = bad_shape(head)
         if why:
             bad.append((e.get('p', ''), head, why))
+    ch = chip_mismatch(root)
+    if ch:
+        print('FAIL: %d صفحة شيبها بيقول نوع غير خانتها' % len(ch))
+        for p, c, k in ch[:8]:
+            print('  %-45s cell=%s chip=%s' % (p, c, k))
+        pass
     dm = desc_kind_mismatch(root, idx)
     if dm:
         print('FAIL: %d صفحة نوعها متحقق ووصفها بيقول نوع تاني' % len(dm))
         for p, k, o in dm[:8]:
             print('  %-45s kind=%s desc=%s' % (p, k, o))
         bad.extend(dm)
-    if not bad:
-        print('OK: كل نوع في الفهرس من القايمة المعتمدة (%d مدخل)' % len(idx))
+    if not bad and not ch and not dm:
+        print('OK: كل نوع في الفهرس من القايمة المعتمدة، والشيب = الخانة، والوصف = النوع (%d مدخل)' % len(idx))
         return 0
-    print('FAIL: %d مدخل نوعه برّه القايمة المعتمدة' % len(bad))
-    for p, k, why in bad[:10]:
-        print('  %-45s %-28s (%s)' % (p, k, why))
+    if bad:
+        print('FAIL: %d مدخل نوعه برّه القايمة المعتمدة' % len(bad))
+        for p, k, why in bad[:10]:
+            print('  %-45s %-28s (%s)' % (p, k, why))
     return 1
 
 
