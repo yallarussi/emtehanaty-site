@@ -1,0 +1,3924 @@
+{
+"generated_at": "2026-12-22",
+"note": "sha256 لكل ملف مستضاف عندنا، مع رابطه عند الوزارة. الملفات اللي mirrored=false مش عندنا — صفحاتها بتوصل للوزارة مباشرة.",
+"files": [
+{
+"page": "/w/emt-g1p-25d457/",
+"source": "https://moe.gov.eg/media/u30hpqa1/1prep_en_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-25d457.pdf",
+"bytes": 924621,
+"sha256": "3cd641091a556d7e443d43c10f701ada32ae00ac0cc41759f4de027a526957dc"
+},
+{
+"page": "/w/emt-g1p-8af703/",
+"source": "https://moe.gov.eg/media/na1afyls/1prep_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-8af703.pdf",
+"bytes": 2051447,
+"sha256": "105ca0cd6cc80e2391f191d9524c3a7f2c8b6a02090da8228a37790328a709e0"
+},
+{
+"page": "/w/emt-g1p-cc1066/",
+"source": "https://moe.gov.eg/media/bcep4vtz/1prep_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-cc1066.pdf",
+"bytes": 1048576,
+"sha256": "d54939307b18018728c53a4c17a70d78b3c5722b68c4678e3a055af50284c0fb"
+},
+{
+"page": "/w/emt-g1p-cfb69f/",
+"source": "https://moe.gov.eg/media/ajgpcykm/1prep_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-cfb69f.pdf",
+"bytes": 1048576,
+"sha256": "2581d83e040f403aae3081d81ba06e0b9a2a7b98c8ac4267b80896e4c41bf8de"
+},
+{
+"page": "/w/emt-g1p-f73028/",
+"source": "https://moe.gov.eg/media/pgtlzk1b/1prep_en_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-f73028.pdf",
+"bytes": 982996,
+"sha256": "17a8caff59098ee4b553a9e86f767a09a37d9936bae03759a650319fafc4aa8e"
+},
+{
+"page": "/w/emt-g1p-fed8c4/",
+"source": "https://moe.gov.eg/media/giybfd3j/1prep_en_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1p-fed8c4.pdf",
+"bytes": 835392,
+"sha256": "2a9608760fe62ea4059e49e6f904c0c82c86d5f70dda6f7ffbef3a8be96e4380"
+},
+{
+"page": "/w/emt-g1p-s01/",
+"source": "https://moe.gov.eg/media/0usp2p1o/english_prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1p-s02/",
+"source": "https://moe.gov.eg/media/yp0lf1vj/science_1prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-0349/",
+"source": "https://moe.gov.eg/media/hmhfsxfh/01-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0349.pdf",
+"bytes": 636243,
+"sha256": "1eeb921b5ecf7e8362b404c829e613e29003793c7880f5b0991f94d704482b08"
+},
+{
+"page": "/w/emt-g1s-0350/",
+"source": "https://moe.gov.eg/media/cp4fiqjg/02-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0350.pdf",
+"bytes": 692646,
+"sha256": "af0487c45e03277b483b12d7f57a8d226d3dc6a971333164db2ae3371fa09151"
+},
+{
+"page": "/w/emt-g1s-0351/",
+"source": "https://moe.gov.eg/media/acsbdh5h/03-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0351.pdf",
+"bytes": 665203,
+"sha256": "274a33121e8f873666a2635f956631426eb528aea8516eda8ac60ad2cdd94095"
+},
+{
+"page": "/w/emt-g1s-0352/",
+"source": "https://moe.gov.eg/media/kugn0upe/04-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0352.pdf",
+"bytes": 668381,
+"sha256": "eda85a6a0f61b680d3874b11cf5e771fcda31b1f578898cc018e1eb7e062b4fb"
+},
+{
+"page": "/w/emt-g1s-0353/",
+"source": "https://moe.gov.eg/media/jv2o103x/05-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0353.pdf",
+"bytes": 686406,
+"sha256": "f8b0b37a19d78752216d0d3383a99ef35d859b14ddc5bcbe9ff7edbe0c4cfdba"
+},
+{
+"page": "/w/emt-g1s-0354/",
+"source": "https://moe.gov.eg/media/ny4nnvev/06-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0354.pdf",
+"bytes": 581626,
+"sha256": "606fa9f5e47c1476805808cec8c82d1f4649f9d39b3e7dd85bfc41b6b83f7269"
+},
+{
+"page": "/w/emt-g1s-0355/",
+"source": "https://moe.gov.eg/media/vxjoayuu/01-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0355.pdf",
+"bytes": 1048576,
+"sha256": "b35e61b4c1c7a2d64ab395e477e8a56e86d46a18f9f551e30bc274d9b08bd1be"
+},
+{
+"page": "/w/emt-g1s-0356/",
+"source": "https://moe.gov.eg/media/ldmpe41q/02-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0356.pdf",
+"bytes": 977659,
+"sha256": "34c3cdfe38dd2f21a55056e5674c79c4f4d02899fdb00da2b712633d2ec61a20"
+},
+{
+"page": "/w/emt-g1s-0357/",
+"source": "https://moe.gov.eg/media/ks0bd0wa/03-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0357.pdf",
+"bytes": 1036628,
+"sha256": "54d103aade7eb6241c851f804ac04ba7557290d7847576ffa160e22f39a19439"
+},
+{
+"page": "/w/emt-g1s-0358/",
+"source": "https://moe.gov.eg/media/25ccktoc/04-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0358.pdf",
+"bytes": 1040833,
+"sha256": "330fb4c695415cefd71cc287243b380cb521e84ca91b96a664d93b84a12437c8"
+},
+{
+"page": "/w/emt-g1s-0359/",
+"source": "https://moe.gov.eg/media/2oknj0fj/01-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0359.pdf",
+"bytes": 1048576,
+"sha256": "876a7905ffcd6f500dac56fb0e92ef6604719b164bae02b86550237db049af73"
+},
+{
+"page": "/w/emt-g1s-0360/",
+"source": "https://moe.gov.eg/media/qnrj0uvk/02-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0360.pdf",
+"bytes": 1048576,
+"sha256": "ed20998a90378079e948e263d136e4e6d253d332984ef17b7f978087daaa03e8"
+},
+{
+"page": "/w/emt-g1s-0361/",
+"source": "https://moe.gov.eg/media/wa5p5jzt/03-g10.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g1s-0361.pdf",
+"bytes": 1150148,
+"sha256": "a7608b7d26db0814e9a49af78aa5f4645062198563d3942959e139f5c552962b"
+},
+{
+"page": "/w/emt-g1s-136a9e/",
+"source": "https://moe.gov.eg/media/nw3bt2mf/arabic_page2_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-136ceb/",
+"source": "https://moe.gov.eg/media/jwkopk10/engineering_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-3dc658/",
+"source": "https://moe.gov.eg/media/bokjrysk/chemistry_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-426bce/",
+"source": "https://moe.gov.eg/media/kj2dl223/arabic_page1_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-5394ae/",
+"source": "https://moe.gov.eg/media/m0wlsmkt/alg-trig.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-5b12bc/",
+"source": "https://moe.gov.eg/media/t1glforg/geometry_e.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-aa20af/",
+"source": "https://moe.gov.eg/media/etroxj3y/alg-trig_e.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-ab7272/",
+"source": "https://moe.gov.eg/media/1grift5s/biology_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-b2a1e0/",
+"source": "https://moe.gov.eg/media/5balsesq/gabr_hesabmosalasat_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g1s-b9676d/",
+"source": "https://moe.gov.eg/media/02jbxpn2/physics_1sec.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-1a4586/",
+"source": "https://moe.gov.eg/media/encdlv4f/2prep_en_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-1a4586.pdf",
+"bytes": 1048576,
+"sha256": "a2897676e3ba483a3b6a09242dc77233f04f85f3296205b9ddb7689c150297ef"
+},
+{
+"page": "/w/emt-g2p-3f1e96/",
+"source": "https://moe.gov.eg/media/01yjydv1/2prep_en_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-3f1e96.pdf",
+"bytes": 1048576,
+"sha256": "5fc172b76e187771383cb076924a0655a4b9e738a303a103fae9b1dd18418ae2"
+},
+{
+"page": "/w/emt-g2p-682ddf/",
+"source": "https://moe.gov.eg/media/1zklfisa/2prep_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-682ddf.pdf",
+"bytes": 1048576,
+"sha256": "cfc0bdb96b5303c6d2479104b690812a372497f98e46bde6ce7c4e66f08da10b"
+},
+{
+"page": "/w/emt-g2p-c532df/",
+"source": "https://moe.gov.eg/media/bdejnosc/2prep_en_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-c532df.pdf",
+"bytes": 1048576,
+"sha256": "d8634584227d9799bfa33a4d590a93ce8327d50c39065f46c84a538f79a5a7d2"
+},
+{
+"page": "/w/emt-g2p-dc6464/",
+"source": "https://moe.gov.eg/media/4sre3wla/2prep_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-dc6464.pdf",
+"bytes": 2457386,
+"sha256": "06269f2cc57066a31b5b12228559808e107a78a1f1bb677da7166f68a2ac22b5"
+},
+{
+"page": "/w/emt-g2p-e99b36/",
+"source": "https://moe.gov.eg/media/sajlclzv/2prep_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2p-e99b36.pdf",
+"bytes": 1048576,
+"sha256": "1ac9dbd79d0661212f1806e3fccc13ad8b6e91adc4308f5a6cae2ccdc2c7e1e1"
+},
+{
+"page": "/w/emt-g2p-s01/",
+"source": "https://moe.gov.eg/media/5jko3wqq/arabic_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s02/",
+"source": "https://moe.gov.eg/media/2c2gosxi/comp_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s03/",
+"source": "https://moe.gov.eg/media/5dylu3rv/english_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s04/",
+"source": "https://moe.gov.eg/media/0stknct3/islamic_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s05/",
+"source": "https://moe.gov.eg/media/crbpowmw/math_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s06/",
+"source": "https://moe.gov.eg/media/bgddwcc3/science_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s07/",
+"source": "https://moe.gov.eg/media/3pmfzkr0/social_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s08/",
+"source": "https://moe.gov.eg/media/4pqbr5vq/tech1_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s09/",
+"source": "https://moe.gov.eg/media/nlhdp31j/tech2_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2p-s10/",
+"source": "https://moe.gov.eg/media/rfubzszo/tech3_2prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g2s-0362/",
+"source": "https://moe.gov.eg/media/vnpn0phk/01_g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0362.pdf",
+"bytes": 1034408,
+"sha256": "cfa1c6ef8e00642a2e1d6838ea0702447d0b21d5c1bd9b2382a3d7a47d29807e"
+},
+{
+"page": "/w/emt-g2s-0363/",
+"source": "https://moe.gov.eg/media/3hqdxbjv/02_g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0363.pdf",
+"bytes": 1048576,
+"sha256": "bded302ece06745106b3e5dea20d9ba9cc9de8864b3e855f4ec12eeaa27757fc"
+},
+{
+"page": "/w/emt-g2s-0364/",
+"source": "https://moe.gov.eg/media/3bjhiwlt/03_g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0364.pdf",
+"bytes": 1048576,
+"sha256": "208c4fd44876a4c7ef994005f0a19545058215fb0ef0cb1f27ae5e0483693870"
+},
+{
+"page": "/w/emt-g2s-0365/",
+"source": "https://moe.gov.eg/media/zsgnr5d0/01-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0365.pdf",
+"bytes": 908695,
+"sha256": "c6e6860e9d928baf068c27504e743e5cfbb96237c6a89d16254b0e4e59e7a617"
+},
+{
+"page": "/w/emt-g2s-0366/",
+"source": "https://moe.gov.eg/media/ng4ds3sj/02-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0366.pdf",
+"bytes": 777510,
+"sha256": "7f3605a36536cf0e0f6ac87f04e70810385ebdd2f5acc7f33df8fb919cab4415"
+},
+{
+"page": "/w/emt-g2s-0367/",
+"source": "https://moe.gov.eg/media/sqbdu5dz/03-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0367.pdf",
+"bytes": 783436,
+"sha256": "966f8779f8852c5866f793a91314820f5d3fbf9004bb3b9bd9deb8ae2ef37c3a"
+},
+{
+"page": "/w/emt-g2s-0368/",
+"source": "https://moe.gov.eg/media/xvqhwijn/04-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0368.pdf",
+"bytes": 894990,
+"sha256": "d5c28362c1fe4898ce2bb046684cdc0f8cc4b9318280f949f2c9ff5af80f5d85"
+},
+{
+"page": "/w/emt-g2s-0369/",
+"source": "https://moe.gov.eg/media/vvpfgcsn/01-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0369.pdf",
+"bytes": 621906,
+"sha256": "108db9dcf816b1f3e64400b0fb169fe1a1fc1cb3e7c7b836883ae16350a6a35f"
+},
+{
+"page": "/w/emt-g2s-0370/",
+"source": "https://moe.gov.eg/media/5e5g5az3/02-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0370.pdf",
+"bytes": 645240,
+"sha256": "8e1b69cdbf5f275aa1a03b1c22d711fc858b8d366c1df06502ab42bc5672a155"
+},
+{
+"page": "/w/emt-g2s-0371/",
+"source": "https://moe.gov.eg/media/vdrl2vh4/03-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0371.pdf",
+"bytes": 642128,
+"sha256": "59bf8225ac445f4376f77fb12f9eef3a759240a798024550c2da50533c255859"
+},
+{
+"page": "/w/emt-g2s-0372/",
+"source": "https://moe.gov.eg/media/xaqo0gcc/04-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0372.pdf",
+"bytes": 613433,
+"sha256": "c019f9ff091eb75c4062b97af02cc65cb0926636560b87b4fbefb485e57e4b6c"
+},
+{
+"page": "/w/emt-g2s-0373/",
+"source": "https://moe.gov.eg/media/jbbb11by/05-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0373.pdf",
+"bytes": 653274,
+"sha256": "8cc94cb1493380e001dfd61d235768eab1ac0a15a94dc9ae0ee2effd0dae8b7b"
+},
+{
+"page": "/w/emt-g2s-0374/",
+"source": "https://moe.gov.eg/media/ejyhe0p0/06-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0374.pdf",
+"bytes": 1048576,
+"sha256": "5735ecb90f6d3f11c3a88874140783dfed60321468f138ad50a59953a2fdc918"
+},
+{
+"page": "/w/emt-g2s-0375/",
+"source": "https://moe.gov.eg/media/et3fq0cs/01-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0375.pdf",
+"bytes": 615392,
+"sha256": "2c33d3ee1a22dae6cb1843a760882c9fd1fcfba8200db814c9cb2eb1b1fc4878"
+},
+{
+"page": "/w/emt-g2s-0376/",
+"source": "https://moe.gov.eg/media/5rdhscih/02-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0376.pdf",
+"bytes": 626327,
+"sha256": "95f51464ba8e370adf1683c9645ba9f280f5b86443e30cdfe1362307fe9e64c1"
+},
+{
+"page": "/w/emt-g2s-0377/",
+"source": "https://moe.gov.eg/media/um1inbpl/03-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0377.pdf",
+"bytes": 626314,
+"sha256": "fb5afd886accf93446caeea96d5fb2c05aafaacfd501ea1e384397933cf7eebd"
+},
+{
+"page": "/w/emt-g2s-0378/",
+"source": "https://moe.gov.eg/media/w0ijlbkz/04-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0378.pdf",
+"bytes": 609305,
+"sha256": "08c78bedee6e8b177477faa97c6b0c8a3de47cb3e6f1776a19073365223d3457"
+},
+{
+"page": "/w/emt-g2s-0379/",
+"source": "https://moe.gov.eg/media/zkzboryp/05-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0379.pdf",
+"bytes": 648142,
+"sha256": "1a1c2c9174f4f70dc06082e2e2337bf095edc493d4e70c9abeb3d10e4b94645d"
+},
+{
+"page": "/w/emt-g2s-0380/",
+"source": "https://moe.gov.eg/media/3crjxch3/06-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0380.pdf",
+"bytes": 1048576,
+"sha256": "2f8f470e72cc2f4ff97ea0555c4e97fc6d5eac7c3e357043eb84403034d6c4bf"
+},
+{
+"page": "/w/emt-g2s-0381/",
+"source": "https://moe.gov.eg/media/uvtdkto0/01-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0381.pdf",
+"bytes": 606858,
+"sha256": "94f6f40f6226b1804827b3c7537d30094206bc37960837e28070dfbaf0623825"
+},
+{
+"page": "/w/emt-g2s-0382/",
+"source": "https://moe.gov.eg/media/snzl41al/02-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0382.pdf",
+"bytes": 578823,
+"sha256": "ce37d41f63bc7c7a11f688369380d79d0d75c871ac458dee714f705a122e9fde"
+},
+{
+"page": "/w/emt-g2s-0383/",
+"source": "https://moe.gov.eg/media/3kum1g5n/03-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0383.pdf",
+"bytes": 653740,
+"sha256": "f11d9244c66a3fe33b3eae5559ceb42200209b946237c7c57eb731f4f0693a2d"
+},
+{
+"page": "/w/emt-g2s-0384/",
+"source": "https://moe.gov.eg/media/1sgfwvqu/04-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0384.pdf",
+"bytes": 599959,
+"sha256": "efde5e44721cc719580a5ca924592bd539790adbe8d5ee504f7fe75e8fcbcabd"
+},
+{
+"page": "/w/emt-g2s-0385/",
+"source": "https://moe.gov.eg/media/jzknlt15/05-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0385.pdf",
+"bytes": 649177,
+"sha256": "b904b435459c8efb4fd21cb24808a48a5033d9a36877d29d3f30655000cf6ffa"
+},
+{
+"page": "/w/emt-g2s-0386/",
+"source": "https://moe.gov.eg/media/uohpdbqx/06-g-11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0386.pdf",
+"bytes": 1048576,
+"sha256": "b5c32ddf3075313a768e983a9eb54bce67a3bcfa7269be5cf45cdc022e5c12a0"
+},
+{
+"page": "/w/emt-g2s-0387/",
+"source": "https://moe.gov.eg/media/qfdolsv4/01-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0387.pdf",
+"bytes": 803798,
+"sha256": "9ba792cfe0c90368563c13a9d5dc16a9c0c3583df41e98d9a52827ff95d3526e"
+},
+{
+"page": "/w/emt-g2s-0388/",
+"source": "https://moe.gov.eg/media/apvbfi5i/02-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0388.pdf",
+"bytes": 737948,
+"sha256": "b1a1d9a3b5b5d3c2a90fcb924a6315c3ed56c2e77ea63fc7f5107dadab74c3ba"
+},
+{
+"page": "/w/emt-g2s-0389/",
+"source": "https://moe.gov.eg/media/uvudhkkg/03-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0389.pdf",
+"bytes": 771876,
+"sha256": "ae683625cda6e58ea7fc9f83f464da6ca3e8954acbe121be00c4f8ce42ecb72e"
+},
+{
+"page": "/w/emt-g2s-0390/",
+"source": "https://moe.gov.eg/media/d5kbwgpc/01-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0390.pdf",
+"bytes": 577226,
+"sha256": "a1ce439ba013845cc032338e7b83a266f53ccee4389a2f378294183152144b37"
+},
+{
+"page": "/w/emt-g2s-0391/",
+"source": "https://moe.gov.eg/media/rzjf5oj3/02-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0391.pdf",
+"bytes": 579344,
+"sha256": "e0784190d8c0ddb41de92c38637e05ff88abd14bd048efee109355edba092fff"
+},
+{
+"page": "/w/emt-g2s-0392/",
+"source": "https://moe.gov.eg/media/ro3h5o4d/03-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0392.pdf",
+"bytes": 634112,
+"sha256": "bef921a4cf558b39d4329a55570e6cc509db4e3930fb412177eda5d845ed64c6"
+},
+{
+"page": "/w/emt-g2s-0393/",
+"source": "https://moe.gov.eg/media/cyfbppf2/01-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0393.pdf",
+"bytes": 453306,
+"sha256": "6cd8a2883a840fc22561f61ad3157e95aa8f35742d5587a71bcfbb815c973025"
+},
+{
+"page": "/w/emt-g2s-0394/",
+"source": "https://moe.gov.eg/media/stzi4mq1/02-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0394.pdf",
+"bytes": 424319,
+"sha256": "5bc17d8228a698e8b76ffb90f4466d15fb4cf3ef3cbf666c50bb33f08d3a041d"
+},
+{
+"page": "/w/emt-g2s-0395/",
+"source": "https://moe.gov.eg/media/dvqah2i4/03-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0395.pdf",
+"bytes": 524404,
+"sha256": "1a5b9b9e5fadadb43dd3e45178ab596d4266d859371bb208367e3f49a19e08e5"
+},
+{
+"page": "/w/emt-g2s-0396/",
+"source": "https://moe.gov.eg/media/y3enjttq/04-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0396.pdf",
+"bytes": 474984,
+"sha256": "9ccab419c6bdf2db1502ccba436e4dac193967fb1fc9162590cc6087ab3166ed"
+},
+{
+"page": "/w/emt-g2s-0397/",
+"source": "https://moe.gov.eg/media/hi3dbaak/05-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0397.pdf",
+"bytes": 443951,
+"sha256": "e3990e62595e692dcfa373c844ea0db1136ff04c1e02b3d2aa8865a6800008e1"
+},
+{
+"page": "/w/emt-g2s-0398/",
+"source": "https://moe.gov.eg/media/ndvfycfn/06-g11.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g2s-0398.pdf",
+"bytes": 695166,
+"sha256": "1e42ea1f08b86b7aea7289b7c070ea383eadd663269dee991a72132192886c0b"
+},
+{
+"page": "/w/emt-g3p-s01/",
+"source": "https://moe.gov.eg/media/mraf0yi0/arabic_3prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3p-s02/",
+"source": "https://moe.gov.eg/media/rcudn0c1/arabic_islamic-prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3p-s03/",
+"source": "https://moe.gov.eg/media/c5fldjbr/islamic_3prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3p-s04/",
+"source": "https://moe.gov.eg/media/mxnkcvmd/science_3prep.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3s-0343/",
+"source": "https://moe.gov.eg/media/xmhd3sow/arts-answermodels.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0343.pdf",
+"bytes": 2653555,
+"sha256": "64277e322d2f6f60700943cb27cae33abc38fee41ef3d8a1bc60301824df4392"
+},
+{
+"page": "/w/emt-g3s-0344/",
+"source": "https://moe.gov.eg/media/ck5b2tni/arts-essay.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0344.pdf",
+"bytes": 5242880,
+"sha256": "80a2be8ee27ac16c3cfd9f93e78b25b86c2ff1a350269aa24fa6ff6b5ec37287"
+},
+{
+"page": "/w/emt-g3s-0345/",
+"source": "https://moe.gov.eg/media/tzfj0lya/mathematica-exammodels.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0345.pdf",
+"bytes": 4327410,
+"sha256": "23f73d1d1a54fe991c3aa293b1ce8b7262e8ac6ad83d80f4d27b3b6ceeb6fc0d"
+},
+{
+"page": "/w/emt-g3s-0346/",
+"source": "https://moe.gov.eg/media/vwzb1hcu/mathematics-essay.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0346.pdf",
+"bytes": 5242880,
+"sha256": "93988c9cc976442b7a6afeb724adb277d81a6b94c18f869a7fb96fb1c4137a1f"
+},
+{
+"page": "/w/emt-g3s-0347/",
+"source": "https://moe.gov.eg/media/evqfv1il/scinece-exammodels.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0347.pdf",
+"bytes": 1048576,
+"sha256": "030f5dd17a55aafa0fc239b56254fa8d990dcf4373a56c5cb2fe1677cf92aa34"
+},
+{
+"page": "/w/emt-g3s-0348/",
+"source": "https://moe.gov.eg/media/03qnan3u/scinece-essay.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0348.pdf",
+"bytes": 1048576,
+"sha256": "0390f510b6368134c54e08f3a268dcdfb2bb491ec790b8c15a1363a5a4045fdd"
+},
+{
+"page": "/w/emt-g3s-0349/",
+"source": "https://moe.gov.eg/media/kfchc1qv/biology16-17.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3s-0350/",
+"source": "https://moe.gov.eg/media/ygamdigb/biology_f_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0350.pdf",
+"bytes": 509709,
+"sha256": "4d35e05f1fa1fd2a2f6deaa57ed7cdbd8ce8b0f75a25c67ca12b5f9fcb2ec81a"
+},
+{
+"page": "/w/emt-g3s-0351/",
+"source": "https://moe.gov.eg/media/lfhdnmmm/biology_2rd_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0351.pdf",
+"bytes": 476636,
+"sha256": "2711201e350ed65cbd752aa10ad97887bbf347b9493c7e429230e7b1e20dce7b"
+},
+{
+"page": "/w/emt-g3s-0352/",
+"source": "https://moe.gov.eg/media/okrps4l1/chemistry_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0352.pdf",
+"bytes": 382593,
+"sha256": "97995f5fd52125f64f2747f981bc8a9bc47fd1d6664c011cebb1581692cdbea5"
+},
+{
+"page": "/w/emt-g3s-0353/",
+"source": "https://moe.gov.eg/media/wkmj5zyz/chemistry_f_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0353.pdf",
+"bytes": 504037,
+"sha256": "a91e3f652b2687042c869ca63fc5e347d4e0557c154fddc1e3e00fd306253da6"
+},
+{
+"page": "/w/emt-g3s-0354/",
+"source": "https://moe.gov.eg/media/gbehisax/chemistry_e_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0354.pdf",
+"bytes": 506525,
+"sha256": "7fa4d2acd1a7a1511916da1f36a8657d31c02f971584679686138d4454e488c8"
+},
+{
+"page": "/w/emt-g3s-0355/",
+"source": "https://moe.gov.eg/media/icdcaage/chemistry_2rd_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0355.pdf",
+"bytes": 444413,
+"sha256": "95e0db6ca03c513db4c2d7bb0eb47660ff66fcff0f6e275c4c800398e885c6f1"
+},
+{
+"page": "/w/emt-g3s-0356/",
+"source": "https://moe.gov.eg/media/obpfnyqo/chemistry2017.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0356.pdf",
+"bytes": 623231,
+"sha256": "349a1a024722b6e5f529c33377b5fb8130596dad0b083dabc91430c2e42972f9"
+},
+{
+"page": "/w/emt-g3s-0357/",
+"source": "https://moe.gov.eg/media/cwmo2ciy/physics_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0357.pdf",
+"bytes": 744673,
+"sha256": "3243528722606a120ed0cc46a1aa144ef1d382afbff6ced6c24a8d2236b70a3a"
+},
+{
+"page": "/w/emt-g3s-0358/",
+"source": "https://moe.gov.eg/media/nkfdbkno/physics_f_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0358.pdf",
+"bytes": 519535,
+"sha256": "4cad6b30291b526b50562213c1eef490a6136fa6be4735e5fbe9832c88563555"
+},
+{
+"page": "/w/emt-g3s-0359/",
+"source": "https://moe.gov.eg/media/3riafpjm/arabic_3sec_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0359.pdf",
+"bytes": 16205380,
+"sha256": "bfd0b4d5ea2a426345de98653a876ffe20ebb9476e972e5b173d4d505acdf364"
+},
+{
+"page": "/w/emt-g3s-0360/",
+"source": "https://moe.gov.eg/media/jisb11py/algebra_engineering1_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0360.pdf",
+"bytes": 1013564,
+"sha256": "645f7284bbc1c959691cfca7294ad6f6de483976a04441ba58847ee3ca89957e"
+},
+{
+"page": "/w/emt-g3s-0361/",
+"source": "https://moe.gov.eg/media/zpqhdoal/algebra_engineering_e_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0361.pdf",
+"bytes": 1486029,
+"sha256": "1decb1895c7a8b89e7da5a01dda9a171beb3b344018e3100ace271b730a92368"
+},
+{
+"page": "/w/emt-g3s-0362/",
+"source": "https://moe.gov.eg/media/zjselo0r/geography_3sec_16-17n.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0362.pdf",
+"bytes": 7516809,
+"sha256": "662e7608a04b5c493fda47caf40b2fda0c334f39f31d821148463fcda0ee44a8"
+},
+{
+"page": "/w/emt-g3s-0363/",
+"source": "https://moe.gov.eg/media/lublzukx/economics_sec_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0363.pdf",
+"bytes": 8601759,
+"sha256": "3a176483fc056eb31f75ea9595ae0b136761ed006aeaa0a5a2ae475286a2411b"
+},
+{
+"page": "/w/emt-g3s-0364/",
+"source": "https://moe.gov.eg/media/x45f4xov/statistics_3sec_2017.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0364.pdf",
+"bytes": 3359795,
+"sha256": "2a3cffe766b1c9353956cf6e49f065678ad5b454be5216ddd4573f9a618f8ab5"
+},
+{
+"page": "/w/emt-g3s-0365/",
+"source": "https://moe.gov.eg/media/p25l4uaq/geology_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0365.pdf",
+"bytes": 582863,
+"sha256": "91a4918c84bb8fe4c023d8555c176f446b8b4154ed92107960878d513c46eeee"
+},
+{
+"page": "/w/emt-g3s-0366/",
+"source": "https://moe.gov.eg/media/b4jbompu/geology_f_16-17.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0366.pdf",
+"bytes": 498423,
+"sha256": "5b6fee660dab3bb46fd19946244a8d8efddb20f99ab8a4870ea009e44eeff154"
+},
+{
+"page": "/w/emt-g3s-0367/",
+"source": "https://moe.gov.eg/media/vd1dws1t/french_3sec.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0367.pdf",
+"bytes": 278217,
+"sha256": "f49d3e94afa8b86d1ce6962bc3801ac58aeb3b2ebc9e03b04ee79e8918bfa926"
+},
+{
+"page": "/w/emt-g3s-06defa/",
+"source": "https://moe.gov.eg/media/gimdwlpr/psychology_sociology_cotegory2_2019.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-06defa.pdf",
+"bytes": 282504,
+"sha256": "668939a60ff8d6068ae6ac2f870b341d81362d9ad38a602b7b95b841210679d0"
+},
+{
+"page": "/w/emt-g3s-074578/",
+"source": "https://moe.gov.eg/media/52hnybcq/chemistry_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-074578.pdf",
+"bytes": 416244,
+"sha256": "4d18892e75f29d29c5572c4a9be7d9468492ea8c86545254d3a5d2605110da4b"
+},
+{
+"page": "/w/emt-g3s-0852ed/",
+"source": "https://moe.gov.eg/media/ridov3oj/psychology_sociology17-18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-0852ed.pdf",
+"bytes": 250931,
+"sha256": "fcacaea8f7618929afc626a0cac3f08a995ecf0c33f9d5545216261cd4d73165"
+},
+{
+"page": "/w/emt-g3s-151872/",
+"source": "https://moe.gov.eg/media/vi4ol0d4/biology_e_16-17.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3s-15364e/",
+"source": "https://moe.gov.eg/media/ntccq4is/frensh2_3sec_17-18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-15364e.pdf",
+"bytes": 537512,
+"sha256": "c30badbc9e0e7439a2cf0fa5da41bc651578508bc83144dfab357f6ba4897fae"
+},
+{
+"page": "/w/emt-g3s-20c50e/",
+"source": "https://moe.gov.eg/media/0b0nnj2o/national_edu_cotegory5.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-20c50e.pdf",
+"bytes": 212999,
+"sha256": "6104dd46cf771072d107efccf225f904ca8a140676a73fb7ee1fdd239044217b"
+},
+{
+"page": "/w/emt-g3s-28d984/",
+"source": "https://moe.gov.eg/media/ri5gfzc1/statics_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-28d984.pdf",
+"bytes": 515113,
+"sha256": "4b9149ad14c5bb3db67f5f89b1d9d5db84ce13512a16e293233ff40dc04b63a2"
+},
+{
+"page": "/w/emt-g3s-2aae69/",
+"source": "https://moe.gov.eg/media/nhanw3sf/deutsch_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-2aae69.pdf",
+"bytes": 415536,
+"sha256": "e1186011410d8e8f41a62813be3a103752ad9ad280f7f8c3ea8467c8b1c392c6"
+},
+{
+"page": "/w/emt-g3s-304f38/",
+"source": "https://moe.gov.eg/media/bwwlffi5/philosophy2_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-304f38.pdf",
+"bytes": 300959,
+"sha256": "33874996bc5c4fea5d994672c404b6b5d9745d310936efe2f3628855087d7708"
+},
+{
+"page": "/w/emt-g3s-34722c/",
+"source": "https://moe.gov.eg/media/2wkm0q0e/earth_sciences_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-34722c.pdf",
+"bytes": 328433,
+"sha256": "b64c7c1bef8ba6c35e190ae50595d43095b0093d1c2274801b4d1216f4b09df7"
+},
+{
+"page": "/w/emt-g3s-3c64f2/",
+"source": "https://moe.gov.eg/media/jnmndbpo/philosophy_logic17-18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-3c64f2.pdf",
+"bytes": 232069,
+"sha256": "c5629d0b3b3568789e73c24661d2cc2478820a8c2add1e2cc0710f02409ba1e9"
+},
+{
+"page": "/w/emt-g3s-4e0780/",
+"source": "https://moe.gov.eg/media/wtdnb1ic/philosophy_edu_cotegory5.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-4e0780.pdf",
+"bytes": 284101,
+"sha256": "c4097dae9cddf4656a8998f2f01b8dd76d766210f89eb2e73bad6841db9c426f"
+},
+{
+"page": "/w/emt-g3s-620f92/",
+"source": "https://moe.gov.eg/media/04zp4ygt/deutsch_-sec_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-620f92.pdf",
+"bytes": 371515,
+"sha256": "34f6385c6c7d26d385c39af6eb1be0f0afbad96a390846b4e2945566f8361352"
+},
+{
+"page": "/w/emt-g3s-6378ae/",
+"source": "https://moe.gov.eg/media/peah4qi5/philosophy_edu_cotegory3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-6378ae.pdf",
+"bytes": 284426,
+"sha256": "f2e6e03d07b490630b58d53e39284e368258baed1f17610ed2335b3bd8edb839"
+},
+{
+"page": "/w/emt-g3s-6f2b0b/",
+"source": "https://moe.gov.eg/media/401dkbix/arabic_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-6f2b0b.pdf",
+"bytes": 417117,
+"sha256": "eb5ef764f03836cf29a1045cf09f8a1b34b4d088dcceaedc72b653d2a2a786c8"
+},
+{
+"page": "/w/emt-g3s-7079cb/",
+"source": "https://moe.gov.eg/media/ohycog41/psychology_sociology_cotegory5_2019.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-7079cb.pdf",
+"bytes": 451855,
+"sha256": "a152c0939347d27d85fa8c318afd959414bb27e3d4fb2d54ac6199ddf1923b82"
+},
+{
+"page": "/w/emt-g3s-749bb7/",
+"source": "https://moe.gov.eg/media/d1wjvymo/psychology_sociology_cotegory4_2019.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-749bb7.pdf",
+"bytes": 438955,
+"sha256": "9b320f0f82f32bd8d82dc511e51fb8576669167dc45591797e9476f185ffb30d"
+},
+{
+"page": "/w/emt-g3s-77c56e/",
+"source": "https://moe.gov.eg/media/k1qmvrbz/national_edu_cotegory3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-77c56e.pdf",
+"bytes": 205525,
+"sha256": "cb3750cd3a4308de6fd3e7fa0f39d59877f2bcf7e13d915511c3120d1c58a7de"
+},
+{
+"page": "/w/emt-g3s-79b337/",
+"source": "https://moe.gov.eg/media/0mxn0u1y/national_edu_cotegory1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-79b337.pdf",
+"bytes": 202255,
+"sha256": "05584f5904d397528f775f208357858329843ed437aa6c8e7f61a266bab1b737"
+},
+{
+"page": "/w/emt-g3s-7ddb74/",
+"source": "https://moe.gov.eg/media/jjgbp2j3/french2_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-7ddb74.pdf",
+"bytes": 435988,
+"sha256": "f4dbabfb3f0f159bf61c0a4c3917cccccae31a59ec7986d96428db87c0ebe311"
+},
+{
+"page": "/w/emt-g3s-80875a/",
+"source": "https://moe.gov.eg/media/kchh4w2h/philosophy_edu_cotegory1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-80875a.pdf",
+"bytes": 288897,
+"sha256": "4bbd357533f0a91bf8de05ff9666cfe3f7f1bd72faecab5bdd0b149c2240cdd5"
+},
+{
+"page": "/w/emt-g3s-8621b6/",
+"source": "https://moe.gov.eg/media/04lp52dw/geographic1_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8621b6.pdf",
+"bytes": 389908,
+"sha256": "c73ec625ed73487796a836ca94ce85f46e2e708f88305bf646f966c95c60fa25"
+},
+{
+"page": "/w/emt-g3s-883f17/",
+"source": "https://moe.gov.eg/media/lc1dglji/psychology_sociology_cotegory3_2019.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-883f17.pdf",
+"bytes": 346476,
+"sha256": "543c6ef840c1d329719fc20d347cf24ee7117cd769eff2bbd31cc7856c9839a5"
+},
+{
+"page": "/w/emt-g3s-8b7ad1/",
+"source": "https://moe.gov.eg/media/5lddvvkr/dynamics_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8b7ad1.pdf",
+"bytes": 514779,
+"sha256": "354673e669abafc9d97845a98953361036706d5bd928c3ff652ab1c3a74e9793"
+},
+{
+"page": "/w/emt-g3s-8edf08/",
+"source": "https://moe.gov.eg/media/vqgdmh54/dynamics_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8edf08.pdf",
+"bytes": 960973,
+"sha256": "8a5a707fdcd9023c561dfa2c2fa1c0b28d3f381bfacbf436e22bef3a0d83e278"
+},
+{
+"page": "/w/emt-g3s-8eeb3b/",
+"source": "https://moe.gov.eg/media/fq5hidsk/philosophy1_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8eeb3b.pdf",
+"bytes": 285151,
+"sha256": "59aefb45f08d369ab0ecda187c4f281d5777a6b7184a39c9bcb3dbd4b2a41c66"
+},
+{
+"page": "/w/emt-g3s-8f0653/",
+"source": "https://moe.gov.eg/media/holhmqbs/philosophy_edu_cotegory4.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8f0653.pdf",
+"bytes": 282287,
+"sha256": "ff7b7421409f2046b17612cc20a8f9e7ca655937e33e3a361c2d5ca812ed7dee"
+},
+{
+"page": "/w/emt-g3s-8f79a0/",
+"source": "https://moe.gov.eg/media/zl2bxq2t/national_edu_cotegory2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-8f79a0.pdf",
+"bytes": 213099,
+"sha256": "106c907694c1aaf4badcad01632c094c0e9e643d6cfd36ea71659a813d547da9"
+},
+{
+"page": "/w/emt-g3s-91e11c/",
+"source": "https://moe.gov.eg/media/biklrqsq/french1_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-91e11c.pdf",
+"bytes": 391973,
+"sha256": "502ccf7d97640676c5d918d5157f676f8079fd3951bfb5acc9eb36ef01c37a61"
+},
+{
+"page": "/w/emt-g3s-9f1923/",
+"source": "https://moe.gov.eg/media/tv2jv5zu/biology_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-9f1923.pdf",
+"bytes": 469001,
+"sha256": "69b74447d6f44fee5bd6bd65f1be02faa19bbe7db52b67dda962465ca2af98e9"
+},
+{
+"page": "/w/emt-g3s-a5c9bc/",
+"source": "https://moe.gov.eg/media/l2sfps05/earth_sciences_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-a5c9bc.pdf",
+"bytes": 855112,
+"sha256": "dd04219e5b46c43cc800548317407f9babe555538fa377b0aeaacd878c080a9e"
+},
+{
+"page": "/w/emt-g3s-b31c63/",
+"source": "https://moe.gov.eg/media/dzhjqyue/tafadol_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-b31c63.pdf",
+"bytes": 580052,
+"sha256": "caa4c1baa8f6f667030e7dd05462e5c1c675e3feedc756197672aa80d55e85b6"
+},
+{
+"page": "/w/emt-g3s-bc7421/",
+"source": "https://moe.gov.eg/media/fozjuejm/psychology_sociology_cotegory1_2019.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-bc7421.pdf",
+"bytes": 423916,
+"sha256": "8d3f2365ace528dabfa60bc71034074923a7f3c546ba3747b2a2af42245f4272"
+},
+{
+"page": "/w/emt-g3s-c17938/",
+"source": "https://moe.gov.eg/media/edujm4wi/psychology_sociology1_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-c17938.pdf",
+"bytes": 375251,
+"sha256": "40e856f3ea2a9e8a8b1e59a5721e74a0eb69a4808cc14806d23a258683689823"
+},
+{
+"page": "/w/emt-g3s-c24e9b/",
+"source": "https://moe.gov.eg/media/mwsjwpwk/biology_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-c24e9b.pdf",
+"bytes": 647699,
+"sha256": "cddb47a6bc16c4d351b6314e8ee2068631697ed02212e66e68011bc0967a73bd"
+},
+{
+"page": "/w/emt-g3s-cc5ddb/",
+"source": "https://moe.gov.eg/media/qzwhgw23/christian_religion17-18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-cc5ddb.pdf",
+"bytes": 214104,
+"sha256": "99088ca64e4f1f271f90c547a60512bcf80b91d9d39bdef0cf4ed68b4096f1ea"
+},
+{
+"page": "/w/emt-g3s-cee8c5/",
+"source": "https://moe.gov.eg/media/c13hxkij/geographic2_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-cee8c5.pdf",
+"bytes": 380944,
+"sha256": "854848c43c0527f1b18a6602fe1145878ba1e43e834e8fea55eed57b6bee8ca5"
+},
+{
+"page": "/w/emt-g3s-d17e04/",
+"source": "https://moe.gov.eg/media/40hbb22b/biology16-17answer.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g3s-d23b99/",
+"source": "https://moe.gov.eg/media/idnbidic/tafadol_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-d23b99.pdf",
+"bytes": 1167884,
+"sha256": "77112d49aebf9bda7b88f12eb82861624b49ef27dd362a781bbf2480df40cca4"
+},
+{
+"page": "/w/emt-g3s-d336a1/",
+"source": "https://moe.gov.eg/media/d1zjoyiu/italian_sec_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-d336a1.pdf",
+"bytes": 558303,
+"sha256": "72d0c8fb30f053d813681fae29589bc9f5878a5247d663e7ad5026e8e477c612"
+},
+{
+"page": "/w/emt-g3s-de72c9/",
+"source": "https://moe.gov.eg/media/kaef3erc/national_edu_cotegory4.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-de72c9.pdf",
+"bytes": 212984,
+"sha256": "190ce8acbc367c0de6584226d3261b6dd2f11ceea66ad4e5880fc7eb02040a29"
+},
+{
+"page": "/w/emt-g3s-e7d34f/",
+"source": "https://moe.gov.eg/media/nxwknyeq/algebra_solid-geometry_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-e7d34f.pdf",
+"bytes": 692910,
+"sha256": "6379cd02363eb5124edc864835082d3c1b564e6815afd6ec523fe7ca97199734"
+},
+{
+"page": "/w/emt-g3s-ec46cf/",
+"source": "https://moe.gov.eg/media/c5pbg2fo/psychology_sociology_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-ec46cf.pdf",
+"bytes": 375251,
+"sha256": "40e856f3ea2a9e8a8b1e59a5721e74a0eb69a4808cc14806d23a258683689823"
+},
+{
+"page": "/w/emt-g3s-ee6831/",
+"source": "https://moe.gov.eg/media/perd0xl5/history1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-ee6831.pdf",
+"bytes": 446458,
+"sha256": "5a818bb36322c5e252e7ab127aec7e3c255a1126992f5839e3dbfe496febd89b"
+},
+{
+"page": "/w/emt-g3s-f10b31/",
+"source": "https://moe.gov.eg/media/nz3ne53p/history2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-f10b31.pdf",
+"bytes": 450776,
+"sha256": "44f21ab475c60a5fe40f5819ed9fd28504e184a13eeb98c2f759d386720a3792"
+},
+{
+"page": "/w/emt-g3s-f5fb3b/",
+"source": "https://moe.gov.eg/media/brfd1okz/philosophy_edu_cotegory2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-f5fb3b.pdf",
+"bytes": 283451,
+"sha256": "4bbb9be1671b1efe6f98b013963bcfff24928a1cddef02d4930ce2a75b51e8ad"
+},
+{
+"page": "/w/emt-g3s-f9346d/",
+"source": "https://moe.gov.eg/media/fvpm0n05/national_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-f9346d.pdf",
+"bytes": 296760,
+"sha256": "fe0a5536d22f46b32dc417cc83688af27a6e1ea51ba20bc6c53f096350382748"
+},
+{
+"page": "/w/emt-g3s-fa2ad1/",
+"source": "https://moe.gov.eg/media/mjqprsbf/counting_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-fa2ad1.pdf",
+"bytes": 593978,
+"sha256": "029acf16f3c77657c964197d2e2d6df8b300ac574c4ce82f10073155d1e89fee"
+},
+{
+"page": "/w/emt-g3s-fe4a25/",
+"source": "https://moe.gov.eg/media/v5bl33om/statics_e_18.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g3s-fe4a25.pdf",
+"bytes": 1479226,
+"sha256": "6224ea1f0d8c91395f4b15b8e965be8ce5ff1267cdab8697754ae3d0f94e441f"
+},
+{
+"page": "/w/emt-g5p-156016/",
+"source": "https://moe.gov.eg/media/5uqnwctm/5prim_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-156016.pdf",
+"bytes": 1615028,
+"sha256": "9689cfbfc0674a0935229682b4b0c2440cb8758c23e9044cd27a32d9d2f8d175"
+},
+{
+"page": "/w/emt-g5p-811625/",
+"source": "https://moe.gov.eg/media/istp0t4u/5prim_en_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-811625.pdf",
+"bytes": 1102418,
+"sha256": "8383fe53f946f6b477fa32ae6156a744b1e4d4016ce45da145a77f7c9c672735"
+},
+{
+"page": "/w/emt-g5p-a02961/",
+"source": "https://moe.gov.eg/media/j1idhwfm/5prim_en_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-a02961.pdf",
+"bytes": 812799,
+"sha256": "67a6a4d67bc1a61605517bb9b73d6c24f7b185ca9e2f826a28445d221f6292b3"
+},
+{
+"page": "/w/emt-g5p-a58b7d/",
+"source": "https://moe.gov.eg/media/oariziu4/5prim_en_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-a58b7d.pdf",
+"bytes": 884885,
+"sha256": "287d14f8b72d60978172b79d91aee0c0b6daad8711947bdbc79050466a95c75f"
+},
+{
+"page": "/w/emt-g5p-c1feea/",
+"source": "https://moe.gov.eg/media/pqdbxcin/5prim_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-c1feea.pdf",
+"bytes": 1582773,
+"sha256": "fa6890c11a6c2f0ad9ee7e47d0a6241fb47d7d10e4f59b58b59f559ae7ca2864"
+},
+{
+"page": "/w/emt-g5p-e80d9f/",
+"source": "https://moe.gov.eg/media/yzen0omy/5prim_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g5p-e80d9f.pdf",
+"bytes": 1640948,
+"sha256": "6b019a6fcc71d7d4592757e40d98a0de9595b9fa0eec8c3cf44d972425499c78"
+},
+{
+"page": "/w/emt-g5p-s01/",
+"source": "https://moe.gov.eg/media/yekdn0fr/islamic_5prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g6p-82a248/",
+"source": "https://moe.gov.eg/media/yw3luooo/6prim_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-82a248.pdf",
+"bytes": 1397734,
+"sha256": "e5279d8d9e369b701277d1edc12c3cbd8e056bcc3656e9428067b9655663ed87"
+},
+{
+"page": "/w/emt-g6p-9605a4/",
+"source": "https://moe.gov.eg/media/atampzp1/6prim_en_model1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-9605a4.pdf",
+"bytes": 940196,
+"sha256": "1d2e040945dfe7c6e003c6992d7d7c9026df763584865182ac3c5e3ee897f4de"
+},
+{
+"page": "/w/emt-g6p-cf8e30/",
+"source": "https://moe.gov.eg/media/02jocj0i/6prim_en_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-cf8e30.pdf",
+"bytes": 1015701,
+"sha256": "3739bcc9ed9576288c1f423b76c6cb970eaf8e73c3bcd6f59fa54cf3f1473f17"
+},
+{
+"page": "/w/emt-g6p-d5e42b/",
+"source": "https://moe.gov.eg/media/gsopzauu/6prim_model3.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-d5e42b.pdf",
+"bytes": 1360612,
+"sha256": "a21dbc4af8da04d9005b1d0cf25179ec7acd9ddc2202bd5c4dbd4d8fcbd30202"
+},
+{
+"page": "/w/emt-g6p-d6f411/",
+"source": "https://moe.gov.eg/media/lvbbdtye/english_6prim.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-d6f411.pdf",
+"bytes": 323942,
+"sha256": "75ad050237e11de1a35d7845e3db4da38a7a1ca65ee450360ee3473491b4751e"
+},
+{
+"page": "/w/emt-g6p-dbec9f/",
+"source": "https://moe.gov.eg/media/u0ilhe2p/6prim_en_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-dbec9f.pdf",
+"bytes": 991050,
+"sha256": "7ecd01ebafed738fd9a624a79f93cac34e0ef01b36e695f438e6d1965f4826e6"
+},
+{
+"page": "/w/emt-g6p-f3ed86/",
+"source": "https://moe.gov.eg/media/ojcjztbc/6prim_model2.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-g6p-f3ed86.pdf",
+"bytes": 1048576,
+"sha256": "dce9471650080822401eedc6143d109fe4c978bdb176fe5087df51501d803737"
+},
+{
+"page": "/w/emt-g6p-s01/",
+"source": "https://moe.gov.eg/media/u00ioosa/arabic_6prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g6p-s02/",
+"source": "https://moe.gov.eg/media/iftnstlb/social_6prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g6p-s03/",
+"source": "https://moe.gov.eg/media/0v1pl2t5/science_6prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-g6p-s04/",
+"source": "https://moe.gov.eg/media/l4kpuv0w/islamic_6prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-p4-s01/",
+"source": "https://moe.gov.eg/media/4xjbstrg/arabic_4prim.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-0133fb/",
+"source": "https://moe.gov.eg/media/eixffjsp/christian_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-0133fb.pdf",
+"bytes": 570878,
+"sha256": "f4c754d896594993ddcc75d34eaafbddea796d29c2469d83d4d2b23a25321505"
+},
+{
+"page": "/w/emt-sng3s-015d30/",
+"source": "https://moe.gov.eg/media/eglnwwld/italian_movement_disability_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-015d30.pdf",
+"bytes": 264307,
+"sha256": "f482193bf49e940da8e35260fda2099f26891cb471a4292888e51df617dd7bf5"
+},
+{
+"page": "/w/emt-sng3s-01785a/",
+"source": "https://moe.gov.eg/media/i4vpgwt0/6023-5-05192018011035.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-01785a.pdf",
+"bytes": 252974,
+"sha256": "af60321046e2fb78d697121ce4403f0dc5c24dad028b81f3f02e2b1168a48d58"
+},
+{
+"page": "/w/emt-sng3s-034d16/",
+"source": "https://moe.gov.eg/media/lhifyw43/physics_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-034d16.pdf",
+"bytes": 493882,
+"sha256": "242aa578c80a428c3f198e3bc51437d4a9a87631230548a0f210bb156230236f"
+},
+{
+"page": "/w/emt-sng3s-03891e/",
+"source": "https://moe.gov.eg/media/q10pzuap/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-03891e.pdf",
+"bytes": 269611,
+"sha256": "45204ed9db113ab0cf5d9d63e0788b11517455021118d94b425e83e595c82b50"
+},
+{
+"page": "/w/emt-sng3s-049b1d/",
+"source": "https://moe.gov.eg/media/0xpperg0/6005-2-11202022011023.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-05d468/",
+"source": "https://moe.gov.eg/media/1igd3a5f/6015-2-05192018005509.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-05d468.pdf",
+"bytes": 286066,
+"sha256": "b4f135136d2df2136feb4164a161bead187fe0e56c1e88416d9be3bfefdd7652"
+},
+{
+"page": "/w/emt-sng3s-06c0ba/",
+"source": "https://moe.gov.eg/media/5p3hatol/6007-5-e-05192018201141.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-06c0ba.pdf",
+"bytes": 1034866,
+"sha256": "dd1df34b26deddee67c2181908bb5c62ed1329c88d7be44efd824ec5845c1941"
+},
+{
+"page": "/w/emt-sng3s-07a16c/",
+"source": "https://moe.gov.eg/media/t4knb002/spanish_movement_guid_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-07a16c.pdf",
+"bytes": 433622,
+"sha256": "db3e800831fdfe512151096a26a2b29506912ca840228e1851014cabb1467ba6"
+},
+{
+"page": "/w/emt-sng3s-081e83/",
+"source": "https://moe.gov.eg/media/lv2ns422/6004-2-11202022213152.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-081e83.pdf",
+"bytes": 321174,
+"sha256": "ef6f9e8a782415c911cae2f019709db3650ede1c6bc5cf5760507cb2699dfc2c"
+},
+{
+"page": "/w/emt-sng3s-0b5c09/",
+"source": "https://moe.gov.eg/media/y5jdzput/6010-1-11202022201801.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-0b5c09.pdf",
+"bytes": 695340,
+"sha256": "1a37a311065a6e5fd7ef5c39fbbc18f75c94399235ba8eb40272ead32af0c882"
+},
+{
+"page": "/w/emt-sng3s-0ba5d9/",
+"source": "https://moe.gov.eg/media/bu3nuldm/6001-4-11202022212219.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-0ba5d9.pdf",
+"bytes": 147570,
+"sha256": "d7e81dbffe1858bbed092d9d2431dc4b95539ec1924c7a99891db669f4666ea3"
+},
+{
+"page": "/w/emt-sng3s-0db2b9/",
+"source": "https://moe.gov.eg/media/kstiw5s4/6011-5-11202022004833.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-0f0cd9/",
+"source": "https://moe.gov.eg/media/xqbl023h/6004-3-11202022213038.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-0f0cd9.pdf",
+"bytes": 365559,
+"sha256": "3a00b7d66b3e6b24a8d6a2d74fd01f230c3fcf6ac72a260639f92e6e3e516802"
+},
+{
+"page": "/w/emt-sng3s-0f2cc8/",
+"source": "https://moe.gov.eg/media/kbnf1f3k/%D8%A7%D8%AC%D8%A7%D8%A8%D8%A9_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-0f2cc8.pdf",
+"bytes": 131853,
+"sha256": "b9980c218b1e6b0b64a0530a4995a832832cddbdefd5e09a4393d35a2a70a609"
+},
+{
+"page": "/w/emt-sng3s-107cd2/",
+"source": "https://moe.gov.eg/media/ipmptbz5/6009-5-e-05192018202524.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-107cd2.pdf",
+"bytes": 972658,
+"sha256": "f0d64eaeaf0c9e744ab3f04b56bd88707074d71496e13c86a88a116ced68ce16"
+},
+{
+"page": "/w/emt-sng3s-11c5fa/",
+"source": "https://moe.gov.eg/media/3vck20k4/%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-11c5fa.pdf",
+"bytes": 295103,
+"sha256": "ae2450839653a20bc3ed1f522fc2c1051b5a5c32a7bf4878f244c5dd01f4360a"
+},
+{
+"page": "/w/emt-sng3s-123a93/",
+"source": "https://moe.gov.eg/media/xdqdb4zw/6003-5-11202022212025.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-123a93.pdf",
+"bytes": 462195,
+"sha256": "28e867a368b31cfc6ae0a5444388ed72d93cb91f20eea01ff8f938d92fed067a"
+},
+{
+"page": "/w/emt-sng3s-128630/",
+"source": "https://moe.gov.eg/media/imvkbsvh/6017-1-05192018005309.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-128630.pdf",
+"bytes": 270112,
+"sha256": "6ea83519de35d3c5e87d68e2aae5545f9c4643e414593ce495761b72fda5d1f6"
+},
+{
+"page": "/w/emt-sng3s-1292b2/",
+"source": "https://moe.gov.eg/media/fixpcizp/%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-1292b2.pdf",
+"bytes": 362744,
+"sha256": "eed3585e84f86224890e2b9aa617bce3b5733fdb0848fb2507658e3528bea587"
+},
+{
+"page": "/w/emt-sng3s-12ad8c/",
+"source": "https://moe.gov.eg/media/o1glvr25/hard_hearing_3sec_e.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-12ad8c.pdf",
+"bytes": 356148,
+"sha256": "7fc7a2e3c8c3885b6372033a6138181e3e69d4e369158468652b45414017c913"
+},
+{
+"page": "/w/emt-sng3s-14734f/",
+"source": "https://moe.gov.eg/media/2aaitiwg/6006-5-f-05192018204213.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-14734f.pdf",
+"bytes": 883534,
+"sha256": "ed1481fe13d0be4bb89967b3505655d10fd1ce184b75c249a3f35de48ecbadb3"
+},
+{
+"page": "/w/emt-sng3s-14a29d/",
+"source": "https://moe.gov.eg/media/jswhpray/spanish_hear_weakness_guid_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-14a29d.pdf",
+"bytes": 412657,
+"sha256": "6aa3219ce7b14252ec3feacf9f3e2a0cd9c6264966fc9d6d8c05be01cc0419ab"
+},
+{
+"page": "/w/emt-sng3s-1527a4/",
+"source": "https://moe.gov.eg/media/hdzhptqj/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-1527a4.pdf",
+"bytes": 303008,
+"sha256": "dc97ee70ff265a10b0456d0cf3920ab57ea37cc0849288dec26ac7507821bbda"
+},
+{
+"page": "/w/emt-sng3s-1563f1/",
+"source": "https://moe.gov.eg/media/0dmlkzrc/6007-2-11202022003812.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-15d882/",
+"source": "https://moe.gov.eg/media/4lvbjegj/%D8%A7%D9%84%D9%84%D9%81%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-15d882.pdf",
+"bytes": 255008,
+"sha256": "234df0a36c18313565c0ad9c8793849af145b1dea8b2d490372dd2a053426bf7"
+},
+{
+"page": "/w/emt-sng3s-161221/",
+"source": "https://moe.gov.eg/media/hhvlwkrr/6006-5-e-11202022011448.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-16a192/",
+"source": "https://moe.gov.eg/media/to4hzvvg/6011-2-11202022201312.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-16a192.pdf",
+"bytes": 1155483,
+"sha256": "75ff73b18b72c047b5c78fdc54b9e999b18da39f7becf5afb7473c71aa5b4f6b"
+},
+{
+"page": "/w/emt-sng3s-16e7f8/",
+"source": "https://moe.gov.eg/media/pgrjuk5i/6006-2-e-05192018203713.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-16e7f8.pdf",
+"bytes": 781083,
+"sha256": "9b76b384083b19c73d416a3e7d760c99ceccecdcb4fc04559d386df7cb831023"
+},
+{
+"page": "/w/emt-sng3s-175b69/",
+"source": "https://moe.gov.eg/media/dvzkpo2d/6012-1-11202022200319.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-175b69.pdf",
+"bytes": 762390,
+"sha256": "f4fb1e0ae00ab77aaf49f92386774d856a98c161ef64e314b2370e694ed6eb7a"
+},
+{
+"page": "/w/emt-sng3s-181a94/",
+"source": "https://moe.gov.eg/media/r31grf34/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1_%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-181a94.pdf",
+"bytes": 527394,
+"sha256": "c08273211e32fb6777db0b3bafaf892c3fa4b9ae788700e94a80c656556bf147"
+},
+{
+"page": "/w/emt-sng3s-182f4f/",
+"source": "https://moe.gov.eg/media/luqofeqo/statistics.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-185871/",
+"source": "https://moe.gov.eg/media/igcmm0og/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B6%D8%B9%D9%8A%D9%81_%D8%A8%D8%B5%D8%B1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-185871.pdf",
+"bytes": 537028,
+"sha256": "ce7cec6b864e0ba4f695ee9d9dc7707f6693a81ce99f12eae2fe40ac927b83d8"
+},
+{
+"page": "/w/emt-sng3s-19c92b/",
+"source": "https://moe.gov.eg/media/yeopvss1/6019-5-05192018013822.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-19c92b.pdf",
+"bytes": 429506,
+"sha256": "b5e0ada5e143edabb2c8eab6ef06bdcacd11cdbb370380f9ca65df6355c4665b"
+},
+{
+"page": "/w/emt-sng3s-1a5d9b/",
+"source": "https://moe.gov.eg/media/z2oiasvw/%D9%81%D9%84%D8%B3%D9%81%D9%87-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-1a5d9b.pdf",
+"bytes": 214724,
+"sha256": "2b9cd2c4c1b421ac08cd85d7c7d32bf0a0984f5262b5501eab580236e5c6b777"
+},
+{
+"page": "/w/emt-sng3s-1aa113/",
+"source": "https://moe.gov.eg/media/ew3fd3oa/6011-1-11202022201241.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-1aa113.pdf",
+"bytes": 766106,
+"sha256": "b8c992c0a9de762c554c7dbc570bd394d09bc890858f8d494e007886e96f575d"
+},
+{
+"page": "/w/emt-sng3s-1ace4b/",
+"source": "https://moe.gov.eg/media/aiyevelh/6-22-4-05192018014744.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-1ace4b.pdf",
+"bytes": 392435,
+"sha256": "2ef473c43b2b89dd584fa42a03008dfa23704ee4bfc4e1dd4b153c1a8046c170"
+},
+{
+"page": "/w/emt-sng3s-1e8cd8/",
+"source": "https://moe.gov.eg/media/hmolrdeg/6007-5-05192018202144.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-1e8cd8.pdf",
+"bytes": 682363,
+"sha256": "4af403897b8a037b7be98ea83a17b627587865f91f24b7c7a506fc89ba6057d7"
+},
+{
+"page": "/w/emt-sng3s-1f1c28/",
+"source": "https://moe.gov.eg/media/31qdfg4d/6001-2-11202022010525.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-206f40/",
+"source": "https://moe.gov.eg/media/1wihoj4s/6013-4-11202022200811.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-206f40.pdf",
+"bytes": 864442,
+"sha256": "fb2ce1750385b7a39ca479a10294ec50de989fa4b59e96dccf46470a1256fa23"
+},
+{
+"page": "/w/emt-sng3s-20becf/",
+"source": "https://moe.gov.eg/media/idjneo0p/6008-3-11202022002256.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-20d681/",
+"source": "https://moe.gov.eg/media/bqibsuss/6016-5-11202022003919.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-214cc7/",
+"source": "https://moe.gov.eg/media/a3inoccx/6014-5-05192018003716.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-214cc7.pdf",
+"bytes": 277390,
+"sha256": "fccc0fbf7780a2e52ec0f3940c8edbc46b10fab7dee1c30f12a04c3cd74d28bc"
+},
+{
+"page": "/w/emt-sng3s-232b60/",
+"source": "https://moe.gov.eg/media/z3fmd4ov/biolgy_movement_disability_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-232b60.pdf",
+"bytes": 507245,
+"sha256": "1124e61edfca2aa03a20d161dcda418cf0ca72560a42fc9198c15cf605928cb8"
+},
+{
+"page": "/w/emt-sng3s-233f86/",
+"source": "https://moe.gov.eg/media/tmmfneyc/italian_movement_sight.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-233f86.pdf",
+"bytes": 246994,
+"sha256": "76eaadcf393f8cda92aafc7ecbca00421367d329e01abc1ea24bd81532234369"
+},
+{
+"page": "/w/emt-sng3s-23a75e/",
+"source": "https://moe.gov.eg/media/u3akw31c/6019-3-05192018013913.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-23a75e.pdf",
+"bytes": 361889,
+"sha256": "e268a496760d15a28055bbe98f4ce56479ad5d0520e951c85b88d256fb32fe71"
+},
+{
+"page": "/w/emt-sng3s-23a866/",
+"source": "https://moe.gov.eg/media/gnzao0ib/statistics_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-23a866.pdf",
+"bytes": 454990,
+"sha256": "13bb0b39138ad1d4adf408c2aef8faa18199cb372f1cf31c4e11af97d0b88619"
+},
+{
+"page": "/w/emt-sng3s-24b89b/",
+"source": "https://moe.gov.eg/media/mpekvxqe/%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-24b89b.pdf",
+"bytes": 847510,
+"sha256": "e325bb310c1dde7aa2ecb59bf2bce2bfa26941a55b55e0c23b64687b5115aa9b"
+},
+{
+"page": "/w/emt-sng3s-24d574/",
+"source": "https://moe.gov.eg/media/dojpxklj/6015-5-11202022003156.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-252d4b/",
+"source": "https://moe.gov.eg/media/pguhkhdw/6005-4-11202022212932.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-252d4b.pdf",
+"bytes": 809832,
+"sha256": "80253492632262e40255d266bf302ddd9c61a607957d6f68f689bd9962a8f7c6"
+},
+{
+"page": "/w/emt-sng3s-255bc3/",
+"source": "https://moe.gov.eg/media/3d4fpug3/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-255bc3.pdf",
+"bytes": 204853,
+"sha256": "877b2f6900466d59d6bd70954b841cc017f5cff9ace99f07ad0d937618fd2e65"
+},
+{
+"page": "/w/emt-sng3s-2880be/",
+"source": "https://moe.gov.eg/media/ejwlunei/6001-5-11202022212345.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2880be.pdf",
+"bytes": 417047,
+"sha256": "9069bc87ab97d7bd35f987922b1a19aa50f792305a12e2e2dfaa411a810443b4"
+},
+{
+"page": "/w/emt-sng3s-28a30f/",
+"source": "https://moe.gov.eg/media/ccebel1h/6012-2-e-11202022195746.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-28a30f.pdf",
+"bytes": 730202,
+"sha256": "b337cc523a8fffaba88bd5168e2b4b9335cd09c6b4de0594076e66c4d771502b"
+},
+{
+"page": "/w/emt-sng3s-29ddc7/",
+"source": "https://moe.gov.eg/media/cf4kjgly/6013-3-e-11202022200928.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-29ddc7.pdf",
+"bytes": 684986,
+"sha256": "929f67f1c0d9588f0d7c88edfdb5cb4bfad3db576cd4ec501dbf29e29c499118"
+},
+{
+"page": "/w/emt-sng3s-2c45a6/",
+"source": "https://moe.gov.eg/media/xpwldqw2/vision_impaired2.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-2c5cca/",
+"source": "https://moe.gov.eg/media/b3lketpz/6006-2-05192018204641.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2c5cca.pdf",
+"bytes": 500612,
+"sha256": "8d8fdd60eaa9af6edfcb679c244caef3ee6e1a6ab495165ddefc820f33b637d5"
+},
+{
+"page": "/w/emt-sng3s-2d1bef/",
+"source": "https://moe.gov.eg/media/ksgjv4uw/geology_brain-palsy_autism_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2d1bef.pdf",
+"bytes": 614140,
+"sha256": "2bd2746a6d9ef12016ddf954ff04874feddb890ff2db4cc789a0165da2b2502b"
+},
+{
+"page": "/w/emt-sng3s-2db2fa/",
+"source": "https://moe.gov.eg/media/qzlnxx0i/6014-2-05192018003932.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2db2fa.pdf",
+"bytes": 276832,
+"sha256": "170a55ccc4ec8e6edff1c2190802fe92ff5a05f3adba260e5404552e4738fee1"
+},
+{
+"page": "/w/emt-sng3s-2ef80c/",
+"source": "https://moe.gov.eg/media/njui0ysl/6013-5-11202022200601.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2ef80c.pdf",
+"bytes": 730792,
+"sha256": "e6a7719d2bb4b412c529452ee68c41fb7443e12ebd60374be308190c3e0077cf"
+},
+{
+"page": "/w/emt-sng3s-2f329e/",
+"source": "https://moe.gov.eg/media/u02flkm0/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2f329e.pdf",
+"bytes": 160882,
+"sha256": "f4f131774b5573b0a810aae61e6772fc2ca2573b2b28d2b2854355c6740fba4e"
+},
+{
+"page": "/w/emt-sng3s-2f8cf2/",
+"source": "https://moe.gov.eg/media/s55cnvl3/chemistry_movement_disability_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-2f8cf2.pdf",
+"bytes": 514678,
+"sha256": "4491766fba1f0784f366faa9154141d4f318f221452cbba3cfc4a09e359bd850"
+},
+{
+"page": "/w/emt-sng3s-30dd88/",
+"source": "https://moe.gov.eg/media/zbhmkohu/6001-5-11202022010500.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-3195c9/",
+"source": "https://moe.gov.eg/media/45mfsu4x/6011-4-e-11202022201547.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3195c9.pdf",
+"bytes": 533210,
+"sha256": "db28390d006c60e1f4b88ebe70d94f62a1e56170959fcb2f78a1a35b281d1946"
+},
+{
+"page": "/w/emt-sng3s-31b97d/",
+"source": "https://moe.gov.eg/media/gyxd2iwr/6012-5-11202022200354.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-31b97d.pdf",
+"bytes": 702599,
+"sha256": "c86d8559ab8fafe983070146672c7d47d85d5d4588a0d0d6679bed63081f8789"
+},
+{
+"page": "/w/emt-sng3s-32e152/",
+"source": "https://moe.gov.eg/media/ujrb5htm/6006-1-05192018203529.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-32e152.pdf",
+"bytes": 578518,
+"sha256": "607dbcaee67e491d288fd7da479ed973befc30f8458822e495bcae5cda59f848"
+},
+{
+"page": "/w/emt-sng3s-332f15/",
+"source": "https://moe.gov.eg/media/m51lin03/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D8%A9_%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-332f15.pdf",
+"bytes": 336603,
+"sha256": "d020631b99ad71db7d3e43f333869454aa207550c45f2f2aef3a9ab5707c123f"
+},
+{
+"page": "/w/emt-sng3s-334692/",
+"source": "https://moe.gov.eg/media/fbwlyvf4/6005-2-e-11202022212620.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-334692.pdf",
+"bytes": 508712,
+"sha256": "5f2a3600db34d047fd5a1a837e0e7b631132e30bcd3e001d5ee02776fb3c8a9e"
+},
+{
+"page": "/w/emt-sng3s-34dd49/",
+"source": "https://moe.gov.eg/media/o3mligqr/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-34dd49.pdf",
+"bytes": 411087,
+"sha256": "a6bb2910aa76282aafb9b39bf5b97d905f4e0ee70dc072578dcbb1884aad53fd"
+},
+{
+"page": "/w/emt-sng3s-35a7ad/",
+"source": "https://moe.gov.eg/media/epbmt05r/6008-56008-5-e-11202022001955.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-35eb41/",
+"source": "https://moe.gov.eg/media/kqke3bjq/6007-2-05192018201906.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-35eb41.pdf",
+"bytes": 606811,
+"sha256": "090a78d189e2af7fccfbad63b9f4f010f3cd09674cc80177f128a9c89f12e869"
+},
+{
+"page": "/w/emt-sng3s-364380/",
+"source": "https://moe.gov.eg/media/2zlosdxv/6024-1-05192018011955.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-364380.pdf",
+"bytes": 407746,
+"sha256": "d965a6247e0b6c99887eae23f3b30cca9b5e4ec9d0f6fc2911d3f6f2674e3d37"
+},
+{
+"page": "/w/emt-sng3s-3664f1/",
+"source": "https://moe.gov.eg/media/wkrnemgb/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1_%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%8A.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3664f1.pdf",
+"bytes": 453249,
+"sha256": "378045868c791d4697aaea824208f2224e6e857045f5937a3978cc856a934c91"
+},
+{
+"page": "/w/emt-sng3s-367742/",
+"source": "https://moe.gov.eg/media/izgf1vdl/6014-5-11202022003409.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-36ae79/",
+"source": "https://moe.gov.eg/media/0kchzqfg/vision_impaired.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-36e38c/",
+"source": "https://moe.gov.eg/media/j3qn2mrp/%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-36e38c.pdf",
+"bytes": 449414,
+"sha256": "3c49445b50910ae33be34c8980d25b85123303f7928960187ebfee85c41f26f6"
+},
+{
+"page": "/w/emt-sng3s-377661/",
+"source": "https://moe.gov.eg/media/pshhq5bn/6010-4-11202022201734.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-377661.pdf",
+"bytes": 685022,
+"sha256": "e96171a6c563bc149110702e05e2128863718bbc3dc59a8864826c71aae3fdca"
+},
+{
+"page": "/w/emt-sng3s-379165/",
+"source": "https://moe.gov.eg/media/51mhrhhk/6012-5-e-11202022195855.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-379165.pdf",
+"bytes": 754793,
+"sha256": "d3e20f3cc5fe437ac00efab685100a9fd2b89ed660f4d2ab45c54dd75c2a5923"
+},
+{
+"page": "/w/emt-sng3s-3797be/",
+"source": "https://moe.gov.eg/media/5araqyx1/6025-3-05192018013013.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3797be.pdf",
+"bytes": 312878,
+"sha256": "35904d1c13e103571ca5c1759203a958071a3db18d0fe3c99bb8e88424cef0d8"
+},
+{
+"page": "/w/emt-sng3s-381112/",
+"source": "https://moe.gov.eg/media/4y1hvwuc/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-381112.pdf",
+"bytes": 247284,
+"sha256": "fdd5a4e6657c006edb91f9bf381532b4eccf77998310bc5ef2a1c90cfd3da4c1"
+},
+{
+"page": "/w/emt-sng3s-381432/",
+"source": "https://moe.gov.eg/media/2nvl0yy0/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-381432.pdf",
+"bytes": 285930,
+"sha256": "4b7da74624b0a82bbc49d449356f947aab50b0cccabe470858b23f074194824c"
+},
+{
+"page": "/w/emt-sng3s-3883e7/",
+"source": "https://moe.gov.eg/media/lilh2rxj/%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3883e7.pdf",
+"bytes": 306762,
+"sha256": "58e40d739ac0d46699c04a23b8bb63f434217aa898cfc9bff3f5d179fb37534f"
+},
+{
+"page": "/w/emt-sng3s-39ffdd/",
+"source": "https://moe.gov.eg/media/xahl2rka/6003-5-11202022010615.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-3ac162/",
+"source": "https://moe.gov.eg/media/e1dg1rrb/impaired_hearing2.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-3b7ac8/",
+"source": "https://moe.gov.eg/media/trzpzc52/6007-3-11202022003747.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-3becde/",
+"source": "https://moe.gov.eg/media/xfkjht30/algebra-solid-geometry_movement_disability_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3becde.pdf",
+"bytes": 517319,
+"sha256": "c8e45695e577e3b24699c6e0d22ac3db88abed529ace27cb5429b32ec17e1ebc"
+},
+{
+"page": "/w/emt-sng3s-3c22c0/",
+"source": "https://moe.gov.eg/media/zmyh3azr/biology2018.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3c22c0.pdf",
+"bytes": 440715,
+"sha256": "8c00d420b053a073c1fd8049ac71d59c534826b2be43afef8bf28852dd1392b1"
+},
+{
+"page": "/w/emt-sng3s-3c6ac6/",
+"source": "https://moe.gov.eg/media/01ld3o4e/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3c6ac6.pdf",
+"bytes": 289553,
+"sha256": "8bd1ab80a265caf6dc06286084fd5cf2599d2e304708342063670a0118ab0354"
+},
+{
+"page": "/w/emt-sng3s-3e072d/",
+"source": "https://moe.gov.eg/media/r0yijftk/6019-3-11202022002728.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-3f63c6/",
+"source": "https://moe.gov.eg/media/1ngbszs3/6025-1-05192018012759.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-3f63c6.pdf",
+"bytes": 383649,
+"sha256": "782c13c6cc89e42e805e1484ad2f4e9e8d6299dbeeb12b4feaee3902d6bca2c0"
+},
+{
+"page": "/w/emt-sng3s-406a02/",
+"source": "https://moe.gov.eg/media/n0aj0bkr/italian_blind_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-406a02.pdf",
+"bytes": 231759,
+"sha256": "cfb5546f317001be6794a6a76a95e8bdad98d7b02c617e00963b618f758c5acd"
+},
+{
+"page": "/w/emt-sng3s-40af9d/",
+"source": "https://moe.gov.eg/media/1chipcpj/6006-5-e-05192018204057.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-40af9d.pdf",
+"bytes": 805082,
+"sha256": "148e69f2c277b2b1553f4b55d11f310d0bde53d4802e6a110c7584f5fb9d396f"
+},
+{
+"page": "/w/emt-sng3s-411ca8/",
+"source": "https://moe.gov.eg/media/4frj5yja/differentiation-integration_movement_disability_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-411ca8.pdf",
+"bytes": 424531,
+"sha256": "c2f585d14ac19b41e19f243b3c2e50a58225e7fdef7f57359c698a1ce91af0b6"
+},
+{
+"page": "/w/emt-sng3s-41b120/",
+"source": "https://moe.gov.eg/media/cillz4x1/geography_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-41b120.pdf",
+"bytes": 256860,
+"sha256": "5a944396467b0341b470acfafa67398704175d15414b97563a68da04a95c2445"
+},
+{
+"page": "/w/emt-sng3s-41bd6f/",
+"source": "https://moe.gov.eg/media/nqulqyvp/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-41bd6f.pdf",
+"bytes": 452769,
+"sha256": "a0b98512008ce7150ca695c114a3d128cdb2b271a0a9afa1b6cf94b15fb2759d"
+},
+{
+"page": "/w/emt-sng3s-41c82e/",
+"source": "https://moe.gov.eg/media/ggzjvoel/economy_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-41c82e.pdf",
+"bytes": 201215,
+"sha256": "a0970dbb1fc7b2f9b80c0791e79ef72569eb8b378776b226b65cbf1c87be113b"
+},
+{
+"page": "/w/emt-sng3s-425dc7/",
+"source": "https://moe.gov.eg/media/poqj0eqt/6006-2-11202022012356.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-437521/",
+"source": "https://moe.gov.eg/media/45nht0py/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-437521.pdf",
+"bytes": 207569,
+"sha256": "fb83e8e37bb56f3a82a09f23ca334a3f5966a02c4a0803f163752e8fa921c18d"
+},
+{
+"page": "/w/emt-sng3s-43b97d/",
+"source": "https://moe.gov.eg/media/1ltfs1yr/italian_hear_weaknes.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-43b97d.pdf",
+"bytes": 375480,
+"sha256": "780428e23456b0d7b60cf572e4662bad2137262abb453d8df5d071eace2fb185"
+},
+{
+"page": "/w/emt-sng3s-43d623/",
+"source": "https://moe.gov.eg/media/ganopcri/history_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-43d623.pdf",
+"bytes": 388437,
+"sha256": "c88758c35e52ccd66078c3b472b1909fff60a2ffc998f850407eb41dfce5e4ae"
+},
+{
+"page": "/w/emt-sng3s-4432a1/",
+"source": "https://moe.gov.eg/media/cnvf1i1s/6013-1-11202022200631.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4432a1.pdf",
+"bytes": 821082,
+"sha256": "68cc9a9572a4879b6d68912b28c2832db6cada912ec9ca334bed4dca17095241"
+},
+{
+"page": "/w/emt-sng3s-44acea/",
+"source": "https://moe.gov.eg/media/jqcjn1kv/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-44acea.pdf",
+"bytes": 226398,
+"sha256": "49883e36ba6d0e06950ad39fa85b9d26d46412f5430b5e9c0717870b496c4dee"
+},
+{
+"page": "/w/emt-sng3s-44b4e7/",
+"source": "https://moe.gov.eg/media/vkogs34z/6019-2-05192018014014.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-44b4e7.pdf",
+"bytes": 370899,
+"sha256": "c289a8b6706e737fb36f49eee0a68b620f46785223f3e6932aab27c5ad0026ae"
+},
+{
+"page": "/w/emt-sng3s-458723/",
+"source": "https://moe.gov.eg/media/10ij5dk4/6-22-1-05192018014447.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-458723.pdf",
+"bytes": 430228,
+"sha256": "98c0313e9255a57307be98de8468d58d020904063e90052d480974ddc380e53e"
+},
+{
+"page": "/w/emt-sng3s-458a31/",
+"source": "https://moe.gov.eg/media/5bdlkor1/algebra-solid-geometry_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-458a31.pdf",
+"bytes": 516958,
+"sha256": "89a1321c22f9659f781d50267e66dc67222ae888a977b3a5b2a6d69a7ddc4330"
+},
+{
+"page": "/w/emt-sng3s-461485/",
+"source": "https://moe.gov.eg/media/bxhi2ike/6009-5-11202022004533.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-465fb7/",
+"source": "https://moe.gov.eg/media/b2tjobv5/6006-3-11202022011341.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-47a645/",
+"source": "https://moe.gov.eg/media/woopjiql/islamic_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-47a645.pdf",
+"bytes": 525098,
+"sha256": "908bf449b52c93b57b586cb1ae2eb65affae190f0287fe65242f50e4eafb523c"
+},
+{
+"page": "/w/emt-sng3s-483d73/",
+"source": "https://moe.gov.eg/media/50pijmhy/6017-5-05192018004943.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-483d73.pdf",
+"bytes": 231502,
+"sha256": "8136586d5acb200991be45ae8db7db504c4aa2b6274a01040551f233b1ccee0e"
+},
+{
+"page": "/w/emt-sng3s-497d76/",
+"source": "https://moe.gov.eg/media/lpskgoxs/6013-2-e-11202022201010.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-497d76.pdf",
+"bytes": 533470,
+"sha256": "74a8717f0899f9d80b4581dd08525d4dea15b3def8ec5e2687e3f1c5eb249e17"
+},
+{
+"page": "/w/emt-sng3s-49e713/",
+"source": "https://moe.gov.eg/media/kcwodvdt/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1_%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-49e713.pdf",
+"bytes": 408751,
+"sha256": "f07befdbf82e1fe269b9145a70b8a04dabf60f3c9c3aa954b1360ac69249a503"
+},
+{
+"page": "/w/emt-sng3s-4a10da/",
+"source": "https://moe.gov.eg/media/uzjfcm2b/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D9%87_%D8%AB%D8%A7%D9%86-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4a10da.pdf",
+"bytes": 382273,
+"sha256": "8ba6d60f5d3b84096635854a3aa3ffb5f0b4a8dd346b8d295ad672da7a0f3166"
+},
+{
+"page": "/w/emt-sng3s-4a9d77/",
+"source": "https://moe.gov.eg/media/pbhnfxwp/6003-3-11202022212147.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4a9d77.pdf",
+"bytes": 454355,
+"sha256": "c7f5c063ee9892b08a62f51b43c0a0265b96006ee5898017c3775c6e6afadde8"
+},
+{
+"page": "/w/emt-sng3s-4c7ed3/",
+"source": "https://moe.gov.eg/media/ua5kf5nd/6017-5-11202022003058.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-4d1b45/",
+"source": "https://moe.gov.eg/media/yumd2thy/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%89_%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D9%87-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4d1b45.pdf",
+"bytes": 204478,
+"sha256": "643fbec5adaf065c94469a5a9a45d7dcf8a8e4f39b0bf2c31c653a647ccaa32d"
+},
+{
+"page": "/w/emt-sng3s-4d34af/",
+"source": "https://moe.gov.eg/media/unmlxect/french_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4d34af.pdf",
+"bytes": 375876,
+"sha256": "65e98cec48dfc2ed8cad25491b4fe5c9ebf9341efb1e2a570ce47f7c4f8cf6e7"
+},
+{
+"page": "/w/emt-sng3s-4da099/",
+"source": "https://moe.gov.eg/media/beqftnl5/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B6%D8%B9%D8%A7%D9%81_%D8%B3%D9%85%D8%B9.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-4da099.pdf",
+"bytes": 537206,
+"sha256": "2f5a407e9470e53e04739a163ac62214feeaeb89e99e6d18868280f406d3a071"
+},
+{
+"page": "/w/emt-sng3s-513e75/",
+"source": "https://moe.gov.eg/media/nqun10sj/6007-4-e-05192018201329.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-513e75.pdf",
+"bytes": 1048498,
+"sha256": "82d73ebeee9936527df9608d554dfa5b951311b0b419e24b986a98732c862b1c"
+},
+{
+"page": "/w/emt-sng3s-51a7ce/",
+"source": "https://moe.gov.eg/media/jxnbsab4/algebra-solid-geometry_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-51a7ce.pdf",
+"bytes": 517150,
+"sha256": "eb1b3ca3a999f18968cc64f8c413b8931d2859f83bb379cb88071b80312c3232"
+},
+{
+"page": "/w/emt-sng3s-51cdba/",
+"source": "https://moe.gov.eg/media/gfhfznlk/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%B4%D9%84%D9%84_%D9%86%D9%87%D8%A7%D8%A6%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-51cdba.pdf",
+"bytes": 484138,
+"sha256": "5974f83b9454e245cd0fb8d1d57be2ec6f2edbdf72ea5b209b82fce303400855"
+},
+{
+"page": "/w/emt-sng3s-5355cd/",
+"source": "https://moe.gov.eg/media/jjinfayb/6023-5-11202022005257.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-54245f/",
+"source": "https://moe.gov.eg/media/2nppimsx/geology_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-54245f.pdf",
+"bytes": 596313,
+"sha256": "c3c7907b376fd0d77c70355e36bb1b93fb642cfe81fb4c35afeaea12fb4ee15b"
+},
+{
+"page": "/w/emt-sng3s-54ca46/",
+"source": "https://moe.gov.eg/media/adib4mbl/6012-3-11202022200427.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-54ca46.pdf",
+"bytes": 693498,
+"sha256": "d1f7b155b9174b7abc738e1d7a73a87b51076e2b043326fd1ff660c6208308df"
+},
+{
+"page": "/w/emt-sng3s-55fbcf/",
+"source": "https://moe.gov.eg/media/243bpahf/6025-2-11202022005521.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-561369/",
+"source": "https://moe.gov.eg/media/ptyfffwk/%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D9%87_%D8%AF%D9%88%D8%B1_%D8%AB%D8%A7%D9%86-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-561369.pdf",
+"bytes": 368892,
+"sha256": "0eb817ecb5946f933d71ad49e96aac398879b700cf6fc70a03377c681fce2c4b"
+},
+{
+"page": "/w/emt-sng3s-566053/",
+"source": "https://moe.gov.eg/media/miqbueno/%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-566053.pdf",
+"bytes": 298744,
+"sha256": "9cc0668b90deb23ef4063a29c05d81499eeb18b4eff4f61cac6131cb64016efd"
+},
+{
+"page": "/w/emt-sng3s-56659d/",
+"source": "https://moe.gov.eg/media/wsbgmjz2/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%AD%D8%B1%D9%83%D9%8A%D9%87.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-56659d.pdf",
+"bytes": 153208,
+"sha256": "394c7aca35be9f9dee75c99d89ef136b9891cc3e0a75cfeff2fe578c86f0f4c3"
+},
+{
+"page": "/w/emt-sng3s-56801d/",
+"source": "https://moe.gov.eg/media/eznefu3t/chemistry2018.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-56801d.pdf",
+"bytes": 589667,
+"sha256": "8cbac4eec13596269bf6136d33e7c2ced4f34cf848dba3b55fd7c82aa328a46b"
+},
+{
+"page": "/w/emt-sng3s-573893/",
+"source": "https://moe.gov.eg/media/bw4ddar1/6011-2-e-11202022201513.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-573893.pdf",
+"bytes": 400279,
+"sha256": "e15e810c1d684b04e0c2776bee140ad5d7612f108f25427c4d5b1fc8b2d96b41"
+},
+{
+"page": "/w/emt-sng3s-57e5c4/",
+"source": "https://moe.gov.eg/media/4vxb0hz5/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%A7%D9%84%D8%B4%D9%84%D9%84_%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-57e5c4.pdf",
+"bytes": 631081,
+"sha256": "f58fb4e0bf6c0b8ea1f8880e1c89c20dca20beaccfd6e705e825c3b76e24ccff"
+},
+{
+"page": "/w/emt-sng3s-58d28a/",
+"source": "https://moe.gov.eg/media/1oooirwh/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D9%87_%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%89-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-58d28a.pdf",
+"bytes": 272623,
+"sha256": "638bb2c574ec9c2914feb23edc8f7967e10d5e6672ba358c930127c515bda512"
+},
+{
+"page": "/w/emt-sng3s-58e777/",
+"source": "https://moe.gov.eg/media/eslpsj20/6008-5-05192018003149.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-58e777.pdf",
+"bytes": 463222,
+"sha256": "95221a039685261ca08c3541b954bc2e0587a9152239ad441d88f90004593923"
+},
+{
+"page": "/w/emt-sng3s-5905a0/",
+"source": "https://moe.gov.eg/media/ez4ftpsl/geology_2018.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5905a0.pdf",
+"bytes": 509276,
+"sha256": "47d390e0d2962629eab4507a2107c29139ada5cd2557e4ac62b8e9532f490c28"
+},
+{
+"page": "/w/emt-sng3s-5a3936/",
+"source": "https://moe.gov.eg/media/wgudp2y2/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B6%D8%B9%D8%A7%D9%81_%D8%A8%D8%B5%D8%B1.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5a3936.pdf",
+"bytes": 501629,
+"sha256": "ae1361ffbef01b63c455cf500feefc38913388506dac9cc0b131ee327cb288b1"
+},
+{
+"page": "/w/emt-sng3s-5ab838/",
+"source": "https://moe.gov.eg/media/hnupa14z/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5ab838.pdf",
+"bytes": 370590,
+"sha256": "11b73eb423ef7ca1ec1c91d116fe463bc6537d8e47d3f137edd21d0d9e8d05d3"
+},
+{
+"page": "/w/emt-sng3s-5b533d/",
+"source": "https://moe.gov.eg/media/whkndzks/islamic_chemistry_brain-palsy_guide19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5b533d.pdf",
+"bytes": 548899,
+"sha256": "2a54ec7ef8ebd83f4a4c36620ca752ac6916e8cecd6e10a33996b400ccf08987"
+},
+{
+"page": "/w/emt-sng3s-5c4096/",
+"source": "https://moe.gov.eg/media/n2qforky/chemistry_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-5c4096.pdf",
+"bytes": 687803,
+"sha256": "b2e8213546e77fcbcc2fc2f22a67c6e82d2489cbd50a419574727b61d4cd2ba7"
+},
+{
+"page": "/w/emt-sng3s-5c4a3c/",
+"source": "https://moe.gov.eg/media/om4aevqk/physics_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-5c4a3c.pdf",
+"bytes": 495024,
+"sha256": "145fe95853d97e9e2369be019a8b6369bf6ff6b026d2435c5e3a6ef55e54c1ae"
+},
+{
+"page": "/w/emt-sng3s-5d1f8a/",
+"source": "https://moe.gov.eg/media/32zn3vkj/6012-3-11202022001317.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-5d2eb7/",
+"source": "https://moe.gov.eg/media/dtcp42d0/brain_paralysis2.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-5d77ef/",
+"source": "https://moe.gov.eg/media/5epg3wpc/6025-2-05192018012911.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5d77ef.pdf",
+"bytes": 337359,
+"sha256": "a1ccbdd040e380f252db414857b5f3c749157463553323527bd79118f2bd6dd7"
+},
+{
+"page": "/w/emt-sng3s-5de6f6/",
+"source": "https://moe.gov.eg/media/tocduvmw/physics_brain-palsy_autism_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5de6f6.pdf",
+"bytes": 435289,
+"sha256": "26ac3988f2dbd3c49c58267d732626a463f4c677d41734610e98cb2bcff5a265"
+},
+{
+"page": "/w/emt-sng3s-5e4db9/",
+"source": "https://moe.gov.eg/media/cfqpbq5z/6007-3-e-05192018201458.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5e4db9.pdf",
+"bytes": 965937,
+"sha256": "ca072706897f4775a127d6c3ed2cc0807cfa9b5a128bde141edf27f3d637b8af"
+},
+{
+"page": "/w/emt-sng3s-5f08d5/",
+"source": "https://moe.gov.eg/media/qf1eqqod/6006-3-e-05192018203350.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-5f08d5.pdf",
+"bytes": 783881,
+"sha256": "4567ef9df7ec43071d4c62bf9602ae0ad4aa07f193cd6aa67069092d0f776b3f"
+},
+{
+"page": "/w/emt-sng3s-5f10a5/",
+"source": "https://moe.gov.eg/media/hucpc51w/6019-2-11202022002750.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-6137e3/",
+"source": "https://moe.gov.eg/media/zbtespu5/6015-3-11202022003240.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-61858f/",
+"source": "https://moe.gov.eg/media/kuqdsrcd/6003-1-11202022212106.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-61858f.pdf",
+"bytes": 455379,
+"sha256": "2adb2506a608482b062b89b595673b39d017033338297a373e09dbc1f4efc9b3"
+},
+{
+"page": "/w/emt-sng3s-62381a/",
+"source": "https://moe.gov.eg/media/hn5atdvs/6017-2-05192018005209.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-62381a.pdf",
+"bytes": 270514,
+"sha256": "641e9010d7ac2da5c2ac6c7b8122921d3c13d6e8ef3f555d9de446ca856a1e50"
+},
+{
+"page": "/w/emt-sng3s-6325ae/",
+"source": "https://moe.gov.eg/media/vdnhkmsq/6016-2-05192018004452.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-635089/",
+"source": "https://moe.gov.eg/media/vhibbrb0/6008-5-e-05192018002254.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-64060d/",
+"source": "https://moe.gov.eg/media/gdrbkwkq/6019-4-11202022002706.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-64c600/",
+"source": "https://moe.gov.eg/media/ivpmsmdj/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86_1.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-64c600.pdf",
+"bytes": 507528,
+"sha256": "b03354f92c3ac360d837fddaebacf36977157b69b880b281260127dc248d44d3"
+},
+{
+"page": "/w/emt-sng3s-64e559/",
+"source": "https://moe.gov.eg/media/4z1jscsm/chemistry_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-64e559.pdf",
+"bytes": 687623,
+"sha256": "bdbc76878c50e7db74dabb116bdc14ed7203919133b254a49eec13ab1d98367b"
+},
+{
+"page": "/w/emt-sng3s-655aee/",
+"source": "https://moe.gov.eg/media/y3dj2cg2/dynamics_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-655aee.pdf",
+"bytes": 538412,
+"sha256": "82d094f735813c80f93f530d5aaa606177a7316b1da46c5e0a9305e721e61bbe"
+},
+{
+"page": "/w/emt-sng3s-658dfa/",
+"source": "https://moe.gov.eg/media/gg2putro/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B4%D9%84%D9%84_%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D8%BA%D9%8A.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-658dfa.pdf",
+"bytes": 401028,
+"sha256": "aad0b1b39713494d2f5b95f007e16a01350368cf032990250c66b934dffde499"
+},
+{
+"page": "/w/emt-sng3s-6662a9/",
+"source": "https://moe.gov.eg/media/zebp2bzu/%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%AF%D9%85%D8%AC_%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6662a9.pdf",
+"bytes": 181610,
+"sha256": "dd5214528f7213249b1870f8eb1e87759d3bc634216fb898f7d7d6f5c92beef9"
+},
+{
+"page": "/w/emt-sng3s-66d76e/",
+"source": "https://moe.gov.eg/media/kstixykt/phasical_disabiity_3sec_e.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-66d76e.pdf",
+"bytes": 370548,
+"sha256": "b64221450ccf0033518e639e77274c3389a77df58f141efbbf49fb9206b6b4ef"
+},
+{
+"page": "/w/emt-sng3s-679897/",
+"source": "https://moe.gov.eg/media/abzpyysr/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-679897.pdf",
+"bytes": 214995,
+"sha256": "7111f3f9cd8dc473f531bb503acbf3ab922b45a3a84ade07dedb16f5317b5576"
+},
+{
+"page": "/w/emt-sng3s-683e5a/",
+"source": "https://moe.gov.eg/media/ursjnl4j/6008-5-11202022001831.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-68ca35/",
+"source": "https://moe.gov.eg/media/byklmwib/statics_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-68ca35.pdf",
+"bytes": 620730,
+"sha256": "1e873b5a9266e0a0fa631175da6f69d1e8499c51fac8942e18203fefdd657868"
+},
+{
+"page": "/w/emt-sng3s-68d337/",
+"source": "https://moe.gov.eg/media/0pima2nf/6007-2-e-05192018201620.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-68d337.pdf",
+"bytes": 935409,
+"sha256": "0a60891d0a3ae5e370ddfe7bf60a7f82592cc5a2065f6a0daddd1670eb775437"
+},
+{
+"page": "/w/emt-sng3s-6a894b/",
+"source": "https://moe.gov.eg/media/0ncd5ldm/6007-5-f-05192018200946.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6a894b.pdf",
+"bytes": 1245542,
+"sha256": "a409e35777f67590b3ec17aa9f2175cc501ec2e641d59c3b3ab535e2e15804c1"
+},
+{
+"page": "/w/emt-sng3s-6bc8c1/",
+"source": "https://moe.gov.eg/media/2kxkia1y/6012-2-11202022001131.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-6bf8ad/",
+"source": "https://moe.gov.eg/media/pmsnjh5r/6016-1-05192018004321.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6bf8ad.pdf",
+"bytes": 274734,
+"sha256": "045bd3b295e79add781c844548df4337d54ce5546ad48efb7870c0ae8c75b7a1"
+},
+{
+"page": "/w/emt-sng3s-6c813a/",
+"source": "https://moe.gov.eg/media/aeeaepep/statistics_movement_disability_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6c813a.pdf",
+"bytes": 315196,
+"sha256": "85b11166f4097bf382e108f3cb8197d030911b49112ab1159e9dac102b0618e3"
+},
+{
+"page": "/w/emt-sng3s-6cfd1c/",
+"source": "https://moe.gov.eg/media/2eepvpei/%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86_%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-6cfd1c.pdf",
+"bytes": 161699,
+"sha256": "f77fc75888546884acc8c345bca9a4c70e011b25e66eb5b927f16f03abe1ac4c"
+},
+{
+"page": "/w/emt-sng3s-6e1cba/",
+"source": "https://moe.gov.eg/media/d5vdnay2/%D9%84%D8%BA%D9%87_%D8%A3%D9%88%D9%84%D9%89_%D8%A7%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6e1cba.pdf",
+"bytes": 363802,
+"sha256": "ab542f3c03f45ea22bb48f64d08f84cabc13ef31df65fad662e274dfa4fe617d"
+},
+{
+"page": "/w/emt-sng3s-6f3071/",
+"source": "https://moe.gov.eg/media/rqmpnsoz/6007-5-e-11202022003715.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-6f5768/",
+"source": "https://moe.gov.eg/media/pyxli0tn/6007-1-05192018201758.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-6f5768.pdf",
+"bytes": 714605,
+"sha256": "42d2abcb21c4d9ef620dda3b8cfce7b0138ed906f184707132b6342df9a63072"
+},
+{
+"page": "/w/emt-sng3s-6fbf40/",
+"source": "https://moe.gov.eg/media/f3wlgxla/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D9%83%D9%81%D9%8A%D9%81_%D8%A7%D9%84%D8%A8%D8%B5%D8%B1.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-6fbf40.pdf",
+"bytes": 538985,
+"sha256": "c31b721471af9b9d89c2b2d3af20e37a6d2d42925c37b44fb6ed56fa9ac82cdb"
+},
+{
+"page": "/w/emt-sng3s-6fd0b5/",
+"source": "https://moe.gov.eg/media/iy1ecame/e-hearing.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-70313b/",
+"source": "https://moe.gov.eg/media/echfj5rx/6011-5-e-11202022201621.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-70313b.pdf",
+"bytes": 424264,
+"sha256": "270f92919642d7b391256039810cf52503046a746b98e1b56031094328217b14"
+},
+{
+"page": "/w/emt-sng3s-70b5fb/",
+"source": "https://moe.gov.eg/media/xfbbflml/6-22-5-05192018014336.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-70b5fb.pdf",
+"bytes": 279855,
+"sha256": "2e64fa80889cdb64bc641a9459aed54ac85dd8958826996b159c2c375d723a7b"
+},
+{
+"page": "/w/emt-sng3s-719b50/",
+"source": "https://moe.gov.eg/media/srgnc3mg/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%AB%D8%A7%D9%86-%D8%AF%D9%85%D8%AC-_%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-719b50.pdf",
+"bytes": 378691,
+"sha256": "4256fc463ef7a673baea4372361f9f52340d50403d4dcf1c5809213d96b1f90b"
+},
+{
+"page": "/w/emt-sng3s-73933e/",
+"source": "https://moe.gov.eg/media/pkmdgnl5/brain_paralysis.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-73ceab/",
+"source": "https://moe.gov.eg/media/bhrbhkgq/islamic_hearing_weakness_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-73ceab.pdf",
+"bytes": 671919,
+"sha256": "eef821e8dc9bc816b453e460a1d01412b5cf0e5cccda359cd09137e149ad2636"
+},
+{
+"page": "/w/emt-sng3s-750d8a/",
+"source": "https://moe.gov.eg/media/c5nnvpj4/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-750d8a.pdf",
+"bytes": 198447,
+"sha256": "c55571e25085c853abf75eb59e3ab7f5abe21ad2c75bb7a70a742a45203402b4"
+},
+{
+"page": "/w/emt-sng3s-758d3c/",
+"source": "https://moe.gov.eg/media/saeorcd0/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-758d3c.pdf",
+"bytes": 337389,
+"sha256": "258ccb96cfffe4ae4074adcabfa5630f7699fc5ecfbd8767988129984b7e273c"
+},
+{
+"page": "/w/emt-sng3s-76b05d/",
+"source": "https://moe.gov.eg/media/5v0ajuv1/differentiation-integration_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-76b05d.pdf",
+"bytes": 424458,
+"sha256": "a0cf039c9f2efa9aab1e06f20a17134ed236df3b84b119553970dd5a33d02340"
+},
+{
+"page": "/w/emt-sng3s-77106a/",
+"source": "https://moe.gov.eg/media/j5kfigpi/6018-3-11202022213618.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-77106a.pdf",
+"bytes": 701935,
+"sha256": "8115f7056ec18630d9d98886111c5de375cca610d1f1e589e995edf7e08fae87"
+},
+{
+"page": "/w/emt-sng3s-78b50a/",
+"source": "https://moe.gov.eg/media/1sbgdkfa/algebra-solid-geometry_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-78b50a.pdf",
+"bytes": 517165,
+"sha256": "b55e96ed08d55d6f3ddd4d26999016f528691704f67abfc54b402549c9d3d345"
+},
+{
+"page": "/w/emt-sng3s-78c9a8/",
+"source": "https://moe.gov.eg/media/uqijrkea/6009-1-05192018202656.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-78c9a8.pdf",
+"bytes": 585343,
+"sha256": "955cd555351ec30e624e5d3b316a9031423a349e569c8601bc16265f34187cd1"
+},
+{
+"page": "/w/emt-sng3s-78d465/",
+"source": "https://moe.gov.eg/media/xerls1hn/dutch_hearing_weakness_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-78d465.pdf",
+"bytes": 349855,
+"sha256": "d1f3088a8a8b125ca0c56ad292ef3849564efd374c425b3a7a12cb29bcfdbbfb"
+},
+{
+"page": "/w/emt-sng3s-790d85/",
+"source": "https://moe.gov.eg/media/gyugzxt2/low_vision_3sec_e.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-7a788b/",
+"source": "https://moe.gov.eg/media/55bdd1lo/6024-3-05192018012205.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7a788b.pdf",
+"bytes": 294030,
+"sha256": "385f3eaf9bcc4f5ff828e592072ca0070e9e878c4485ce4c7ec4b4ea75a9c04c"
+},
+{
+"page": "/w/emt-sng3s-7bbeb1/",
+"source": "https://moe.gov.eg/media/zxqnrfyj/6013-5-e-11202022201100.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7bbeb1.pdf",
+"bytes": 533846,
+"sha256": "24d85c79f9ce758272ea02de1a426dda9fb5bfa971c075cdb2160848964f069a"
+},
+{
+"page": "/w/emt-sng3s-7bf406/",
+"source": "https://moe.gov.eg/media/h03i0vtt/6001-3-11202022212241.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7bf406.pdf",
+"bytes": 433221,
+"sha256": "7d0be00f3cc80aad5211b5686de21d762f368812bce8bc42eeb83c8ace0120a9"
+},
+{
+"page": "/w/emt-sng3s-7d0b85/",
+"source": "https://moe.gov.eg/media/bs5obuhr/spanish_brain_paralysis_guid_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7d0b85.pdf",
+"bytes": 409390,
+"sha256": "28e488f3d42bf4ec09c22b23636c842d25e5bc0a24181acb1d30acd6d9224bb8"
+},
+{
+"page": "/w/emt-sng3s-7d65d8/",
+"source": "https://moe.gov.eg/media/rfhdfpsf/6012-4-11202022200246.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7d65d8.pdf",
+"bytes": 731354,
+"sha256": "1b3de1fd0f6043fc14cb6e8e4feee221f27ee383de69fcb99258b59887a996f1"
+},
+{
+"page": "/w/emt-sng3s-7de905/",
+"source": "https://moe.gov.eg/media/oyhfaxkx/6013-4-e-11202022201148.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7de905.pdf",
+"bytes": 673146,
+"sha256": "38aea1d536979a559db8e2851411997fb74b18df0b2cde14034468d9c97c9693"
+},
+{
+"page": "/w/emt-sng3s-7dedf6/",
+"source": "https://moe.gov.eg/media/jszmsei5/6015-1-05192018005646.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7dedf6.pdf",
+"bytes": 343378,
+"sha256": "747dab0f9ccd8e3d835a6972ac9af6944691401d35b3c7112b7bf7a895b5c4fd"
+},
+{
+"page": "/w/emt-sng3s-7e07e4/",
+"source": "https://moe.gov.eg/media/amalzb2y/biolgy_weak-sight_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-7ecef0/",
+"source": "https://moe.gov.eg/media/eipdpnjm/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7ecef0.pdf",
+"bytes": 279280,
+"sha256": "db68f1054df74acc2ed2cfa84b072066bca6d8f205a37b536a8f85ec1e733ea0"
+},
+{
+"page": "/w/emt-sng3s-7ee9f4/",
+"source": "https://moe.gov.eg/media/tbzoqpsg/impaired_hearing.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-7ffdae/",
+"source": "https://moe.gov.eg/media/jzsfzanz/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-7ffdae.pdf",
+"bytes": 508843,
+"sha256": "c4be5af6dbdf731c77d4ee2f67b89b698cda997dfd5267ab1f1358ef00993340"
+},
+{
+"page": "/w/emt-sng3s-805266/",
+"source": "https://moe.gov.eg/media/smkj1gkd/6005-5-11202022212957.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8072b8/",
+"source": "https://moe.gov.eg/media/d5tnfauw/impaired_mobility2.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-80ae94/",
+"source": "https://moe.gov.eg/media/qryjww2p/statistics_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-80ae94.pdf",
+"bytes": 351911,
+"sha256": "2609e1a1ab6218a9898fcda0b06fdc4f64636dace142225dd251dde9cc2b56fd"
+},
+{
+"page": "/w/emt-sng3s-80e12d/",
+"source": "https://moe.gov.eg/media/nrmjker5/6003-4-11202022212129.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-813ea1/",
+"source": "https://moe.gov.eg/media/cy2bz5xv/6023-4-05192018010432.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-81fdde/",
+"source": "https://moe.gov.eg/media/nldnp4j1/differentiation-integration_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-81fdde.pdf",
+"bytes": 427788,
+"sha256": "20d43d059f0a3cbe1f2ab033346eb048caceb2559c3610259729cc13fa10f533"
+},
+{
+"page": "/w/emt-sng3s-85cccf/",
+"source": "https://moe.gov.eg/media/55na0pfe/6002-2-11202022211904.pdf",
+"mirrored": true,
+"path": "/files/moe/emt-sng3s-85cccf.pdf",
+"bytes": 687895,
+"sha256": "f277443534ee6e34302d77b7f78fe10d4df9438271d512d8a0b9268fbfdbb21c"
+},
+{
+"page": "/w/emt-sng3s-860590/",
+"source": "https://moe.gov.eg/media/t4nknvtb/6005-3-e-11202022212548.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-864c3a/",
+"source": "https://moe.gov.eg/media/ksiduato/6005-5-e-11202022212731.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-873cb4/",
+"source": "https://moe.gov.eg/media/so1hzvb1/geography_brain-palsy_autism_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-88ad27/",
+"source": "https://moe.gov.eg/media/cvrc4z2t/6012-3-e-11202022200004.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-894135/",
+"source": "https://moe.gov.eg/media/hh2do2x5/blind_3sec_e.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-89cc41/",
+"source": "https://moe.gov.eg/media/4mlpvcuh/6010-2-11202022201829.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8af3d5/",
+"source": "https://moe.gov.eg/media/bivd2rcd/6015-4-11202022003220.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8af71e/",
+"source": "https://moe.gov.eg/media/5vhn34tt/6019-4-05192018014223.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8b92c4/",
+"source": "https://moe.gov.eg/media/gyreegzb/spanish_blind_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-8b92c4.pdf",
+"bytes": 253110,
+"sha256": "5d0efc7435c1af0f75d42391e79151fe764cb641478aaf27a20d71874e54f864"
+},
+{
+"page": "/w/emt-sng3s-8bed03/",
+"source": "https://moe.gov.eg/media/wb5bf1ak/6023_3.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8befca/",
+"source": "https://moe.gov.eg/media/ooknsqug/6010-2-11202022004607.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8ca2cc/",
+"source": "https://moe.gov.eg/media/dlzps1me/economy_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8d3831/",
+"source": "https://moe.gov.eg/media/mvyfs5sz/chemistry_brain-palsy_autism_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8d6b48/",
+"source": "https://moe.gov.eg/media/hatc1yw5/%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8ea6c9/",
+"source": "https://moe.gov.eg/media/krllinba/6014-1-11202022003549.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8f41a2/",
+"source": "https://moe.gov.eg/media/il5jtng4/physics_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-8f66fa/",
+"source": "https://moe.gov.eg/media/szijatma/6010-5-e-11202022201939.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9007c9/",
+"source": "https://moe.gov.eg/media/0wrfyewe/6013-3-11202022200706.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-90fe7f/",
+"source": "https://moe.gov.eg/media/kmjl5tje/spanish_sight_weakness_guid_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-90fe7f.pdf",
+"bytes": 433616,
+"sha256": "f092cd0490bb8e76abd7402461e1da2688aa67991dd374323821f8913472fa58"
+},
+{
+"page": "/w/emt-sng3s-9171c1/",
+"source": "https://moe.gov.eg/media/vvclgeoy/economy_brain-palsy_autism_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-9171c1.pdf",
+"bytes": 223446,
+"sha256": "25d5b7e655b6691e30e36cfff867aca83b208f555ee19d70b355df25d4261e45"
+},
+{
+"page": "/w/emt-sng3s-91a648/",
+"source": "https://moe.gov.eg/media/2enpmvv5/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9458f1/",
+"source": "https://moe.gov.eg/media/4ecmengs/6013-3-11202022005057.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-94a1eb/",
+"source": "https://moe.gov.eg/media/uhrbujbo/6010-5-11202022201706.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-94c6e0/",
+"source": "https://moe.gov.eg/media/fnhb2adp/6008-4-05192018003021.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-95db9d/",
+"source": "https://moe.gov.eg/media/fdwfzhrg/6008-3-e-05192018001719.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-962c47/",
+"source": "https://moe.gov.eg/media/ryrfjn3l/6010-3-e-11202022202055.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-97898a/",
+"source": "https://moe.gov.eg/media/omzb30wy/chemistry_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-97c7c6/",
+"source": "https://moe.gov.eg/media/bjjdnaoi/6016-4-05192018004813.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-97d0dd/",
+"source": "https://moe.gov.eg/media/fnjge3u3/dutch_weak-sight_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-97d0dd.pdf",
+"bytes": 380817,
+"sha256": "811e1e69b52a2c50b1aba6e3bcceb88da4494c914ba5f93083e87177db6044b7"
+},
+{
+"page": "/w/emt-sng3s-97dcd1/",
+"source": "https://moe.gov.eg/media/1ozb2umc/6011-2-11202022004904.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-985f6f/",
+"source": "https://moe.gov.eg/media/rgyfl4er/6015-2-11202022003305.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-98ffe3/",
+"source": "https://moe.gov.eg/media/zztjstvm/6015-4-05192018005601.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-996351/",
+"source": "https://moe.gov.eg/media/unpds0df/6018-2-11202022213443.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9a09f7/",
+"source": "https://moe.gov.eg/media/dqylltsi/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9a827a/",
+"source": "https://moe.gov.eg/media/i52mgoob/biolgy_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9ca015/",
+"source": "https://moe.gov.eg/media/0g2htfkq/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9cc4f4/",
+"source": "https://moe.gov.eg/media/qqvkzowx/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-9cc4f4.pdf",
+"bytes": 292714,
+"sha256": "068872c11ebed8d0ae69494a414260004a2389436aedca8d70b5ca66156bbc3f"
+},
+{
+"page": "/w/emt-sng3s-9ce330/",
+"source": "https://moe.gov.eg/media/mqopv2r2/6009-4-05192018202938.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9f1b0b/",
+"source": "https://moe.gov.eg/media/4bdbo2ou/6011-3-11202022201341.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9f2694/",
+"source": "https://moe.gov.eg/media/r5cjjnyp/6009-3-05192018202349.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9f5e43/",
+"source": "https://moe.gov.eg/media/1lvc4pkt/dutch_movement_disability_guide_19_final.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-9fb67c/",
+"source": "https://moe.gov.eg/media/c3yntu3q/statics_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a047b4/",
+"source": "https://moe.gov.eg/media/1doh5mje/6017-3-05192018005034.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a128d1/",
+"source": "https://moe.gov.eg/media/kllpizd5/6016-4-11202022003949.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a13d50/",
+"source": "https://moe.gov.eg/media/jogn5sfw/italian_hearing_weakness_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-a13d50.pdf",
+"bytes": 377258,
+"sha256": "9859d551008a39650e393920bb261fe9180e78f4fabcabbdb81bd2ee24ee887c"
+},
+{
+"page": "/w/emt-sng3s-a1ee0f/",
+"source": "https://moe.gov.eg/media/e1ah3egi/%D8%AF%D9%8A%D9%86_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a3210e/",
+"source": "https://moe.gov.eg/media/vmcnjlf2/6010-4-e-11202022202018.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a3b772/",
+"source": "https://moe.gov.eg/media/0iheycib/6006-5-11202022011412.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a41d25/",
+"source": "https://moe.gov.eg/media/euoi0ob2/6013-5-11202022005127.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a443fb/",
+"source": "https://moe.gov.eg/media/sx5kp3bl/6001-2-11202022212302.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a4687b/",
+"source": "https://moe.gov.eg/media/romjnvn0/6008-5-f-11202022002152.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a5255d/",
+"source": "https://moe.gov.eg/media/0uih02ok/6010-3-11202022004639.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a585e6/",
+"source": "https://moe.gov.eg/media/ax2hkdqu/6019-5-11202022002635.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a6a623/",
+"source": "https://moe.gov.eg/media/erwjyxrq/history_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-a6a623.pdf",
+"bytes": 475731,
+"sha256": "23c39d6be321c9c9abf3de649e4d5d8b67493042ab34e9a607a4259c9de63502"
+},
+{
+"page": "/w/emt-sng3s-a6dd0b/",
+"source": "https://moe.gov.eg/media/2pzeeosy/6004-1-11202022213120.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a75bc9/",
+"source": "https://moe.gov.eg/media/0slmukmk/6013-2-11202022004937.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a7688a/",
+"source": "https://moe.gov.eg/media/iuibxro2/6012-2-11202022200455.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a85064/",
+"source": "https://moe.gov.eg/media/czcoacqb/spanish_movement_disability_guide_19_final.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-a8a41d/",
+"source": "https://moe.gov.eg/media/xpajqb01/6008-4-05192018002627.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-aa47e4/",
+"source": "https://moe.gov.eg/media/ifjhirzs/economy_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-aadb12/",
+"source": "https://moe.gov.eg/media/oefgclln/%D9%81%D9%84%D8%B3%D9%81%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-abbce1/",
+"source": "https://moe.gov.eg/media/4vbpzxej/6010-3-11202022201857.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ad02db/",
+"source": "https://moe.gov.eg/media/xoskl1g5/6014-4-05192018003807.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-adb0d2/",
+"source": "https://moe.gov.eg/media/1rih4ctx/6006-3-05192018204425.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-aeacd6/",
+"source": "https://moe.gov.eg/media/kcill3ll/6006-5-05192018204320.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-af3de8/",
+"source": "https://moe.gov.eg/media/l3ppdrb2/6007-4-11202022003837.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-af55ec/",
+"source": "https://moe.gov.eg/media/ei5cogum/6-22-2-05192018014547.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-afd048/",
+"source": "https://moe.gov.eg/media/y1hdk03m/history_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b08baf/",
+"source": "https://moe.gov.eg/media/gz1lg2hb/%D8%AC%D8%A8%D8%B1-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b1083c/",
+"source": "https://moe.gov.eg/media/wynpjmxr/6005-5-e-11202022011157.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b19ff0/",
+"source": "https://moe.gov.eg/media/x22b0syt/dutch_blind_guide_19_final.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-b19ff0.pdf",
+"bytes": 300997,
+"sha256": "7fa28ab974a02b9ac6873b541bc62618ff7c319f4570e991bb12ef3290aae3ae"
+},
+{
+"page": "/w/emt-sng3s-b1cdf5/",
+"source": "https://moe.gov.eg/media/2mzjntln/6004-4-11202022213058.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b23287/",
+"source": "https://moe.gov.eg/media/za1an15h/6004-5-11202022010826.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b26be7/",
+"source": "https://moe.gov.eg/media/lpnnxuvz/6006-4-e-05192018203906.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b289bd/",
+"source": "https://moe.gov.eg/media/vwhgd0ez/6024-5-05192018012628.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b3e3c2/",
+"source": "https://moe.gov.eg/media/gudeap5e/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b4113a/",
+"source": "https://moe.gov.eg/media/gpkbflbm/6007-3-05192018200743.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b419a1/",
+"source": "https://moe.gov.eg/media/oleldmom/6015-1-11202022003328.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b64cb8/",
+"source": "https://moe.gov.eg/media/21jkrfbg/6022-5-11202022005412.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b6d50f/",
+"source": "https://moe.gov.eg/media/z3dewo4f/%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3_%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9_%D8%AF%D9%88%D8%B1_%D8%AB%D8%A7%D9%86-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b75199/",
+"source": "https://moe.gov.eg/media/xndcbfw3/history_brain-palsy_autism_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b78a21/",
+"source": "https://moe.gov.eg/media/z2adiv3z/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%AF%D9%85%D8%AC_%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b7fe28/",
+"source": "https://moe.gov.eg/media/e3gp21ol/الأحياء-ضعاف_البصر.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b80fad/",
+"source": "https://moe.gov.eg/media/wmjnrflx/6013-2-11202022200736.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b81896/",
+"source": "https://moe.gov.eg/media/dksdco5k/arabic_weak-sight-hearing_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-b81896.pdf",
+"bytes": 268131,
+"sha256": "70d442be6cd2e9eb9c8236d9bdc5d7b77910600d6e1538cbf5d6e53f1d6b73f5"
+},
+{
+"page": "/w/emt-sng3s-b840e6/",
+"source": "https://moe.gov.eg/media/ojhcnfg0/6007-4-05192018202039.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b8ff98/",
+"source": "https://moe.gov.eg/media/ht0fenrw/6021-05192018011452.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b93a10/",
+"source": "https://moe.gov.eg/media/z0ho2c3j/italian_brain_paralysis.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-b9c88d/",
+"source": "https://moe.gov.eg/media/mu2nuueb/6023-3-05192018010648.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ba2d28/",
+"source": "https://moe.gov.eg/media/3z4liik2/christian_chemistry_brain-palsy_guide19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ba5fa2/",
+"source": "https://moe.gov.eg/media/fkbiiryb/6006-4-05192018204530.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-baf76b/",
+"source": "https://moe.gov.eg/media/yzpfdmde/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bbc088/",
+"source": "https://moe.gov.eg/media/cj0bvgtb/christian_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-bbc088.pdf",
+"bytes": 641242,
+"sha256": "b9118fc14d75f23750c463d743d706e44867d178ff3af4c60d7be317cc99aea3"
+},
+{
+"page": "/w/emt-sng3s-bd1abf/",
+"source": "https://moe.gov.eg/media/vo4orzux/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bd789a/",
+"source": "https://moe.gov.eg/media/qaplg0ir/6018-1-11202022213534.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bda162/",
+"source": "https://moe.gov.eg/media/ttwil5dm/islamic_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bde9ff/",
+"source": "https://moe.gov.eg/media/kvqdj5rf/6018-560184-11202022002538.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-be26ca/",
+"source": "https://moe.gov.eg/media/ejgh5sm3/6001-1-11202022212326.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-be8a44/",
+"source": "https://moe.gov.eg/media/m3ab5ptu/6008-3-05192018001548.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bec787/",
+"source": "https://moe.gov.eg/media/gkchgb5o/statics_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-bf1ab6/",
+"source": "https://moe.gov.eg/media/ldxh0mki/6016-3-05192018004714.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c08629/",
+"source": "https://moe.gov.eg/media/m34b50md/6022-3-11202022005351.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c0fcf7/",
+"source": "https://moe.gov.eg/media/j33bnibu/french_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-c0fcf7.pdf",
+"bytes": 368198,
+"sha256": "ba5402fa76156bb80ca7ffaa320a2055218202b94dc6ead34c77b6a8ce06b146"
+},
+{
+"page": "/w/emt-sng3s-c26c8c/",
+"source": "https://moe.gov.eg/media/2inedqw0/6002-5-11202022211927.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c2917f/",
+"source": "https://moe.gov.eg/media/2g4jkdz3/6002-4-11202022211844.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c38a9b/",
+"source": "https://moe.gov.eg/media/52bl32kc/6004-5-11202022213311.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c3c183/",
+"source": "https://moe.gov.eg/media/tdapuwye/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c53d8d/",
+"source": "https://moe.gov.eg/media/g2pmayxs/6015-5-05192018005419.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c66472/",
+"source": "https://moe.gov.eg/media/cs0pzodn/dynamics_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c6788f/",
+"source": "https://moe.gov.eg/media/c5qeddne/6012-4-e-11202022200114.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c72265/",
+"source": "https://moe.gov.eg/media/ylgpzvsh/6005-1-11202022212804.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-c8f4fa/",
+"source": "https://moe.gov.eg/media/hgvemohc/physics2018.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ca8c76/",
+"source": "https://moe.gov.eg/media/gu5b0nau/biolgy_brain-palsy_autism_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cb0b99/",
+"source": "https://moe.gov.eg/media/lljpctx2/6024-2-05192018012055.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cb32b0/",
+"source": "https://moe.gov.eg/media/gfabxsiz/6016-3-11202022004006.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cb8f11/",
+"source": "https://moe.gov.eg/media/ingj1tkv/6019-1-05192018014119.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cbac6d/",
+"source": "https://moe.gov.eg/media/4rimlapw/6005-1-11202022010933.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cc5a2f/",
+"source": "https://moe.gov.eg/media/ismacz4b/6005-4-e-11202022212652.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cd551d/",
+"source": "https://moe.gov.eg/media/s0lohkwi/6023-2-11202022005236.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ce75ca/",
+"source": "https://moe.gov.eg/media/ftcbyg1d/6008-5-05192018003337.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-cf1f63/",
+"source": "https://moe.gov.eg/media/ea3mj2nw/psychology.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d06a0a/",
+"source": "https://moe.gov.eg/media/s1zg4srx/6002-1-11202022211823.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d0dbef/",
+"source": "https://moe.gov.eg/media/sh5lfevy/%D8%B9%D9%84%D9%85_%D9%86%D9%81%D8%B3_%D8%AF%D9%88%D8%B1_%D8%AB%D8%A7%D9%86%D9%89-%D8%B4%D9%84%D9%84.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d0e0dc/",
+"source": "https://moe.gov.eg/media/1llf2ik4/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D9%83%D9%81%D9%8A%D9%81_%D9%84%D8%A8%D8%B5%D8%B1.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-d0e0dc.pdf",
+"bytes": 428951,
+"sha256": "a3f0d6185b7c0bf9ee6fd66b9c7c2e3ff9608adb6a33861b54b4ed4ae918c564"
+},
+{
+"page": "/w/emt-sng3s-d13c47/",
+"source": "https://moe.gov.eg/media/32dn1x2x/6005-5-f-11202022212510.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d1b396/",
+"source": "https://moe.gov.eg/media/fwfhfb3y/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D8%AD%D8%B1%D9%83%D9%8A%D9%87.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d2073a/",
+"source": "https://moe.gov.eg/media/evvna3ji/impaired_mobility.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d38e1c/",
+"source": "https://moe.gov.eg/media/bw0ir21q/6018-5-11202022213556.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d3c1e4/",
+"source": "https://moe.gov.eg/media/gccg11mx/6009-2-05192018202811.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d3ded7/",
+"source": "https://moe.gov.eg/media/y5mjsbg4/6011-5-11202022201440.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d4d15c/",
+"source": "https://moe.gov.eg/media/0vzbyl4z/6023-2-05192018010803.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d54ca6/",
+"source": "https://moe.gov.eg/media/bvnitfiz/6004-2-11202022010703.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d54ff1/",
+"source": "https://moe.gov.eg/media/qfufufou/6025-5-11202022005501.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d58b29/",
+"source": "https://moe.gov.eg/media/x2fbyvid/6016-2-11202022004037.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d5c5e4/",
+"source": "https://moe.gov.eg/media/5g1jd0eq/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87_%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d74ae2/",
+"source": "https://moe.gov.eg/media/r2lbxcap/french_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-d74ae2.pdf",
+"bytes": 1207043,
+"sha256": "b20c83061682bd29284e319309087af6ad4a84e52d19820a4c7b4dcea7c32c35"
+},
+{
+"page": "/w/emt-sng3s-d7cb9f/",
+"source": "https://moe.gov.eg/media/cwebfzq4/biolgy_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-d7cb9f.pdf",
+"bytes": 547868,
+"sha256": "fad435a63134318841a8dd942459b2d224424b1caeb9d78f36c4848d9a12dd39"
+},
+{
+"page": "/w/emt-sng3s-d7dfe8/",
+"source": "https://moe.gov.eg/media/uxqbfb4k/6014-1-05192018004054.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d7e707/",
+"source": "https://moe.gov.eg/media/y4ohnwks/6008-1-05192018003456.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-d8268c/",
+"source": "https://moe.gov.eg/media/2oxexd0r/geography_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-d8268c.pdf",
+"bytes": 187380,
+"sha256": "5949363f954df721261f33c838377d7e5478f5429e03bcf426615f6093136f84"
+},
+{
+"page": "/w/emt-sng3s-d8aa6b/",
+"source": "https://moe.gov.eg/media/uw5jwkeu/6011-3-11202022004801.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-db753e/",
+"source": "https://moe.gov.eg/media/oxaffbxk/6008-2-e-05192018001927.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dbd594/",
+"source": "https://moe.gov.eg/media/lp2fvm52/6009-5-05192018203054.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dd0fbe/",
+"source": "https://moe.gov.eg/media/qkdh10mw/6025-5-05192018013510.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dd4432/",
+"source": "https://moe.gov.eg/media/52ra22lr/6002-3-11202022211732.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dd4b1a/",
+"source": "https://moe.gov.eg/media/kzdl0a24/6018-4-11202022213508.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dda3cf/",
+"source": "https://moe.gov.eg/media/yijn2dhn/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%B3%D9%85%D8%B9%D9%8A%D8%A9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-de833a/",
+"source": "https://moe.gov.eg/media/djtktyd2/6003-2-11202022212044.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-df43c0/",
+"source": "https://moe.gov.eg/media/nlneg5dd/6016-5-05192018004857.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-df800b/",
+"source": "https://moe.gov.eg/media/n5zfocnm/slow_learners_3sec_e.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-dfd9a6/",
+"source": "https://moe.gov.eg/media/xstnvqdw/physics_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-dfd9a6.pdf",
+"bytes": 494988,
+"sha256": "f6551a5674bd07e87bd059e175466196e2e5778d26e0a2a4cfc9199341660300"
+},
+{
+"page": "/w/emt-sng3s-e0ca63/",
+"source": "https://moe.gov.eg/media/xbznci2y/%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-e0ca63.pdf",
+"bytes": 276748,
+"sha256": "2ecd7f678446d921105942e9b04266284841fc18fc20f0ee655aaa496f919d23"
+},
+{
+"page": "/w/emt-sng3s-e2edac/",
+"source": "https://moe.gov.eg/media/rxyelegz/%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B3%D9%85%D8%B9%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e2f03e/",
+"source": "https://moe.gov.eg/media/y4aa4wct/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D9%84%D8%BA%D9%87_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e335b2/",
+"source": "https://moe.gov.eg/media/o0tnd25j/arabic_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-e335b2.pdf",
+"bytes": 262552,
+"sha256": "806cfa644d57c5773f5b15a59f70298c9b288e42c90d0881532fb7c30a759679"
+},
+{
+"page": "/w/emt-sng3s-e340cd/",
+"source": "https://moe.gov.eg/media/gi5ejgqh/christian_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e39b07/",
+"source": "https://moe.gov.eg/media/hqulicqq/history_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e45a85/",
+"source": "https://moe.gov.eg/media/03ujn1et/6005-2-11202022212859.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e4f048/",
+"source": "https://moe.gov.eg/media/qhtibkll/6020-5-05192018013723.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e6e689/",
+"source": "https://moe.gov.eg/media/xrfjnejs/6018-5-11202022002439.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e722ea/",
+"source": "https://moe.gov.eg/media/jiia14z5/6004-1-11202022010640.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e78b86/",
+"source": "https://moe.gov.eg/media/mmdbnlc4/geography_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-e78b86.pdf",
+"bytes": 236134,
+"sha256": "45373a5ac22a64f755bf2c41a3e99dc4624a4de1ec6b2a00e7d2b987dc1f850d"
+},
+{
+"page": "/w/emt-sng3s-e78fde/",
+"source": "https://moe.gov.eg/media/ru2jdqw5/blind2.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e7db15/",
+"source": "https://moe.gov.eg/media/2x1futth/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%AF%D9%85%D8%AC_%D8%B6%D8%B9%D8%A7%D9%81_%D8%A8%D8%B5%D8%B1.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e7ff7f/",
+"source": "https://moe.gov.eg/media/kvupy5so/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%AD%D8%B1%D9%83%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e81150/",
+"source": "https://moe.gov.eg/media/auihykah/6012-5-11202022001536.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-e8d7fa/",
+"source": "https://moe.gov.eg/media/d5nbgjjt/%D8%AF%D9%8A%D9%86_%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D9%83%D9%81%D9%8A%D9%81.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-e8d7fa.pdf",
+"bytes": 186725,
+"sha256": "6417dfa260a98843bd137761918da8575a1c25621394a9cdc8b1d3b5cd18f689"
+},
+{
+"page": "/w/emt-sng3s-e92de4/",
+"source": "https://moe.gov.eg/media/qtdluubo/arabic_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ea4e9f/",
+"source": "https://moe.gov.eg/media/phujq1n0/6014-4-11202022003429.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ebacfb/",
+"source": "https://moe.gov.eg/media/wuqcxde1/6002-5-11202022010554.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ebb334/",
+"source": "https://moe.gov.eg/media/ixujwlp2/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ebf4c9/",
+"source": "https://moe.gov.eg/media/lqwnj3in/6006-5-f-11202022011542.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ec1f4a/",
+"source": "https://moe.gov.eg/media/ru0csir5/6024-4-05192018012312.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ec588e/",
+"source": "https://moe.gov.eg/media/uedlyc3o/differentiation-integration_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ee2a60/",
+"source": "https://moe.gov.eg/media/am2bwhtq/islamic_blind_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-ee2a60.pdf",
+"bytes": 802223,
+"sha256": "27ce807cb2c77e2127ec59b530dbb03a790712e16d27ebd56ff908e39a8655f0"
+},
+{
+"page": "/w/emt-sng3s-ee8779/",
+"source": "https://moe.gov.eg/media/rnkh43k0/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B6%D8%B9%D8%A7%D9%81_%D8%B3%D9%85%D8%B9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ee9a9f/",
+"source": "https://moe.gov.eg/media/i23nnv4s/6015-3-05192018005741.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-eed2cb/",
+"source": "https://moe.gov.eg/media/zqzlvrim/6017-4-05192018005117.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ef4b3e/",
+"source": "https://moe.gov.eg/media/gkol3rux/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-efec42/",
+"source": "https://moe.gov.eg/media/w4kaikfr/french_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f04fb3/",
+"source": "https://moe.gov.eg/media/woxio3um/dynamics_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f07228/",
+"source": "https://moe.gov.eg/media/klkfo1eq/6024-5-11202022005322.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f11b90/",
+"source": "https://moe.gov.eg/media/sy1j2pkj/6025-4-05192018013122.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f17454/",
+"source": "https://moe.gov.eg/media/qe3gh11k/6-22-3-05192018014646.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f1db33/",
+"source": "https://moe.gov.eg/media/z0jhmmqc/6023-1-05192018010919.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f1f927/",
+"source": "https://moe.gov.eg/media/qfxd0vpl/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f2665c/",
+"source": "https://moe.gov.eg/media/recpx2xg/geography_movement_disability_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f32142/",
+"source": "https://moe.gov.eg/media/klskhvty/statistics_hearing_weakness_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f41317/",
+"source": "https://moe.gov.eg/media/uasjyvne/6005-3-11202022212830.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f51196/",
+"source": "https://moe.gov.eg/media/ny3pn4cp/6014-3-05192018004144.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f5805a/",
+"source": "https://moe.gov.eg/media/ac3kaiut/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%B6%D8%B9%D9%8A%D9%81_%D8%A7%D9%84%D8%B3%D9%85%D8%B9.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f765e6/",
+"source": "https://moe.gov.eg/media/kwibovuy/dutch_brain-palsy_autism_guide_19_final.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f7ad30/",
+"source": "https://moe.gov.eg/media/0i1nseve/6014-2-11202022003452.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f80c83/",
+"source": "https://moe.gov.eg/media/sx4bazis/6005-5-11202022011052.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f863a2/",
+"source": "https://moe.gov.eg/media/b24k1epg/6011-4-11202022201410.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f87c0a/",
+"source": "https://moe.gov.eg/media/02sboybn/statics_weak-sight_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f9814c/",
+"source": "https://moe.gov.eg/media/fa2ld0ok/%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f9b61f/",
+"source": "https://moe.gov.eg/media/gynbsmob/french_brain-palsy_autism_guide_19.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-f9de99/",
+"source": "https://moe.gov.eg/media/vywp54ki/blind.rar",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-fb163f/",
+"source": "https://moe.gov.eg/media/goglphpo/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1_%D8%A7%D8%AC%D9%84%D9%8A%D8%B2%D9%89-%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-fc088a/",
+"source": "https://moe.gov.eg/media/qitbbb1h/6010-5-11202022004718.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-fc76ae/",
+"source": "https://moe.gov.eg/media/tcwfq3fu/christian_weak-sight_guide_19.pdf",
+"mirrored": true,
+"path": "/files/sn/emt-sng3s-fc76ae.pdf",
+"bytes": 564271,
+"sha256": "c22b91e8f6e211f9a56d8c119ccebabb3ce297f699fe87fcc83e04af5e33c7d2"
+},
+{
+"page": "/w/emt-sng3s-fc7e88/",
+"source": "https://moe.gov.eg/media/c3oojw13/6007-5-11202022003640.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-fd852f/",
+"source": "https://moe.gov.eg/media/5yrpayck/6017-3-11202022003119.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-fdf5fb/",
+"source": "https://moe.gov.eg/media/navcn55l/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%AF%D9%85%D8%AC_%D8%B4%D9%84%D9%84_%D8%AF%D9%85%D8%A7%D8%BA%D9%89.pdf",
+"mirrored": false
+},
+{
+"page": "/w/emt-sng3s-ffa14a/",
+"source": "https://moe.gov.eg/media/a5kabsnl/%D8%A7%D8%AC%D8%A7%D8%A8%D9%87_%D9%86%D9%85%D9%88%D8%B0%D8%AC_%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9_%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9_%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.pdf",
+"mirrored": false
+}
+]
+}
