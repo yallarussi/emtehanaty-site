@@ -165,7 +165,9 @@
     if (typeof document === 'undefined' || typeof fetch !== 'function') return;
     var id = gradeFromPath(location.pathname);
     if (!id) return;
-    var host = document.querySelector('.wrap') || document.querySelector('main');
+    // الهيدر عنده .wrap بردو، فبناخد الـwrap اللي جواه العنوان — مش أول واحد في الصفحة.
+    var h1 = document.querySelector('main h1') || document.querySelector('h1');
+    var host = (h1 && h1.closest('.wrap')) || document.querySelector('main .wrap') || document.querySelector('main');
     if (!host || host.querySelector('.cd')) return;
     fetch('/assets/data/exams.json', { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
@@ -176,8 +178,8 @@
         var box = document.createElement('div');
         box.className = 'cd-mount';
         box.innerHTML = html;
-        var h1 = host.querySelector('h1');
-        var after = h1 ? (h1.nextElementSibling || h1) : null;
+        var head = host.querySelector('h1');
+        var after = head ? (head.nextElementSibling || head) : null;
         if (after && after.parentNode === host) after.parentNode.insertBefore(box, after.nextSibling);
         else host.insertBefore(box, host.firstChild);
       })
