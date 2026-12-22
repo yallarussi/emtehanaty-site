@@ -92,10 +92,15 @@
     }
     var d = daysUntil(s.date);
     var when = d === 0 ? 'امتحانك النهاردة' : (d === 1 ? 'امتحانك بكرة' : 'يوم على امتحانك');
+    // اللافتة لازم تقول مواعيد مين: العدّاد أوضح حاجة على الصفحة، والطالب بيصدّقه قبل أي نص تحته.
+    var where = /القاهرة/.test(g.status_note)
+      ? 'مواعيد <b>القاهرة والجيزة</b> — لو محافظتك تانية، <a href="/dates/">شوف صفحة المواعيد</a>'
+      : 'مواعيد حسب بيان الوزارة — والجدول التفصيلي لكل مديرية. <a href="/dates/">شوف صفحة المواعيد</a>';
     return '<div class="cd"><span class="cd__num">' + arNum(d) + '</span> ' +
            '<span class="cd__unit">' + when + '</span>' +
            '<p class="cd__sub">' + s.subject + ' · <bdi dir="ltr">' + s.time + '</bdi></p>' +
-           '<p class="cd__src">مواعيد رسمية — ' + g.status_note + '</p></div>';
+           '<p class="cd__where">' + where + '</p>' +
+           '<p class="cd__src">' + g.status_note + '</p></div>';
   }
 
   function subjectsFor(index, id) {

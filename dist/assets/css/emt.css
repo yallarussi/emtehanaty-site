@@ -33,3 +33,6 @@
 #emt-home .cd__tag{background:#fdba74;color:#7c2d12;border-radius:6px;padding:.05rem .45rem;font-size:.7rem;margin-inline-start:.4rem}
 #emt-home .pill{background:#eef2f7;color:var(--muted);border-radius:999px;padding:.05rem .5rem;font-size:.72rem}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.cd__where{margin:.35rem 0 0;font-size:.82rem;color:var(--muted)}
+.cd__where a{font-weight:700}
