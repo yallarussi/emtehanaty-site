@@ -56,3 +56,11 @@
 .gov--on{border-color:var(--gold,#c9a227);font-weight:700}
 .gov--wait{color:var(--muted);background:transparent;border-style:dashed}
 .gov--wait small{font-size:.72rem;opacity:.85}
+
+/* أقسام الصفوف في صفحة المواعيد */
+.gsched{margin:1.4rem 0 .6rem}
+.toc{margin:.6rem 0 1rem}
+.toc__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.toc__list a{display:inline-block;padding:.35rem .6rem;border:1px solid var(--line-2);border-radius:999px;font-size:.85rem;text-decoration:none;color:inherit;background:var(--card)}
+.gsec{margin:1.4rem 0;padding-top:.4rem;border-top:1px solid var(--line-2)}
+.gsec h2{font-size:1.12rem;margin:.6rem 0 .4rem}
