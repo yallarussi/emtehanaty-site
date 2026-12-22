@@ -145,6 +145,50 @@
     else tidySubjects();
   }
 
+  /* ---------- العدّاد على صفحات الصف والورقة، من غير ما الزائر يختار حاجة ----------
+     «٢٣ يوم على امتحانك» كان بيظهر بس لو الزائر اختار صفه قبل كده (localStorage)،
+     يعني الزائر الجديد — وهو اللي بيهم — مكانش بيشوفه. الصف معروف من الـURL،
+     فبنجيبه من هناك ونحط العدّاد في أول الصفحة. الرئيسية زي ما هي. */
+  function gradeFromPath(path) {
+    var m = path.match(/^\/(?:[a-z]{2}\/)?g\/([a-z0-9]+)\//);
+    if (m) return m[1];
+    m = path.match(/^\/(?:[a-z]{2}\/)?w\/emt-([a-z0-9]+)-/);
+    if (m) {
+      var g = m[1];
+      if (g.indexOf('sng') === 0) g = 'g' + g.slice(3);   // sng3s → g3s
+      return g;
+    }
+    return null;
+  }
+
+  function mountCountdown() {
+    if (typeof document === 'undefined' || typeof fetch !== 'function') return;
+    var id = gradeFromPath(location.pathname);
+    if (!id) return;
+    var host = document.querySelector('.wrap') || document.querySelector('main');
+    if (!host || host.querySelector('.cd')) return;
+    fetch('/assets/data/exams.json', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (exams) {
+        if (!exams || !exams.grades || !exams.grades[id]) return;
+        var html = countdownHTML(exams, id);
+        if (!html) return;
+        var box = document.createElement('div');
+        box.className = 'cd-mount';
+        box.innerHTML = html;
+        var h1 = host.querySelector('h1');
+        var after = h1 ? (h1.nextElementSibling || h1) : null;
+        if (after && after.parentNode === host) after.parentNode.insertBefore(box, after.nextSibling);
+        else host.insertBefore(box, host.firstChild);
+      })
+      .catch(function () { /* الشبكة وقعت: الصفحة تفضل زي ما هي */ });
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCountdown);
+    else mountCountdown();
+  }
+
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EmGrade = api;
 })(this);
