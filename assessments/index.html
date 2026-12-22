@@ -6,8 +6,7 @@
 <link rel="canonical" href="https://emtehanaty.com/assessments/">
 <link rel="stylesheet" href="/assets/style.css?v=64f79c35">
 
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "683b8ec3cae1435eb88e68a5fa929f69"}'></script>
-<link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-512.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="امتحاناتي">
@@ -23,6 +22,23 @@
 <meta name="twitter:description" content="التقييمات الأسبوعية اللي بتنزلها الوزارة لكل صف ومادة: ٦٨ صفحة مادة، ٩٣٨ تقييم، بروابطها الرسمية.">
 <meta name="twitter:image" content="https://emtehanaty.com/og-card.png">
 <link rel="stylesheet" href="/assets/css/emt.css?v=e962a25c">
+<!-- analytics (guarded) -->
+<script>
+(function () {
+  try {
+    if (/(?:^|;\s*)(?:emt_ops|yr_ops)=1(?:;|$)/.test(document.cookie)) return;
+    if (/[?&]ops=1(?:&|$)/.test(location.search)) {
+      document.cookie = 'emt_ops=1;path=/;max-age=31536000;samesite=lax';
+      return;
+    }
+  } catch (e) { /* كوكيز مقفولة: نعدّ عادي */ }
+  var s = document.createElement('script');
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "683b8ec3cae1435eb88e68a5fa929f69"}');
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+</script>
 </head><body><header class="top"><div class="wrap">
   <a class="brand" href="/"><span class="mark">ا</span> امتحاناتي</a>
   <nav class="nav"><a href="/">الصفوف</a><a href="/dates/">مواعيد الامتحانات</a><a href="/rights/">حقوق الملفات</a><a href="/about/">عن الموقع</a><a href="/contact/">اتصل بنا</a><a href="/en/" class="lang">English</a></nav>
