@@ -11,6 +11,27 @@ import html, os, re, sys
 MAX = 160
 
 
+KIND_WORDS = ['ورقة استرشادية', 'ورقة امتحان', 'نموذج استرشادي (غير رسمي)', 'نموذج استرشادي',
+              'نموذج امتحان', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي', 'مواصفات الورقة',
+              'كتاب الطالب', 'امتحان']
+
+
+def check_title_kind(title, kind, subj):
+    bad = []
+    segs = [x.strip() for x in re.split(r'\s*[·—]\s*', title) if x.strip()]
+    if kind:
+        other = [x for x in segs if x in KIND_WORDS and x != kind]
+        if other:
+            bad.append('title: نوع مخالف (%s)' % other[0])
+        if kind in KIND_WORDS and not any(kind in x for x in segs):
+            bad.append('title: مش بيقول النوع')
+    if subj:
+        core = re.sub(r'\(.*?\)', '', subj).strip().split(' ')[0]
+        if core and core not in title:
+            bad.append('title: مش بيقول المادة (%s)' % core)
+    return bad
+
+
 def check(title, desc):
     bad = []
     for label, text in (('title', title), ('desc', desc)):
@@ -45,6 +66,11 @@ def main(argv):
             continue
         n += 1
         b = check(html.unescape(tm.group(1)), html.unescape(dm.group(1)) if dm else '')
+        km = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', s, re.S)
+        sm = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', s, re.S)
+        b += check_title_kind(html.unescape(tm.group(1)),
+                              re.sub('<[^>]+>', '', km.group(1)).strip() if km else '',
+                              re.sub('<[^>]+>', '', sm.group(1)).strip() if sm else '')
         if b:
             bad.append((os.path.relpath(dp, root), b))
     print('%s: %d صفحة، %d فيها عيب' % ('REPORT' if report_only else 'CHECK', n, len(bad)))
