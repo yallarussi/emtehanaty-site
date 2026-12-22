@@ -36,6 +36,15 @@ def collect(root):
         if not m:
             continue
         subject, grade_label = m.group(1).strip(), m.group(2).strip()
+        # اسم الصف من صفحة الصف نفسها (/g/<code>/)، مش من عنوان صفحة التقييمات:
+        # عناوين التقييمات كانت بتكتب الكود (p1) بدل الاسم في ١١ صفحة.
+        hub = os.path.join(root, 'g', grade, 'index.html')
+        if os.path.exists(hub):
+            hm = re.search(r'<title>(.+?) — ملفات الوزارة', open(hub, encoding='utf-8').read())
+            if hm:
+                grade_label = hm.group(1).strip()
+        elif grade == 'bac2':
+            grade_label = 'الثاني الثانوي (البكالوريا)'
         n = len(set(re.findall(r'href="(/w/[^"]+)"', s)))
         grades.setdefault(grade, {'label': grade_label, 'subs': []})['subs'].append((subject, slug, n))
     return grades
@@ -60,9 +69,9 @@ def build(root):
         for subject, slug, n in subs:
             out.append(
                 '<li><a class="subject" href="/assessments/%s/%s/"><span class="subject__body">'
-                '<span class="subject__name">%s</span><span class="subject__meta">%s</span></span>'
+                '<span class="subject__name">%s</span><span class="subject__meta">تقييمات أسبوعية</span></span>'
                 '<span class="subject__count">%s<small>تقييم</small></span></a></li>'
-                % (g, slug, html.escape(subject), ar_count(n, 'تقييم واحد', 'تقييمان', 'تقييمات', 'تقييماً'), ar(n)))
+                % (g, slug, html.escape(subject), ar(n)))
         out.append('</ul></section>')
     return '\n'.join(out), total, total_papers
 
