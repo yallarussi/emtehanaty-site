@@ -36,3 +36,14 @@
 
 .cd__where{margin:.35rem 0 0;font-size:.82rem;color:var(--muted)}
 .cd__where a{font-weight:700}
+
+/* روابط فوق: الجدول والصفوف قبل أي حاجة تانية */
+.quick{margin:1.1rem 0 .6rem;padding:1rem;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--card)}
+.quick h2{margin:0 0 .25rem;font-size:1.15rem}
+.quick__lede{margin:0 0 .7rem;color:var(--muted);font-size:.95rem}
+.quick__list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.quick__a{display:block;padding:.7rem .8rem;border:1px solid var(--line-2);border-radius:var(--r-sm);text-decoration:none;color:inherit}
+.quick__a:hover{border-color:var(--gold,#c9a227)}
+.quick__a--main{border-color:var(--gold,#c9a227)}
+.quick__t{display:block;font-weight:700;line-height:1.35}
+.quick__m{display:block;font-size:.82rem;color:var(--muted);margin-top:.15rem}
