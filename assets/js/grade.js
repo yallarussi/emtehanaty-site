@@ -64,6 +64,11 @@
   function arNum(n) {
     return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
   }
+  function arParse(str) {
+    var map = {'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9'};
+    var out = String(str).replace(/[\u0660-\u0669]/g, function (d) { return map[d]; }).replace(/[^0-9]/g, '');
+    return out ? parseInt(out, 10) : 0;
+  }
   function arCount(n, one, two, few, many) {
     var word;
     if (n === 1) word = one;
@@ -89,7 +94,7 @@
     var when = d === 0 ? 'امتحانك النهاردة' : (d === 1 ? 'امتحانك بكرة' : 'يوم على امتحانك');
     return '<div class="cd"><span class="cd__num">' + arNum(d) + '</span> ' +
            '<span class="cd__unit">' + when + '</span>' +
-           '<p class="cd__sub">' + s.subject + ' · ' + s.time + '</p>' +
+           '<p class="cd__sub">' + s.subject + ' · <bdi dir="ltr">' + s.time + '</bdi></p>' +
            '<p class="cd__src">مواعيد رسمية — ' + g.status_note + '</p></div>';
   }
 
@@ -140,7 +145,7 @@
     var filled = [], empty = [];
     items.forEach(function (li) {
       var c = li.querySelector('.subject__count');
-      var n = c ? parseInt(String(c.textContent).replace(/[^0-9]/g, ''), 10) : 0;
+      var n = c ? arParse(c.textContent) : 0;
       (n > 0 ? filled : empty).push(li);
     });
     if (!empty.length) return;
@@ -149,7 +154,7 @@
     box.className = 'subjects-empty';
     var det = document.createElement('details');
     var sum = document.createElement('summary');
-    sum.textContent = empty.length === 1
+    sum.innerHTML = empty.length === 1
       ? 'مادة واحدة لسه من غير ملفات'
       : arCount(empty.length, 'مادة', 'مادتان', 'مواد', 'مادة') + ' لسه من غير ملفات';
     var ul = document.createElement('ul');
