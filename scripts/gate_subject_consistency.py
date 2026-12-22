@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """المادة في الصفحة = المادة في الـbreadcrumb = المادة في فهرس البحث = المادة في العنوان.
 
+صفحة من غير مادة خالص مسموحة (ورقة الوزارة بتسمّي الإعاقة بس)، بشرط إن الفهرس ميفترضش
+مادة من عنده. اللي مش مسموح إن الاتنين يختلفوا.
+
 المادة بتيجي من حقل «المادة» في الصفحة، وكل حاجة تانية بتقرا منه:
 - فهرس البحث: حقل «s» لازم يساوي المادة.
 - الـbreadcrumb: آخر عنصر لازم يقول المادة.
@@ -47,7 +50,12 @@ def main(root):
         s = open(p, encoding='utf-8').read()
         field = field_of(s)
         if not field:
-            bad['index'].append((d, 'no المادة field', ''))
+            # A paper page can have no subject at all: the ministry sheet names only the disability
+            # (a «حزمة دمج» bundle with no subject on it). An empty field is honest; what is not
+            # allowed is the index inventing a subject the page does not have.
+            isub = idx.get('/w/%s/' % d)
+            if isub:
+                bad['index'].append((d, isub, ''))
             continue
         isub = idx.get('/w/%s/' % d)
         if isub is not None and not same(isub, field):

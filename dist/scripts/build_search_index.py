@@ -188,6 +188,12 @@ def main():
             continue
         ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
         if not ms:
+            # الصفحة من غير مادة خالص (حزمة دمج اسمها الإعاقة بس). الفهرس لازم يبقى زيها: فاضي،
+            # مش شايل مادة قديمة من بناء سابق. الصفحة والفهرس لازم يقولوا نفس الحاجة، وهنا
+            # الحاجة دي هي «مفيش».
+            if e.get('s'):
+                e['s'] = ''
+                refreshed += 1
             continue
         subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
         if subj and subj != (e.get('s') or '').strip():
