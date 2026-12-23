@@ -164,7 +164,7 @@ footer p{margin:0;font-size:.74rem;color:var(--faint);line-height:1.7}
    عشان يشوف عمود «إلى». الضغط ده بيرجّعه ٣٧٥ بالظبط: الحشو يقل، وعمود المصدر (اللي جواه
    «صورة»/«بيان» بس) ينزل لـ١١px ويتلف لوحده. حجم نص الخلايا نفسها مبيتغيّرش — المقاس اللي
    بيتصغّر هو عمود التصنيف، مش التاريخ. */
-@media(max-width:400px){.tbl td{padding:.3rem .2rem}.tbl td[style*="nowrap"]{white-space:normal;font-size:11px;padding:.3rem .08rem}}
+@media(max-width:400px){.tbl td{padding:.3rem .2rem}.tbl td[style*="nowrap"]{font-size:.8rem;padding:.3rem .08rem}}
 
 /* matrix table used on old paper pages */
 .matrix-wrap{overflow-x:auto;margin:.4rem 0 0}
