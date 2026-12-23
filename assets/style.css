@@ -155,6 +155,12 @@ footer p{margin:0;font-size:.74rem;color:var(--faint);line-height:1.7}
 .btn-s{padding:.38rem .7rem;font-size:.78rem}
 .btn.dl{display:flex;width:100%;min-height:64px;font-size:1rem;margin:.4rem 0 .5rem}
 
+/* exam schedule tables (/dates/) */
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin:.5rem 0 1.1rem}
+.tbl td{padding:.45rem .5rem;border:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl tr:first-child td{background:#fdfcf9;color:var(--muted);font-weight:600}
+@media(max-width:480px){.tbl{font-size:.8rem}.tbl td{padding:.38rem .35rem}}
+
 /* matrix table used on old paper pages */
 .matrix-wrap{overflow-x:auto;margin:.4rem 0 0}
 table.cell{width:100%;border-collapse:collapse;font-size:.9rem}
