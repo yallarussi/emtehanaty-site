@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""يستبدل سكريبت البيكن (بأي شكل) في كل صفحة HTML بحمّال محروس بكوكي.
+"""يستبدل سكريبت البيكن (بأي شكل) في كل صفحة HTML بحمّال محروس بكوكي،
+وبيضيف الحمّال لأي صفحة مفيهاش بيكن أصلاً (الصفحات اللي اتولدت من غير التاج الخام).
 
     python3 scripts/add_ops_guard.py [--dry]
 
@@ -37,25 +38,26 @@ TAG = re.compile(r'<script[^>]*src=[\'"]https://static\.cloudflareinsights\.com/
 
 def main(dry):
     files = [p for p in glob.glob('**/*.html', recursive=True) if not p.startswith('.git')]
-    changed, already, untouched = 0, 0, 0
+    replaced, added, already, nohead = 0, 0, 0, []
     for p in files:
         s = open(p, encoding='utf-8').read()
         if MARK in s:
             already += 1
             continue
-        if 'cloudflareinsights.com/beacon.min.js' not in s:
-            untouched += 1
-            continue
         new, n = TAG.subn('', s)
-        if n == 0:
-            print('NO-TAG-BUT-MENTIONS', p)
+        if '</head>' not in new:
+            nohead.append(p)
             continue
-        # ضع الحمّال مكان أول تاج اتشال (قبل </head> لو التاج كان في الهيد)
-        new = new.replace('</head>', GUARD + '</head>', 1) if '</head>' in new else GUARD + new
+        new = new.replace('</head>', GUARD + '</head>', 1)
         if not dry:
             open(p, 'w', encoding='utf-8').write(new)
-        changed += 1
-    print(f'files={len(files)} changed={changed} already={already} no_beacon={untouched} dry={dry}')
+        if n:
+            replaced += 1
+        else:
+            added += 1
+    print(f'files={len(files)} replaced={replaced} added={added} already={already} no_head={len(nohead)} dry={dry}')
+    for p in nohead[:5]:
+        print(' NO-HEAD', p)
 
 
 if __name__ == '__main__':
