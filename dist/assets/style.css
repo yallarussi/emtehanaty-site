@@ -160,6 +160,11 @@ footer p{margin:0;font-size:.74rem;color:var(--faint);line-height:1.7}
 .tbl td{padding:.45rem .5rem;border:1px solid var(--line);text-align:right;vertical-align:top}
 .tbl tr:first-child td{background:#fdfcf9;color:var(--muted);font-weight:600}
 @media(max-width:480px){.tbl{font-size:.8rem}.tbl td{padding:.38rem .35rem}}
+/* على ٣٧٥ بكسل الجدول الخمسة أعمدة بيتعدّى الشاشة بـ٢٧ بكسل، فالزائر بيسحب الصفحة أفقياً
+   عشان يشوف عمود «إلى». الضغط ده بيرجّعه ٣٧٥ بالظبط: الحشو يقل، وعمود المصدر (اللي جواه
+   «صورة»/«بيان» بس) ينزل لـ١١px ويتلف لوحده. حجم نص الخلايا نفسها مبيتغيّرش — المقاس اللي
+   بيتصغّر هو عمود التصنيف، مش التاريخ. */
+@media(max-width:400px){.tbl td{padding:.3rem .2rem}.tbl td[style*="nowrap"]{white-space:normal;font-size:11px;padding:.3rem .08rem}}
 
 /* matrix table used on old paper pages */
 .matrix-wrap{overflow-x:auto;margin:.4rem 0 0}
