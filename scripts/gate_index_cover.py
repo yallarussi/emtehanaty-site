@@ -21,7 +21,9 @@ def pages(root):
         path = '/' if rel == '.' else '/' + rel.replace(os.sep, '/') + '/'
         html = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
-        yield path, 'noindex' not in (m.group(1).lower() if m else '')
+        # صفحة الملف المش متاح: شغالة بقصد، ومستبعدة من السيتماب والبحث بقصد.
+        unavailable = '<p class="panel__t">الملف مش متاح للعرض</p>' in html
+        yield path, 'noindex' not in (m.group(1).lower() if m else ''), unavailable
 
 
 def main():
@@ -30,8 +32,16 @@ def main():
     idx = {e.get('p') for e in json.load(open(os.path.join(ROOT, 'assets/data/search-index.json'), encoding='utf-8'))}
     bad = []
     total = 0
-    for path, indexable in pages(ROOT):
+    excluded = 0
+    for path, indexable, unavailable in pages(ROOT):
         total += 1
+        if unavailable:
+            excluded += 1
+            if path in sm:
+                bad.append(('الملف مش متاح وموجودة في السيتماب', path))
+            if path in idx:
+                bad.append(('الملف مش متاح وموجودة في البحث', path))
+            continue
         if indexable:
             if path in EXCEPT:
                 continue
@@ -49,7 +59,7 @@ def main():
         for why, p in bad[:12]:
             print('  %-28s %s' % (why, p))
         return 1
-    print('OK: %d صفحة على الديسك — كل صفحة قابلة للفهرسة في السيتماب والبحث، وصفر noindex ظاهرة' % total)
+    print('OK: %d صفحة على الديسك — كل صفحة قابلة للفهرسة في السيتماب والبحث، وصفر noindex ظاهرة، و%d صفحة «الملف مش متاح» مستبعدة بقصد' % (total, excluded))
     return 0
 
 

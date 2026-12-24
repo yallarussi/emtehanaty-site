@@ -131,6 +131,13 @@ def main():
     gone = redirect_sources()
     for path in [p for p in by_path if p in gone]:
         del by_path[path]
+    # صفحة ملفها مش متاح على الموقع: صفحة صادقة بس مش وجهة محتوى — تخرج من البحث
+    # زي ما خرجت من السيتماب، وإلا البحث بيدفع الزائر لحاجة مش موجودة.
+    unavailable = 0
+    for path in [p for p in by_path if p.startswith('/w/')]:
+        if '<p class="panel__t">الملف مش متاح للعرض</p>' in read_page(path):
+            del by_path[path]
+            unavailable += 1
     refreshed = 0
     for e in by_path.values():
         path = e.get('p', '')

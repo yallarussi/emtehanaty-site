@@ -19,7 +19,7 @@ BASE = 'https://emtehanaty.com'
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def pages(root):
+def pages(root, empty=None):
     out = []
     for dp, dn, fn in os.walk(root):
         if 'index.html' not in fn:
@@ -29,6 +29,11 @@ def pages(root):
         html = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
         robots = (m.group(1) if m else '').lower()
+        # صفحة ملفها مش متاح على الموقع: صفحة صادقة ومفيدة للي بيدوّر بالاسم، بس مش
+        # وجهة محتوى — اللي بيوصلها مش بيلاقي الملف. تفضل شغالة، وتخرج من السيتماب.
+        if '<p class="panel__t">الملف مش متاح للعرض</p>' in html:
+            empty.append(path)
+            continue
         out.append((path, 'noindex' not in robots, os.path.join(dp, 'index.html')))
     return sorted(out)
 
@@ -67,7 +72,8 @@ def main():
     dry = '--dry' in sys.argv
     prev = old_lastmod(os.path.join(root, 'sitemap.xml'))
     rows, added, dropped, dated = [], [], [], 0
-    for path, indexable, disk in pages(root):
+    empty = []
+    for path, indexable, disk in pages(root, empty):
         if not indexable:
             if path in prev:
                 dropped.append(path)
@@ -90,8 +96,8 @@ def main():
             body.append('  <url><loc>%s%s</loc></url>' % (BASE, path))
     body.append('</urlset>')
     xml = '\n'.join(body) + '\n'
-    print('صفحات في السيتماب: %d | اتضاف: %d | اتشال (noindex): %d | عندها lastmod: %d'
-          % (len(rows), len(added), len(dropped), dated))
+    print('صفحات في السيتماب: %d | اتضاف: %d | اتشال (noindex): %d | عندها lastmod: %d | مش متاح فمش في السيتماب: %d'
+          % (len(rows), len(added), len(dropped), dated, len(empty)))
     if added:
         print('  اتضاف:', ', '.join(added[:10]), '...' if len(added) > 10 else '')
     if dropped:
