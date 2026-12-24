@@ -39,6 +39,15 @@ def file_subject(pid):
     return clean(m.group(1)) if m else None
 
 
+EXEMPT = set()
+try:
+    for line in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts/subject-card-exempt.txt'), encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            EXEMPT.add(line)
+except OSError:
+    pass
+
 SUBJECTS = set()
 for f in glob.glob(os.path.join(root, 'w', '*', 'index.html')):
     _s = open(f, encoding='utf-8').read()
@@ -55,7 +64,8 @@ for h in sorted(glob.glob(os.path.join(root, 'g', '*', '*', 'index.html'))):
     m = re.search(r'<h1>(.*?)</h1>', s, re.S)
     if not m:
         continue
-    hub = norm(clean(m.group(1)))
+    hub_name = clean(m.group(1))
+    hub = norm(hub_name)
     pages += 1
     for pid, title in CARD.findall(s):
         cards += 1
@@ -65,10 +75,14 @@ for h in sorted(glob.glob(os.path.join(root, 'g', '*', '*', 'index.html'))):
         if real is None:
             bad.append((rel, t[:70], pid, 'مادة الملف مش معروفة'))
             continue
-        # كارت على صفحة مادة تانية: بيتسجل في تقرير منفصل، مش فشل نشر — لأن
-        # فيه حالات شرعية (لغات/باللغة العربية) محتاجة قرار بشري مش قاعدة.
+        # كارت ملفه مادة تانية على صفحة مادة واحدة = فشل. الاستثناءات المكتوبة في
+        # scripts/subject-card-exempt.txt (صفحات تجميع، وفروق تسمية لنفس المادة).
+        # صفحات المسار («تقييمات المسار …») مستثناة لأنها بتحمل مواد مختلفة بقصد.
         if norm(real) not in hub and hub not in norm(real):
-            other.append((rel, t[:70], real))
+            if hub_name.startswith('تقييمات') or rel in EXEMPT:
+                other.append((rel, t[:70], real))
+            else:
+                bad.append((rel, t[:70], pid, 'الملف مادته %s — مش مادة الصفحة' % real))
         # ولو العنوان بيسند الكارت لمادة صريحة، لازم تكون مادة الملف نفسه
         for seg in [x.strip() for x in t.split('—')[1:]]:
             claim = seg.split('·')[0].strip()
