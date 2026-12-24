@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""صفحة /dates/: قسم واحد من كل نوع، والعدّاد مطابق للـchips، وكل تاريخ مطابق ليوم أسبوعه.
+"""صفحة /dates/: قسم واحد من كل نوع، والعدّاد مطابق للـchips — وكل زوج (يوم + تاريخ) في كل صفحة في الشجرة لازم يطابق التقويم.
 
 العيب اللي البوابة دي بتمنعه اتحصل فعلًا: خطوة دمج كانت بتعمل insert-before بدل replace،
 فالصفحة وصلت للايف بـ«باقي المحافظات» مرتين و«أسئلة متكررة» مرتين. الصفحة كانت شغالة
@@ -26,6 +26,8 @@ MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, '�
           'نوفمبر': 11, 'ديسمبر': 12}
 DATE_RE = re.compile(r'(السبت|الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|الجمعة)'
                      r'\s+(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})')
+
+BARE_RE = re.compile(r'(\d{1,2})\s*(' + '|'.join(MONTHS) + r')\s*(\d{4})')
 
 problems = []
 
@@ -67,9 +69,51 @@ print('dates page: chips %d (on %d / wait %d) | «باقي المحافظات» 
 if bad_dates:
     for txt, want, got in bad_dates[:10]:
         problems.append('تاريخ «%s»: المفروض %s — مكتوب %s' % (txt, want, got))
+# الشجرة كلها: الغلطة اللي عدّت على /dates/ ممكنة على أي صفحة، فالبوابة بتقيس كل صفحة بتتنشر.
+tree_pages = 0
+tree_pairs = 0
+tree_bad = []
+for dp, dn, fn in os.walk(root):
+    for f in sorted(fn):
+        if not f.endswith('.html'):
+            continue
+        fp = os.path.join(dp, f)
+        rel = '/' + os.path.relpath(fp, root).replace(os.sep, '/')
+        try:
+            txt = open(fp, encoding='utf-8').read()
+        except (OSError, UnicodeDecodeError):
+            problems.append('مقدرتش أقرا %s' % rel)
+            continue
+        tree_pages += 1
+        for mm in DATE_RE.finditer(txt):
+            wd, d, mo, y = mm.group(1), int(mm.group(2)), MONTHS[mm.group(3)], int(mm.group(4))
+            tree_pairs += 1
+            try:
+                real = datetime.date(y, mo, d)
+            except ValueError:
+                tree_bad.append((rel, mm.group(0), 'تاريخ غير موجود', ''))
+                continue
+            want = WD[real.weekday()]
+            norm = {'الاحد': 'الأحد', 'الإثنين': 'الاثنين', 'الاربعاء': 'الأربعاء'}.get(wd, wd)
+            if norm != want:
+                tree_bad.append((rel, mm.group(0), want, norm))
+
+        # تاريخ من غير يوم أسبوع: مش ممكن نتأكد من اليوم، بس ممكن نتأكد إنه موجود في التقويم
+        for mm in BARE_RE.finditer(txt):
+            d, mo, y = int(mm.group(1)), MONTHS[mm.group(2)], int(mm.group(3))
+            tree_pairs += 1
+            try:
+                datetime.date(y, mo, d)
+            except ValueError:
+                tree_bad.append((rel, mm.group(0), 'تاريخ غير موجود', ''))
+
+print('الشجرة: %d صفحة · %d زوج (يوم + تاريخ) · %d غلط' % (tree_pages, tree_pairs, len(tree_bad)))
+for rel, txt, want, got in tree_bad[:20]:
+    problems.append('%s — «%s»: المفروض %s — مكتوب %s' % (rel, txt, want, got))
+
 if problems:
     for p in problems:
         print('   ' + p)
-    print('FAIL: /dates/ فيها تكرار أو عدّاد مش مطابق أو تاريخ غلط')
+    print('FAIL: /dates/ فيها تكرار أو عدّاد مش مطابق أو تاريخ غلط — أو صفحة في الشجرة فيها يوم أسبوع غلط')
     sys.exit(1)
-print('OK: قسم واحد من كل نوع، العدّاد مطابق، وكل تاريخ مطابق ليومه')
+print('OK: قسم واحد من كل نوع، العدّاد مطابق، وكل زوج (يوم + تاريخ) في %d صفحة مطابق للتقويم' % tree_pages)
