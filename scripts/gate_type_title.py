@@ -15,8 +15,9 @@ import sys
 root = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 KINDS = ['أداءات وتقييمات', 'ورقة امتحان', 'امتحان', 'نموذج امتحان', 'نموذج استرشادي',
          'نموذج استرشادي (غير رسمي)', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي',
-         'مواصفات الورقة', 'كتاب الطالب', 'حزمة ملفات', 'تقييم أسبوعي']
+         'مواصفات الورقة', 'كتاب الطالب', 'حزمة ملفات', 'تقييم أسبوعي', 'كراسة إجابة']
 bad = []
+noted = []
 pages = 0
 for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
     s = open(f, encoding='utf-8').read()
@@ -28,16 +29,19 @@ for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
     cell = re.sub('<[^>]+>', '', m.group(1)).strip()
     title = t.group(1)
     rel = '/' + os.path.relpath(f, root).replace(os.sep, '/').replace('/index.html', '/')
-    if cell == 'غير محدد':
-        bad.append((rel, 'الخانة «غير محدد» — النوع مش معروف'))
+    # النوع لازم يكون من القاموس المعرّف — نص حر مش نوع
+    if cell not in KINDS:
+        bad.append((rel, 'النوع «%s» مش في قاموس الأنواع' % cell))
         continue
+    # العنوان ممكن يبدأ بنوع تاني لأنه بيوصف الملف (كراسة إجابة عنوانها «امتحان»)
+    # — بيتسجل للعلم، مش فشل نشر.
     head = title.split(' · ')[0].strip()
     if head in KINDS and head != cell:
-        bad.append((rel, 'الخانة %s والعنوان مبدوء بـ%s' % (cell, head)))
+        noted.append((rel, cell, head))
 print('صفحات ملفات: %d · نوعها يخالف عنوانها: %d' % (pages, len(bad)))
 if bad:
     for rel, why in bad[:12]:
         print('  %-34s %s' % (rel, why))
-    print('FAIL: نوع الصفحة وعنوانها بيقولوا حاجتين')
+    print('FAIL: فيه صفحة نوعها نص مش في قاموس الأنواع المعرّفة')
     sys.exit(1)
-print('OK: كل عنوان بيقول نوع خانته')
+print('OK: كل نوع في خانته من قاموس الأنواع المعرّفة (%d عنوان بيبدأ بنوع تاني، للعلم)' % len(noted))
