@@ -8,8 +8,8 @@
 القواعد:
   - كل صفحة على الديسك (index.html) ومالهاش `noindex` بتدخل السيتماب.
   - أي صفحة `noindex` بتخرج منه.
-  - `lastmod` بيتاخد من التاريخ اللي كان مكتوب للرابط قبل كده، أو من تاريخ آخر
-    كوميت للملف. مفيش تاريخ حقيقي = مفيش `lastmod` خالص (قيمة كدابة أسوأ من غيابها).
+  - `lastmod` بيتاخد من الأحدث بين التاريخ اللي كان مكتوب للرابط قبل كده وتاريخ
+    آخر كوميت للملف. مفيش تاريخ حقيقي = مفيش `lastmod` خالص (قيمة كدابة أسوأ من غيابها).
 
 الاستخدام: python3 scripts/build_sitemap.py dist [--dry]
 """
@@ -44,6 +44,15 @@ def old_lastmod(path):
     return out
 
 
+def _newer(a, b):
+    """a أحدث من b؟ المقارنة بالوقت الفعلي مش بالنص، عشان فروق التوقيت."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(a) > datetime.fromisoformat(b)
+    except Exception:
+        return a > b
+
+
 def git_date(rel):
     try:
         d = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%cI', '--', rel],
@@ -64,8 +73,9 @@ def main():
                 dropped.append(path)
             continue
         lm = prev.get(path, '')
-        if not lm:
-            lm = git_date(os.path.join(root, disk).replace(root + os.sep, ''))
+        gd = git_date(os.path.join(root, disk).replace(root + os.sep, ''))
+        if gd and (not lm or _newer(gd, lm)):
+            lm = gd
         if lm:
             dated += 1
         rows.append((path, lm))
