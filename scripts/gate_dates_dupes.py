@@ -44,11 +44,24 @@ on = s.count('class="gov gov--on"')
 wait = s.count('class="gov gov--wait"')
 one('chips مفعّلة + منتظرة', on + wait, 27)
 
-m = re.search(r'(\d+) معلنة من 27', s.translate(AR_DIGITS))
+# The counter has been written two ways: «٢٦ معلنة من ٢٧» (up to v16) and, from v17, a line that
+# names what each announcement is: «٢٧ محافظة، ٢٦ أعلنت: ٨ جدول رسمي · ١٠ بيان · ٨ خبر اعتماد».
+# Both are the same claim, so the gate accepts either — and when the breakdown is there it must add
+# up to the announced count, which is a check the old wording could not make.
+plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).translate(AR_DIGITS)
+m = re.search(r'(\d+) معلنة من 27', plain)
+breakdown = None
 if not m:
-    problems.append('العدّاد («N معلنة من 27») مش موجود')
+    m = re.search(r'27 محافظة، (\d+) أعلنت', plain)
+    b = re.search(r'(\d+) أعلنت\s*:\s*(\d+)[^·:]*·\s*(\d+)[^·:]*·\s*(\d+)', plain)
+    if b:
+        breakdown = tuple(int(x) for x in b.groups()[1:])
+if not m:
+    problems.append('العدّاد («N معلنة من 27» أو «27 محافظة، N أعلنت») مش موجود')
 else:
     one('العدّاد مقابل الـchips المفعّلة', int(m.group(1)), on)
+    if breakdown:
+        one('مجموع تفصيل الإعلانات (جدول + بيان + خبر) مقابل العدّاد', sum(breakdown), int(m.group(1)))
 
 bad_dates = []
 for mm in DATE_RE.finditer(s):
