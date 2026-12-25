@@ -71,6 +71,23 @@ def main():
         items.append('<section class="related"><h2>%s</h2><ul class="rel-list">%s</ul></section>'
                      % (stage, '\n'.join(lis)))
 
+    # البكالوريا المصرية: مش صف بمسار واحد، ليها صفحتها /bac/ — والطالب لازم يلاقيها هنا
+    bac = stats.get('bac2', {'n': 0})
+    items.append('<section class="related"><h2>البكالوريا</h2><ul class="rel-list">'
+                 '<li><a href="/bac/">البكالوريا المصرية — مسارات</a> '
+                 '<span class="rel-meta">%s ورقة</span></li></ul></section>' % ar(bac['n']))
+    total += bac['n']
+    # صفحات تحت /g/ مش صفوف — بتتساب تحت، وموسيقى لأ لأنها ٣٠١
+    others = []
+    for d, label in [('abroad-specs', 'مواصفات أوراق المصريين بالخارج'),
+                     ('library-skills', 'المهارات المكتبية — كل الصفوف')]:
+        pg = os.path.join(ROOT, 'g', d, 'index.html')
+        if os.path.exists(pg):
+            others.append('<li><a href="/g/%s/">%s</a></li>' % (d, html.escape(label)))
+    if others:
+        items.append('<section class="related"><h2>صفحات تانية</h2><ul class="rel-nav">%s</ul></section>'
+                     % ''.join(others))
+
     body = ('<h1>كل الصفوف</h1>\n'
             '<p>مكتبة أوراق امتحاناتي مقسّمة على الصفوف. كل صف عليه عدد أوراقه وآخر سنة '
             'عليها ورق، والرابط بيوديك لصفحة الصف.</p>\n'
