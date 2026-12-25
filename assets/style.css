@@ -229,3 +229,14 @@ html[dir="ltr"] .nav, html[lang="en"] .nav { margin-inline-start: auto; }
 .intro{margin:18px 0 6px;padding:16px 18px;border:1px solid #e6e2d8;border-radius:12px;background:#fbfaf6}
 .intro p{margin:0 0 10px;line-height:1.9;font-size:16px;color:#2a2a28}
 .intro p:last-child{margin-bottom:0}
+
+/* ---------- related blocks on /w/ (ورق تاني · الصف كامل) ---------- */
+.related{margin:1.7rem 0 .3rem}
+.rel-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.rel-list li{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:.6rem .75rem}
+.rel-list a{font-weight:600;font-size:.95rem;line-height:1.5}
+.rel-meta{display:block;margin-top:.2rem;color:var(--muted);font-size:.8rem}
+.rel-nav{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.rel-nav li a{display:inline-block;padding:.4rem .7rem;border:1px solid var(--line-2);border-radius:999px;background:var(--card);font-size:.85rem;font-weight:600;color:var(--brand-d)}
+.rel-nav li a:hover{background:var(--brand-t);text-decoration:none}
+.subject--nolink{cursor:default}
