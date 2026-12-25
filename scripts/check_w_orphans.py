@@ -6,7 +6,8 @@
   w_in_sitemap          عدد صفحات /w/ في الـsitemap
   w_in_index            عدد صفحات /w/ في search-index.json
   linked_not_in_sitemap /w/ موصولة من /g/<صف>/ ومش في الـsitemap   ← لازم ٠
-  in_sitemap_not_linked /w/ في الـsitemap ومش موصولة من أي /g/     ← يُتابَع
+  not_listed_on_hub     /w/ في الـsitemap ومش موصولة من صفحة صفّها (/g/)  ← معلومة مش بوابة
+  orphan_any            /w/ مفيش أي لينك داخل جاي عليها من أي صفحة        ← لازم ٠ (في --full)
   non200                روابط الـsitemap اللي مش ٢٠٠ من غير تحويل   ← لازم ٠
 
 الاستخدام:
@@ -92,7 +93,7 @@ def main():
             linked |= set(re.findall(r'href="(/w/[^"]+)"', html))
 
     linked_not_in_sitemap = sorted(linked - smw)
-    in_sitemap_not_linked = sorted(smw - linked)
+    not_listed_on_hub = sorted(smw - linked)
 
     full_stats = None
     if args.full:
@@ -118,8 +119,8 @@ def main():
         full_stats = {
             "crawled": len(targets),
             "crawled_w": len(crawled_w),
-            "orphan_w": len(orphan),
-            "orphan_w_list": orphan[:50],
+            "orphan_any": len(orphan),
+            "orphan_any_list": orphan[:50],
         }
 
     non200 = []
@@ -137,7 +138,7 @@ def main():
         "hubs": len(hubs),
         "linked_not_in_sitemap": len(linked_not_in_sitemap),
         "linked_not_in_sitemap_list": linked_not_in_sitemap,
-        "in_sitemap_not_linked": len(in_sitemap_not_linked),
+        "not_listed_on_hub": len(not_listed_on_hub),
         "non200": len(non200),
         "non200_list": non200[:50],
         "full": full_stats,
@@ -149,15 +150,15 @@ def main():
         print(f"قياس {out['measured_at']} — {base}")
         print(f"  sitemap: {out['total_urls']} · /w/ في الـsitemap: {out['w_in_sitemap']} · /w/ في الفهرس: {out['w_in_index']}")
         print(f"  موصولة-ومش-في-الـsitemap: {out['linked_not_in_sitemap']}   ← لازم ٠")
-        print(f"  في-الـsitemap-ومش-موصولة: {out['in_sitemap_not_linked']}")
+        print(f"  مش-موصولة-من-صفحة-الصف (not_listed_on_hub): {out['not_listed_on_hub']}")
         print(f"  روابط مش ٢٠٠: {out['non200']}")
         for x in linked_not_in_sitemap[:10]:
             print("    MISSING:", x)
         for x in non200[:10]:
             print("    BAD:", x["status"], x["url"])
         if full_stats:
-            print(f"  [full] اتحفروا {full_stats['crawled']} · /w/ منهم {full_stats['crawled_w']} · بلا لينك داخل {full_stats['orphan_w']}")
-            for x in full_stats["orphan_w_list"][:10]:
+            print(f"  [full] اتحفروا {full_stats['crawled']} · /w/ منهم {full_stats['crawled_w']} · بلا أي لينك داخل (orphan_any) {full_stats['orphan_any']}")
+            for x in full_stats["orphan_any_list"][:10]:
                 print("    ORPHAN:", x)
 
     if args.strict and (out["linked_not_in_sitemap"] or out["non200"]):

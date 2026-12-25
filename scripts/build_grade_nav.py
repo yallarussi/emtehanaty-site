@@ -42,6 +42,13 @@ def main():
                 ap = os.path.join(adir, a, 'index.html')
                 if os.path.exists(ap):
                     lis.append('<li><a href="/assessments/%s/%s/">%s</a></li>' % (d, a, esc(h1(ap))))
+        # صفحات امتحانات الدمج/الإعاقة للصف ده نفسه — اللينك من صفحة صفه هو أقرب مكان سياقي
+        sn = os.path.join(ROOT, 'special-needs')
+        if os.path.isdir(sn):
+            for t in sorted(os.listdir(sn)):
+                sp = os.path.join(sn, t, d, 'index.html')
+                if os.path.exists(sp):
+                    lis.append('<li><a href="/special-needs/%s/%s/">%s</a></li>' % (t, d, esc(h1(sp))))
         if not lis:
             continue
         blk = (OPEN + '\n<section class="related"><h2>المواعيد والتقييمات</h2>'
