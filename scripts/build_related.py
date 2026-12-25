@@ -46,6 +46,11 @@ def grade_name(g):
     return g
 
 
+def title_html(t):
+    """عنوان الصفحة زي ما هو، ومدى السنة معزول في <bdi> عشان يتقري صح (بوابة السنة)."""
+    return re.sub(r'(\d{4}-\d{4})', r'<bdi dir="ltr">\1</bdi>', esc(t))
+
+
 def gz(b):
     return len(zlib.compress(b, 9))
 
@@ -104,7 +109,7 @@ def blocks(r, by_group, ring, hubs):
         meta = ' · '.join(p for p in [grade_name(g), (x.get('s') or '').strip(),
                                        yr, (x.get('k') or '').strip()] if p)
         lis.append('<li><a href="%s">%s</a> <span class="rel-meta">%s</span></li>'
-                   % (esc(x['p']), esc(x.get('t') or x['p']), esc(meta)))
+                   % (esc(x['p']), title_html(x.get('t') or x['p']), esc(meta)))
     out = ['<section class="related" aria-labelledby="rel-h">',
            '<h2 id="rel-h">ورق تاني من نفس المادة والصف</h2>',
            '<ul class="rel-list">'] + lis + ['</ul></section>']
