@@ -29,6 +29,15 @@ CATEGORY = {
 }
 # علامات اللغة بعد الشرطة وصف للمادة، مش وعد بقسم — مستثناة من الشرط ٥.
 LANG_AFTER_DASH = ('إنجليزي', 'فرنسي', 'عربي', 'ألماني', 'إيطالي', 'إسباني', 'ياباني')
+# «لغة أولى» و«لغة ثانية» جزء من اسم المادة الرسمي — بيتشالوا من الفحص كجملة، مش كلمة كلمة.
+LANG_PHRASES = ('لغة أولى', 'لغة ثانية')
+# كلمات التغطية متتقبلش بالكلام: لازم الصفحة تسمّي أعضاء حقيقيين من المجموعة.
+COVERAGE = {
+    'كل الشعب': (('أدبي', 'علمي علوم', 'علمي رياضيات', 'علمي', 'أحياء'), 2),
+    'كل الصفوف': (('الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'), 2),
+    'كل المواد': ((), 2),
+    'كل المحافظات': ((), 27),
+}
 LANG_MARKERS = ('(عربي)', '(إنجليزي)', '(فرنسي)', 'باللغة العربية', 'باللغة الإنجليزية', 'إنجليزي ٢٠٢٧', 'فرنسي ٢٠٢٧')
 BANNED = ('مراجعة', 'ملخص', 'مفيش')
 
@@ -37,11 +46,20 @@ def strip_tags(x):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip()
 
 
+def after_dash(title):
+    t = title.split('|')[0]
+    return t.split('—', 1)[1].strip() if '—' in t else ''
+
+
 def words_after_dash(title):
     t = title.split('|')[0]
     if '—' not in t:
         return []
     after = t.split('—', 1)[1]
+    for ph in LANG_PHRASES:
+        after = after.replace(ph, ' ')
+    for cov in COVERAGE:
+        after = after.replace(cov, ' ')
     out = []
     for w in re.split(r'\s+', after.strip()):
         w = w.strip('()،.:«»')
@@ -126,6 +144,14 @@ def main(root, csv_path, csv_only=False):
             bad.append((path, 'العنوان على الصفحة مش زي الـCSV', got[:50]))
         hs = [norm_word(w) for h in h2_texts(f) for w in re.split(r'\s+', h)]
         hjoin = ' '.join(hs)
+        plain = strip_tags(s)
+        for cov, (members, need) in COVERAGE.items():
+            if cov in new:
+                found = [m for m in members if m in plain]
+                if len(found) < need:
+                    bad.append((path, 'تغطية من غير أعضاء: ' + cov, '%d من %d' % (len(found), need)))
+                else:
+                    rule[path] = 'تغطية: %s (%d)' % (cov, len(found))
         for w in words_after_dash(new):
             nw = norm_word(w)
             if not nw:
