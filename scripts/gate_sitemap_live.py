@@ -10,7 +10,7 @@
     python3 scripts/gate_sitemap_live.py --base https://…      # دومين تاني (preview)
 Exit 0 = كل الروابط ٢٠٠ من أول خطوة. 1 = فيه رابط مش ٢٠٠.
 """
-import argparse, re, sys, urllib.request, urllib.error
+import argparse, os, re, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 UA = 'Mozilla/5.0 (compatible; emtehanaty-gate/1.0)'
@@ -40,14 +40,22 @@ def main():
     ap.add_argument('--sample', type=int, default=0, help='افحص أول N رابط بس (0 = الكل)')
     ap.add_argument('--workers', type=int, default=16)
     ap.add_argument('--sitemap', default='/sitemap.xml')
+    ap.add_argument('--sitemap-file', default='dist/sitemap.xml',
+                    help='القايمة من الملف اللي اترفع دلوقتي، والحالة من اللايف. '
+                         'القايمة من اللايف بتتأخر مع الدومين، فالبوابة كانت بتقيس الـsitemap القديم.')
     a = ap.parse_args()
 
-    try:
-        req = urllib.request.Request(a.base + a.sitemap + '?gate=1', headers={'User-Agent': UA, 'Cache-Control': 'no-store'})
-        xml = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
-    except Exception as e:
-        print('FAIL: مش قادر أقرا الـsitemap من %s%s — %s' % (a.base, a.sitemap, e))
-        return 1
+    xml = None
+    if a.sitemap_file and os.path.exists(a.sitemap_file):
+        xml = open(a.sitemap_file, encoding='utf-8').read()
+        print('gate_sitemap_live: القايمة من %s' % a.sitemap_file)
+    if xml is None:
+        try:
+            req = urllib.request.Request(a.base + a.sitemap + '?gate=1', headers={'User-Agent': UA, 'Cache-Control': 'no-store'})
+            xml = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
+        except Exception as e:
+            print('FAIL: مش قادر أقرا الـsitemap من %s%s — %s' % (a.base, a.sitemap, e))
+            return 1
     urls = re.findall(r'<loc>([^<]+)</loc>', xml)
     if not urls:
         print('FAIL: الـsitemap فاضي أو مش مقروء')
