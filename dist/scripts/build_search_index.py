@@ -23,6 +23,26 @@ EXCEPT = {
     '/dates/',    # مواعيد الامتحانات
 }
 
+# صفحة فهرس القسم: مسارها جزء واحد. نوعها «صفحة …» مش نوع محتوى — صفحة
+# /assessments/ مش تقييم، وعدّها جوه القسم بيغلط أرقام القسم.
+INDEX_KIND = {
+    '/assessments/': 'صفحة تقييمات',
+    '/year/': 'صفحة سنة',
+    '/en/': 'صفحة',
+}
+
+SECTION_KIND = [
+    # صفحات مواعيد الصفوف (/dates/g1p/ …): نوعها «صفحة صف». العنوان بيفصل
+    # بشرطة وبينتهي بـ«كل المحافظات»، فاشتقاق النوع من آخر جزء في العنوان كان
+    # بيحط «كل المحافظات» في خانة النوع.
+    ('/dates/', 'صفحة صف'),
+    ('/assessments/', 'تقييم أسبوعي'),
+    ('/prep/specs/', 'مواصفات الورقة'),
+    ('/year/', 'صفحة سنة'),
+    ('/en/', 'صفحة'),
+    ('/study/', 'دليل الورقة'),
+]
+
 GRADE_RX = re.compile(r'/(?:.*-)?(g\d+p|g\d+s|p\d+)(?:/|-)')
 YEAR_RX = re.compile(r'(20\d\d)\s*[-–]\s*(20\d\d)')
 
@@ -63,6 +83,12 @@ def derive(path):
         kind = 'صفحة بكالوريا'
     elif path.startswith('/en/'):
         kind = 'Page'
+    elif path.startswith('/w/'):
+        # صفحة ورقة: النوع من خانة «نوع الملف» في الصفحة نفسها، مش من العنوان.
+        # العنوان بيفصل بكلمة «·» مش بشرطة، فالصفحات دي كانت بتاخد نوع «صفحة» —
+        # يعني الفهرس يقول «صفحة» والصفحة تقول «ورقة امتحان».
+        km = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
+        kind = clean(re.sub('<[^>]+>', '', km.group(1))) if km else 'صفحة'
     elif len(parts) > 1:
         kind = parts[-1]
     else:
@@ -105,6 +131,13 @@ def main():
     gone = redirect_sources()
     for path in [p for p in by_path if p in gone]:
         del by_path[path]
+    # صفحة ملفها مش متاح على الموقع: صفحة صادقة بس مش وجهة محتوى — تخرج من البحث
+    # زي ما خرجت من السيتماب، وإلا البحث بيدفع الزائر لحاجة مش موجودة.
+    unavailable = 0
+    for path in [p for p in by_path if p.startswith('/w/')]:
+        if '<p class="panel__t">الملف مش متاح للعرض</p>' in read_page(path):
+            del by_path[path]
+            unavailable += 1
     refreshed = 0
     for e in by_path.values():
         path = e.get('p', '')
@@ -118,6 +151,35 @@ def main():
         if short and short != (e.get('t') or '').strip():
             e['t'] = short
             refreshed += 1
+
+    # ٠ب) النوع كمان بيتقرا من الصفحة، زي العنوان بالظبط. الفهرس كان بيسيب `k`
+    #     زي ما هو للأبد، فصفحة اتصلّح نوعها تفضل في البحث بنوع مش مكتوب عليها.
+    #     المصدر هو خانة «نوع الملف» في الصفحة نفسها. scripts/gate_index_type.py
+    #     بيفشل النشر لو الفهرس اختلف عن الصفحة.
+    kfixed = 0
+    for e in by_path.values():
+        path = e.get('p', '')
+        t = read_page(path)
+        m = re.search(r'<th>نوع الملف</th>\s*<td>(.*?)</td>', t, re.S)
+        cell = clean(re.sub('<[^>]+>', '', m.group(1))) if m else ''
+        if path.count('/') == 2:  # مسار جزء واحد: /x/
+            cell = INDEX_KIND.get(path, 'صفحة')
+        if not cell:
+            # صفحات مالهاش خانة نوع في الصفحة: النوع بيتحدد من القسم، مش من
+            # آخر جزء في العنوان. العنوان «تقييمات الصينية — الأول الإعدادي»
+            # آخر جزء فيه «الأول الإعدادي» — صف مش نوع، وكان بيتحط في خانة النوع.
+            for pref, kind in SECTION_KIND:
+                if path.startswith(pref):
+                    cell = kind
+                    break
+        if not cell:
+            continue
+        old_k = e.get('k') or ''
+        suffix = ' — ' + old_k.split(' — ', 1)[1] if ' — ' in old_k else ''
+        new_k = cell + suffix
+        if new_k != old_k:
+            e['k'] = new_k
+            kfixed += 1
         # المادة في الفهرس بتتاخد من حقل «المادة» في الصفحة — مش من مسار الملف.
         # الاشتقاق من المسار (_AR/_EN) كان بيحط اللغة مكان المادة.
         ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
@@ -210,9 +272,23 @@ def main():
             e['s'] = subj
             refreshed += 1
 
+    # صفحة `noindex` مبتظهرش في البحث. الصفحة اللي بنقول لجوجل متفهرسهاش
+    # مينفعش تبقى نتيجة بحث عند الزائر — التناقض بيضر الاتنين.
+    kept, dropped = [], []
+    for e in out:
+        t = read_page(e.get('p') or '')
+        if t and 'noindex' in (re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', t).group(1).lower()
+                               if re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', t) else ''):
+            dropped.append(e.get('p'))
+            continue
+        kept.append(e)
+    out = kept
+    if dropped:
+        print('اتشال من البحث (noindex): %d — %s' % (len(dropped), ', '.join(dropped[:6])))
+
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d'
-          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed))
+    print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'
+          % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed, kfixed))
 
 
 if __name__ == '__main__':

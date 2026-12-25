@@ -47,12 +47,17 @@ def scan(s):
     return bad
 
 
+import re
+
+
 def main(root):
     total = 0
     files = 0
     samples = []
     for f in sorted(glob.glob(os.path.join(root, '**', 'index.html'), recursive=True)):
         s = open(f, encoding='utf-8').read()
+        # نص الورقة مستخرج من الملف ومينفعش يتعدل: البوابة بتقيس كلام الموقع بس
+        s = re.sub(r'<section class="paper-text"[^>]*>.*?</section>', '', s, flags=re.S)
         if '-' not in s:
             continue
         b = scan(s)

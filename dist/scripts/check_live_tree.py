@@ -39,6 +39,37 @@ def local(path, page='/'):
     return f
 
 
+def shape(html):
+    """بصمة الصفحة: النص والوسوم المهمة بعد شيل السكريبتات كلها.
+
+    المقارنة بالبايت مستحيلة على كلاودفلير: بيحقن بيكن في الاستجابة، والإعلان بيتحمّل
+    من دومين تاني، فالصفحة السليمة دايمًا أكبر من ملفها في الريبو بـ٩٩+١٢٢ بايت.
+    فحص بيفشل على حالة سليمة بيعلّم الناس يتجاهلوه — والإنذار الحقيقي بيتدفن معاهم.
+    فالمقارنة بقت على الشكل: العنوان، والوصف، والكانونيكال، والـh1، وعدد اللينكات
+    والصور، والنص المرئي. أي فرق في دول هو فرق حقيقي في المحتوى.
+    """
+    h = re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S)
+    def one(pat):
+        m = re.search(pat, h, re.S)
+        return re.sub(r'\s+', ' ', m.group(1)).strip() if m else ''
+    text = re.sub(r'<[^>]+>', ' ', h)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return {
+        'title': one(r'<title>(.*?)</title>'),
+        'description': one(r'<meta name="description" content="(.*?)"'),
+        'canonical': one(r'rel="canonical" href="([^"]+)"'),
+        'h1': one(r'<h1[^>]*>(.*?)</h1>'),
+        'links': len(re.findall(r'<a\s', h)),
+        'images': len(re.findall(r'<img\s', h)),
+        'text_len': len(text),
+    }
+
+
+def err(msg):
+    print('::error::' + msg)
+    print('  -', msg)
+
+
 locs = re.findall(r'<loc>([^<]+)</loc>', get(BASE + '/sitemap.xml'))
 counts_bad = []
 live_count = len(locs)
@@ -50,38 +81,39 @@ if os.path.exists(tree_sitemap):
         counts_bad.append('sitemap count: live %d, tree %d' % (live_count, tree_count))
 else:
     counts_bad.append('the tree has no sitemap.xml to compare against')
+
 step = max(1, len(locs) // N)
 sample = locs[::step][:N]
 bad, assets, missing_assets = [], set(), []
 for u in sample:
     path = urllib.parse.unquote(urllib.parse.urlparse(u).path)
-    live = CF.sub('', get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
+    live = get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1')
     f = local(path)
     if not os.path.exists(f):
         bad.append('%s: live page has no file in the tree' % path)
         continue
-    # السكربت ده موجود جوه الشجرة كمان، والحدّ بيحقن واحد تاني. الاتنين مش من
-    # الصفحة، فبيتشالوا من الطرفين — وإلا الصفحة اللي فيها سكربت بيبان مختلف عن نفسه.
-    tree = CF.sub('', open(f, encoding='utf-8', errors='replace').read())
-    if live != tree:
+    tree = open(f, encoding='utf-8', errors='replace').read()
+    ls, ts = shape(live), shape(tree)
+    if ls != ts:
         for _ in range(3):
             time.sleep(4)
-            live = CF.sub('', get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
-            if live == tree:
+            ls = shape(get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
+            if ls == ts:
                 break
-    if live != tree:
-        bad.append('%s: live page differs from the tree (%d vs %d bytes)' % (path, len(live), len(tree)))
+    if ls != ts:
+        diff = ['%s: live %r tree %r' % (k, ls[k], ts[k]) for k in ts if ls[k] != ts[k]]
+        bad.append('%s: %s' % (path, ' | '.join(diff)))
     for a in re.findall(r'(?:src|href)="([^"]*/assets/[^"]+|assets/[^"]+)"', live):
         a = a.split('?')[0]
         assets.add(a)
         if not os.path.exists(local(a, path)):
             missing_assets.append('%s: %s' % (path, a))
+
 print('pages compared: %d | assets referenced: %d | page mismatches: %d | assets missing from the tree: %d'
       % (len(sample), len(assets), len(bad), len(missing_assets)))
-bad = counts_bad + bad
-for b in (bad + missing_assets)[:20]:
-    print('  -', b)
-if bad or missing_assets:
+for b in counts_bad + bad + missing_assets:
+    err(b)
+if counts_bad or bad or missing_assets:
     print('FAIL: the live site and the tree disagree')
     sys.exit(1)
-print('OK: the live site is the tree, and every asset it asks for exists in it')
+print('OK: every sampled page has the same shape as the tree, and every asset it asks for exists in it')

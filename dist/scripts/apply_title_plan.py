@@ -27,7 +27,7 @@ def main(dry):
         if not t:
             continue
         old = t.group(1)
-        new = ' · '.join(row['parts'])
+        new = ' · '.join([x for x in row['parts'] if x and x.strip()])
         s2 = s.replace('<title>%s</title>' % old, '<title>%s</title>' % (new + BRAND), 1)
         h = re.search(r'(<h1[^>]*>)(.*?)(</h1>)', s2, re.S)
         if h:

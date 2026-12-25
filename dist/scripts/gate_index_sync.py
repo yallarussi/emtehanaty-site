@@ -25,6 +25,7 @@ def main(root):
                 gone.add(q[0].strip('/').split('/')[-1])
     bad = []
     seen = 0
+    excluded = 0
     for d in sorted(os.listdir(os.path.join(root, 'w'))):
         if d in gone:
             continue
@@ -32,6 +33,16 @@ def main(root):
         if not os.path.exists(f):
             continue
         s = open(f, encoding='utf-8').read()
+        # صفحة noindex مالهاش صف في البحث بقصد — مش عيب.
+        if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', s):
+            continue
+        # صفحة ملفها مش متاح: شغالة ومربوطة باللينك الرسمي، ومش وجهة محتوى —
+        # بتخرج من السيتماب والفهرس بقصد. عيبها الوحيد إنها ترجع للفهرس.
+        if '<p class="panel__t">الملف مش متاح للعرض</p>' in s:
+            excluded += 1
+            if idx.get('/w/%s/' % d):
+                bad.append(('/w/%s/' % d, 'الملف مش متاح وبرضه في الفهرس'))
+            continue
         t = re.search(r'<title>(.*?)</title>', s, re.S)
         m = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', s, re.S)
         if not t:
@@ -53,7 +64,7 @@ def main(root):
         for b in bad[:10]:
             print('  ', b[0], b[1])
         return 1
-    print('OK: %d paper pages — the index carries the same title and subject as the page' % seen)
+    print('OK: %d paper pages — the index carries the same title and subject as the page (%d مش متاح، مش في الفهرس)' % (seen, excluded))
     return 0
 
 

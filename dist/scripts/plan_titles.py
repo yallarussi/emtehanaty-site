@@ -126,7 +126,7 @@ def build(field, disc, langs, year):
     parts = [field] + disc + langs
     if year:
         parts.append(year)
-    return ' · '.join(parts)
+    return ' · '.join([x for x in parts if x and x.strip()])
 
 
 def trim(parts, field, year):
@@ -134,7 +134,7 @@ def trim(parts, field, year):
     parts = list(parts)
 
     def join():
-        return ' · '.join(parts)
+        return ' · '.join([x for x in parts if x and x.strip()])
 
     if len(join()) <= CAP:
         return parts
@@ -280,7 +280,7 @@ def plan_rows(root='.'):
     seen = {}
     for row in rows:
         tries = 0
-        while ' · '.join(row['parts']) in seen and tries < 6:
+        while ' · '.join([x for x in row['parts'] if x and x.strip()]) in seen and tries < 6:
             tries += 1
             extra = [x for x in row['disc'] if x not in row['parts']]
             if extra:
@@ -302,7 +302,7 @@ def plan_rows(root='.'):
                 else:
                     row['clash'] = True
                     break
-        seen[' · '.join(row['parts'])] = row['dir']
+        seen[' · '.join([x for x in row['parts'] if x and x.strip()])] = row['dir']
 
     return rows
 
@@ -311,7 +311,7 @@ def main(root='.'):
     rows = plan_rows(root)
     over = []
     for row in rows:
-        new = ' · '.join(row['parts'])
+        new = ' · '.join([x for x in row['parts'] if x and x.strip()])
         flag = ''
         if len(new) > CAP:
             over.append(row['dir'])
