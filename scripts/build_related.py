@@ -147,6 +147,13 @@ def main():
             worst = (d, r['p'])
         if not dry:
             open(f, 'w', encoding='utf-8').write(new)
+            # نفس البلوك في dist: الديبلوي بيرفع dist، ومصدر HTML مش بيتنسخ عليه
+            df = os.path.join(ROOT, 'dist', r['p'].strip('/'), 'index.html')
+            if os.path.exists(df):
+                dsrc = open(df, encoding='utf-8').read()
+                dbase = re.sub(re.escape(MARK_OPEN) + r'.*?' + re.escape(MARK_CLOSE) + r'\n?', '', dsrc, flags=re.S)
+                if '</main>' in dbase:
+                    open(df, 'w', encoding='utf-8').write(dbase.replace('</main>', blk + '\n</main>', 1))
         done += 1
     n = done or 1
     print('%s: %d صفحة · مفيش ملف/مكان: %d' % ('DRY' if dry else 'WRITE', done, missing))
