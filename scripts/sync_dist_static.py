@@ -11,6 +11,11 @@ import os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GENERATED = {'sitemap.xml', 'assets/data/search-index.json'}
+# الملفات الثنائية مش بتتنسخ بالعافية: dist ممكن يكون فيه نسخة أكمل من المصدر
+# (زي emt-g1s-0355.pdf: المصدر مقطوع عند ١ ميجابايت وdist كان كامل). الفرق فيها
+# بيتصادم في البوابة عشان حد يقرر، مش بيتصلح بالنسخ في اتجاه واحد.
+BINARY = ('.pdf', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.zip', '.rar',
+          '.woff', '.woff2', '.ttf', '.mp3', '.mp4')
 
 
 def main():
@@ -23,7 +28,7 @@ def main():
         for f in fn:
             p = os.path.join(dp, f)
             rel = os.path.relpath(p, dist).replace(os.sep, '/')
-            if rel.endswith('.html') or rel in GENERATED:
+            if rel.endswith('.html') or rel in GENERATED or rel.lower().endswith(BINARY):
                 continue
             src = os.path.join(ROOT, rel)
             if not os.path.exists(src):
