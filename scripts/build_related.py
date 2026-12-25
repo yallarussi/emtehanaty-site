@@ -97,8 +97,12 @@ def blocks(r, by_group, ring, hubs):
         return ''
     lis = []
     for x in picks:
+        yr = str(x.get('y') or '').strip()
+        if re.fullmatch(r'\d{4}-\d{4}', yr):
+            # «2026-2027» في نص عربي بيتقري بالعكس — الصيغة المسموحة في النص السطري 2026/2027
+            yr = yr.replace('-', '/')
         meta = ' · '.join(p for p in [grade_name(g), (x.get('s') or '').strip(),
-                                       str(x.get('y') or ''), (x.get('k') or '').strip()] if p)
+                                       yr, (x.get('k') or '').strip()] if p)
         lis.append('<li><a href="%s">%s</a> <span class="rel-meta">%s</span></li>'
                    % (esc(x['p']), esc(x.get('t') or x['p']), esc(meta)))
     out = ['<section class="related" aria-labelledby="rel-h">',
