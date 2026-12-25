@@ -1,11 +1,8 @@
 # أجزاء هيدر مش مطابقة لنوع عناصرها — مسجّلة للمكتب، والقايمة تنقص بس.
 # المسار	توقيع الأرقام (المكتوب/المقاس)	التفصيل
 g/g1s/geometry-languages/index.html	1/0	ورقة: 1 والمقاس 0
-g/g1s/integrated-science/index.html	0/24	ملف: 0 والمقاس 24
 g/g1s/weekly-arabic/index.html	2/7	ورقة: 2 والمقاس 7
 g/g3s/english2/index.html	15/5	ورقة: 15 والمقاس 5
-g/g3s/french1/index.html	11/3	ورقة: 11 والمقاس 3
 g/g3s/index.html	110/72	ورقة: 110 والمقاس 72
-g/g3s/national-exams-all-sections/index.html	8/0	ورقة: 8 والمقاس 0
 g/library-skills/index.html	1/5	ملف: 1 والمقاس 5
 special-needs/index.html	378/336	ورقة: 378 والمقاس 336
