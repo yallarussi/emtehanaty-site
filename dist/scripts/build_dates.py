@@ -15,7 +15,9 @@ AR = '٠١٢٣٤٥٦٧٨٩'
 
 
 def ar(n):
-    return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
+    """أرقام الصفحة لاتينية كلها — زي الجداول. الأرقام العربية كانت بتخلط الصفحة
+    (نفس الرقم بشكله الاتنين في نفس البلوك)، والقرار: صفر استثناء."""
+    return str(n)
 
 
 def counter_from_data():

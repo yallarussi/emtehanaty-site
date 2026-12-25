@@ -7,14 +7,17 @@
 """
 import glob, json, re, sys
 
-CANON = ("بالنسبة لصفوف النقل: الوزارة حددت الإطار الزمني في الخريطة الزمنية للعام ٢٠٢٦/٢٠٢٧ "
-         "— ٩–١٤ يناير — والجدول التفصيلي بتصدره كل مديرية ويعتمده المحافظ. "
+CANON = ("بالنسبة لصفوف النقل: الوزارة حددت الإطار الزمني في الخريطة الزمنية للعام 2026/2027 "
+         "— 9–14 يناير — والجدول التفصيلي بتصدره كل مديرية ويعتمده المحافظ. "
          "أما الشهادة الإعدادية فجدولها موحّد من الوزارة.")
 # تلات مصادر مستقلة للخريطة الزمنية: الخريطة نفسها مش منشورة على موقع الوزارة،
 # فالسند صحافة — والسطر لازم يقول مين نشرها، وإلا القارئ يفتكرها صفحة وزارية.
 SOURCES = ['elwatannews.com/news/details/8353507', 'masrawy.com/news/education', 'shorouknews.com/news/view.aspx']
-SOURCE_LINE = "المصدر: الخريطة الزمنية للعام الدراسي ٢٠٢٦/٢٠٢٧، المعلنة سبتمبر ٢٠٢٦"
-GRADE_NOTE = "التقويم بيقول ١٦–٢١ يناير، والجدول الموحّد بيبدأ ١٤ يناير"
+SOURCE_LINE = "المصدر: الخريطة الزمنية للعام الدراسي 2026/2027، المعلنة سبتمبر 2026"
+GRADE_NOTE = "التقويم بيقول 16–21 يناير، والجدول الموحّد بيبدأ 14 يناير"
+# جواب «مفيش جدول واحد للصفوف كلها» — ده الجواب على سؤال الزائر، مش تفصيلة
+ONE_TABLE = "مفيش جدول واحد للصفوف كلها على مستوى الجمهورية"
+ARABIC_DIGITS = re.compile(r'[\u0660-\u0669]')
 QKEY = "صفوف النقل واحد لكل المحافظات"
 DEAD = "لأ — الإطار الزمني من الوزارة"
 EXPECTED = sorted([
@@ -43,6 +46,10 @@ for path in sorted(glob.glob('dist/**/index.html', recursive=True)):
     s, answers = faq_answer(path)
     if DEAD in s:
         fails.append('%s: النسبة القديمة لسه موجودة («%s»)' % (path, DEAD))
+    if path[len('dist/'):] in EXPECTED:
+        ar = ARABIC_DIGITS.findall(s)
+        if ar:
+            fails.append('%s: %d رقم عربي — صفحات /dates/ لاتينية كلها زي الجداول' % (path, len(ar)))
     if answers:
         found.append(path[len('dist/'):])
         for a in answers:
@@ -61,6 +68,8 @@ for u in SOURCES:
         fails.append('dist/dates/index.html: مصدر ناقص (%s) — الخريطة بتتسند بتلات مصادر' % u)
 if SOURCE_LINE not in vis:
     fails.append('dist/dates/index.html: سطر المصدر مش بالنص المعتمد')
+if ONE_TABLE not in vis:
+    fails.append('dist/dates/index.html: جملة «%s» مش موجودة في بلوك باقي المحافظات' % ONE_TABLE)
 if GRADE_NOTE not in vis:
     fails.append('dist/dates/index.html: تفسير ١٤ مقابل ١٦ جنب رقم الإعدادية ناقص')
 
