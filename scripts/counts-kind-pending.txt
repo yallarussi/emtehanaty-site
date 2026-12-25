@@ -1,0 +1,25 @@
+# صفحات الوضع الشديد شايفها والتصنيف مش العدّاد — تحذير كل نشر، مش حاجز.
+# أول ما المكتب يحسم تصنيف الصفحة، سطرها يتشال من هنا، وساعتها أي خلاف فيها = فشل.
+# المسار	السبب	التفصيل
+g/g1s/geometry-languages/index.html	عدّاد في الباسلاين	ورقة 1/0
+g/g1s/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 10/16 · نموذج استرشادي 13/6
+g/g1s/math-pure/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 3/1
+g/g1s/weekly-arabic/index.html	عدّاد في الباسلاين	ورقة 2/7 · نموذج استرشادي 6/0
+g/g1s/weekly-english-first-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 3/2
+g/g1s/weekly-french-first-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 2/0
+g/g1s/weekly-german-second-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 1/0
+g/g2s/arabic-history-math-1/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 6/0
+g/g2s/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 37/0
+g/g2s/weekly-chinese-second-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 2/0
+g/g2s/weekly-english-first-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 12/0
+g/g2s/weekly-french-first-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 9/0
+g/g2s/weekly-german-second-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 2/0
+g/g2s/weekly-italian-second-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 1/0
+g/g2s/weekly-spanish-second-language/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	نموذج استرشادي 1/0
+g/g3s/chemistry/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 6/5
+g/g3s/index.html	عدّاد في الباسلاين	ورقة 110/72
+g/g3s/national/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 7/2
+g/g3s/philosophy/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 9/2
+g/g3s/psychology/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 9/5
+g/library-skills/index.html	عدّاد في الباسلاين	ملف 1/5
+special-needs/index.html	عدّاد في الباسلاين	ورقة 378/336 · نموذج إجابة 11/33 · نموذج استرشادي 3/49

@@ -119,6 +119,105 @@ def audit(root='dist'):
     return out
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# الوضع الشديد: بيقرا الجمع كمان («٥ ورقات» · «٤ نماذج» · «١٢ تقييم»)، والتقسيم على «·».
+#
+# النسخة القديمة كانت بتفوت الجمع، فأربع صفحات بتقول «٤ نماذج» وتعرض ٢ كانت بتعدّي.
+# بس الشديد بيكشف كمان صفحات مشكلتها تصنيف مش عدّاد: `doctype-verified.json` بيسمّي
+# الأوراق «امتحان» والأقسام بتسمّيها «نموذج استرشادي». الصفحات دي مش من حق الـdeploy
+# lane يحكم فيها، فبتتطبع تحذير كل نشر من غير ما توقف البناء.
+#
+# `scripts/counts-kind-pending.txt` هو المفتاح: صفحة موجودة فيه = تحذير. أول ما المكتب
+# يحسم تصنيفها وتتشال من الملف، أي خلاف فيها بيبقى فشل — عيب جديد مش مشكلة قديمة.
+PENDING = os.path.join(HERE, 'counts-kind-pending.txt')
+PHRASES = ('نموذج إجابة', 'نماذج إجابة', 'نموذج استرشادي', 'نماذج استرشادية',
+           'تقييم أسبوعي', 'تقييمات أسبوعية', 'ورقة امتحان', 'ورقات امتحان',
+           'حزمة دمج', 'مواصفات الورقة')
+STRICT_ALIAS = {
+    'مواصفات': 'مواصفة', 'مواصفات الورقة': 'مواصفة',
+    'ورقات': 'ورقة', 'ورقات امتحان': 'ورقة', 'ورقة امتحان': 'ورقة',
+    'نماذج': 'نموذج استرشادي', 'نموذج': 'نموذج استرشادي',
+    'نماذج استرشادية': 'نموذج استرشادي', 'نموذج استرشادي': 'نموذج استرشادي',
+    'نماذج إجابة': 'نموذج إجابة', 'نموذج إجابة': 'نموذج إجابة',
+    'تقييم': 'تقييم أسبوعي', 'تقييمات أسبوعية': 'تقييم أسبوعي', 'تقييم أسبوعي': 'تقييم أسبوعي',
+    'ملفات': 'ملف', 'كتب': 'كتاب',
+}
+
+
+def strict_parts(header_html):
+    out = []
+    for seg in header_html.split('·'):
+        m = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*(.*)', seg, re.S)
+        if not m:
+            continue
+        rest = re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
+        unit = None
+        for ph in PHRASES:
+            if rest.startswith(ph):
+                unit = ph
+                break
+        if unit is None:
+            unit = rest.split()[0] if rest.split() else ''
+        out.append((to_int(m.group(1)), unit))
+    return out
+
+
+def audit_strict(root='dist'):
+    kinds = {k.rstrip('/'): v for k, v in json.load(open(os.path.join(ROOT, 'data/doctype-verified.json'), encoding='utf-8')).items()}
+    out = []
+    for dp, _, fn in os.walk(root):
+        for f in sorted(fn):
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = HEAD.search(s)
+            if not m:
+                continue
+            w = links(root, rel, is_hub(root, rel))
+            if not w:
+                continue
+            counts = Counter(kinds.get(x, '?') for x in w)
+            wrong = []
+            for got, raw in strict_parts(m.group(2)):
+                unit = STRICT_ALIAS.get(raw, raw)
+                if unit not in UNIT_KINDS:
+                    continue
+                want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else sum(counts.values())
+                if got != want:
+                    wrong.append((unit, got, want))
+            if wrong:
+                out.append((rel, wrong))
+    return out
+
+
+def load_pending():
+    p = {}
+    if os.path.exists(PENDING):
+        for line in open(PENDING, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                c = line.split('\t')
+                p[c[0]] = c[1] if len(c) > 1 else ''
+    return p
+
+
+def main_strict(root='dist'):
+    pending = load_pending()
+    rows = audit_strict(root)
+    known = [(r, w) for r, w in rows if r in pending]
+    new = [(r, w) for r, w in rows if r not in pending]
+    if known:
+        print('تحذير: %d صفحة تصنيفها غير متسق مع المعروض (تحذير، مش حاجز — في counts-kind-pending.txt)' % len(known))
+    if new:
+        for rel, wrong in new[:25]:
+            print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)
+        print('FAIL: عدّاد بيعدّ حاجة غير اللي بيسمّيها، والصفحة مش في قايمة التحذير', file=sys.stderr)
+        return 1
+    print('{"strict":"ok","warned":%d,"failed":0}' % len(known))
+    return 0
+
+
 def main(root='dist'):
     base = load_base()
     rows = audit(root)
@@ -140,4 +239,6 @@ def main(root='dist'):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else 'dist'))
+    _args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    _root = _args[0] if _args else 'dist'
+    sys.exit(main_strict(_root) if '--strict' in sys.argv else main(_root))
