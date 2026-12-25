@@ -54,6 +54,9 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--skip-status", action="store_true", help="متفحصش حالات الروابط (أسرع)")
+    ap.add_argument("--full", action="store_true", help="ازحف كل الصفحات وابنِ جراف اللينكات (دقايق)")
+    ap.add_argument("--limit", type=int, default=0, help="اختبر على أول N صفحة بس (للتجربة)")
+    ap.add_argument("--threads", type=int, default=12)
     args = ap.parse_args()
 
     cb = int(time.time())
@@ -75,7 +78,7 @@ def main():
             idxw.add(m.group(1))
 
     # hubs: كل /g/<x>/ اللي في الـsitemap
-    hubs = [u for u in urls if re.search(r"/g/[^/]+/$", u)]
+    hubs = [u for u in urls if re.search(r"/g/[^/]+(/[^/]+)?/?$", u)]
     linked = set()
     with ThreadPoolExecutor(max_workers=8) as ex:
         for html in ex.map(lambda u: get(u + ("&" if "?" in u else "?") + f"cb={cb}"), hubs):
@@ -83,6 +86,34 @@ def main():
 
     linked_not_in_sitemap = sorted(linked - smw)
     in_sitemap_not_linked = sorted(smw - linked)
+
+    full_stats = None
+    if args.full:
+        wurls = [u for u in urls if "/w/" in u]
+        # --full بيزحف صفحات /w/ (هي اللي بتستقبل اللينكات) + صفحات الصفوف
+        targets = (wurls[: args.limit] if args.limit else wurls) + hubs
+        incoming = {}
+
+        def scan(u):
+            h = get(u + ("&" if "?" in u else "?") + f"cb={cb}")
+            return u, set(re.findall(r'href="(/w/[^"]+)"', h))
+
+        with ThreadPoolExecutor(max_workers=args.threads) as ex:
+            for src, outs in ex.map(scan, targets):
+                for o in outs:
+                    if not o.startswith("/w/"):
+                        continue
+                    incoming.setdefault(o, set()).add(src)
+        crawled_w = [u for u in targets if "/w/" in u]
+        orphan = sorted(u for u in crawled_w
+                        if not incoming.get(u.replace(base, ""), set())
+                        and not incoming.get(u.replace(base, "").rstrip("/") + "/", set()))
+        full_stats = {
+            "crawled": len(targets),
+            "crawled_w": len(crawled_w),
+            "orphan_w": len(orphan),
+            "orphan_w_list": orphan[:50],
+        }
 
     non200 = []
     if not args.skip_status:
@@ -102,6 +133,7 @@ def main():
         "in_sitemap_not_linked": len(in_sitemap_not_linked),
         "non200": len(non200),
         "non200_list": non200[:50],
+        "full": full_stats,
     }
 
     if args.json:
@@ -116,6 +148,10 @@ def main():
             print("    MISSING:", x)
         for x in non200[:10]:
             print("    BAD:", x["status"], x["url"])
+        if full_stats:
+            print(f"  [full] اتحفروا {full_stats['crawled']} · /w/ منهم {full_stats['crawled_w']} · بلا لينك داخل {full_stats['orphan_w']}")
+            for x in full_stats["orphan_w_list"][:10]:
+                print("    ORPHAN:", x)
 
     if args.strict and (out["linked_not_in_sitemap"] or out["non200"]):
         return 1

@@ -1,0 +1,139 @@
+{
+ "note": "hosted=false معناها مفيش نسخة عندنا؛ file_exists معناها الملف موجود عند المصدر (اتأكد بـRange request يوم ٢٥ ديسمبر ٢٠٢٦). المولّد والبوابات بتقرا الحقول دي، مش نص البانل.",
+ "generated_at": "2026-12-25",
+ "pages": {
+  "/w/emt-g1p-cc1066/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/bcep4vtz/1prep_model1.pdf",
+   "source_bytes": 1765219,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g1p-cfb69f/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/ajgpcykm/1prep_model2.pdf",
+   "source_bytes": 1827069,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g1s-0359/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/2oknj0fj/01-g10.pdf",
+   "source_bytes": 1259710,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g1s-0360/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/qnrj0uvk/02-g10.pdf",
+   "source_bytes": 1108053,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2p-1a4586/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/encdlv4f/2prep_en_model1.pdf",
+   "source_bytes": 1459324,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2p-3f1e96/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/01yjydv1/2prep_en_model3.pdf",
+   "source_bytes": 1634675,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2p-682ddf/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/1zklfisa/2prep_model2.pdf",
+   "source_bytes": 2265593,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2p-c532df/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/bdejnosc/2prep_en_model2.pdf",
+   "source_bytes": 1589384,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2p-e99b36/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/sajlclzv/2prep_model1.pdf",
+   "source_bytes": 2193353,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g6p-f3ed86/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/ojcjztbc/6prim_model2.pdf",
+   "source_bytes": 1362379,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2s-0363/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/3hqdxbjv/02_g11.pdf",
+   "source_bytes": 1139502,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2s-0364/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/3bjhiwlt/03_g11.pdf",
+   "source_bytes": 1138417,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2s-0374/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/ejyhe0p0/06-g-11.pdf",
+   "source_bytes": 1560383,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2s-0380/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/3crjxch3/06-g-11.pdf",
+   "source_bytes": 1756373,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g2s-0386/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/uohpdbqx/06-g-11.pdf",
+   "source_bytes": 1511031,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g3s-0344/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/ck5b2tni/arts-essay.pdf",
+   "source_bytes": 11088345,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g3s-0346/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/vwzb1hcu/mathematics-essay.pdf",
+   "source_bytes": 8212392,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g3s-0347/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/evqfv1il/scinece-exammodels.pdf",
+   "source_bytes": 3864907,
+   "source_checked_at": "2026-12-25"
+  },
+  "/w/emt-g3s-0348/": {
+   "hosted": false,
+   "file_exists": true,
+   "source_url": "https://moe.gov.eg/media/03qnan3u/scinece-essay.pdf",
+   "source_bytes": 7062097,
+   "source_checked_at": "2026-12-25"
+  }
+ }
+}

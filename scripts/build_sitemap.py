@@ -16,6 +16,13 @@
 import os, re, subprocess, sys
 
 BASE = 'https://emtehanaty.com'
+HOSTED = {}
+try:
+    import json as _json
+    HOSTED = _json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                          'data', 'hosted-flags.json'), encoding='utf-8')).get('pages', {})
+except OSError:
+    HOSTED = {}
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -54,9 +61,11 @@ def pages(root, empty=None):
             continue          # رابط بيعمل تحويل، مش صفحة
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
         robots = (m.group(1) if m else '').lower()
-        # صفحة ملفها مش متاح على الموقع: صفحة صادقة ومفيدة للي بيدوّر بالاسم، بس مش
-        # وجهة محتوى — اللي بيوصلها مش بيلاقي الملف. تفضل شغالة، وتخرج من السيتماب.
-        if '<p class="panel__t">الملف مش متاح للعرض</p>' in html:
+        # القرار من الداتا مش من نص البانل. نص معروض للزائر بيتغيّر لغويًا في أي وقت، ومولّد
+        # بياخد قراره منه بيبقى مربوط بصياغة. الحقول: hosted (فيه نسخة عندنا) و file_exists
+        # (الملف موجود عند المصدر). الصفحة تخرج بس لو الاتنين لأ — يعني الملف مش موجود أصلًا.
+        fl = HOSTED.get(path)
+        if fl and not fl.get('hosted', True) and not fl.get('file_exists', True):
             empty.append(path)
             continue
         out.append((path, 'noindex' not in robots, os.path.join(dp, 'index.html')))
