@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""check_w_orphans.py — مقارنة الـsitemap والفهرس وصفحات الصفوف على emtehanaty.com
+
+بيطلع الأربعة أرقام اللي بنتابعها كل يوم:
+  total_urls            عدد روابط الـsitemap
+  w_in_sitemap          عدد صفحات /w/ في الـsitemap
+  w_in_index            عدد صفحات /w/ في search-index.json
+  linked_not_in_sitemap /w/ موصولة من /g/<صف>/ ومش في الـsitemap   ← لازم ٠
+  in_sitemap_not_linked /w/ في الـsitemap ومش موصولة من أي /g/     ← يُتابَع
+  non200                روابط الـsitemap اللي مش ٢٠٠ من غير تحويل   ← لازم ٠
+
+الاستخدام:
+  python3 check_w_orphans.py                 # نص
+  python3 check_w_orphans.py --json          # JSON
+  python3 check_w_orphans.py --json --strict # exit 1 لو linked_not_in_sitemap>0 أو non200>0
+"""
+import argparse, json, re, sys, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
+
+UA = "Mozilla/5.0 (compatible; emtehanaty-audit/1.0)"
+
+
+def get(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", "ignore")
+    except Exception as e:
+        # رابط ميت أو تحويل لـ٤٠٤ — مايوقفش الفحص، بيتسجل في non200
+        return f"__ERR__{e}"
+
+
+def head_status(url, timeout=12):
+    """الحالة من غير تتبع تحويلات — ٣٠١ مش ٢٠٠."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+
+    op = urllib.request.build_opener(NoRedirect)
+    try:
+        with op.open(req, timeout=timeout) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="https://emtehanaty.com")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--skip-status", action="store_true", help="متفحصش حالات الروابط (أسرع)")
+    args = ap.parse_args()
+
+    cb = int(time.time())
+    base = args.base.rstrip("/")
+    sm = get(f"{base}/sitemap.xml?cb={cb}")
+    if sm.startswith("__ERR__"):
+        print("sitemap fetch failed:", sm, file=sys.stderr); return 2
+    raw = get(f"{base}/assets/data/search-index.json?cb={cb}")
+    if raw.startswith("__ERR__"):
+        print("index fetch failed:", raw, file=sys.stderr); return 2
+    idx = json.loads(raw)
+
+    urls = re.findall(r"<loc>(.*?)</loc>", sm)
+    smw = set(re.findall(rf"<loc>{re.escape(base)}(/w/[^<]+)</loc>", sm))
+    idxw = set()
+    for e in idx:
+        m = re.match(r"^(/w/[^/]+/?)$", (e.get("p") or ""))
+        if m:
+            idxw.add(m.group(1))
+
+    # hubs: كل /g/<x>/ اللي في الـsitemap
+    hubs = [u for u in urls if re.search(r"/g/[^/]+/$", u)]
+    linked = set()
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for html in ex.map(lambda u: get(u + ("&" if "?" in u else "?") + f"cb={cb}"), hubs):
+            linked |= set(re.findall(r'href="(/w/[^"]+)"', html))
+
+    linked_not_in_sitemap = sorted(linked - smw)
+    in_sitemap_not_linked = sorted(smw - linked)
+
+    non200 = []
+    if not args.skip_status:
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            res = list(ex.map(lambda u: (u, head_status(u)), urls))
+        non200 = [{"url": u, "status": s} for u, s in res if s != 200]
+
+    out = {
+        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "base": base,
+        "total_urls": len(urls),
+        "w_in_sitemap": len(smw),
+        "w_in_index": len(idxw),
+        "hubs": len(hubs),
+        "linked_not_in_sitemap": len(linked_not_in_sitemap),
+        "linked_not_in_sitemap_list": linked_not_in_sitemap,
+        "in_sitemap_not_linked": len(in_sitemap_not_linked),
+        "non200": len(non200),
+        "non200_list": non200[:50],
+    }
+
+    if args.json:
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+    else:
+        print(f"قياس {out['measured_at']} — {base}")
+        print(f"  sitemap: {out['total_urls']} · /w/ في الـsitemap: {out['w_in_sitemap']} · /w/ في الفهرس: {out['w_in_index']}")
+        print(f"  موصولة-ومش-في-الـsitemap: {out['linked_not_in_sitemap']}   ← لازم ٠")
+        print(f"  في-الـsitemap-ومش-موصولة: {out['in_sitemap_not_linked']}")
+        print(f"  روابط مش ٢٠٠: {out['non200']}")
+        for x in linked_not_in_sitemap[:10]:
+            print("    MISSING:", x)
+        for x in non200[:10]:
+            print("    BAD:", x["status"], x["url"])
+
+    if args.strict and (out["linked_not_in_sitemap"] or out["non200"]):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

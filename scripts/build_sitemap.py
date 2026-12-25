@@ -19,14 +19,39 @@ BASE = 'https://emtehanaty.com'
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def redirect_sources():
+    """المسارات اللي _redirects بيحوّلها: مكانها مش في الـsitemap.
+
+    رابط بيعمل تحويل مش صفحة — جوجل بتمشي السلسلة، ولو آخرها ٤٠٤ الرابط بيبقى أسوأ من
+    رابط ميّت عادي. والـsitemap بيقول «دي صفحات الموقع»، فاللي بيحوّل مش منها.
+    """
+    src = set()
+    for f in ('_redirects', 'dist/_redirects'):
+        try:
+            for line in open(f, encoding='utf-8'):
+                line = line.split('#')[0].strip()
+                if not line or line.startswith('!'):
+                    continue
+                parts = line.split()
+                if len(parts) >= 3 and parts[2] in ('301', '302', '303', '307', '308'):
+                    src.add(parts[0] if parts[0].endswith('/') else parts[0] + '/')
+            break
+        except OSError:
+            continue
+    return src
+
+
 def pages(root, empty=None):
     out = []
+    redirected = redirect_sources()
     for dp, dn, fn in os.walk(root):
         if 'index.html' not in fn:
             continue
         rel = os.path.relpath(dp, root)
         path = '/' if rel == '.' else '/' + rel.replace(os.sep, '/') + '/'
         html = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
+        if path in redirected:
+            continue          # رابط بيعمل تحويل، مش صفحة
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
         robots = (m.group(1) if m else '').lower()
         # صفحة ملفها مش متاح على الموقع: صفحة صادقة ومفيدة للي بيدوّر بالاسم، بس مش
