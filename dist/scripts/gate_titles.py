@@ -1,99 +1,202 @@
 #!/usr/bin/env python3
-"""بوابة العناوين: بتحمل المادة · بتنتهي بالبراند · مفيش تكرار جديد.
+"""gate_titles — عنوان كل صفحة في /g/ بيوعد بحاجة موجودة على الصفحة.
 
-التكرار الموجود قبل البوابة مسجّل في scripts/title-baseline.txt: بيتطبع كل
-تشغيل كرقم متتبَّع، ومش بيمنع. أي تكرار جديد — أو صفحة عنوانها مبيحملش
-مادتها ومالهاش في الباسلاين — بيمنع.
+الشروط (سبيكة المكتب §٨):
+ 1. كل مسار في الـCSV موجود، ومفيش عنوانين متطابقين.
+ 2. العنوان ≤ ٧٥ حرف.
+ 3. «٢٠٢٧» في كل عنوان.
+ 4. شرطة واحدة كحد أقصى.
+ 5. كل كلمة بعد الشرطة ليها <h2> في نفس الصفحة (بعد شيل «و» و«ال» والسنة).
+ 6. أي مادة ليها نسخة بلغة تانية: الاتنين فيهم علامة اللغة.
+ 7. صفر «مراجعة» · صفر «ملخص» · صفر «مفيش».
+ 8. <title> في الصفحة = العنوان + « | امتحاناتي» بالظبط.
+ 9. أي زوج ≥ ٠٫٨٠ داخل نفس الصف لازم يكون متفرّق بكلمة مش موجودة في التاني.
 
-    python3 scripts/gate_titles.py <site-dir>
+    python3 scripts/gate_titles.py <dist> <csv> [--csv-only]
+Exit 0 = كل الشروط عدّت. 1 = فيه فشل، بالسطر والسبب.
 """
-import collections, os, re, sys
+import csv, os, re, sys, unicodedata
+from itertools import combinations
 
-from plan_titles import BRAND, field_of
-from subject_canon import contains
+YEAR = '٢٠٢٧'
 
-CAP = 75
+# خريطة تصنيف محدودة (قرار الأب ٢٥ ديسمبر): كلمة فئة في العنوان بيغطيها أي قسم من أقسامها.
+# مكتوبة كجدول صريح عشان أي حد يسأل «ليه العنوان ده عدّى» يلاقي الجواب في الكود.
+CATEGORY = {
+    'ملفات': ('كتاب', 'كتب', 'مواصفات', 'نماذج', 'أوراق'),
+    'كتب': ('كتاب', 'كتب'),
+    'أوراق': ('مواصفات', 'نماذج', 'أوراق'),
+}
+# علامات اللغة بعد الشرطة وصف للمادة، مش وعد بقسم — مستثناة من الشرط ٥.
+LANG_AFTER_DASH = ('إنجليزي', 'فرنسي', 'عربي', 'ألماني', 'إيطالي', 'إسباني', 'ياباني')
+# «لغة أولى» و«لغة ثانية» جزء من اسم المادة الرسمي — بيتشالوا من الفحص كجملة، مش كلمة كلمة.
+LANG_PHRASES = ('لغة أولى', 'لغة ثانية')
+# كلمات التغطية متتقبلش بالكلام: لازم الصفحة تسمّي أعضاء حقيقيين من المجموعة.
+COVERAGE = {
+    'كل الشعب': (('أدبي', 'علمي علوم', 'علمي رياضيات', 'علمي', 'أحياء'), 2),
+    'كل الصفوف': (('الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'), 2),
+    'كل المواد': ((), 2),
+    'كل المحافظات': ((), 27),
+}
+LANG_MARKERS = ('(عربي)', '(إنجليزي)', '(فرنسي)', 'باللغة العربية', 'باللغة الإنجليزية', 'إنجليزي ٢٠٢٧', 'فرنسي ٢٠٢٧')
+BANNED = ('مراجعة', 'ملخص', 'مفيش')
 
 
-def main(root):
-    here = os.path.dirname(os.path.abspath(__file__))
-    base = set()
-    bp = os.path.join(here, 'title-baseline.txt')
-    if os.path.exists(bp):
-        base = {l.strip() for l in open(bp, encoding='utf-8') if l.strip()}
+def strip_tags(x):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip()
 
-    # صفحة بترد ٣٠١ لصفحة تانية مش صفحة: عنوانها مش بيوصل لحد.
-    # مسموح بس اللي في redirect-exempt.txt وبسبب مكتوب.
-    gone = set()
-    ex = os.path.join(here, 'redirect-exempt.txt')
-    exempt = set()
-    if os.path.exists(ex):
-        for line in open(ex, encoding='utf-8'):
-            line = line.split('#')[0].strip()
-            if line:
-                exempt.add(line.split()[0])
-    rp = os.path.join(root, '_redirects')
-    if os.path.exists(rp):
-        for line in open(rp, encoding='utf-8'):
-            p = line.split()
-            if len(p) >= 2 and p[0].startswith('/w/'):
-                gone.add(p[0].strip('/').split('/')[-1])
-    bad = collections.defaultdict(list)
-    tracked = collections.defaultdict(list)
-    titles = collections.defaultdict(list)
-    over = []
 
-    for d in sorted(os.listdir(os.path.join(root, 'w'))):
-        p = os.path.join(root, 'w', d, 'index.html')
-        if not os.path.exists(p):
+def after_dash(title):
+    t = title.split('|')[0]
+    return t.split('—', 1)[1].strip() if '—' in t else ''
+
+
+def words_after_dash(title):
+    t = title.split('|')[0]
+    if '—' not in t:
+        return []
+    after = t.split('—', 1)[1]
+    for ph in LANG_PHRASES:
+        after = after.replace(ph, ' ')
+    for cov in COVERAGE:
+        after = after.replace(cov, ' ')
+    out = []
+    for w in re.split(r'\s+', after.strip()):
+        w = w.strip('()،.:«»')
+        if not w or w == 'و' or w == YEAR:
             continue
-        if d in gone:
-            if d not in exempt:
-                bad['redirects away'].append((d, ''))
-            continue
-        s = open(p, encoding='utf-8').read()
-        t = re.search(r'<title>(.*?)</title>', s, re.S)
-        field = field_of(s)
-        if not t or not field:
-            bad['no title or field'].append((d, ''))
-            continue
-        title = t.group(1).strip()
-        titles[title].append(d)
-        bucket = tracked if d in base else bad
-        if not title.endswith(BRAND.strip()):
-            bucket['no brand'].append((d, title[:60]))
-        plain = re.sub(r'\s*\|\s*امتحاناتي\s*$', '', title).strip()
-        if not contains(plain, field):
-            bucket['subject missing'].append((d, title[:60], field[:40]))
-        if len(plain) > CAP:
-            over.append((d, len(plain)))
+        out.append(w)
+    return out
 
-    for title, dirs in titles.items():
-        if len(dirs) < 2:
-            continue
-        if all(x in base for x in dirs):
-            tracked['duplicate'].append((title[:60], len(dirs)))
-        else:
-            bad['duplicate'].append((title[:60], dirs[:3]))
 
-    tcount = sum(len(v) for v in tracked.values())
-    if tcount:
-        print('tracked: %d known title issue(s) in the baseline — not blocking' % tcount)
-    if over:
-        print('note: %d title(s) over %d chars (target, not a blocker)' % (len(over), CAP))
-    total = sum(len(v) for v in bad.values())
-    if not total:
-        print('OK: كل عنوان جديد بيحمل مادته، بينتهي بالبراند، ومفيش تكرار جديد')
-        return 0
-    print('FAIL: %d new' % total)
-    for k, v in bad.items():
-        if not v:
+def norm_word(w):
+    w = w.strip('()،.:«»')
+    if w.startswith('و') and len(w) > 2:
+        w = w[1:]
+    if w.startswith('ال') and len(w) > 3:
+        w = w[2:]
+    return w
+
+
+def h2_texts(path):
+    s = open(path, encoding='utf-8').read()
+    return [strip_tags(m) for m in re.findall(r'(?s)<h2[^>]*>(.*?)</h2>', s)]
+
+
+def tokens(t):
+    t = re.sub(r'[«»()،.:|—]', ' ', t)
+    return {norm_word(w) for w in re.split(r'\s+', t) if w and w not in (YEAR, 'و', 'امتحاناتي', 'امتحانات')}
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+SKIP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'title-rewrite-skip.txt')
+
+
+def load_skip():
+    skip = {}
+    if not os.path.exists(SKIP_FILE):
+        return skip
+    for line in open(SKIP_FILE, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
             continue
-        print('  %s: %d' % (k, len(v)))
-        for x in v[:6]:
-            print('    ', x)
-    return 1
+        parts = line.split('\t')
+        skip[parts[0]] = parts[2] if len(parts) > 2 else ''
+    return skip
+
+
+def main(root, csv_path, csv_only=False):
+    skip = load_skip()
+    rows = [r for r in csv.DictReader(open(csv_path, encoding='utf-8-sig')) if r['path'].strip() not in skip]
+    skipped = len(skip)
+    bad = []
+    titles = {}
+    rule = {}
+    for r in rows:
+        path, new = r['path'].strip(), r['new_title'].strip()
+        if len(new) > 75:
+            bad.append((path, 'أطول من ٧٥', len(new)))
+        if YEAR not in new:
+            bad.append((path, 'مفيش ٢٠٢٧', new[:40]))
+        if new.count('—') > 1:
+            bad.append((path, 'أكتر من شرطة', new.count('—')))
+        for w in BANNED:
+            if w in new:
+                bad.append((path, 'كلمة ممنوعة', w))
+        if new in titles:
+            bad.append((path, 'عنوان مكرر', titles[new]))
+        titles[new] = path
+        f = os.path.join(root, path.strip('/'), 'index.html')
+        if not os.path.exists(f):
+            bad.append((path, 'المسار مش موجود', f))
+            continue
+        if csv_only:
+            continue
+        s = open(f, encoding='utf-8').read()
+        m = re.search(r'<title>([^<]*)</title>', s)
+        got = m.group(1).strip() if m else ''
+        if got != new:
+            bad.append((path, 'العنوان على الصفحة مش زي الـCSV', got[:50]))
+        hs = [norm_word(w) for h in h2_texts(f) for w in re.split(r'\s+', h)]
+        hjoin = ' '.join(hs)
+        plain = strip_tags(s)
+        for cov, (members, need) in COVERAGE.items():
+            if cov in new:
+                found = [m for m in members if m in plain]
+                if len(found) < need:
+                    bad.append((path, 'تغطية من غير أعضاء: ' + cov, '%d من %d' % (len(found), need)))
+                else:
+                    rule[path] = 'تغطية: %s (%d)' % (cov, len(found))
+        for w in words_after_dash(new):
+            nw = norm_word(w)
+            if not nw:
+                continue
+            if nw in hjoin:
+                rule[path] = rule.get(path, '') or 'قسم موجود'
+                continue
+            if nw in LANG_AFTER_DASH:
+                rule[path] = 'علامة لغة'
+                continue
+            if nw in CATEGORY and any(c in hjoin for c in CATEGORY[nw]):
+                rule[path] = 'فئة: ' + nw
+                continue
+            bad.append((path, 'مفيش <h2> لكلمة بعد الشرطة', w))
+    # 6) علامة اللغة للنسخ اللي ليها شريك
+    paths = {r['path'].strip(): r['new_title'] for r in rows}
+    for p, t in paths.items():
+        if p.endswith('-english'):
+            base = p[:-len('-english')] + '/'
+            if base in paths:
+                for q in (p, base):
+                    if not any(mk in paths[q] for mk in LANG_MARKERS):
+                        bad.append((q, 'علامة اللغة ناقصة (فيه نسخة بلغة تانية)', paths[q][:40]))
+    # 9) التشابه داخل نفس الصف
+    by_grade = {}
+    for r in rows:
+        parts = r['path'].strip('/').split('/')
+        by_grade.setdefault(parts[1] if len(parts) > 1 else '', []).append((r['path'], r['new_title']))
+    for grade, items in by_grade.items():
+        for (p1, t1), (p2, t2) in combinations(items, 2):
+            a, b = tokens(t1), tokens(t2)
+            j = jaccard(a, b)
+            if j >= 0.80 and not (a ^ b):
+                bad.append((p1 + ' ↔ ' + p2, 'تشابه ≥ ٠٫٨٠ من غير كلمة تفرّق', round(j, 3)))
+    import collections
+    print('قواعد العدّ: ' + ', '.join('%s=%d' % (k, v) for k, v in collections.Counter(rule.values()).most_common()))
+    if bad:
+        print('GATE FAIL: %d' % len(bad), file=sys.stderr)
+        for b in bad[:40]:
+            print('  ', b, file=sys.stderr)
+        return 1
+    print('{"gate":"ok","rows":%d,"skipped":%d,"checked_tree":%s}' % (len(rows), skipped, not csv_only))
+    return 0
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else '.'))
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    sys.exit(main(args[0] if args else 'dist', args[1] if len(args) > 1 else '/downloads/title-rewrite-6f95903f.csv', '--csv-only' in sys.argv))
