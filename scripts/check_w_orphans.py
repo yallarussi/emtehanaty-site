@@ -57,13 +57,20 @@ def main():
     ap.add_argument("--full", action="store_true", help="ازحف كل الصفحات وابنِ جراف اللينكات (دقايق)")
     ap.add_argument("--limit", type=int, default=0, help="اختبر على أول N صفحة بس (للتجربة)")
     ap.add_argument("--threads", type=int, default=12)
+    ap.add_argument("--sitemap-file", default="", help="قايمة الـsitemap من ملف محلي (اللي اترفع دلوقتي) بدل اللايف — الدومين بيتأخر عن الـpreview")
     args = ap.parse_args()
 
     cb = int(time.time())
     base = args.base.rstrip("/")
-    sm = get(f"{base}/sitemap.xml?cb={cb}")
-    if sm.startswith("__ERR__"):
-        print("sitemap fetch failed:", sm, file=sys.stderr); return 2
+    if args.sitemap_file:
+        try:
+            sm = open(args.sitemap_file, encoding="utf-8").read()
+        except OSError as e:
+            print("sitemap file unreadable:", e, file=sys.stderr); return 2
+    else:
+        sm = get(f"{base}/sitemap.xml?cb={cb}")
+        if sm.startswith("__ERR__"):
+            print("sitemap fetch failed:", sm, file=sys.stderr); return 2
     raw = get(f"{base}/assets/data/search-index.json?cb={cb}")
     if raw.startswith("__ERR__"):
         print("index fetch failed:", raw, file=sys.stderr); return 2
