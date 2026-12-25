@@ -19,6 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, 'assets', 'data', 'search-index.json')
 HUBS = os.path.join(ROOT, 'scripts', 'subject-hubs.json')
 AR = {'الثالث الثانوي': 'g3s'}
+DATES = {'g1p': '/dates/g1p/', 'g1s': '/dates/g1s/', 'g2p': '/dates/g2p/', 'g2s': '/dates/g2s/',
+         'g3p': '/dates/g3p/', 'g5p': '/dates/g5p-g6p/', 'g6p': '/dates/g5p-g6p/',
+         'p1': '/dates/p1-p3/', 'p2': '/dates/p1-p3/', 'p3': '/dates/p1-p3/', 'p4': '/dates/p4/'}
 MARK_OPEN = '<!-- related:start -->'
 MARK_CLOSE = '<!-- related:end -->'
 
@@ -118,7 +121,12 @@ def blocks(r, by_group, ring, hubs):
     sub = (hubs.get(g) or {}).get(s)
     if sub and os.path.exists(os.path.join(ROOT, sub.strip('/'), 'index.html')):
         nav.append('<li><a href="%s">كل ورق %s — %s</a></li>' % (esc(sub), esc(s), esc(grade_name(g))))
-    nav.append('<li><a href="/dates/">مواعيد امتحانات الترم الأول ٢٠٢٧</a></li>')
+    # صفحة مواعيد الصف نفسه بالمسار الكامل — الأنكور (/dates/#g1p) بيبعت الإشارة
+    # لـ/dates/ نفسها، والصفحة اللي المفروض تترتب هي /dates/<الصف>/. ولو مش موجودة، مفيش لينك.
+    dp = DATES.get(g)
+    if dp and os.path.exists(os.path.join(ROOT, dp.strip('/'), 'index.html')):
+        nav.append('<li><a href="%s">مواعيد امتحانات %s — الترم الأول ٢٠٢٧</a></li>'
+                   % (dp, esc(grade_name(g))))
     nav.append('<li><a href="/g/">كل الصفوف</a></li>')
     nav.append('<li><a href="/">المكتبة كلها</a></li>')
     out += ['<section class="related related--nav" aria-labelledby="relnav-h">',
