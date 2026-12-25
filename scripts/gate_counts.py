@@ -26,6 +26,37 @@ def to_int(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
 
+def children_papers(root, rel):
+    """مجموع الأوراق في الصفحات الأبناء — الرقم اللي هيدر الفهرس لازم يساويه."""
+    base = os.path.dirname(rel)
+    hrefs = set()
+    for dp, _, fn in os.walk(os.path.join(root, base)):
+        for f in fn:
+            if f != 'index.html':
+                continue
+            q = os.path.join(dp, f)
+            if os.path.relpath(q, root) == rel:
+                continue
+            s = open(q, encoding='utf-8', errors='replace').read()
+            hrefs |= set(re.findall(r'href="(/w/[^"]+)"', s))
+    return len(hrefs)
+
+
+def is_hub(root, rel):
+    """فهرس = جنبه على الديسك مجلدات فيها صفحات (صفحات أبناء)."""
+    base = os.path.dirname(rel)
+    if not base:
+        return False
+    d = os.path.join(root, base)
+    try:
+        for name in os.listdir(d):
+            if os.path.isfile(os.path.join(d, name, 'index.html')):
+                return True
+    except OSError:
+        return False
+    return False
+
+
 def load_base():
     base = {}
     if os.path.exists(BASE):
@@ -51,7 +82,8 @@ def main(root='dist'):
             m = PAT.search(s)
             if not m:
                 continue
-            items = len(set(re.findall(r'href="(/w/[^"]+)"', s)))
+            hub = is_hub(root, rel)
+            items = children_papers(root, rel) if hub else len(set(re.findall(r'href="(/w/[^"]+)"', s)))
             if items == 0:
                 continue
             checked += 1

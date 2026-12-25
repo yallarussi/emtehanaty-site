@@ -1,41 +1,45 @@
-# عدّادات هيدر مش مطابقة لعدد العناصر — مسجّلة للمكتب، والقايمة تنقص بس.
-# المسار	العدّاد	العناصر	السبب
-bac/italy/index.html	3	2	محتاج تصحيح محتوى: الهيدر بيقول 3 والعناصر 2
-g/g1p/index.html	29	3	محتاج تصحيح محتوى: الهيدر بيقول 29 والعناصر 3
-g/g1s/integrated-science/index.html	0	24	محتاج تصحيح محتوى: الهيدر بيقول 0 والعناصر 24
-g/g1s/physics/index.html	1	2	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 2
-g/g1s/weekly-arabic/index.html	2	60	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 60
-g/g1s/weekly-french-first-language/index.html	2	31	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 31
-g/g1s/weekly-german-second-language/index.html	1	16	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 16
-g/g1s/weekly-philosophy-logic/index.html	1	14	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 14
-g/g2p/index.html	30	10	محتاج تصحيح محتوى: الهيدر بيقول 30 والعناصر 10
-g/g2s/index.html	37	371	محتاج تصحيح محتوى: الهيدر بيقول 37 والعناصر 371
-g/g2s/weekly-chinese-second-language/index.html	2	14	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 14
-g/g2s/weekly-christian-education/index.html	1	13	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 13
-g/g2s/weekly-english-first-language/index.html	12	99	محتاج تصحيح محتوى: الهيدر بيقول 12 والعناصر 99
-g/g2s/weekly-history/index.html	1	14	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 14
-g/g2s/weekly-islamic-education/index.html	1	14	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 14
-g/g2s/weekly-italian-second-language/index.html	2	15	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 15
-g/g2s/weekly-spanish-second-language/index.html	2	15	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 15
-g/g3p/index.html	23	4	محتاج تصحيح محتوى: الهيدر بيقول 23 والعناصر 4
-g/g3p/math-arabic/index.html	2	1	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 1
-g/g3p/math-english/index.html	2	1	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 1
-g/g3p/science-arabic/index.html	2	1	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 1
-g/g3p/science-english/index.html	2	1	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 1
-g/g3s/english2/index.html	15	5	محتاج تصحيح محتوى: الهيدر بيقول 15 والعناصر 5
-g/g3s/french1/index.html	11	3	محتاج تصحيح محتوى: الهيدر بيقول 11 والعناصر 3
-g/g3s/index.html	110	125	محتاج تصحيح محتوى: الهيدر بيقول 110 والعناصر 125
-g/g3s/national-exams-all-sections/index.html	8	2	محتاج تصحيح محتوى: الهيدر بيقول 8 والعناصر 2
-g/g5p/index.html	22	1	محتاج تصحيح محتوى: الهيدر بيقول 22 والعناصر 1
-g/g6p/index.html	23	4	محتاج تصحيح محتوى: الهيدر بيقول 23 والعناصر 4
-g/library-skills/index.html	1	5	محتاج تصحيح محتوى: الهيدر بيقول 1 والعناصر 5
-g/p4/index.html	15	1	محتاج تصحيح محتوى: الهيدر بيقول 15 والعناصر 1
-special-needs/cerebral-palsy/g3s/index.html	105	111	محتاج تصحيح محتوى: الهيدر بيقول 105 والعناصر 111
-special-needs/hearing-impairment/g3s/index.html	65	70	محتاج تصحيح محتوى: الهيدر بيقول 65 والعناصر 70
-special-needs/hearing-impairment/index.html	66	1	محتاج تصحيح محتوى: الهيدر بيقول 66 والعناصر 1
-special-needs/integration/g3s/index.html	13	46	محتاج تصحيح محتوى: الهيدر بيقول 13 والعناصر 46
-special-needs/integration/index.html	14	1	محتاج تصحيح محتوى: الهيدر بيقول 14 والعناصر 1
-special-needs/intellectual-disability/g6p/index.html	2	3	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 3
-special-needs/intellectual-disability/index.html	2	3	محتاج تصحيح محتوى: الهيدر بيقول 2 والعناصر 3
-special-needs/motor-disability/g3s/index.html	74	77	محتاج تصحيح محتوى: الهيدر بيقول 74 والعناصر 77
-special-needs/visual-impairment/g3s/index.html	118	128	محتاج تصحيح محتوى: الهيدر بيقول 118 والعناصر 128
+# عدّادات هيدر مش مطابقة — مسجّلة للمكتب، والقايمة تنقص بس.
+# المسار	العدّاد	المعروض	السبب
+#
+# ===== ١) صفحات فهرس (11): الهيدر بيعدّ أوراق في الصفحات الأبناء، والرقم يتولّد من الداتا =====
+g/g1p/index.html	29	28	فهرس: الهيدر 29 · أوراق الأبناء 28
+g/g2s/index.html	37	371	فهرس: الهيدر 37 · أوراق الأبناء 371
+g/g3p/index.html	23	22	فهرس: الهيدر 23 · أوراق الأبناء 22
+g/g3s/index.html	110	97	فهرس: الهيدر 110 · أوراق الأبناء 97
+special-needs/cerebral-palsy/index.html	105	111	فهرس: الهيدر 105 · أوراق الأبناء 111
+special-needs/hearing-impairment/index.html	66	74	فهرس: الهيدر 66 · أوراق الأبناء 74
+special-needs/index.html	378	470	فهرس: الهيدر 378 · أوراق الأبناء 470
+special-needs/integration/index.html	14	68	فهرس: الهيدر 14 · أوراق الأبناء 68
+special-needs/intellectual-disability/index.html	2	3	فهرس: الهيدر 2 · أوراق الأبناء 3
+special-needs/motor-disability/index.html	74	77	فهرس: الهيدر 74 · أوراق الأبناء 77
+special-needs/visual-impairment/index.html	118	141	فهرس: الهيدر 118 · أوراق الأبناء 141
+#
+# ===== ٢) صفحات بتعرض قايمتها بنفسها (28): الهيدر لازم يساوي المعروض — دي عيوب محتوى =====
+bac/italy/index.html	3	2	صفحة قايمة: الهيدر 3 · المعروض 2
+g/g1s/integrated-science/index.html	0	24	صفحة قايمة: الهيدر 0 · المعروض 24
+g/g1s/physics/index.html	1	2	صفحة قايمة: الهيدر 1 · المعروض 2
+g/g1s/weekly-arabic/index.html	2	60	صفحة قايمة: الهيدر 2 · المعروض 60
+g/g1s/weekly-french-first-language/index.html	2	31	صفحة قايمة: الهيدر 2 · المعروض 31
+g/g1s/weekly-german-second-language/index.html	1	16	صفحة قايمة: الهيدر 1 · المعروض 16
+g/g1s/weekly-philosophy-logic/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
+g/g2s/weekly-chinese-second-language/index.html	2	14	صفحة قايمة: الهيدر 2 · المعروض 14
+g/g2s/weekly-christian-education/index.html	1	13	صفحة قايمة: الهيدر 1 · المعروض 13
+g/g2s/weekly-english-first-language/index.html	12	99	صفحة قايمة: الهيدر 12 · المعروض 99
+g/g2s/weekly-history/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
+g/g2s/weekly-islamic-education/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
+g/g2s/weekly-italian-second-language/index.html	2	15	صفحة قايمة: الهيدر 2 · المعروض 15
+g/g2s/weekly-spanish-second-language/index.html	2	15	صفحة قايمة: الهيدر 2 · المعروض 15
+g/g3p/math-arabic/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
+g/g3p/math-english/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
+g/g3p/science-arabic/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
+g/g3p/science-english/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
+g/g3s/english2/index.html	15	5	صفحة قايمة: الهيدر 15 · المعروض 5
+g/g3s/french1/index.html	11	3	صفحة قايمة: الهيدر 11 · المعروض 3
+g/g3s/national-exams-all-sections/index.html	8	2	صفحة قايمة: الهيدر 8 · المعروض 2
+g/library-skills/index.html	1	5	صفحة قايمة: الهيدر 1 · المعروض 5
+special-needs/cerebral-palsy/g3s/index.html	105	111	صفحة قايمة: الهيدر 105 · المعروض 111
+special-needs/hearing-impairment/g3s/index.html	65	70	صفحة قايمة: الهيدر 65 · المعروض 70
+special-needs/integration/g3s/index.html	13	46	صفحة قايمة: الهيدر 13 · المعروض 46
+special-needs/intellectual-disability/g6p/index.html	2	3	صفحة قايمة: الهيدر 2 · المعروض 3
+special-needs/motor-disability/g3s/index.html	74	77	صفحة قايمة: الهيدر 74 · المعروض 77
+special-needs/visual-impairment/g3s/index.html	118	128	صفحة قايمة: الهيدر 118 · المعروض 128
