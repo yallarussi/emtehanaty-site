@@ -96,6 +96,12 @@ def main():
     if dry:
         print('DRY: /g/ · %d بايت · %d صف · %d ورقة' % (len(page.encode()), sum(1 for s in STAGES for g in s[1] if os.path.exists(os.path.join(ROOT, 'g', g, 'index.html'))), total))
         return 0
+    # ?v= بتاع style.css بيتغيّر في الـdist قبل الصفحة دي؛ ناخده من صفحة صف اتحدّثت
+    sib = os.path.join(ROOT, 'dist', 'g', 'p2', 'index.html')
+    if os.path.exists(sib):
+        m = re.search(r'style\.css\?v=([0-9a-f]+)', open(sib, encoding='utf-8').read())
+        if m:
+            page = re.sub(r'style\.css\?v=[0-9a-f]+', 'style.css?v=' + m.group(1), page)
     open(OUT, 'w', encoding='utf-8').write(page)
     dist = os.path.join(ROOT, 'dist', 'g')
     os.makedirs(dist, exist_ok=True)
