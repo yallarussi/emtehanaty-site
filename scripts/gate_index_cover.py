@@ -8,8 +8,10 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_search_index import EXCEPT
+from build_sitemap import redirect_sources
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'dist'
+REDIRECTED = redirect_sources()
 BASE = 'https://emtehanaty.com'
 
 
@@ -23,6 +25,9 @@ def pages(root):
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
         # صفحة الملف المش متاح: شغالة بقصد، ومستبعدة من السيتماب والبحث بقصد.
         unavailable = '<p class="panel__t">الملف مش متاح للعرض</p>' in html
+        # ورابط بيعمل تحويل في _redirects: مكانه مش في السيتماب ولا في البحث، بالتعريف.
+        if path in REDIRECTED:
+            continue
         yield path, 'noindex' not in (m.group(1).lower() if m else ''), unavailable
 
 
