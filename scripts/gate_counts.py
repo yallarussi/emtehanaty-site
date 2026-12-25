@@ -1,35 +1,66 @@
 #!/usr/bin/env python3
-"""gate_counts — الرقم اللي في هيدر الصفحة = عدد العناصر المعروضة تحته.
+"""gate_counts — كل رقم في هيدر صفحة = عدد العناصر اللي بيعدّها، من نوعها.
 
-`national-exams-all-sections` بتقول «٨ ورقة» وتعرض ٢. الرقم ده وعد للزائر بعدد
-اللي هيلاقيه، ولما يقل عنه، الصفحة بتكدب من غير ما تبان مكسورة.
+الهيدر مش رقم واحد: «٢ ورقة امتحان · ٦ نماذج استرشادية · ١ مواصفة · ١ كتاب · ٥١ تقييم
+أسبوعي». كل جزء بيعدّ نوعه، والقاعدة:
 
-القاعدة: أول عدّاد في الصفحة (`<p class="h2sub">N ورقة|نموذج|ملف|جدول|كتاب` بعد الـh1)
-بيتقارن بعدد الأوراق الفريدة اللي الصفحة بتوصلها (`/w/...`). الصفحات اللي مالهاش
-عدّاد في الهيدر مش داخلة في الفحص، وعددها بيتطبع.
+  * صفحة بتعرض قايمتها بنفسها → كل جزء = عدد عناصر نوعه على الصفحة.
+  * صفحة فهرس → كل جزء = عدد عناصر نوعه في الصفحات الأبناء.
 
-`scripts/counts-baseline.txt` فيها الصفحات اللي عدّادها غلط النهاردة (كل سطر:
-المسار، العدّاد، العناصر، السبب). القايمة تنقص بس — أي صفحة فيها بتتغيّر أرقامها
-أو أي صفحة جديدة بتفشل. الصفحة اللي في الباسلاين واتصلحت بتتشال منه.
+اللي بيمنعه: `g/g2s/math-applied` بتقول «١٤ ورقة» والـ١٤ نوعهم «تقييم أسبوعي» و«كتاب
+الطالب» — مفيش ولا ورقة امتحان. ده أخطر من عدّاد غلط: الزائر بيدوّر على ورقة امتحان
+وبيلاقي حاجة تانية.
+
+المصدر: `data/doctype-verified.json` (نوع كل ورقة — ٢٤١٤/٢٤١٤ ليها نوع).
+
+`scripts/counts-baseline.txt`: الصفحات اللي فيها جزء غلط النهاردة (المسار + توقيع الأرقام
+الغلط + السبب). القايمة تنقص بس، وأي صفحة فيها بتتغيّر أرقامها بترجع تفشل.
 
     python3 scripts/gate_counts.py dist
-Exit 0 = كل صفحة إما مطابقة أو في الباسلاين بأرقامها. 1 = فيه فشل جديد.
+Exit 0 = كل جزء مطابق أو في الباسلاين. 1 = فيه فشل جديد.
 """
-import os, re, sys
+import json, os, re, sys
+from collections import Counter
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 AR = '٠١٢٣٤٥٦٧٨٩'
-BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'counts-baseline.txt')
-PAT = re.compile(r'<h1[^>]*>.*?</h1>\s*<p class="h2sub">(?:<bdi dir="ltr">)?([٠-٩0-9]+)(?:</bdi>)?\s*(ورقة|نموذج|ملف|جدول|كتاب)', re.S)
+BASE = os.path.join(HERE, 'counts-baseline.txt')
+UNIT_KINDS = {
+    'ورقة': ('ورقة امتحان', 'امتحان', 'امتحان تجريبي'),
+    'نموذج استرشادي': ('نموذج استرشادي', 'نموذج استرشادي (غير رسمي)', 'نموذج اختبار', 'نموذج امتحان'),
+    'نموذج إجابة': ('نموذج إجابة',),
+    'مواصفة': ('مواصفات الورقة',),
+    'مواصفات': ('مواصفات الورقة',),
+    'كتاب': ('كتاب الطالب',),
+    'تقييم أسبوعي': ('تقييم أسبوعي',),
+    'حزمة دمج': ('حزمة ملفات',),
+    'ملف': (),
+}
+HEAD = re.compile(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', re.S)
+PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)')
 
 
 def to_int(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
 
-def children_papers(root, rel):
-    """مجموع الأوراق في الصفحات الأبناء — الرقم اللي هيدر الفهرس لازم يساويه."""
+def is_hub(root, rel):
+    d = os.path.dirname(rel)
+    if not d:
+        return False
+    try:
+        return any(os.path.isfile(os.path.join(root, d, n, 'index.html')) for n in os.listdir(os.path.join(root, d)))
+    except OSError:
+        return False
+
+
+def links(root, rel, hub):
+    if not hub:
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+    out = set()
     base = os.path.dirname(rel)
-    hrefs = set()
     for dp, _, fn in os.walk(os.path.join(root, base)):
         for f in fn:
             if f != 'index.html':
@@ -38,23 +69,8 @@ def children_papers(root, rel):
             if os.path.relpath(q, root) == rel:
                 continue
             s = open(q, encoding='utf-8', errors='replace').read()
-            hrefs |= set(re.findall(r'href="(/w/[^"]+)"', s))
-    return len(hrefs)
-
-
-def is_hub(root, rel):
-    """فهرس = جنبه على الديسك مجلدات فيها صفحات (صفحات أبناء)."""
-    base = os.path.dirname(rel)
-    if not base:
-        return False
-    d = os.path.join(root, base)
-    try:
-        for name in os.listdir(d):
-            if os.path.isfile(os.path.join(d, name, 'index.html')):
-                return True
-    except OSError:
-        return False
-    return False
+            out |= {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+    return out
 
 
 def load_base():
@@ -62,45 +78,59 @@ def load_base():
     if os.path.exists(BASE):
         for line in open(BASE, encoding='utf-8'):
             line = line.strip()
-            if not line or line.startswith('#'):
-                continue
-            parts = line.split('\t')
-            base[parts[0]] = (parts[1], parts[2], parts[3] if len(parts) > 3 else '')
+            if line and not line.startswith('#'):
+                p = line.split('\t')
+                base[p[0]] = (p[1], p[2] if len(p) > 2 else '')
     return base
 
 
-def main(root='dist'):
-    base = load_base()
-    bad, known, checked = [], [], 0
+def audit(root='dist'):
+    kinds = {k.rstrip('/'): v for k, v in json.load(open(os.path.join(ROOT, 'data/doctype-verified.json'), encoding='utf-8')).items()}
+    out = []
     for dp, _, fn in os.walk(root):
         for f in sorted(fn):
             if not f.endswith('.html'):
                 continue
-            p = os.path.join(dp, f)
-            rel = os.path.relpath(p, root)
-            s = open(p, encoding='utf-8', errors='replace').read()
-            m = PAT.search(s)
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = HEAD.search(s)
             if not m:
                 continue
-            hub = is_hub(root, rel)
-            items = children_papers(root, rel) if hub else len(set(re.findall(r'href="(/w/[^"]+)"', s)))
-            if items == 0:
+            w = links(root, rel, is_hub(root, rel))
+            if not w:
                 continue
-            checked += 1
-            head = to_int(m.group(1))
-            if head == items:
-                continue
-            key = (str(head), str(items))
-            if rel in base and base[rel][:2] == key:
-                known.append(rel)
-            else:
-                bad.append((rel, head, items, m.group(2)))
-    print('gate_counts: %d صفحة بعدّاد في الهيدر · مطابقة %d · في الباسلاين %d · فشل %d'
-          % (checked, checked - len(known) - len(bad), len(known), len(bad)))
+            counts = Counter(kinds.get(x, '?') for x in w)
+            wrong = []
+            for pm in PART.finditer(m.group(2)):
+                unit = pm.group(2).strip()
+                key = next((k for k in UNIT_KINDS if unit.startswith(k)), None)
+                if not key:
+                    continue
+                want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
+                got = to_int(pm.group(1))
+                if got != want:
+                    wrong.append((unit, got, want))
+            if wrong:
+                out.append((rel, wrong))
+    return out
+
+
+def main(root='dist'):
+    base = load_base()
+    rows = audit(root)
+    bad, known = [], []
+    for rel, wrong in rows:
+        sig = '%d/%d' % (sum(w[1] for w in wrong), sum(w[2] for w in wrong))
+        if rel in base and base[rel][0] == sig:
+            known.append(rel)
+        else:
+            bad.append((rel, wrong))
+    print('gate_counts: %d صفحة فيها جزء مش مطابق · في الباسلاين %d · فشل %d'
+          % (len(rows), len(known), len(bad)))
     if bad:
-        for b in bad[:25]:
-            print('  FAIL %s — الهيدر %d · المعروض %d (%s)' % b, file=sys.stderr)
-        print('FAIL: عدّاد الصفحة مش عدد اللي فيها', file=sys.stderr)
+        for rel, wrong in bad[:25]:
+            print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)
+        print('FAIL: عدّاد في الهيدر بيعدّ حاجة غير اللي بيسمّيها', file=sys.stderr)
         return 1
     return 0
 

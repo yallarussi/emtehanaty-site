@@ -1,45 +1,34 @@
-# عدّادات هيدر مش مطابقة — مسجّلة للمكتب، والقايمة تنقص بس.
-# المسار	العدّاد	المعروض	السبب
-#
-# ===== ١) صفحات فهرس (11): الهيدر بيعدّ أوراق في الصفحات الأبناء، والرقم يتولّد من الداتا =====
-g/g1p/index.html	29	28	فهرس: الهيدر 29 · أوراق الأبناء 28
-g/g2s/index.html	37	371	فهرس: الهيدر 37 · أوراق الأبناء 371
-g/g3p/index.html	23	22	فهرس: الهيدر 23 · أوراق الأبناء 22
-g/g3s/index.html	110	97	فهرس: الهيدر 110 · أوراق الأبناء 97
-special-needs/cerebral-palsy/index.html	105	111	فهرس: الهيدر 105 · أوراق الأبناء 111
-special-needs/hearing-impairment/index.html	66	74	فهرس: الهيدر 66 · أوراق الأبناء 74
-special-needs/index.html	378	470	فهرس: الهيدر 378 · أوراق الأبناء 470
-special-needs/integration/index.html	14	68	فهرس: الهيدر 14 · أوراق الأبناء 68
-special-needs/intellectual-disability/index.html	2	3	فهرس: الهيدر 2 · أوراق الأبناء 3
-special-needs/motor-disability/index.html	74	77	فهرس: الهيدر 74 · أوراق الأبناء 77
-special-needs/visual-impairment/index.html	118	141	فهرس: الهيدر 118 · أوراق الأبناء 141
-#
-# ===== ٢) صفحات بتعرض قايمتها بنفسها (28): الهيدر لازم يساوي المعروض — دي عيوب محتوى =====
-bac/italy/index.html	3	2	صفحة قايمة: الهيدر 3 · المعروض 2
-g/g1s/integrated-science/index.html	0	24	صفحة قايمة: الهيدر 0 · المعروض 24
-g/g1s/physics/index.html	1	2	صفحة قايمة: الهيدر 1 · المعروض 2
-g/g1s/weekly-arabic/index.html	2	60	صفحة قايمة: الهيدر 2 · المعروض 60
-g/g1s/weekly-french-first-language/index.html	2	31	صفحة قايمة: الهيدر 2 · المعروض 31
-g/g1s/weekly-german-second-language/index.html	1	16	صفحة قايمة: الهيدر 1 · المعروض 16
-g/g1s/weekly-philosophy-logic/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
-g/g2s/weekly-chinese-second-language/index.html	2	14	صفحة قايمة: الهيدر 2 · المعروض 14
-g/g2s/weekly-christian-education/index.html	1	13	صفحة قايمة: الهيدر 1 · المعروض 13
-g/g2s/weekly-english-first-language/index.html	12	99	صفحة قايمة: الهيدر 12 · المعروض 99
-g/g2s/weekly-history/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
-g/g2s/weekly-islamic-education/index.html	1	14	صفحة قايمة: الهيدر 1 · المعروض 14
-g/g2s/weekly-italian-second-language/index.html	2	15	صفحة قايمة: الهيدر 2 · المعروض 15
-g/g2s/weekly-spanish-second-language/index.html	2	15	صفحة قايمة: الهيدر 2 · المعروض 15
-g/g3p/math-arabic/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
-g/g3p/math-english/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
-g/g3p/science-arabic/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
-g/g3p/science-english/index.html	2	1	صفحة قايمة: الهيدر 2 · المعروض 1
-g/g3s/english2/index.html	15	5	صفحة قايمة: الهيدر 15 · المعروض 5
-g/g3s/french1/index.html	11	3	صفحة قايمة: الهيدر 11 · المعروض 3
-g/g3s/national-exams-all-sections/index.html	8	2	صفحة قايمة: الهيدر 8 · المعروض 2
-g/library-skills/index.html	1	5	صفحة قايمة: الهيدر 1 · المعروض 5
-special-needs/cerebral-palsy/g3s/index.html	105	111	صفحة قايمة: الهيدر 105 · المعروض 111
-special-needs/hearing-impairment/g3s/index.html	65	70	صفحة قايمة: الهيدر 65 · المعروض 70
-special-needs/integration/g3s/index.html	13	46	صفحة قايمة: الهيدر 13 · المعروض 46
-special-needs/intellectual-disability/g6p/index.html	2	3	صفحة قايمة: الهيدر 2 · المعروض 3
-special-needs/motor-disability/g3s/index.html	74	77	صفحة قايمة: الهيدر 74 · المعروض 77
-special-needs/visual-impairment/g3s/index.html	118	128	صفحة قايمة: الهيدر 118 · المعروض 128
+# أجزاء هيدر مش مطابقة لنوع عناصرها — مسجّلة للمكتب، والقايمة تنقص بس.
+# المسار	توقيع الأرقام (المكتوب/المقاس)	التفصيل
+bac/index.html	77/76	ملف: 77 والمقاس 76
+g/g1p/index.html	29/28	ملف: 29 والمقاس 28
+g/g1s/geometry-languages/index.html	1/0	ورقة امتحان: 1 والمقاس 0
+g/g1s/index.html	13/6	نموذج استرشادي: 13 والمقاس 6
+g/g1s/integrated-science/index.html	0/24	ملف: 0 والمقاس 24
+g/g1s/weekly-arabic/index.html	2/7	ورقة امتحان: 2 والمقاس 7
+g/g1s/weekly-french-first-language/index.html	2/0	نموذج استرشادي: 2 والمقاس 0
+g/g1s/weekly-german-second-language/index.html	1/0	نموذج استرشادي: 1 والمقاس 0
+g/g2s/chemistry-english/index.html	10/0	ورقة: 10 والمقاس 0
+g/g2s/chemistry/index.html	10/0	ورقة: 10 والمقاس 0
+g/g2s/financial-literacy-english/index.html	13/0	ورقة: 13 والمقاس 0
+g/g2s/financial-literacy/index.html	13/0	ورقة: 13 والمقاس 0
+g/g2s/geography-development/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/index.html	42/4	نموذج استرشادي: 37 والمقاس 0 · مواصفات: 5 والمقاس 4
+g/g2s/math-applied-english/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/math-applied/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/math-general-english/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/math-general/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/math-pure-english/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/math-pure/index.html	14/0	ورقة: 14 والمقاس 0
+g/g2s/weekly-chinese-second-language/index.html	2/0	نموذج استرشادي: 2 والمقاس 0
+g/g2s/weekly-english-first-language/index.html	12/0	نموذج استرشادي: 12 والمقاس 0
+g/g2s/weekly-italian-second-language/index.html	2/0	نموذج استرشادي: 2 والمقاس 0
+g/g2s/weekly-spanish-second-language/index.html	2/0	نموذج استرشادي: 2 والمقاس 0
+g/g3p/index.html	23/22	ملف: 23 والمقاس 22
+g/g3s/biology/index.html	2/0	نموذج إجابة: 2 والمقاس 0
+g/g3s/english2/index.html	15/5	ورقة امتحان: 15 والمقاس 5
+g/g3s/french1/index.html	11/3	ورقة امتحان: 11 والمقاس 3
+g/g3s/index.html	110/72	ورقة و: 110 والمقاس 72
+g/g3s/national-exams-all-sections/index.html	8/0	ورقة: 8 والمقاس 0
+g/library-skills/index.html	1/5	ملف: 1 والمقاس 5
+special-needs/index.html	389/369	ورقة امتحان: 378 والمقاس 336 · نموذج إجابة: 11 والمقاس 33
