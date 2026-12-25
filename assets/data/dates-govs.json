@@ -1,0 +1,277 @@
+{
+ "generated_from": "dates/index.html + المكتب ٢٥ ديسمبر",
+ "governorates": [
+  {
+   "id": "cairo",
+   "name": "القاهرة",
+   "label": "القاهرة — الجدول المعتمد",
+   "class": "official",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false,
+   "last_update_source": "dates-2027.json · source.verified_by = fetched and read 2026-12-22"
+  },
+  {
+   "id": "giza",
+   "name": "الجيزة",
+   "label": "الجيزة — الجدول المتداول",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "qalyubia",
+   "name": "القليوبية",
+   "label": "القليوبية",
+   "class": "news",
+   "last_update": "17 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": false,
+   "says_news": false,
+   "last_update_source": "تاريخ المصدر نفسه (البلد — 17 ديسمبر 2026)؛ مفيش تاريخ تحقق مسجّل"
+  },
+  {
+   "id": "sharqia",
+   "name": "الشرقية",
+   "label": "الشرقية — الجدول المتداول",
+   "class": "statement",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "gharbia",
+   "name": "الغربية",
+   "label": "الغربية — الجدول المعتمد",
+   "class": "official",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "alexandria",
+   "name": "الإسكندرية",
+   "label": "الإسكندرية — الجدول المعتمد",
+   "class": "official",
+   "last_update": "24 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "dakahlia",
+   "name": "الدقهلية",
+   "label": "الدقهلية",
+   "class": "news",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "kafrelsheikh",
+   "name": "كفر الشيخ",
+   "label": "كفر الشيخ",
+   "class": "statement",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "beheira",
+   "name": "البحيرة",
+   "label": "البحيرة — الجدول المعتمد",
+   "class": "official",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "menoufia",
+   "name": "المنوفية",
+   "label": "المنوفية — الجداول بحسب وكيل الوزارة",
+   "class": "news",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "ismailia",
+   "name": "الإسماعيلية",
+   "label": "الإسماعيلية — الجداول بحسب وكيل الوزارة",
+   "class": "statement",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "luxor",
+   "name": "الأقصر",
+   "label": "الأقصر",
+   "class": "news",
+   "last_update": "22 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "damietta",
+   "name": "دمياط",
+   "label": "دمياط",
+   "class": "news",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "benisuef",
+   "name": "بني سويف",
+   "label": "بني سويف — النسخة المعدّلة المتداولة",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "minya",
+   "name": "المنيا",
+   "label": "المنيا",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "asyut",
+   "name": "أسيوط",
+   "label": "أسيوط",
+   "class": "news",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "sohag",
+   "name": "سوهاج",
+   "label": "سوهاج",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "qena",
+   "name": "قنا",
+   "label": "قنا",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "newvalley",
+   "name": "الوادي الجديد",
+   "label": "الوادي الجديد",
+   "class": "news",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "fayoum",
+   "name": "الفيوم",
+   "label": "الفيوم",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "northsinai",
+   "name": "شمال سيناء",
+   "label": "شمال سيناء",
+   "class": "news",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "southsinai",
+   "name": "جنوب سيناء",
+   "label": "جنوب سيناء — الجداول المعتمدة",
+   "class": "official",
+   "last_update": "24 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "aswan",
+   "name": "أسوان",
+   "label": "أسوان — الجداول المعتمدة",
+   "class": "official",
+   "last_update": "24 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "portsaid",
+   "name": "بورسعيد",
+   "label": "بورسعيد — البيان المصوّر",
+   "class": "official",
+   "last_update": "24 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": false,
+   "says_news": false
+  },
+  {
+   "id": "redsea",
+   "name": "البحر الأحمر",
+   "label": "البحر الأحمر",
+   "class": "statement",
+   "last_update": "23 ديسمبر 2026",
+   "official_image": false,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "matrouh",
+   "name": "مطروح",
+   "label": "مطروح",
+   "class": "official",
+   "last_update": "24 ديسمبر 2026",
+   "official_image": true,
+   "says_statement": true,
+   "says_news": false
+  },
+  {
+   "id": "suez",
+   "name": "السويس",
+   "label": "السويس",
+   "class": "waiting",
+   "last_update": null,
+   "official_image": false,
+   "says_statement": false,
+   "says_news": false
+  }
+ ]
+}
