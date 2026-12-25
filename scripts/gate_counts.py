@@ -38,7 +38,10 @@ UNIT_KINDS = {
     'ملف': (),
 }
 HEAD = re.compile(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', re.S)
-PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)')
+PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي]+)')
+# الوحدة لازم تكون الكلمة اللي بعد الرقم بالظبط. «مواصفات الورقة» اسم قسم فيه كلمة «ورقة»،
+# ومش عدّاد أوراق — عشان كده المطابقة على الكلمة الأولى، مش substring.
+UNIT_ALIAS = {'مواصفات': 'مواصفة', 'نماذج': 'نموذج'}
 
 
 def to_int(s):
@@ -103,7 +106,8 @@ def audit(root='dist'):
             wrong = []
             for pm in PART.finditer(m.group(2)):
                 unit = pm.group(2).strip()
-                key = next((k for k in UNIT_KINDS if unit.startswith(k)), None)
+                unit = UNIT_ALIAS.get(unit, unit)
+                key = unit if unit in UNIT_KINDS else None
                 if not key:
                     continue
                 want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
