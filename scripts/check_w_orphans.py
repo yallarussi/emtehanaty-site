@@ -23,7 +23,7 @@
   python3 check_w_orphans.py --json          # JSON
   python3 check_w_orphans.py --json --strict # exit 1 لو linked_not_in_sitemap>0 أو non200>0
 """
-import argparse, json, re, sys, time, urllib.request, urllib.error
+import argparse, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 UA = "Mozilla/5.0 (compatible; emtehanaty-audit/1.0)"
@@ -57,6 +57,90 @@ def head_status(url, timeout=12):
         return 0
 
 
+# ── الوضع المحلي ─────────────────────────────────────────────────────────────
+# الحقيقة اللي بنقيسها موجودة في الشجرة اللي اترفعت: نفس الـsitemap، نفس الفهرس،
+# نفس اللينكات. الزحف على الدومين كان بيعيد قراءة اللي عندنا ٢٧٦٤ مرة في اللفة —
+# ١٢٣ ألف طلب في اليوم على موقع بياخد ٤ زوار، وده بيخلي التحليلات عمياء.
+# فالتعداد بقى محلي، واللايف بيتقاس بعيّنة ٤٠ صفحة (العيّنة بتلقط العيب البنيوي).
+
+def url_to_file(root, url, base):
+    path = url[len(base):] if url.startswith(base) else url
+    path = urllib.parse.unquote(path.split('?')[0].split('#')[0])
+    cand = [os.path.join(root, path.lstrip('/'))]
+    if path.endswith('/') or path == '':
+        cand = [os.path.join(root, path.lstrip('/'), 'index.html')]
+    else:
+        cand += [cand[0] + '.html', os.path.join(cand[0], 'index.html')]
+    for c in cand:
+        if os.path.isfile(c):
+            return c
+    return None
+
+
+def local_audit(root, base, sample_live=40, threads=12, timeout=12):
+    sm = open(os.path.join(root, 'sitemap.xml'), encoding='utf-8').read()
+    urls = re.findall(r'<loc>(.*?)</loc>', sm)
+    idx = json.load(open(os.path.join(root, 'assets/data/search-index.json'), encoding='utf-8'))
+    smw = set(re.findall(rf'<loc>{re.escape(base)}(/w/[^<]+)</loc>', sm))
+    idxw = set()
+    for e in idx:
+        m = re.match(r'^(/w/[^/]+/?)$', (e.get('p') or ''))
+        if m:
+            idxw.add(m.group(1))
+    hubs = [u for u in urls if re.search(r'/g/[^/]+(/[^/]+)?/?$', u)]
+
+    linked = set()
+    incoming = {}
+    files = []
+    for dp, _, fn in os.walk(root):
+        for f in fn:
+            if f.endswith('.html'):
+                files.append(os.path.join(dp, f))
+    for f in files:
+        try:
+            h = open(f, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        outs = set(re.findall(r'href="(/w/[^"]+)"', h))
+        rel = '/' + os.path.relpath(f, root).replace(os.sep, '/')
+        rel = rel[:-len('index.html')] if rel.endswith('index.html') else rel[:-len('.html')]
+        for o in outs:
+            incoming.setdefault(o, set()).add(rel)
+        if re.search(r'^/g/[^/]+(/[^/]+)?/?$', rel):
+            linked |= outs
+
+    missing_files = [u for u in urls if url_to_file(root, u, base) is None]
+    wurls = [u for u in urls if '/w/' in u]
+    orphan = sorted(u[len(base):] for u in wurls
+                    if not incoming.get(u[len(base):]) and not incoming.get(u[len(base):].rstrip('/') + '/'))
+
+    live = {'sampled': 0, 'non200': []}
+    if sample_live:
+        step = max(1, len(urls) // sample_live)
+        pick = urls[::step][:sample_live]
+        with ThreadPoolExecutor(max_workers=threads) as ex:
+            res = list(ex.map(lambda u: (u, head_status(u, timeout=timeout)), pick))
+        live = {'sampled': len(pick), 'non200': [{'url': u, 'status': s} for u, s in res if s != 200]}
+
+    return {
+        'measured_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+        'mode': 'local',
+        'base': base,
+        'total_urls': len(urls),
+        'w_in_sitemap': len(smw),
+        'w_in_index': len(idxw),
+        'hubs': len(hubs),
+        'linked_not_in_sitemap': len(sorted(linked - smw)),
+        'linked_not_in_sitemap_list': sorted(linked - smw),
+        'not_listed_on_hub': len(sorted(smw - linked)),
+        'non200': len(missing_files),
+        'non200_list': [{'url': u, 'status': 'no file in dist'} for u in missing_files[:50]],
+        'full': {'crawled': len(files), 'crawled_w': len(wurls), 'orphan_any': len(orphan),
+                 'orphan_any_list': [base + o for o in orphan[:50]]},
+        'live_sample': live,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="https://emtehanaty.com")
@@ -66,11 +150,28 @@ def main():
     ap.add_argument("--full", action="store_true", help="ازحف كل الصفحات وابنِ جراف اللينكات (دقايق)")
     ap.add_argument("--limit", type=int, default=0, help="اختبر على أول N صفحة بس (للتجربة)")
     ap.add_argument("--threads", type=int, default=12)
+    ap.add_argument("--live", action="store_true", help="الوضع القديم: ازحف الدومين كله (٢٧٦٤ طلب)")
+    ap.add_argument("--dist", default="dist", help="الشجرة اللي بتتقاس (الوضع المحلي)")
+    ap.add_argument("--sample-live", type=int, default=40, help="عدد صفحات اللايف في العيّنة (0 = بدون)")
     ap.add_argument("--sitemap-file", default="", help="قايمة الـsitemap من ملف محلي (اللي اترفع دلوقتي) بدل اللايف — الدومين بيتأخر عن الـpreview")
     args = ap.parse_args()
 
     cb = int(time.time())
     base = args.base.rstrip("/")
+    if not args.live:
+        out = local_audit(args.dist, base, sample_live=args.sample_live, threads=args.threads)
+        if args.json:
+            print(json.dumps(out, ensure_ascii=False, indent=1))
+        else:
+            print(f"قياس محلي {out['measured_at']} — {args.dist} (شبكة: {out['live_sample']['sampled']} صفحة عيّنة)")
+            print(f"  sitemap: {out['total_urls']} · /w/ في الـsitemap: {out['w_in_sitemap']} · /w/ في الفهرس: {out['w_in_index']}")
+            print(f"  موصولة-ومش-في-الـsitemap: {out['linked_not_in_sitemap']}   ← لازم ٠")
+            print(f"  مش-موصولة-من-صفحة-الصف: {out['not_listed_on_hub']}")
+            print(f"  روابط مش ٢٠٠ (ملف ناقص في dist): {out['non200']}")
+            print(f"  [full] اتحفروا {out['full']['crawled']} صفحة · /w/ منهم {out['full']['crawled_w']} · بلا أي لينك داخل (orphan_any) {out['full']['orphan_any']}")
+            print(f"  عيّنة اللايف: {out['live_sample']['sampled']} صفحة · مش ٢٠٠: {len(out['live_sample']['non200'])}")
+        bad = out['linked_not_in_sitemap'] or out['non200'] or len(out['live_sample']['non200'])
+        return 1 if (args.strict and bad) else 0
     if args.sitemap_file:
         try:
             sm = open(args.sitemap_file, encoding="utf-8").read()

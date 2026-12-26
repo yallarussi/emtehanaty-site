@@ -10,7 +10,7 @@
     python3 scripts/gate_sitemap_live.py --base https://…      # دومين تاني (preview)
 Exit 0 = كل الروابط ٢٠٠ من أول خطوة. 1 = فيه رابط مش ٢٠٠.
 """
-import argparse, os, re, sys, urllib.request, urllib.error
+import argparse, os, re, sys, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 UA = 'Mozilla/5.0 (compatible; emtehanaty-gate/1.0)'
@@ -37,9 +37,13 @@ def status(url, timeout=15):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default='https://emtehanaty.com')
-    ap.add_argument('--sample', type=int, default=0, help='افحص أول N رابط بس (0 = الكل)')
+    ap.add_argument('--sample', type=int, default=40,
+                    help='كام رابط يتفحص على اللايف (افتراضي ٤٠ — العيّنة بتلقط العيب البنيوي، '
+                         'والتعداد الكامل بيكرّر نفس العيب ٢٧٦٤ مرة على موقع صغير)')
+    ap.add_argument('--sample-all', action='store_true', help='افحص كل الروابط على اللايف (نادرًا)')
     ap.add_argument('--workers', type=int, default=16)
     ap.add_argument('--sitemap', default='/sitemap.xml')
+    ap.add_argument('--no-local', action='store_true', help='متفحصش وجود الملفات في dist')
     ap.add_argument('--sitemap-file', default='dist/sitemap.xml',
                     help='القايمة من الملف اللي اترفع دلوقتي، والحالة من اللايف. '
                          'القايمة من اللايف بتتأخر مع الدومين، فالبوابة كانت بتقيس الـsitemap القديم.')
@@ -60,8 +64,35 @@ def main():
     if not urls:
         print('FAIL: الـsitemap فاضي أو مش مقروء')
         return 1
-    if a.sample:
-        urls = urls[:a.sample]
+    # ١) وجود الملفات: كل رابط في الـsitemap لازم يكون له ملف في dist. صفر شبكة، تغطية كاملة.
+    if not a.no_local:
+        root = os.path.dirname(a.sitemap_file) if a.sitemap_file else 'dist'
+        root = root or '.'
+        missing = []
+        for u in urls:
+            path = u[len(a.base):] if u.startswith(a.base) else u
+            path = urllib.parse.unquote(path.split('?')[0])
+            cands = [os.path.join(root, path.lstrip('/'))]
+            if path.endswith('/') or path == '':
+                cands = [os.path.join(root, path.lstrip('/'), 'index.html')]
+            else:
+                cands += [cands[0] + '.html', os.path.join(cands[0], 'index.html')]
+            if not any(os.path.isfile(c) for c in cands):
+                missing.append(u)
+        print('gate_sitemap_live: %d رابط · ملف ناقص في %s: %d' % (len(urls), root, len(missing)))
+        if missing:
+            for u in missing[:25]:
+                print('  MISSING FILE: %s' % u)
+            print('FAIL: %d رابط في الـsitemap مش له ملف في الشجرة' % len(missing))
+            return 1
+
+    # ٢) اللايف: عيّنة، مش تعداد. العيّنة بتلقط العيب البنيوي؛ التعداد الكامل بيكرر نفس
+    #    العيب ٢٧٦٤ مرة، وبيحوّل الموقع لآلاف الطلبات من أداة على موقع بياخد ٤ زوار.
+    if a.sample_all:
+        a.sample = 0
+    elif a.sample:
+        step = max(1, len(urls) // a.sample)
+        urls = urls[::step][:a.sample]
 
     bad = []
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
