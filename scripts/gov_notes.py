@@ -9,6 +9,16 @@ SHARKIA_UPDATE = 'https://shbabbek.com/show/291967'
 SHARKIA_NASHRA = 'http://sharkia.gov.eg/DispNews.aspx?ID=211'
 
 NOTES = {
+ 'beheira': [
+   ('intro',
+    '<p class="note"><b>مفيش امتحانات 6 و7 و8 و19 يناير 2027</b> (أعياد الإخوة المسيحيين — من الصورة الرسمية للمحافظة).</p>'
+    '<p class="note"><b>امتحانات المواد خارج المجموع بدأت 26 ديسمبر 2026 لحد 3 يناير 2027</b> — من الصورة الرسمية.</p>'),
+   ('after-table:الرابع والخامس والسادس الابتدائي',
+    '<p class="note"><b>تعارض بين مصدرين على الرابع–السادس:</b> مقال 5 ديسمبر بيقول من 11 يناير، وصورة المحافظة (19 ديسمبر) بتقول 4 ← 10 يناير. عرضنا الأحدث. راجع مدرستك.</p>'),
+   ('after-table:الأول والثاني والثالث الابتدائي',
+    '<p class="note"><b>تعارض بين مصدرين على الأول–الثالث الابتدائي:</b> مقال 5 ديسمبر بيقول 9 و10 يناير، وصورة المحافظة (19 ديسمبر) بتقول 11 و12 يناير. عرضنا الأحدث. راجع مدرستك.</p>'),
+ ],
+
  'sharqia': [
    ('intro',
     '<p class="note"><b>المواد غير المضافة للمجموع</b> تبدأ الأحد 3 يناير، والمواد الأساسية من السبت 9 يناير '
@@ -29,14 +39,13 @@ def main(apply=False):
         f = 'dates/gov/%s/index.html' % slug
         if not os.path.exists(f):
             print('SKIP', f); continue
-        s = open(f, encoding='utf-8').read()
-        if all((OPEN + html + CLOSE) in s for _, html in items):
-            print(slug, 'موجود'); continue
+        orig = open(f, encoding='utf-8').read()
+        s = orig
         s = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE) + r'\n?', '', s, flags=re.S)
         for where, html in items:
             blk = OPEN + html + CLOSE
             if where == 'intro':
-                m = re.search(r'</h1>\s*<p>.*?</p>', s, re.S)
+                m = re.search(r'</h1>', s)
                 if not m: print('SKIP intro', slug); continue
                 s = s[:m.end()] + '\n' + blk + s[m.end():]
             elif where.startswith('after-table:'):
@@ -45,9 +54,9 @@ def main(apply=False):
                 if not m: print('SKIP table', slug, name); continue
                 s = s[:m.end()] + '\n' + blk + s[m.end():]
             n += 1
-        if apply:
-            open(f, 'w', encoding='utf-8').write(s)
-    print('سطور:', n)
+        if apply and s != orig:
+            open(f, 'w', encoding='utf-8').write(s); globals()['_changed'] = globals().get('_changed', 0) + 1
+    print('سطور اتحطت:', n, '| صفحات اتغيّرت:', globals().get('_changed', 0))
     return 0
 
 

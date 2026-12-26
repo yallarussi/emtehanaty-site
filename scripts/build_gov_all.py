@@ -90,29 +90,70 @@ def main(apply=False):
             b.append('</tbody></table></div></section>')
             h2 += 1
         # صفوف يوم بيوم لو موجودة
-        if dayrows:
-            def seckey(r):
-                return r.get('section') or ((r.get('grade','') + ' — ' + r.get('shift','')).strip(' —'))
-            def seclabel(r):
-                return (r.get('source_status') or r.get('label') or '').split(' — ')[0].strip()
+        GMAP = {'g1s':'الأول الثانوي','g2s':'الثاني الثانوي (نظام قديم)','g1p':'الأول الإعدادي','g2p':'الثاني الإعدادي',
+                'g3p':'الثالث الإعدادي','p1':'الأول الابتدائي','p2':'الثاني الابتدائي','p3':'الثالث الابتدائي','p4':'الرابع الابتدائي'}
+        if dayrows and any((r.get('grade') or '') in GMAP for r in dayrows):
+            for r in dayrows:
+                if (r.get('grade') or '') in GMAP:
+                    r['_grade_name'] = GMAP[r['grade']]
+                    r['_shift'] = (r.get('section') or '').strip()
+                    r['section'] = ''
+                else:
+                    r['_grade_name'] = r.get('grade') or ''
+                    r['_shift'] = (r.get('shift') or '').strip()
+        if dayrows and not any(r.get('grade') for r in dayrows):
+            def seckey_old(r):
+                return r.get('section') or ''
             order = []
             for r in dayrows:
-                k = (seckey(r), seclabel(r))
-                if k not in order:
-                    order.append(k)
-            for k in order:
-                sec, lab = k
-                grp = [r for r in dayrows if (seckey(r), seclabel(r)) == k]
+                k = (seckey_old(r), (r.get('source_status') or '').split(' — ')[0].strip())
+                if k not in order: order.append(k)
+            for sec, lab in order:
+                grp = [r for r in dayrows if (seckey_old(r), (r.get('source_status') or '').split(' — ')[0].strip()) == (sec, lab)]
                 b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(sec), esc(lab)))
                 b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
                          '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
-                for r in grp:
+                for r in sorted(grp, key=lambda x: day_of(x['date'])):
                     b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
                              '<td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
                              % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']), esc(r['source_url'])))
                     nsrc += 1
                 b.append('</tbody></table></div></section>')
                 h2 += 1
+        elif dayrows:
+            def seclabel(r):
+                return (r.get('source_status') or r.get('label') or '').split(' — ')[0].strip()
+            grades = []
+            for r in dayrows:
+                gname = r.get('_grade_name') or r.get('grade') or r.get('section') or ''
+                if gname not in grades: grades.append(gname)
+            for gname in grades:
+                grp_g = [r for r in dayrows if (r.get('_grade_name') or r.get('grade') or r.get('section') or '') == gname]
+                shifts = []
+                for r in grp_g:
+                    sh = (r.get('_shift') or r.get('shift') or '').strip()
+                    if sh and sh not in shifts: shifts.append(sh)
+                for sh in (shifts or ['']):
+                    grp_s = [r for r in grp_g if (r.get('_shift') or r.get('shift') or '').strip() == sh]
+                    ttl = gname + ((' — ' + SH.get(sh, sh)) if len(shifts) > 1 else '')
+                    b.append('<section class="gsec"><h2>%s</h2>' % esc(ttl))
+                    has_sec = any((r.get('section') or '').strip() for r in grp_s)
+                    for section in (['خارج المجموع', 'داخل المجموع'] if has_sec else ['']):
+                        grp = [r for r in grp_s if (r.get('section') or '') == section] if has_sec else list(grp_s)
+                        if not grp: continue
+                        if has_sec:
+                            b.append('<h4>%s</h4>' % esc(section))
+                        lab = seclabel(grp[0])
+                        b.append('<p class="muted" style="font-size:13px">اللافتة: <b>%s</b> · <a href="%s" rel="nofollow noopener">المصدر — شبابيك 23 ديسمبر 2026</a></p>' % (esc(lab), esc(grp[0]['source_url'])))
+                        b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
+                                 '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
+                        for r in sorted(grp, key=lambda x: day_of(x['date'])):
+                            b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
+                                     '<td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
+                                     % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']), esc(r['source_url'])))
+                            nsrc += 1
+                        b.append('</tbody></table></div></section>')
+                    h2 += 1
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
         h2 += 1
         STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
