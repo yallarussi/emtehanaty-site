@@ -104,6 +104,18 @@ AD_SLOT = ('<div class="ad-slot"><div class="ad-inner"><script>\n'
            '</script>\n'
            '<script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224">'
            '</script></div></div>')
+def gov_xlinks(slug):
+    """٥ لينكات لمحافظات تانية — الصفحة اللي الهايب بس بيوصلها على بعد خطوة من الضياع."""
+    rows = sorted(csv.DictReader(open(S+'summary.csv', encoding='utf-8-sig')), key=lambda r: r['slug'])
+    slugs = [r['slug'] for r in rows]
+    names = {r['slug']: r['governorate'] for r in rows}
+    if slug not in slugs:
+        return ''
+    i = slugs.index(slug)
+    picks = [slugs[(i + k) % len(slugs)] for k in range(1, 6)]
+    lis = ''.join('<li><a href="/dates/gov/%s/">%s</a></li>' % (x, esc(names[x])) for x in picks)
+    return ('<section class="related" id="other-govs"><h2>محافظات تانية</h2>'
+            '<ul class="rel-nav">%s</ul></section>' % lis)
 GRADES_BLOCK = ('<section class="related related--grades" aria-labelledby="grades-h">\n'
  '<h2 id="grades-h">ورق صفك</h2>\n<ul class="rel-nav">\n' +
  ''.join('    <li><a href="/g/%s/">كل ورق %s</a></li>\n' % (sl, nm) for sl, nm in
@@ -134,7 +146,7 @@ def main(apply=False):
     for slug, fn, title in [('giza', build_giza, 'جدول امتحانات محافظة الجيزة'), ('qena', build_qena, 'جدول امتحانات محافظة قنا')]:
         body = fn(shell)
         # بلوك «ورق صفك» جزء من الصفحة المولّدة: من غيره الصفحة بتخلص عند الجدول.
-        body = body + GRADES_BLOCK + AD_SLOT
+        body = body + GRADES_BLOCK + gov_xlinks(slug) + AD_SLOT
         page = head + '<main>' + body + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة | امتحاناتي</title>' % title, page, count=1)
         m = meta.get(slug, {})

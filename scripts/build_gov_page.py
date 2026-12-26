@@ -124,5 +124,14 @@ if apply:
     body = body.replace('٢٠٢٦/٢٠٢٧', '<bdi dir="ltr">٢٠٢٦/٢٠٢٧</bdi>').replace(
         '<bdi dir="ltr"><bdi dir="ltr">', '<bdi dir="ltr">')
     page = head + sep + body
+    if 'other-govs' not in page:
+        _rows = sorted(csv.DictReader(open('data/gov/summary.csv', encoding='utf-8-sig')), key=lambda r: r['slug'])
+        _sl = [r['slug'] for r in _rows]; _nm = {r['slug']: r['governorate'] for r in _rows}
+        if slug in _sl:
+            _i = _sl.index(slug); _picks = [_sl[(_i + k) % len(_sl)] for k in range(1, 6)]
+            _blk = ('<section class="related" id="other-govs"><h2>محافظات تانية</h2><ul class="rel-nav">'
+                    + ''.join('<li><a href="/dates/gov/%s/">%s</a></li>' % (x, html.escape(_nm[x])) for x in _picks)
+                    + '</ul></section>')
+            page = page.replace('</main>', _blk + '\n</main>', 1)
     open(out, 'w', encoding='utf-8').write(page)
     print('اتكتب:', out)

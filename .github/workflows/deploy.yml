@@ -113,6 +113,15 @@ jobs:
         # مش كفاية — العيب كان في القالب واتنشر على ألف صفحة.
         run: python3 scripts/gate_h1_unique.py dist
 
+      - name: /dates/ and the governorate page agree on the first date
+        # البحيرة كانت ٤ يناير في الهايب و٢ في صفحتها، وقنا ٩ ضد ٢، وأسيوط ٩ ضد ٤.
+        # التاريخين بيتقروا من data-lead-date — مقارنة تواريخ، مش نثر.
+        run: python3 scripts/gate_hub_first_date.py dist
+
+      - name: Every governorate page has at least three inbound links, one from the hub
+        # صفحة الهايب بس هي اللي بتوصلها على بعد خطوة من إنها تبقى مش موجودة.
+        run: python3 scripts/gate_gov_xlinks.py dist
+
       - name: The first line of every governorate page matches its own table
         # السطر الأول بيقول «أول امتحانات المحافظة: التاريخ» — وتاريخه في
         # data-lead-date مش في النثر، والبوابة بتقارنه بأقدم تاريخ في جدول نفس
