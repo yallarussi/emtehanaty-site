@@ -25,9 +25,13 @@ def block(slug):
             '<span class="muted" style="font-size:13px"> — جدول %s في كل محافظة.</span></p>'
             % (MARK, slug, NAME[slug]))
 
+# اسم صفحة المواعيد مش دايمًا اسم دليل /g/: الابتدائي متقسّم p1/p2/p3 وg5p/g6p
+DIRS = {'p1-p3': ['p1', 'p2', 'p3'], 'g5p-g6p': ['g5p', 'g6p']}
+
 added = skipped = 0
 for grade in SLUGS:
-    d = os.path.join(ROOT, 'g', grade)
+  for gdir in DIRS.get(grade, [grade]):
+    d = os.path.join(ROOT, 'g', gdir)
     if not os.path.isdir(d):
         continue
     for sub in sorted(os.listdir(d)):
