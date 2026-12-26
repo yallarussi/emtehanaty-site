@@ -1,124 +1,7 @@
 {
- "generated_at": "2026-12-26T13:25Z",
- "note": "ملفات مستضافة مقطوعة عند ١ أو ٥ ميجا في أرشيف الويب. الصفحات بتحوّل للينك الوزارة لحد ما تلاقي نسخة كاملة. | 26 ديسمبر: emt-g1s-0355 اتسحب من القايمة — النسخة الكاملة (1,084,325 بايت، %%EOF، 16 صفحة) اتنزّلت من الأرشيف واتنشرت.",
+ "generated_at": "2026-12-26T13:31Z",
+ "note": "ملفات مستضافة مقطوعة عند ١ أو ٥ ميجا في أرشيف الويب. الصفحات بتحوّل للينك الوزارة لحد ما تلاقي نسخة كاملة. | 26 ديسمبر: emt-g1s-0355 اتسحب من القايمة — النسخة الكاملة (1,084,325 بايت، %%EOF، 16 صفحة) اتنزّلت من الأرشيف واتنشرت. | 26 ديسمبر: 14 ملف اتجابت نسخة كاملة من الأرشيف واتنشرت (0355 + 13)؛ الفاضل 6 ملفات ملهمش نسخة كاملة في الأرشيف.",
  "files": [
-  {
-   "slug": "emt-g1p-cc1066",
-   "file": "emt-g1p-cc1066.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/bcep4vtz/1prep_model1.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g1p-cfb69f",
-   "file": "emt-g1p-cfb69f.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/ajgpcykm/1prep_model2.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g1s-0359",
-   "file": "emt-g1s-0359.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF",
-   "source": "https://moe.gov.eg/media/2oknj0fj/01-g10.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g1s-0360",
-   "file": "emt-g1s-0360.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF",
-   "source": "https://moe.gov.eg/media/qnrj0uvk/02-g10.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g2p-1a4586",
-   "file": "emt-g2p-1a4586.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/encdlv4f/2prep_en_model1.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g2p-3f1e96",
-   "file": "emt-g2p-3f1e96.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/01yjydv1/2prep_en_model3.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g2p-682ddf",
-   "file": "emt-g2p-682ddf.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/1zklfisa/2prep_model2.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g2p-c532df",
-   "file": "emt-g2p-c532df.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/bdejnosc/2prep_en_model2.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g2p-e99b36",
-   "file": "emt-g2p-e99b36.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/sajlclzv/2prep_model1.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
   {
    "slug": "emt-g2s-0363",
    "file": "emt-g2s-0363.pdf",
@@ -185,63 +68,11 @@
    "status": "no complete copy found"
   },
   {
-   "slug": "emt-g3s-0344",
-   "file": "emt-g3s-0344.pdf",
-   "bytes": 5242880,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/ck5b2tni/arts-essay.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g3s-0346",
-   "file": "emt-g3s-0346.pdf",
-   "bytes": 5242880,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/vwzb1hcu/mathematics-essay.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g3s-0347",
-   "file": "emt-g3s-0347.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/evqfv1il/scinece-exammodels.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
    "slug": "emt-g3s-0348",
    "file": "emt-g3s-0348.pdf",
    "bytes": 1048576,
    "reason": "no %%EOF; PdfStreamError",
    "source": "https://moe.gov.eg/media/03qnan3u/scinece-essay.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g6p-f3ed86",
-   "file": "emt-g6p-f3ed86.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF; PdfStreamError",
-   "source": "https://moe.gov.eg/media/ojcjztbc/6prim_model2.pdf",
    "last_try": "2026-12-22T10:29Z",
    "tried": [
     "archive snapshot (truncated at 1MiB)",
