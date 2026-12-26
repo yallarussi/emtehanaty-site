@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """الـh1 بياخد نص العنوان من غير اللاحقة «| امتحاناتي».
 
-العيب اللي بيمنعه: ١٠٥٧ صفحة من ٢٤١٤ (٤٤٪) بتشترك في نفس العنوان الظاهر مع صفحة
-تانية، لأن الـh1 كان بياخد العنوان من غير الصف. العنوان نفسه فريد والوصف فريد
-وخانة الصف مكتوبة — الغلط في الـh1 بس، والـh1 هو اللي الطالب بيشوفه.
+العيب اللي بيمنعه: الـh1 كان بياخد العنوان من غير الصف (أو من غير نوع الورقة)،
+فصفحات كتير بتشترك في نفس العنوان الظاهر. العنوان نفسه فريد والوصف فريد وخانة
+الصف مكتوبة — الغلط في الـh1 بس، والـh1 هو اللي الطالب بيشوفه.
 
 مفيش قص: تجربة سقف ٧٥ حرف على ٢٤١٤ صفحة طلعت ١٥ مجموعة مكررة و١٨٩ صفحة، لأن
 القص من الشمال بيشيل الجزء اللي بيفرّق. لو الطول مشكلة في العرض، الحل CSS مش نص.
+
+سنة الدراسة: العناوين بتكتبها بشَرطة (2026-2027) والـh1 بيكتبها بسلاش
+(2026/2027)، فالسكربت بيحوّل الشَرطة لسلاش ويلفّها في <bdi> — نفس اللي ١١٧ صفحة
+بتعمله دلوقتي، عشان الأرقام والرموز جوه نص عربي بتتقلب في العرض لو مش ملفوفة.
 
     python3 scripts/fix_h1_from_title.py [--only slug1,slug2] [--dry]
 """
@@ -16,7 +20,23 @@ import os
 import re
 import sys
 
-SUFFIX = ' | امتحاناتي'
+SUFFIX = '| امتحاناتي'
+YEAR = re.compile(r'(?<![\d/])((?:1[89]|20)\d{2})-((?:1[89]|20)\d{2})(?![\d/])')
+
+
+def h1_from_title(title_inner):
+    t = html.unescape(re.sub(r'<[^>]+>', '', title_inner))
+    t = re.sub(r'[\u00a0\s]+', ' ', t).strip()
+    if t.endswith(SUFFIX):
+        t = t[:-len(SUFFIX)].strip()
+    t = html.escape(t, quote=False)
+
+    def yr(m):
+        a, b = m.group(1), m.group(2)
+        if int(b) != int(a) + 1:
+            return m.group(0)
+        return '<bdi>%s/%s</bdi>' % (a, b)
+    return YEAR.sub(yr, t)
 
 
 def main(argv):
@@ -36,17 +56,16 @@ def main(argv):
         if not m:
             skipped.append((slug, 'مفيش title'))
             continue
-        title = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
-        want = title[:-len(SUFFIX)].strip() if title.endswith(SUFFIX) else title
+        want = h1_from_title(m.group(1))
         h = re.search(r'(<h1[^>]*>)(.*?)(</h1>)', s, re.S)
         if not h:
             skipped.append((slug, 'مفيش h1'))
             continue
-        cur = html.unescape(re.sub(r'<[^>]+>', '', h.group(2))).strip()
+        cur = h.group(2).strip()
         if cur == want:
             same += 1
             continue
-        s2 = s[:h.start(2)] + html.escape(want, quote=False) + s[h.end(2):]
+        s2 = s[:h.start(2)] + want + s[h.end(2):]
         if not dry:
             open(p, 'w', encoding='utf-8').write(s2)
         changed += 1

@@ -135,7 +135,14 @@ def page_html(r, head, tail, prev_row, next_row, siblings):
     grade_el = ('<a href="%s">%s</a>' % (grade_hub, esc(grade_label))
                 if hub_exists else esc(grade_label))
     body.append('<div class="crumbs2"><a href="/">الصفوف</a> / %s / %s</div>' % (grade_el, sub_el))
-    body.append('<h1 class="paper-title">%s</h1>' % esc(plain_title))
+    # الـh1 هو نص العنوان من غير «| امتحاناتي» — من غير قص. الشكل القديم كان بيشيل
+    # الصف وسنة الدراسة من الـh1، ف١٨٧ مجموعة و١٠٤٨ صفحة كانوا بيعرضوا نفس العنوان
+    # الظاهر. القص اتجرّب ورفض: سقف ٧٥ حرف طلّع ١٥ مجموعة و١٨٩ صفحة مكررة.
+    h1_text = re.sub(r'(?<![\d/])((?:1[89]|20)\d{2})-((?:1[89]|20)\d{2})(?![\d/])',
+                     lambda m: ('<bdi>%s/%s</bdi>' % (m.group(1), m.group(2))
+                                if int(m.group(2)) == int(m.group(1)) + 1 else m.group(0)),
+                     esc(pkg_title))
+    body.append('<h1 class="paper-title">%s</h1>' % h1_text)
     body.append('<p class="h2sub">%s — %s</p>' % (esc(r['subject']), esc(grade_label)))
     body.append('<ul class="chips paper-chips"><li class="chip"><bdi dir="ltr">%s</bdi></li>'
                 '<li class="chip chip--plain">%s</li><li class="chip chip--plain">%s</li>'

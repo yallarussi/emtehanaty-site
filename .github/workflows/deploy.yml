@@ -107,6 +107,12 @@ jobs:
         # separator, no title is a link text, and no two indexed pages share one.
         run: python3 scripts/check_titles.py dist
 
+      - name: Every page has its own heading
+        # الـh1 كان بياخد العنوان من غير الصف، ف١٨٧ مجموعة (١٠٤٨ صفحة) كانوا بيعرضوا
+        # نفس العنوان الظاهر للطالب، والعنوان والوصف وخانة الصف كلهم صح. الفحص بالإيد
+        # مش كفاية — العيب كان في القالب واتنشر على ألف صفحة.
+        run: python3 scripts/gate_h1_unique.py dist
+
       - name: Every page in the sitemap is searchable
         # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب
         # ومش موجودين في assets/data/search-index.json، فالبحث مكانش بيلاقيهم.
