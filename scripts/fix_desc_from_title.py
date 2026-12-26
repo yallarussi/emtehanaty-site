@@ -23,11 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUFFIX = ' | امتحاناتي'
 TAIL = ' الملف الرسمي من وزارة التربية والتعليم مع رابط التحميل.'
 MAX = 160
-BANNED = ('ورقة امتحان', 'ورقة استرشادية', 'نموذج استرشادي (غير رسمي)')
 try:
     _ks = json.load(open(os.path.join(ROOT, 'data', 'kind-vocab.json'), encoding='utf-8')).get('kinds') or []
 except Exception:
     _ks = []
+KIND_WORDS = ['ورقة استرشادية', 'ورقة امتحان', 'نموذج استرشادي (غير رسمي)', 'نموذج استرشادي',
+              'نموذج امتحان', 'نموذج إجابة', 'نموذج اختبار', 'امتحان تجريبي', 'مواصفات الورقة',
+              'كتاب الطالب', 'امتحان']
 VOCAB = sorted({k for k in _ks if k}, key=len, reverse=True)
 
 
@@ -60,8 +62,15 @@ def main(dry):
         if cell and lead and lead != cell:
             skip_kind.append((slug, cell, lead))
             continue
-        if any(b in core for b in BANNED):
-            skip_banned.append(slug)
+        # قاعدة gate_desc_quality نفسها: مفيش لفظ نوع «مرفوض». المرفوض هو جزء
+        # في العنوان بيقول نوع مخالف لنوع الخانة. القاموس (KIND_WORDS) مش قايمة سودا.
+        segs = [x.strip() for x in __import__('re').split(r'\s*[·—]\s*', core) if x.strip()]
+        other = [x for x in segs if x in KIND_WORDS and x != cell]
+        if other:
+            skip_banned.append((slug, other[0], cell))
+            continue
+        if cell in KIND_WORDS and not any(cell in x for x in segs):
+            skip_banned.append((slug, 'مش بيقول النوع', cell))
             continue
         if not cell or core.startswith(cell):
             desc = core + TAIL
@@ -100,7 +109,7 @@ def main(dry):
         if not dry:
             open(p, 'w', encoding='utf-8').write(s2)
         changed.append(slug)
-    print('صفحات: %d | وصف جديد: %d | مطابق خلاص: %d | عنوان مكرر: %d | لفظ مرفوض: %d | أطول من ١٦٠: %d | عنوان بيبدأ بنوع غير الخانة: %d'
+    print('صفحات: %d | وصف جديد: %d | مطابق خلاص: %d | عنوان مكرر: %d | عنوان بنوع مخالف: %d | أطول من ١٦٠: %d | عنوان بيبدأ بنوع غير الخانة: %d'
           % (len(pages), len(changed), same, len(skip_dup), len(skip_banned), len(skip_long), len(skip_kind)))
     for k in skip_kind[:8]:
         print('   نوع العنوان ≠ الخانة:', k)
