@@ -57,16 +57,22 @@ def main(apply=False):
             continue
         if not rows and not dayrows:
             out.append((name, slug, 0, 0, 0)); continue
-        b = ['<h1>امتحانات %s — الترم الأول %s</h1>' % (esc(name), YR),
-             '<p class="muted">اللافتة: <b>%s</b> · %s</p>' % (esc(label), esc(g['coverage_note']))]
+        TITLE = 'جدول امتحانات محافظة %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة'
+        b = ['<h1>%s</h1>' % esc(TITLE % name)]
+        if not dayrows:
+            b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد الرسمية '
+                     'اللي أعلنها المحافظ، %d فئات بالمدى.</p>' % (esc(name), len({r['category'] for r in rows})))
+        b.append('<p class="muted">اللافتة: <b>%s</b> · %s</p>' % (esc(label), esc(g['coverage_note'])))
         h2 = 0; nsrc = 0
         # بلوكات المدى، مجموعة بالقسم
         seen = []
         for r in rows:
-            if r['section_title'] not in seen:
-                seen.append(r['section_title'])
-        for t in seen:
-            grp = [r for r in rows if r['section_title'] == t]
+            k = (r['section_title'], r['label'], r.get('shift',''))
+            if k not in seen:
+                seen.append(k)
+        for k in seen:
+            t = k[0]
+            grp = [r for r in rows if (r['section_title'], r['label'], r.get('shift','')) == k]
             b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(t), esc(grp[0]['label'])))
             b.append('<table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
@@ -93,7 +99,7 @@ def main(apply=False):
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
         h2 += 1
         page = head + '<main>' + '\n'.join(b) + tail
-        page = re.sub(r'<title>.*?</title>', '<title>امتحانات %s — الترم الأول ٢٠٢٦/٢٠٢٧ | امتحاناتي</title>' % esc(name), page, count=1)
+        page = re.sub(r'<title>.*?</title>', '<title>%s | امتحاناتي</title>' % esc(TITLE % name), page, count=1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
