@@ -270,8 +270,10 @@
     pushNext(grade, gov, e, subj);
     if (new URL(location.href).searchParams.get('card') === '1') {
       var prev = cardCanvas(grade, gov, e, subj);
-      prev.id = 'cardprev'; prev.style.maxWidth = '100%'; prev.style.height = 'auto';
-      res.appendChild(prev);
+      if (prev) {
+        prev.id = 'cardprev'; prev.style.maxWidth = '100%'; prev.style.height = 'auto';
+        res.appendChild(prev);
+      }
     }
   }
 
@@ -302,51 +304,131 @@
     return guess - off;
   }
 
+  /* ---------- حالة المصدر على الكارت ----------
+     الكارت بيتبعت لجروب فصل، فحالة الجدول لازم تكون عليه — مش في حاشية.
+     «مقترح» مش «رسمي»: الصور نفسها عنوانها «مقترح جدول امتحان». */
+  function statusOf(e) {
+    if (e.badge) return { badge: e.badge, chip: 'رسمي' };
+    if (e.muqtarah) return { badge: 'مقترح', chip: 'مقترح' };
+    if (e.chip === 'بيان' || e.cls === 'statement') return { badge: 'بيان أو تغطية صحفية', chip: 'بيان' };
+    if (e.cls === 'official') return { badge: 'صورة جدول رسمي اتقرأت بالعين', chip: 'رسمي' };
+    if (e.cls === 'news') return { badge: 'خبر اعتماد', chip: 'خبر' };
+    return { badge: 'المحافظة لسه ما أعلنتش', chip: 'لسه' };
+  }
+
+  function arDigits(str) {
+    return String(str).replace(/[0-9]/g, function (d) { return AR[+d]; });
+  }
+  function arDate(iso, withYear) { return arDigits(fmtDate(iso, withYear)); }
+
   /* ---------- المشاركة ---------- */
   function shareText(grade, gov, e, subj) {
     var c = countdown(e);
-    var d = c ? (c.known ? Math.max(0, Math.floor(c.diff / 864e5)) : c.days) : null;
+    var d = c ? (c.known ? Math.max(0, Math.floor(c.diff / 864e5)) : Math.floor(c.diff / 864e5)) : null;
+    var st = statusOf(e);
     var head = d == null ? 'مواعيد امتحاناتي' : (d === 0 ? 'امتحاني النهاردة' : 'فاضل ' + arCount(d, 'يوم', 'يومان', 'أيام', 'يوم'));
     return head + (subj ? ' على أول ورقة (' + subj + ')' : ' على أول ورقة') +
-      ' — ' + grade.label + '، ' + gov.name + '.\nاعرف عدّادك: https://emtehanaty.com/app/?g=' + grade.id + '&v=' + gov.id;
+      ' — ' + grade.label + '، ' + gov.name + ' (' + st.chip + ').\n' +
+      'اعرف عدّادك: https://emtehanaty.com/app/?g=' + grade.id + '&v=' + gov.id;
+  }
+
+  function wrapText(x, text, maxWidth) {
+    var words = String(text).split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + ' ' + words[i] : words[i];
+      if (x.measureText(t).width > maxWidth && cur) { lines.push(cur); cur = words[i]; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
   }
 
   function cardCanvas(grade, gov, e, subj) {
+    if (!e || !e.first) return null;          // مفيش تاريخ = مفيش كارت
     var W = 1080, H = 1350, c = document.createElement('canvas');
     c.width = W; c.height = H;
     var x = c.getContext('2d');
+    var FONT = '"Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
     x.direction = 'rtl'; x.textAlign = 'center';
     x.fillStyle = '#1E5B45'; x.fillRect(0, 0, W, H);
-    x.fillStyle = 'rgba(255,255,255,.10)';
-    x.fillRect(60, 60, W - 120, H - 120);
-    x.fillStyle = '#EAF1EC';
-    x.font = '600 44px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
-    x.fillText('امتحاناتي · امتى امتحاني', W / 2, 170);
+    x.fillStyle = 'rgba(255,255,255,.10)'; x.fillRect(50, 50, W - 100, H - 100);
 
+    var st = statusOf(e);
     var cc = countdown(e);
-    var d = cc ? (cc.known ? Math.max(0, Math.floor(cc.diff / 864e5)) : cc.days) : null;
-    x.fillStyle = '#FFFFFF';
-    x.font = '800 320px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
-    x.direction = 'ltr';                 // الأرقام تفضل بترتيبها — الاتجاه RTL بيقلبها
-    x.fillText(d == null ? '?' : arNum(d), W / 2, 620);
-    x.direction = 'rtl';
-    x.font = '700 70px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
-    x.fillText(d === 1 ? 'يوم على أول ورقة' : 'يوم على أول ورقة', W / 2, 730);
+    var days = cc ? Math.max(0, Math.floor(cc.diff / 864e5)) : null;
+    var today = cc && cc.diff <= 0;
 
-    x.font = '600 56px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
-    x.fillText(subj ? ('أول ورقة: ' + subj) : 'أول يوم امتحانات', W / 2, 850);
-    x.font = '500 46px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
     x.fillStyle = '#D7E6DC';
-    if (e.first) x.fillText(fmtDate(e.first, true), W / 2, 925);
-    x.fillText(grade.label + ' — ' + gov.name, W / 2, 1000);
+    x.font = '600 40px ' + FONT;
+    x.fillText('امتحاناتي · امتى امتحاني', W / 2, 140);
+
+    // ١) الشارة — في التلت الأعلى، كبيرة
+    x.font = '700 46px ' + FONT;
+    var bw = x.measureText(st.badge).width + 90;
+    x.fillStyle = '#EAF1EC';
+    x.beginPath();
+    var bx = (W - bw) / 2, by = 200, bh = 92, r = 46;
+    x.moveTo(bx + r, by);
+    x.arcTo(bx + bw, by, bx + bw, by + bh, r);
+    x.arcTo(bx + bw, by + bh, bx, by + bh, r);
+    x.arcTo(bx, by + bh, bx, by, r);
+    x.arcTo(bx, by, bx + bw, by, r);
+    x.closePath(); x.fill();
+    x.fillStyle = '#164534';
+    x.fillText(st.badge, W / 2, by + 62);
+
+    // ٢) الرقم + الوحدة + كلمة الحالة، على سطر واحد
+    var numTxt = today ? 'النهاردة' : (days == null ? '' : arNum(days));
+    var unitTxt = today || days == null ? '' : (days === 1 ? 'يوم' : (days === 2 ? 'يومان' : (days <= 10 ? 'أيام' : 'يوم')));
+    if (numTxt) {
+      var numFont = today ? 130 : 300;
+      x.font = '800 ' + numFont + 'px ' + FONT;
+      var nw = x.measureText(numTxt).width;
+      x.font = '700 76px ' + FONT;
+      var rest = unitTxt ? (unitTxt + ' · ' + st.chip) : st.chip;
+      var rw = x.measureText(rest).width;
+      var gap = 34, total = nw + gap + rw, startX = (W - total) / 2;
+      // RTL: الرقم على اليمين (آخر حاجة على الشمال في الإحداثيات)، والوحدة على شماله
+      x.textAlign = 'right';
+      x.fillStyle = '#FFFFFF';
+      x.font = '800 ' + numFont + 'px ' + FONT;
+      x.fillText(numTxt, startX + total, 620);
+      x.font = '700 76px ' + FONT;
+      x.fillStyle = '#D7E6DC';
+      x.fillText(rest, startX + total - nw - gap, 600);
+      x.textAlign = 'center';
+    }
+
+    // ٣) أول ورقة + التاريخ
+    x.fillStyle = '#FFFFFF';
+    x.font = '600 56px ' + FONT;
+    x.fillText(subj ? ('أول ورقة: ' + subj) : 'أول يوم امتحانات', W / 2, 800);
+    x.fillStyle = '#D7E6DC';
+    x.font = '500 46px ' + FONT;
+    x.fillText(arDate(e.first, true), W / 2, 875);
+
+    x.fillStyle = '#FFFFFF';
+    x.font = '600 44px ' + FONT;
+    x.fillText(grade.label + ' — ' + gov.name, W / 2, 950);
+
+    var y = 1010;
+    if (e.scope) {
+      x.fillStyle = '#FDE68A';
+      x.font = '500 34px ' + FONT;
+      wrapText(x, e.scope, W - 200).slice(0, 2).forEach(function (line) {
+        x.fillText(line, W / 2, y); y += 46;
+      });
+    }
 
     x.fillStyle = 'rgba(255,255,255,.16)';
-    x.fillRect(120, 1090, W - 240, 2);
+    x.fillRect(110, 1110, W - 220, 2);
     x.fillStyle = '#FFFFFF';
-    x.font = '700 52px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
-    x.fillText('emtehanaty.com/app', W / 2, 1180);
+    x.font = '700 36px ' + FONT;
+    x.direction = 'ltr';
+    x.fillText('emtehanaty.com/app/?g=' + grade.id + '&v=' + gov.id, W / 2, 1180);
+    x.direction = 'rtl';
     x.fillStyle = '#D7E6DC';
-    x.font = '500 38px "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
+    x.font = '500 36px ' + FONT;
     x.fillText('اختار صفك ومحافظتك — واعرف فاضل كام يوم', W / 2, 1245);
     return c;
   }
@@ -354,6 +436,11 @@
   function share(grade, gov, e, subj) {
     var text = shareText(grade, gov, e, subj);
     var c = cardCanvas(grade, gov, e, subj);
+    if (!c) {
+      if (navigator.share) navigator.share({ text: text, title: 'امتى امتحاني' }).catch(function () { });
+      toast('مفيش تاريخ ننشر عليه كارت — النص بس');
+      return;
+    }
     c.toBlob(function (blob) {
       if (!blob) { fallback(); return; }
       var file = new File([blob], 'emtehanaty.png', { type: 'image/png' });

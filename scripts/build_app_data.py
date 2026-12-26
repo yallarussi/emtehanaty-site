@@ -263,6 +263,17 @@ GOV_NOTES = {
              'التطبيق بيعرض المواعيد ومصدرها، ومش بيقول عليها معتمدة.',
 }
 
+# المحافظات اللي صور جداولها نفسها مكتوب عليها «مقترح» — الحالة على الكارت بتبقى
+# «مقترح» مش «رسمي»، حتى لو البوابة الرسمية أعلنت الاعتماد.
+MUQTARAH = {'cairo'}
+
+# نطاق التاريخ: الجيزة عندها صفحة تانية على نفس الموقع بتقول «مديرية الجيزة ما
+# نشرتش جدول موحّد. الجداول دي لإدارات بعينها» (/dates/gov/giza/). الكارت لازم
+# يقول كده، عشان تاريخ إدارة ميتعرضش على إنه تاريخ محافظة.
+SCOPE_NOTES = {
+    'giza': 'الجداول المنشورة إدارات مش جدول موحّد للمحافظة — اسأل مدرستك.',
+}
+
 CLS_NOTE = {
     'official': 'صورة جدول رسمي اتقرأت بالعين',
     'statement': 'بيان أو تغطية صحفية — مش صورة جدول',
@@ -362,6 +373,10 @@ def build():
                 e['src'] = links[0]
             if slug in GOV_NOTES:
                 e['note'] = GOV_NOTES[slug]
+            if slug in MUQTARAH:
+                e['muqtarah'] = True
+            if slug in SCOPE_NOTES:
+                e['scope'] = SCOPE_NOTES[slug]
             extras = []
             for r in rows:
                 if 'bad' in r or not is_off(r['label']):
@@ -386,6 +401,7 @@ def build():
             e['subject'] = prep_rows[0]['s']
             e['time'] = prep_rows[0]['from'] + ' – ' + prep_rows[0]['to']
             e['badge'] = 'الجدول الموحّد من الوزارة'
+            e.pop('muqtarah', None)
             gov_name = next(g['name'] for g in govs_meta if g['id'] == key.split('|')[0])
             e['src_note'] = ('الجدول الموحّد للشهادة الإعدادية من الوزارة (بيان ٨ ديسمبر ٢٠٢٦) — '
                              'ومحافظة %s اعتمدت نفس اليوم' % gov_name)
