@@ -73,12 +73,15 @@ def main(apply=False):
         for k in seen:
             t = k[0]
             grp = [r for r in rows if (r['section_title'], r['label'], r.get('shift','')) == k]
-            b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(t), esc(grp[0]['label'])))
+            SH = {'ص':'صباحي','م':'مسائي','ص+م':'صباحي ومسائي','':' '}
+            sh = SH.get((grp[0].get('shift','') or '').strip(), grp[0].get('shift','') or '')
+            ttl = (t + ' — ' + sh) if sh and sh not in t else t
+            b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(ttl), esc(grp[0]['label'])))
             b.append('<table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
             for r in grp:
                 b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
-                         % (esc(r['category']), esc(day(r['date_from'])), esc(day(r['date_to'])), esc(r['source_url'])))
+                         % (esc(ttl), esc(day(r['date_from'])), esc(day(r['date_to'])), esc(r['source_url'])))
                 nsrc += 1
             b.append('</tbody></table></section>')
             h2 += 1
