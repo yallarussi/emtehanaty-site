@@ -77,34 +77,45 @@ def main(apply=False):
             sh = SH.get((grp[0].get('shift','') or '').strip(), grp[0].get('shift','') or '')
             ttl = (t + ' — ' + sh) if sh and sh not in t else t
             b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(ttl), esc(grp[0]['label'])))
-            b.append('<table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
+            b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
             for r in grp:
                 b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
                          % (esc(ttl), esc(day(r['date_from'])), esc(day(r['date_to'])), esc(r['source_url'])))
                 nsrc += 1
-            b.append('</tbody></table></section>')
+            b.append('</tbody></table></div></section>')
             h2 += 1
         # صفوف يوم بيوم لو موجودة
         if dayrows:
-            for sec in sorted({r['section'] for r in dayrows}):
-                grp = [r for r in dayrows if r['section'] == sec]
-                b.append('<section class="gsec"><h2>%s — جدول المواد</h2>' % esc(sec))
-                b.append('<table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
+            def seckey(r):
+                return r.get('section') or ((r.get('grade','') + ' — ' + r.get('shift','')).strip(' —'))
+            def seclabel(r):
+                return (r.get('source_status') or r.get('label') or '').split(' — ')[0].strip()
+            order = []
+            for r in dayrows:
+                k = (seckey(r), seclabel(r))
+                if k not in order:
+                    order.append(k)
+            for k in order:
+                sec, lab = k
+                grp = [r for r in dayrows if (seckey(r), seclabel(r)) == k]
+                b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(sec), esc(lab)))
+                b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
                          '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
                 for r in grp:
                     b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
                              '<td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
                              % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']), esc(r['source_url'])))
                     nsrc += 1
-                b.append('</tbody></table></section>')
+                b.append('</tbody></table></div></section>')
                 h2 += 1
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
         h2 += 1
         STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
                  'main h1,main h2,main p{overflow-wrap:anywhere;word-break:break-word}'
                  '.tbl{max-width:100%;display:block;overflow-x:auto}'
-                 '@media(max-width:700px){.gsec{position:relative}}'
+                 '.tw{max-width:100%;overflow-x:auto}'
+                 '@media(max-width:700px){.tw .tbl{min-width:560px}}'
                  'main{padding-inline:12px}</style>')
         head2 = head.replace('</head>', STYLE + '</head>', 1)
         page = head2 + '<main>' + '\n'.join(b) + tail
