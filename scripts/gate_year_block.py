@@ -18,6 +18,11 @@ root = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 SKIP = {'.git', 'dist', 'docs', 'scripts', '.github'}
 
 
+def norm_year(y):
+    """السنة بتتكتب بصيغتين على الموقع: 2016-2017 و2016/2017. نفس السنة."""
+    return (y or '').replace('/', '-').strip()
+
+
 def cell(t, label):
     m = re.search(r'<tr><th>%s</th><td>(.*?)</td></tr>' % label, t, re.S)
     return re.sub(r'<[^>]+>', '', m.group(1)).strip() if m else None
@@ -44,7 +49,7 @@ for f, p in sorted(pages.items()):
             bad.append('%s: block on a page with no complete file data' % p['id'])
         continue
     years = groups[(p['subj'], p['grade'], p['typ'], p['sn'])]
-    expected = [(y, sorted(years[y])[0]) for y in sorted(years) if y != p['year']]
+    expected = [(norm_year(y), sorted(years[y])[0]) for y in sorted(years) if y != p['year']]
     if not expected:
         if block:
             bad.append('%s: block on a page whose subject has one year' % p['id'])
@@ -53,8 +58,11 @@ for f, p in sorted(pages.items()):
     if not block:
         bad.append('%s: no block, expected %d year(s)' % (p['id'], len(expected)))
         continue
-    got = re.findall(r'<li><a href="/w/([^/"]+)/">([^<]+)</a></li>', block.group(0))
-    if [(y, i) for i, y in got] != expected:
+    # السنة في اللينك متلفوفة في <bdi> على بعض الصفحات: البوابة بتقرا النص
+    # المنشور زي ما هو، مش شكل واحد بعينه.
+    got = [(norm_year(re.sub(r'<[^>]+>', '', y)), i) for i, y in
+           re.findall(r'<li><a href="/w/([^/"]+)/">(.*?)</a></li>', block.group(0), re.S)]
+    if got != expected:
         bad.append('%s: links are %s, expected %s' % (p['id'], got, expected))
         continue
     anchor = p['t'].find('<h2>ورق تاني من نفس المادة</h2>')

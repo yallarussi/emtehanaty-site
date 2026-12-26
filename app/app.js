@@ -229,7 +229,7 @@
     function paint() {
       var c = countdown(e);
       if (!c) { numEl.textContent = '—'; unitEl.textContent = ''; return; }
-      if (c.known ? c.diff <= 0 : c.days <= 0) {
+      if (c.diff <= 0) {
         cd.className = 'cd cd--past';
         numEl.textContent = 'النهاردة';
         unitEl.textContent = '';
@@ -237,18 +237,12 @@
         sub.innerHTML = 'الامتحان النهاردة — ' + (subj ? '<b>' + subj + '</b>' : 'راجع جدولك');
         return;
       }
-      if (!c.known) {
-        numEl.textContent = arNum(c.days);
-        unitEl.textContent = c.days === 1 ? 'يوم' : (c.days === 2 ? 'يومان' : (c.days <= 10 ? 'أيام' : 'يوم'));
-        smEl.textContent = '';
-        return;
-      }
       var days = Math.floor(c.diff / 864e5), rem = c.diff - days * 864e5;
       var hrs = Math.floor(rem / 36e5), mins = Math.floor((rem - hrs * 36e5) / 6e4);
       if (days >= 1) {
         numEl.textContent = arNum(days);
         unitEl.textContent = days === 1 ? 'يوم' : (days === 2 ? 'يومان' : (days <= 10 ? 'أيام' : 'يوم'));
-        smEl.textContent = 'و ' + arNum(hrs) + ' ساعة';
+        smEl.textContent = c.known ? ('و ' + arNum(hrs) + ' ساعة') : '';
       } else {
         numEl.textContent = arNum(hrs);
         unitEl.textContent = hrs === 1 ? 'ساعة' : (hrs === 2 ? 'ساعتان' : (hrs <= 10 ? 'ساعات' : 'ساعة'));
@@ -289,12 +283,15 @@
   }
   function hostOf(u) { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return 'المصدر'; } }
 
+  /* الباقي الفعلي لحد أول ورقة.
+     targetTs بيرجّع لحظة مطلقة (فرق توقيت القاهرة بيتشال مرة واحدة جواه)، فلازم
+     تتطرح من Date.now() — مش من naive(Date.now()) اللي هي ساعة حيطة. الخلط بين
+     الاتنين كان بيشيل فرق التوقيت مرتين (٢ ساعة ناقصة في الساعات).
+     ولو مفيش وقت معروف، الهدف نص الليل بتاع يوم الامتحان، والعدّاد بيقول أيام. */
   function countdown(e) {
     if (!e || !e.first) return null;
     var hm = e.sessions && e.sessions[0] ? parseHM(e.sessions[0].from) : null;
-    if (hm) return { known: true, diff: targetTs(e.first, hm) - naive(Date.now()) };
-    var p = parts(Date.now()), t = parseISO(e.first);
-    return { known: false, days: Math.round((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(p.y, p.m - 1, p.d)) / 864e5) };
+    return { known: !!hm, diff: targetTs(e.first, hm) - Date.now() };
   }
 
   function targetTs(iso, hm) {
