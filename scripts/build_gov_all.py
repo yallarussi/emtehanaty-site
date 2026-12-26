@@ -53,7 +53,7 @@ def main(apply=False):
         p = S+'%s-rows.csv' % slug
         if os.path.exists(p):
             dayrows = list(csv.DictReader(open(p, encoding='utf-8-sig')))
-        if slug == 'cairo':
+        if slug in ('cairo','giza','qena'):
             continue
         if not rows and not dayrows:
             out.append((name, slug, 0, 0, 0)); continue
@@ -66,6 +66,9 @@ def main(apply=False):
         h2 = 0; nsrc = 0
         # بلوكات المدى، مجموعة بالقسم
         seen = []
+        shifts_by_title = {}
+        for r in rows:
+            shifts_by_title.setdefault(r['section_title'], set()).add((r.get('shift','') or '').strip())
         for r in rows:
             k = (r['section_title'], r['label'], r.get('shift',''))
             if k not in seen:
@@ -74,8 +77,9 @@ def main(apply=False):
             t = k[0]
             grp = [r for r in rows if (r['section_title'], r['label'], r.get('shift','')) == k]
             SH = {'ص':'صباحي','م':'مسائي','ص+م':'صباحي ومسائي','':' '}
-            sh = SH.get((grp[0].get('shift','') or '').strip(), grp[0].get('shift','') or '')
-            ttl = (t + ' — ' + sh) if sh and sh not in t else t
+            raw_sh = (grp[0].get('shift','') or '').strip()
+            sh = SH.get(raw_sh, raw_sh)
+            ttl = (t + ' — ' + sh) if (len(shifts_by_title.get(t, set())) > 1 and sh.strip()) else t
             b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(ttl), esc(grp[0]['label'])))
             b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
