@@ -415,7 +415,10 @@
     if (e.scope) {
       x.fillStyle = '#FDE68A';
       x.font = '500 34px ' + FONT;
-      wrapText(x, e.scope, W - 200).slice(0, 2).forEach(function (line) {
+      var note = e.scope, lines = wrapText(x, note, W - 200);
+      // سطرين حد أقصى: اللينك والوصف آخر حاجة على الكارت، والتحفّظ مينزلش تحتهم
+      if (lines.length > 2) { note = 'جداول إدارات — اسأل مدرستك'; lines = wrapText(x, note, W - 200); }
+      lines.slice(0, 2).forEach(function (line) {
         x.fillText(line, W / 2, y); y += 46;
       });
     }
