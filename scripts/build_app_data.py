@@ -259,6 +259,7 @@ def h3_subject_tables(body):
 
 
 GOV_NOTES = {
+    'suez': '١٩ يناير يوم توقف مذكور في الخبر (عيد الغطاس) — مصدر واحد بس، مش مؤكد.',
     'cairo': 'صور مديرية التربية والتعليم بالقاهرة نفسها عنوانها «مقترح جدول امتحان» — '
              'التطبيق بيعرض المواعيد ومصدرها، ومش بيقول عليها معتمدة.',
 }
@@ -266,6 +267,14 @@ GOV_NOTES = {
 # المحافظات اللي صور جداولها نفسها مكتوب عليها «مقترح» — الحالة على الكارت بتبقى
 # «مقترح» مش «رسمي»، حتى لو البوابة الرسمية أعلنت الاعتماد.
 MUQTARAH = {'cairo'}
+
+# صف مصدره أدق من تصنيف المحافظة: القليوبية تصنيفها «خبر» من 17 ديسمبر (الثالث الإعدادي)،
+# والأول والثاني الإعدادي جايين من بيان 24 ديسمبر — فالصف بياخد تصنيف مصدره هو.
+# التصنيف على مستوى المحافظة بيفضل زي ما هو، والفرق مقصود ومكتوب هنا مش مخفي.
+ENTRY_FIX = {
+    ('qalyubia', 'g1p'): {'cls': 'statement', 'src': 'https://nabdmasr.news/11744/', 'upd': '24 ديسمبر 2026'},
+    ('qalyubia', 'g2p'): {'cls': 'statement', 'src': 'https://nabdmasr.news/11744/', 'upd': '24 ديسمبر 2026'},
+}
 
 # نطاق التاريخ: الجيزة عندها صفحة تانية على نفس الموقع بتقول «مديرية الجيزة ما
 # نشرتش جدول موحّد. الجداول دي لإدارات بعينها» (/dates/gov/giza/). الكارت لازم
@@ -387,6 +396,8 @@ def build():
                     extras.append({'label': r['label'], 'from': r['from'], 'to': r['to']})
             if extras:
                 e['extras'] = extras[:4]
+            if (slug, gid) in ENTRY_FIX:
+                e.update(ENTRY_FIX[(slug, gid)])
             entries[slug + '|' + gid] = e
             report.setdefault(slug, {})[gid] = e.get('label')
 
@@ -409,12 +420,22 @@ def build():
         key = meta['id'] + '|g3p'
         if key in entries:
             continue
+        body = secs.get(meta['id'], '')
+        links = re.findall(r'href="(https?://[^"]+)"', body or '')
         entries[key] = {'cls': meta['class'], 'href': '/dates/#g3p', 'label': 'الشهادة الإعدادية',
                         'first': prep_rows[0]['d'], 'last': prep_rows[-1]['d'],
                         'subject': prep_rows[0]['s'], 'time': prep_rows[0]['from'] + ' – ' + prep_rows[0]['to'],
                         'sessions': prep_rows, 'src': dates['national_framework']['source']['url'],
                         'src_note': 'الجدول الموحّد من وزارة التربية والتعليم (بيان ٨ ديسمبر ٢٠٢٦)',
                         'national': True}
+        # محافظة ليها قسم في /dates/ بمصدرها وتاريخها: المصدر ده بيظهر على الشهادة كمان،
+        # ومش بنغيّر التواريخ — التواريخ تواريخ الوزارة، والمصدر بيثبت إن المحافظة قالتها.
+        if meta.get('last_update'):
+            entries[key]['upd'] = meta['last_update']
+        if links:
+            entries[key]['src'] = links[0]
+        if meta['id'] in GOV_NOTES:
+            entries[key]['note'] = GOV_NOTES[meta['id']]
 
     return {
         'built': dates.get('sources_reviewed') or dates.get('last_checked'),

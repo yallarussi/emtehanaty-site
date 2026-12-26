@@ -81,6 +81,12 @@ def main(argv):
         for (a, b), new in sorted(zip(spans[:5], [ar(total), ar(on), ar(official), ar(statement), ar(news)]), reverse=True):
             seg2 = seg2[:a] + new + seg2[b:]
         out = out.replace(seg, seg2)
+    # جملة «لسه ما أعلنتش» بتتولّد من نفس الداتا: كانت مكتوبة بالإيد وفضلت تقول
+    # «والسويس لسه ما أعلنتش» بعد ما السويس أعلنت. لو مفيش محافظات مستنية، بتتشال.
+    wpat = re.compile(r'\s*<b>[^<]*لسه ما أعلنتش\.</b>')
+    want_w = (' <b>و' + ' و'.join(waiting) + ' لسه ما أعلنتش.</b>') if waiting else ''
+    if wpat.search(out):
+        out = wpat.sub(want_w, out, count=1)
     dist_page = os.path.join('dist', PAGE)
     # سطر «آخر فحص» الظاهر + سطر «آخر فحص للصفحة» في بلوك الثقة — الاتنين من نفس المصدر
     out = re.sub(r'(آخر فحص: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), out)

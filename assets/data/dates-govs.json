@@ -267,11 +267,12 @@
    "id": "suez",
    "name": "السويس",
    "label": "السويس",
-   "class": "waiting",
-   "last_update": null,
+   "class": "statement",
+   "last_update": "26 ديسمبر 2026",
    "official_image": false,
    "says_statement": false,
-   "says_news": false
+   "says_news": false,
+   "last_update_source": "القاهرة مباشر 26 ديسمبر 2026 — تواريخ الشهادة الإعدادية بالسويس"
   }
  ]
 }
