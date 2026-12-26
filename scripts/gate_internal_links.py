@@ -57,7 +57,8 @@ def main():
     orphan = sorted(p for p in pages if inbound.get(p, 0) == 0)
     # صفحات المواعيد والتقييمات هي اللي عليها الرهان: ≥١٠٠ لينك داخل جاي.
     # الأنكور (/dates/#g1p) بيتحسب على /dates/ لأنه هو اللي بيتاخد في الـhref.
-    dates_pages = sorted(u for u in inmap if re.match(r'^/dates/[^/]+/$', u))
+    # قاعدة الـ١٠٠ على صفحات الصف (اللي عليها الرهان)، مش على فهارس تحت /dates/
+    dates_pages = sorted(u for u in inmap if re.match(r'^/dates/[^/]+/$', u) and u != '/dates/gov/')
     ass_pages = sorted(u for u in inmap if re.match(r'^/assessments/[^/]+/[^/]+/$', u))
     thin_dates = [(u, inbound.get(u, 0)) for u in dates_pages if inbound.get(u, 0) < 100]
     thin_ass = [(u, inbound.get(u, 0)) for u in ass_pages if inbound.get(u, 0) < 100]

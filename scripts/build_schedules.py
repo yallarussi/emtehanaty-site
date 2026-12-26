@@ -83,6 +83,7 @@ def span(r):
     return '<bdi dir="ltr">%s – %s</bdi>' % (a, b)
 
 AMY = 'https://www.almasryalyoum.com/news/details/4440581'
+GOV_SLUG = {'القليوبية': 'qalyubia', 'الدقهلية': 'dakahlia', 'الغربية': 'gharbia'}
 
 def block_html(title, g):
     rows = []
@@ -97,7 +98,7 @@ def block_html(title, g):
     page = g['sources'][0]['page']
     out = ['<section class="gsec">',
            '<h3>%s</h3>' % title,
-           '<p class="muted" style="font-size:13px">صورة جدول رسمي: المستند مختوم وموقّع من مديرية التربية والتعليم، '
+           '<p class="muted" style="font-size:13px">صورة جدول من المديرية: المستند مختوم وموقّع من مديرية التربية والتعليم، '
            'والصور مستضافة عند صباح مصر (%s)، والتجميع على <a href="%s" rel="nofollow noopener">مرصد</a>. '
            'الصفوف منقولة من الصور زي ما هي، وأي خانة مش مقروءة مكتوب فيها كده.</p>' % (imgs, page),
            '<table class="tbl" data-sched="source"><tbody>',
@@ -110,6 +111,9 @@ def block_html(title, g):
                    '<a href="%s" rel="nofollow noopener">المصري اليوم — 17 ديسمبر 2026</a>.</p>' % AMY)
     if 'الغربية' in title:
         out.append('<p>%s</p>' % GHARBIA_EXC)
+    gov = title.split(' — ')[0]
+    if gov in GOV_SLUG:
+        out.append('<p class="muted" style="font-size:13px">كل جداول %s في صفحة واحدة: <a href="/gov/%s/">جدول امتحانات محافظة %s</a>.</p>' % (gov, GOV_SLUG[gov], gov))
     out.append('</section>')
     return '\n'.join(out)
 
