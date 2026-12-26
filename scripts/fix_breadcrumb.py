@@ -88,6 +88,7 @@ def main(pkg, dry):
             same.append(r['p'])
             continue
         new_a = '<a href="%s">%s</a>' % (want, html.escape(subject, quote=False))
+        old_text = text.strip()
         old_a = '<a href="%s">%s</a>' % (href, text)
         if old_a not in block:
             skipped.append((r['p'], 'مش لاقي اللينك بالشكل المتوقع'))
@@ -96,6 +97,11 @@ def main(pkg, dry):
         s2 = s[:m.start(2)] + block2 + s[m.end(2):]
         if not dry:
             open(p, 'w', encoding='utf-8').write(s2)
+        # كارت «كل أوراق …» في آخر الصفحة بيسمّي المادة القديمة وبيوصل على صفحتها
+        cta = re.search(r'<a href="(https://emtehanaty\.com)?(/g/[^"]+/)">كل أوراق ([^<]*)</a>', s2)
+        if cta and cta.group(2) != want and old_text:
+            new_cta = '<a href="%s">كل أوراق %s</a>' % (want, subject)
+            s2 = s2.replace(cta.group(0), new_cta, 1)
         changed.append((r['p'], text.strip() + ' → ' + subject, cur_path + ' → ' + want))
     print('حزمة: %s | صفحات: %d | breadcrumb اتصلّح: %d | مطابق خلاص: %d | متخطّي: %d | ناقص: %d'
           % (os.path.basename(pkg.rstrip('/')), len(rows), len(changed), len(same), len(skipped), len(missing)))
