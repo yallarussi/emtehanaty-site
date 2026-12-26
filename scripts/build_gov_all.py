@@ -10,6 +10,12 @@
 import csv, datetime, html, os, re, sys
 
 S = 'data/gov/'
+AD_SLOT = ('<div class="ad-slot"><div class="ad-inner"><script>\n'
+           "  atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', "
+           "'height' : 250, 'width' : 300, 'params' : {} };\n"
+           '</script>\n'
+           '<script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224">'
+           '</script></div></div>')
 GRADES_BLOCK = ('<section class="related related--grades" aria-labelledby="grades-h">\n'
  '<h2 id="grades-h">ورق صفك</h2>\n<ul class="rel-nav">\n' +
  ''.join('    <li><a href="/g/%s/">كل ورق %s</a></li>\n' % (sl, nm) for sl, nm in
@@ -47,6 +53,10 @@ def day(d):
 
 def main(apply=False):
     summ = list(csv.DictReader(open(S+'summary.csv', encoding='utf-8-sig')))
+    leads = {}
+    if os.path.exists(S+'lead.csv'):
+        for r in csv.DictReader(open(S+'lead.csv', encoding='utf-8-sig')):
+            leads[r['slug']] = r
     blocks = list(csv.DictReader(open(S+'all-blocks.csv', encoding='utf-8-sig')))
     shell = open('dates/gov/cairo/index.html', encoding='utf-8').read()
     head = shell.split('<main', 1)[0]
@@ -73,6 +83,14 @@ def main(apply=False):
             out.append((name, slug, 0, 0, 0)); continue
         TITLE = 'جدول امتحانات محافظة %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة'
         b = ['<h1>%s</h1>' % esc(H1)]
+        # السطر الأول: إجابة في سطر واحد، وتاريخها في attribute عشان البوابة تقارن
+        # تواريخ مش نثر. غياب data-lead-most معناه مفيش شق تاني.
+        L = leads.get(slug)
+        if L and (L.get('lead_date') or '').strip():
+            attrs = ' data-lead-date="%s"' % esc(L['lead_date'].strip())
+            if (L.get('lead_most') or '').strip():
+                attrs += ' data-lead-most="%s"' % esc(L['lead_most'].strip())
+            b.append('<p class="lead"%s>%s</p>' % (attrs, esc(L.get('one_line') or '')))
         if not dayrows:
             b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد الرسمية '
                      'اللي أعلنها المحافظ، %d فئات بالمدى.</p>' % (esc(name), len({r['category'] for r in rows})))
@@ -98,10 +116,18 @@ def main(apply=False):
             b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
             for r in grp:
+                to = day(r['date_to']) if (r.get('date_to') or '').strip() else '—'
                 b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
-                         % (esc(ttl), esc(day(r['date_from'])), esc(day(r['date_to'])), esc(r['source_url'])))
+                         % (esc(ttl), esc(day(r['date_from'])), esc(to), esc(r['source_url'])))
                 nsrc += 1
-            b.append('</tbody></table></div></section>')
+            notes = []
+            for r in grp:
+                if (r.get('notes') or '').strip() and r['notes'] not in notes:
+                    notes.append(r['notes'])
+            b.append('</tbody></table></div>')
+            for nt in notes:
+                b.append('<p class="muted" style="font-size:12px">%s</p>' % esc(nt))
+            b.append('</section>')
             h2 += 1
         # صفوف يوم بيوم لو موجودة
         GMAP = {'g1s':'الأول الثانوي','g2s':'الثاني الثانوي (نظام قديم)','g1p':'الأول الإعدادي','g2p':'الثاني الإعدادي',
@@ -172,6 +198,9 @@ def main(apply=False):
         # كان بيتضاف بسكربت تاني، فأي إعادة توليد بتمسحه.
         b.append(GRADES_BLOCK)
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
+        # وحدة الإعلان جزء من الصفحة المولّدة: كانت بتتحط بسكربت تاني وبعدين
+        # إعادة التوليد بتمسحها، والبوابة كانت هتفشل الديبلوي.
+        b.append(AD_SLOT)
         h2 += 1
         STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
                  'main h1,main h2,main p{overflow-wrap:anywhere;word-break:break-word}'

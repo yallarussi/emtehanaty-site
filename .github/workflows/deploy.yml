@@ -113,6 +113,12 @@ jobs:
         # مش كفاية — العيب كان في القالب واتنشر على ألف صفحة.
         run: python3 scripts/gate_h1_unique.py dist
 
+      - name: The first line of every governorate page matches its own table
+        # السطر الأول بيقول «أول امتحانات المحافظة: التاريخ» — وتاريخه في
+        # data-lead-date مش في النثر، والبوابة بتقارنه بأقدم تاريخ في جدول نفس
+        # الصفحة. صفحة من غير data-lead-date = فشل، مش تعدّي.
+        run: python3 scripts/gate_lead_line.py dist/dates/gov/*/index.html
+
       - name: No two cards on the same hub say the same thing
         # قرار المالك ٢٦ ديسمبر: الكارت بياخد اللي بيفرّقه عن الكروت التانية على نفس
         # الصفحة. ٦٦٤ كارت كانوا بنفس النص على ٢٦ صفحة هب، منهم ١٢ زوج في

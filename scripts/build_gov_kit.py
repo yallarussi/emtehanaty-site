@@ -98,6 +98,12 @@ def build_qena(shell):
                 b.append('</tbody></table></div>')
     return '\n'.join(b)
 
+AD_SLOT = ('<div class="ad-slot"><div class="ad-inner"><script>\n'
+           "  atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', "
+           "'height' : 250, 'width' : 300, 'params' : {} };\n"
+           '</script>\n'
+           '<script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224">'
+           '</script></div></div>')
 GRADES_BLOCK = ('<section class="related related--grades" aria-labelledby="grades-h">\n'
  '<h2 id="grades-h">ورق صفك</h2>\n<ul class="rel-nav">\n' +
  ''.join('    <li><a href="/g/%s/">كل ورق %s</a></li>\n' % (sl, nm) for sl, nm in
@@ -121,10 +127,14 @@ def main(apply=False):
     # وog:url وog:title والوصف كانوا بيفضلوا بتوع القاهرة، فالصفحة كانت بتقول لجوجل
     # إنها القاهرة — وده اللي خلّى ٤٩ لينك في «alternate page with proper canonical».
     meta = {r['slug']: r for r in csv.DictReader(open(S+'summary.csv', encoding='utf-8-sig'))}
+    leads = {}
+    if os.path.exists(S+'lead.csv'):
+        for r in csv.DictReader(open(S+'lead.csv', encoding='utf-8-sig')):
+            leads[r['slug']] = r
     for slug, fn, title in [('giza', build_giza, 'جدول امتحانات محافظة الجيزة'), ('qena', build_qena, 'جدول امتحانات محافظة قنا')]:
         body = fn(shell)
         # بلوك «ورق صفك» جزء من الصفحة المولّدة: من غيره الصفحة بتخلص عند الجدول.
-        body = body + GRADES_BLOCK
+        body = body + GRADES_BLOCK + AD_SLOT
         page = head + '<main>' + body + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة | امتحاناتي</title>' % title, page, count=1)
         m = meta.get(slug, {})
@@ -142,6 +152,14 @@ def main(apply=False):
             page = re.sub(pat, lambda x: x.group(1) + html.escape(OGT, quote=True) + x.group(3), page, count=1)
         if H1:
             page = re.sub(r'(<h1[^>]*>)(.*?)(</h1>)', lambda x: x.group(1) + html.escape(H1) + x.group(3), page, count=1)
+        # السطر الأول: تاريخه في attribute، والبوابة بتقارن تواريخ مش نثر
+        L = leads.get(slug)
+        if L and (L.get('lead_date') or '').strip():
+            attrs = ' data-lead-date="%s"' % html.escape(L['lead_date'].strip(), quote=True)
+            if (L.get('lead_most') or '').strip():
+                attrs += ' data-lead-most="%s"' % html.escape(L['lead_most'].strip(), quote=True)
+            para = '<p class="lead"%s>%s</p>' % (attrs, html.escape(L.get('one_line') or '', quote=False))
+            page = re.sub(r'</h1>', lambda x: '</h1>\n' + para, page, count=1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             open(dst, 'w', encoding='utf-8').write(page)
