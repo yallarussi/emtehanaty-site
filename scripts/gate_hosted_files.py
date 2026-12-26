@@ -11,7 +11,7 @@
 import glob, json, os, re, sys
 
 PDF = re.compile(r'(?:href|src|content)="(https?://[^"]+?\.pdf)"', re.I)
-OK_HOST = re.compile(r'\.blob\.core\.windows\.net$')
+OK_HOST = re.compile(r'(\.blob\.core\.windows\.net|^(www\.)?emtehanaty\.com)$')
 EXEMPT = set()
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hosted-exempt.txt')
 if os.path.exists(_p):
