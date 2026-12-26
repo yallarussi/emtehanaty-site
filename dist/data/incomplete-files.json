@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22",
- "note": "ملفات مستضافة مقطوعة عند ١ أو ٥ ميجا في أرشيف الويب. الصفحات بتحوّل للينك الوزارة لحد ما تلاقي نسخة كاملة.",
+ "generated_at": "2026-12-26T13:25Z",
+ "note": "ملفات مستضافة مقطوعة عند ١ أو ٥ ميجا في أرشيف الويب. الصفحات بتحوّل للينك الوزارة لحد ما تلاقي نسخة كاملة. | 26 ديسمبر: emt-g1s-0355 اتسحب من القايمة — النسخة الكاملة (1,084,325 بايت، %%EOF، 16 صفحة) اتنزّلت من الأرشيف واتنشرت.",
  "files": [
   {
    "slug": "emt-g1p-cc1066",
@@ -21,19 +21,6 @@
    "bytes": 1048576,
    "reason": "no %%EOF; PdfStreamError",
    "source": "https://moe.gov.eg/media/ajgpcykm/1prep_model2.pdf",
-   "last_try": "2026-12-22T10:29Z",
-   "tried": [
-    "archive snapshot (truncated at 1MiB)",
-    "retry with --max-time 100"
-   ],
-   "status": "no complete copy found"
-  },
-  {
-   "slug": "emt-g1s-0355",
-   "file": "emt-g1s-0355.pdf",
-   "bytes": 1048576,
-   "reason": "no %%EOF",
-   "source": "https://moe.gov.eg/media/vxjoayuu/01-g10.pdf",
    "last_try": "2026-12-22T10:29Z",
    "tried": [
     "archive snapshot (truncated at 1MiB)",
