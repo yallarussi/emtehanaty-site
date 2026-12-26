@@ -79,7 +79,8 @@ def t(v):
 
 def span(r):
     a, b = t(r['من']), t(r['إلى'])
-    return '%s – %s' % (a, b)
+    # وقتين لاتينيين في خانة عربية: من غير bdi الـ«–» بيتقري في آخر الخانة بدل ما بينهم
+    return '<bdi dir="ltr">%s – %s</bdi>' % (a, b)
 
 AMY = 'https://www.almasryalyoum.com/news/details/4440581'
 
