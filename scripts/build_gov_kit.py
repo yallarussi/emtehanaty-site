@@ -98,6 +98,16 @@ def build_qena(shell):
                 b.append('</tbody></table></div>')
     return '\n'.join(b)
 
+GRADES_BLOCK = ('<section class="related related--grades" aria-labelledby="grades-h">\n'
+ '<h2 id="grades-h">ورق صفك</h2>\n<ul class="rel-nav">\n' +
+ ''.join('    <li><a href="/g/%s/">كل ورق %s</a></li>\n' % (sl, nm) for sl, nm in
+         [('p1','الأول الابتدائي'),('p2','الثاني الابتدائي'),('p3','الثالث الابتدائي'),
+          ('p4','الرابع الابتدائي'),('g5p','الخامس الابتدائي'),('g6p','السادس الابتدائي'),
+          ('g1p','الأول الإعدادي'),('g2p','الثاني الإعدادي'),('g3p','الثالث الإعدادي'),
+          ('g1s','الأول الثانوي'),('g2s','الثاني الثانوي'),('g3s','الثالث الثانوي')]) +
+ '</ul>\n</section>')
+
+
 def main(apply=False):
     shell = open('dates/gov/cairo/index.html', encoding='utf-8').read()
     head = shell.split('<main', 1)[0]; tail = '</main>' + shell.split('</main>', 1)[1]
@@ -107,10 +117,31 @@ def main(apply=False):
              '@media(max-width:700px){.tw .tbl{min-width:560px}'
              '.tw::after{content:"اسحب الجدول لليسار تشوف المصدر";display:block;font-size:11px;color:#8a6d3b;margin:2px 0 10px;text-align:center}}</style>')
     head = head.replace('</head>', STYLE + '</head>', 1)
+    # الهيد من بيانات المحافظة نفسها: الشل هو قالب الشكل بس. قبل كده canonical
+    # وog:url وog:title والوصف كانوا بيفضلوا بتوع القاهرة، فالصفحة كانت بتقول لجوجل
+    # إنها القاهرة — وده اللي خلّى ٤٩ لينك في «alternate page with proper canonical».
+    meta = {r['slug']: r for r in csv.DictReader(open(S+'summary.csv', encoding='utf-8-sig'))}
     for slug, fn, title in [('giza', build_giza, 'جدول امتحانات محافظة الجيزة'), ('qena', build_qena, 'جدول امتحانات محافظة قنا')]:
         body = fn(shell)
+        # بلوك «ورق صفك» جزء من الصفحة المولّدة: من غيره الصفحة بتخلص عند الجدول.
+        body = body + GRADES_BLOCK
         page = head + '<main>' + body + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة | امتحاناتي</title>' % title, page, count=1)
+        m = meta.get(slug, {})
+        own = 'https://emtehanaty.com/dates/gov/%s/' % slug
+        OGT = (m.get('og_title') or '').strip() or ('%s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد المعلنة' % title)
+        DESC = (m.get('description') or '').strip()
+        H1 = (m.get('h1') or '').strip()
+        page = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda x: x.group(1) + own + x.group(2), page, count=1)
+        page = re.sub(r'(property="og:url" content=")[^"]*(")', lambda x: x.group(1) + own + x.group(2), page, count=1)
+        if DESC:
+            for pat in (r'(name="description" content=")(.*?)(")', r'(property="og:description" content=")(.*?)(")',
+                        r'(property="twitter:description" content=")(.*?)(")'):
+                page = re.sub(pat, lambda x: x.group(1) + html.escape(DESC, quote=True) + x.group(3), page, count=1)
+        for pat in (r'(property="og:title" content=")(.*?)(")', r'(property="twitter:title" content=")(.*?)(")'):
+            page = re.sub(pat, lambda x: x.group(1) + html.escape(OGT, quote=True) + x.group(3), page, count=1)
+        if H1:
+            page = re.sub(r'(<h1[^>]*>)(.*?)(</h1>)', lambda x: x.group(1) + html.escape(H1) + x.group(3), page, count=1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             open(dst, 'w', encoding='utf-8').write(page)

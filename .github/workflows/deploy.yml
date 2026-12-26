@@ -87,6 +87,11 @@ jobs:
         # البوابة بتمنع صفحة تفقد الوحدة من غير ما حد ياخد باله.
         run: python3 scripts/ad-slot.py check dist --key 48ccd67ad2223a1a03cfc9fc9bf06224
 
+      - name: Every governorate page speaks about itself
+        # اتكتب مرتين بالغلط: ٦ صفحات محافظات كانت canonical وog:url ووصفهم بتوع القاهرة،
+        # فجوجل شاف ٧ صفحات بتقول إنها القاهرة واختار واحدة. الفحص بالإيد مش كفاية.
+        run: python3 scripts/gate_gov_meta.py --dir dist/dates/gov
+
       - name: Refuse to publish a tree that loses live pages
         # The pages the live sitemap advertises are the promise this deploy keeps.
         # A branch built from a stale clone, or a rebuild that skips a folder, takes

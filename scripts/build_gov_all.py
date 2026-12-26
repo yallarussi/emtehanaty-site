@@ -10,6 +10,14 @@
 import csv, datetime, html, os, re, sys
 
 S = 'data/gov/'
+GRADES_BLOCK = ('<section class="related related--grades" aria-labelledby="grades-h">\n'
+ '<h2 id="grades-h">ورق صفك</h2>\n<ul class="rel-nav">\n' +
+ ''.join('    <li><a href="/g/%s/">كل ورق %s</a></li>\n' % (sl, nm) for sl, nm in
+         [('p1','الأول الابتدائي'),('p2','الثاني الابتدائي'),('p3','الثالث الابتدائي'),
+          ('p4','الرابع الابتدائي'),('g5p','الخامس الابتدائي'),('g6p','السادس الابتدائي'),
+          ('g1p','الأول الإعدادي'),('g2p','الثاني الإعدادي'),('g3p','الثالث الإعدادي'),
+          ('g1s','الأول الثانوي'),('g2s','الثاني الثانوي'),('g3s','الثالث الثانوي')]) +
+ '</ul>\n</section>')
 YR = '<bdi dir="ltr">٢٠٢٦/٢٠٢٧</bdi>'
 WD = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
@@ -45,9 +53,15 @@ def main(apply=False):
     tail = '</main>' + shell.split('</main>', 1)[1]
     out = []
     for g in summ:
-        slug, name, label = g['slug'] if 'slug' in g else None, g['governorate'], g['label']
+        slug, name, label = (g.get('slug') or '').strip(), g['governorate'], g['label']
         slug = slug or {'القاهرة':'cairo','أسيوط':'asyut','الجيزة':'giza','قنا':'qena',
                         'البحيرة':'beheira','الشرقية':'sharqia','المنيا':'minya'}.get(name)
+        # الهيد كله من بيانات المحافظة دي، مش من هيد القاهرة. الشل هو قالب الشكل بس:
+        # canonical وog:url وog:title وtwitter والوصف كانوا بيفضلوا بتوع القاهرة،
+        # فستة صفحات كانت بتقول لجوجل إنها القاهرة.
+        H1 = (g.get('h1') or '').strip() or (TITLE % name)
+        OGT = (g.get('og_title') or '').strip() or ('جدول امتحانات %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد المعلنة' % name)
+        DESC = (g.get('description') or '').strip() or ('جدول امتحانات %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية اللي أعلنتها المحافظة.' % name)
         rows = [b for b in blocks if b['governorate'] == name]
         dayrows = []
         p = S+'%s-rows.csv' % slug
@@ -58,7 +72,7 @@ def main(apply=False):
         if not rows and not dayrows:
             out.append((name, slug, 0, 0, 0)); continue
         TITLE = 'جدول امتحانات محافظة %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية المعلنة'
-        b = ['<h1>%s</h1>' % esc(TITLE % name)]
+        b = ['<h1>%s</h1>' % esc(H1)]
         if not dayrows:
             b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد الرسمية '
                      'اللي أعلنها المحافظ، %d فئات بالمدى.</p>' % (esc(name), len({r['category'] for r in rows})))
@@ -154,6 +168,9 @@ def main(apply=False):
                             nsrc += 1
                         b.append('</tbody></table></div></section>')
                     h2 += 1
+        # بلوك «ورق صفك»: من غيره الصفحة بتخلص عند الجدول ومفيش طريق لصفحة الصف.
+        # كان بيتضاف بسكربت تاني، فأي إعادة توليد بتمسحه.
+        b.append(GRADES_BLOCK)
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
         h2 += 1
         STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
@@ -167,6 +184,18 @@ def main(apply=False):
         head2 = head.replace('</head>', STYLE + '</head>', 1)
         page = head2 + '<main>' + '\n'.join(b) + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s | امتحاناتي</title>' % esc(TITLE % name), page, count=1)
+        own = 'https://emtehanaty.com/dates/gov/%s/' % slug
+        def sub1(html, pat, val):
+            # html بتمرير صريح: القيمة الافتراضية بتتقفل وقت التعريف، فكان كل استبدال
+            # بيبدأ من الصفحة الأصلية ويمسح اللي قبله.
+            return re.sub(pat, lambda m: m.group(1) + esc(val) + m.group(3), html, count=1)
+        page = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + own + m.group(2), page, count=1)
+        page = re.sub(r'(property="og:url" content=")[^"]*(")', lambda m: m.group(1) + own + m.group(2), page, count=1)
+        page = sub1(page, r'(property="og:title" content=")(.*?)(")', OGT)
+        page = sub1(page, r'(property="twitter:title" content=")(.*?)(")', OGT)
+        page = sub1(page, r'(name="description" content=")(.*?)(")', DESC)
+        page = sub1(page, r'(property="og:description" content=")(.*?)(")', DESC)
+        page = sub1(page, r'(property="twitter:description" content=")(.*?)(")', DESC)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
