@@ -113,6 +113,12 @@ jobs:
         # مش كفاية — العيب كان في القالب واتنشر على ألف صفحة.
         run: python3 scripts/gate_h1_unique.py dist
 
+      - name: No two cards on the same hub say the same thing
+        # قرار المالك ٢٦ ديسمبر: الكارت بياخد اللي بيفرّقه عن الكروت التانية على نفس
+        # الصفحة. ٦٦٤ كارت كانوا بنفس النص على ٢٦ صفحة هب، منهم ١٢ زوج في
+        # /g/g1s/integrated-science/ واثنين في weekly-english — القارئ مش قادر يختار.
+        run: python3 scripts/gate_hub_cards_unique.py dist
+
       - name: Every page in the sitemap is searchable
         # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب
         # ومش موجودين في assets/data/search-index.json، فالبحث مكانش بيلاقيهم.
