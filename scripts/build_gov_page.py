@@ -89,7 +89,8 @@ for g, rs in by_grade.items():
     for r in rs:
         b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
                  '<td><a href="%s" rel="nofollow noopener" style="font-size:12px">%s</a></td></tr>'
-                 % (esc(r['date']), esc(r['subject']), esc(r['duration']), esc(r['time']),
+                 % (esc(r['date']), esc(r['subject']), esc(r['duration']),
+                    '<bdi dir="ltr">%s</bdi>' % esc(r['time']),
                     esc(r['source_url']), esc(r['img'] or 'الصورة')))
     b.append('</tbody></table></section>')
 
