@@ -34,8 +34,11 @@ def main(pkg, dry):
         if m:
             s = s[:m.start(2)] + html.escape(h1, quote=False) + s[m.end(2):]
         c = cell(s, 'المادة')
-        if c:
-            s = s[:c.start(2)] + html.escape(r['subject'], quote=False) + s[c.end(2):]
+        subj = (r.get('subject') or '').strip()
+        if c and subj:
+            # مادة فاضية = سطر مش موجود في الحزمة → الخانة بتتساب زي ما هي.
+            # لو كتبنا '' هنا، الصفحة بتطلع بخانة مادة فاضية.
+            s = s[:c.start(2)] + html.escape(subj, quote=False) + s[c.end(2):]
         c = cell(s, 'نوع الملف')
         if c:
             s = s[:c.start(2)] + html.escape(r['doc_type'], quote=False) + s[c.end(2):]
