@@ -115,7 +115,9 @@ def main(apply=False):
                  'main h1,main h2,main p{overflow-wrap:anywhere;word-break:break-word}'
                  '.tbl{max-width:100%;display:block;overflow-x:auto}'
                  '.tw{max-width:100%;overflow-x:auto}'
-                 '@media(max-width:700px){.tw .tbl{min-width:560px}}'
+                 '@media(max-width:700px){.tw .tbl{min-width:560px}'
+                 '.tw::after{content:"اسحب الجدول لليسار تشوف المصدر";display:block;font-size:11px;'
+                 'color:#8a6d3b;margin:2px 0 10px;text-align:center}}'
                  'main{padding-inline:12px}</style>')
         head2 = head.replace('</head>', STYLE + '</head>', 1)
         page = head2 + '<main>' + '\n'.join(b) + tail
