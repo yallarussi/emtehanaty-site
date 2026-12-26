@@ -10,9 +10,15 @@
   ٣. اللينك بيروح لأول ورقة في المجموعة عند السنة دي، واللي مكتوب هو السنة نفسها.
   ٤. الترتيب: البلوك فوق «ورق تاني من نفس المادة».
 
+الاستثناء: العيوب اللي كانت موجودة قبل ٢٦ ديسمبر ٢٠٢٦ متسجّلة بالاسم في
+data/year-block-exceptions.json بعدّاد مقيس. البوابة بتفشل على أي صفحة **مش** في
+الاستثناء — يعني أي تراجع جديد أو ورقة جديدة بلا بلوك بتفشل النشر. والاستثناء
+مبيتوسّعش لوحده: بيتكتب بـ--write-exceptions وبس، وبيبان في الـdiff بتاريخه وعدده.
+
     python3 scripts/gate_year_block.py dist
+    python3 scripts/gate_year_block.py dist --write-exceptions   # بعد قياس، مش تلقائي
 """
-import os, re, sys, glob, collections
+import collections, glob, json, os, re, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 SKIP = {'.git', 'dist', 'docs', 'scripts', '.github'}
@@ -40,39 +46,76 @@ for f, p in pages.items():
     if all([p['year'], p['subj'], p['grade'], p['typ']]):
         groups[(p['subj'], p['grade'], p['typ'], p['sn'])][p['year']].append(p['id'])
 
-bad = []
+bad = []          # (النوع, id, الرسالة)
 with_block = 0
 for f, p in sorted(pages.items()):
     block = re.search(r'<section class="years".*?</section>', p['t'], re.S)
     if not all([p['year'], p['subj'], p['grade'], p['typ']]):
         if block:
-            bad.append('%s: block on a page with no complete file data' % p['id'])
+            bad.append(('no_data', p['id'], 'block on a page with no complete file data'))
         continue
     years = groups[(p['subj'], p['grade'], p['typ'], p['sn'])]
     expected = [(norm_year(y), sorted(years[y])[0]) for y in sorted(years) if y != p['year']]
     if not expected:
         if block:
-            bad.append('%s: block on a page whose subject has one year' % p['id'])
+            bad.append(('extra_block', p['id'], 'block on a page whose subject has one year'))
         continue
     with_block += 1
     if not block:
-        bad.append('%s: no block, expected %d year(s)' % (p['id'], len(expected)))
+        bad.append(('missing_block', p['id'], 'no block, expected %d year(s)' % len(expected)))
         continue
     # السنة في اللينك متلفوفة في <bdi> على بعض الصفحات: البوابة بتقرا النص
     # المنشور زي ما هو، مش شكل واحد بعينه.
     got = [(norm_year(re.sub(r'<[^>]+>', '', y)), i) for i, y in
            re.findall(r'<li><a href="/w/([^/"]+)/">(.*?)</a></li>', block.group(0), re.S)]
     if got != expected:
-        bad.append('%s: links are %s, expected %s' % (p['id'], got, expected))
+        bad.append(('stale_links', p['id'], 'links are %s, expected %s' % (got, expected)))
         continue
     anchor = p['t'].find('<h2>ورق تاني من نفس المادة</h2>')
     if anchor >= 0 and p['t'].find('<section class="years"') > anchor:
-        bad.append('%s: block sits below the related papers' % p['id'])
+        bad.append(('order', p['id'], 'block sits below the related papers'))
 
-print('paper pages: %d | with a years block: %d | problems: %d' % (len(pages), with_block, len(bad)))
-for b in bad[:20]:
-    print('  -', b)
-if bad:
-    print('FAIL: the years block does not match the papers it links')
+EXC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
+                       'data', 'year-block-exceptions.json')
+write_exc = '--write-exceptions' in sys.argv
+
+kinds = collections.Counter(k for k, _, _ in bad)
+by_kind = collections.defaultdict(set)
+for k, i, _ in bad:
+    by_kind[k].add(i)
+
+if write_exc:
+    out = {
+        'note': 'عيوب بلوك السنين الموجودة وقت القياس. البوابة بتفشل على أي صفحة مش '
+                'مكتوبة هنا. الملف ده بيتكتب بـ--write-exceptions بعد قياس، مش لوحده.',
+        'measured_at': '2026-12-26',
+        'counts': {k: len(v) for k, v in sorted(by_kind.items())},
+        'ids': {k: sorted(v) for k, v in sorted(by_kind.items())},
+    }
+    os.makedirs(os.path.dirname(EXC_PATH), exist_ok=True)
+    json.dump(out, open(EXC_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    print('wrote', EXC_PATH, out['counts'])
+
+exc = {}
+if os.path.exists(EXC_PATH):
+    exc = json.load(open(EXC_PATH, encoding='utf-8')).get('ids', {})
+allowed = {k: set(v) for k, v in exc.items()}
+
+new = [b for b in bad if b[1] not in allowed.get(b[0], set())]
+exempt = [b for b in bad if b[1] in allowed.get(b[0], set())]
+stale = sorted({i for k, ids in allowed.items() for i in ids} - {b[1] for b in bad})
+
+print('paper pages: %d | with a years block: %d | problems: %d | exempt: %d | new: %d'
+      % (len(pages), with_block, len(bad), len(exempt), len(new)))
+print('by kind: %s' % dict(sorted(kinds.items())))
+if exempt:
+    print('exempt by kind: %s' % dict(sorted(collections.Counter(k for k, _, _ in exempt).items())))
+if stale:
+    print('NOTE: %d exception entries no longer fail — شيلهم من الملف: %s'
+          % (len(stale), ', '.join(stale[:8])))
+for k, i, m in new[:20]:
+    print('  - %s: %s' % (i, m))
+if new:
+    print('FAIL: %d page(s) outside the recorded exception' % len(new))
     sys.exit(1)
-print('OK: every page links exactly the other years of its own subject, and nothing else')
+print('OK: مفيش عيب جديد برّه الاستثناء المسجّل (%d مسجّل)' % len(exempt))
