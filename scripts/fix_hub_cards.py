@@ -42,6 +42,7 @@ def hubs(root):
 def main(argv):
     dry = '--dry' in argv
     # صفحات اتحددت بالاسم: كل كارت نصه مش الـh1 بيتظبط (الكارت اللي لقط نسخة قديمة)
+    spacing = '--fix-spacing' in argv
     refresh = set()
     for i, a in enumerate(argv):
         if a == '--refresh-pages' and i + 1 < len(argv):
@@ -54,6 +55,27 @@ def main(argv):
             continue
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         forced = any(rel.startswith(r.strip('/') + '/') for r in refresh) if refresh else False
+        if spacing:
+            fixed = 0
+            out = []
+            last = 0
+            for pre, slug, txt, post in cards:
+                raw = txt
+                new_txt = re.sub(r'(\S)·', r'\1 ·', raw)
+                if new_txt != raw:
+                    i = s.find(pre, last)
+                    j = i + len(pre)
+                    out.append(s[last:j])
+                    out.append(new_txt)
+                    last = j + len(raw)
+                    fixed += 1
+            if fixed:
+                out.append(s[last:])
+                if not dry:
+                    open(p, 'w', encoding='utf-8').write(''.join(out))
+                changed_cards += fixed
+                changed_pages += 1
+            continue
         txt_of = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()
         counts = collections.Counter(txt_of(t) for _, _, t, _ in cards)
         h1s = {slug: h1_of(slug) for _, slug, _, _ in cards}
@@ -72,6 +94,7 @@ def main(argv):
             if drop:
                 want = re.sub(r'\s*—\s*' + re.escape(drop) + r'\s*(?=·|$)', '', want).strip()
                 want = re.sub(r'\s*·\s*·', ' ·', want)
+                want = re.sub(r'\s*·', ' ·', want)
             new[slug] = want
         # لو لسه فيه تصادم بعد الشيل، ارجع للـh1 كامل
         seen = collections.Counter(new.values())
