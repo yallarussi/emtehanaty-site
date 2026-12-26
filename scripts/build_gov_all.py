@@ -104,6 +104,7 @@ def main(apply=False):
         STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
                  'main h1,main h2,main p{overflow-wrap:anywhere;word-break:break-word}'
                  '.tbl{max-width:100%;display:block;overflow-x:auto}'
+                 '@media(max-width:700px){.gsec{position:relative}}'
                  'main{padding-inline:12px}</style>')
         head2 = head.replace('</head>', STYLE + '</head>', 1)
         page = head2 + '<main>' + '\n'.join(b) + tail
