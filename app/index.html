@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتى امتحاني؟ — عدّاد امتحانات الترم الأول ٢٠٢٧ | امتحاناتي</title>
+<meta name="description" content="اختار صفك ومحافظتك، والعدّاد يقولك فاضل كام يوم وساعة على أول ورقة امتحان — بمصدر كل تاريخ وحالته.">
+<meta name="theme-color" content="#1E5B45">
+<link rel="canonical" href="https://emtehanaty.com/app/">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="امتى امتحاني">
+<meta property="og:title" content="امتى امتحاني؟ — عدّاد امتحانات الترم الأول ٢٠٢٧">
+<meta property="og:description" content="فاضل كام يوم على أول ورقة؟ اختار صفك ومحافظتك.">
+<meta property="og:url" content="https://emtehanaty.com/app/">
+<meta property="og:image" content="https://emtehanaty.com/app/og.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css?v=3f09a6ab">
+<link rel="stylesheet" href="/app/app.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="mark">ا</span> امتحاناتي</a>
+  <nav class="nav"><a href="/">الصفوف</a><a href="/dates/">مواعيد الامتحانات</a><a href="/app/" aria-current="page">امتى امتحاني</a></nav>
+</div></header>
+
+<main class="wrap app">
+  <h1 class="app__h1">امتى امتحاني؟</h1>
+  <p class="app__sub">اختار صفك ومحافظتك — العدّاد يقولك فاضل كام يوم وساعة على أول ورقة، ومعاه مصدر التاريخ وحالته.</p>
+
+  <section class="step" id="step-grade" aria-labelledby="grade-h">
+    <h2 id="grade-h" class="step__h">صفك</h2>
+    <div class="chips" id="grades" role="group" aria-label="اختار صفك"></div>
+  </section>
+
+  <section class="step" id="step-gov" aria-labelledby="gov-h">
+    <h2 id="gov-h" class="step__h">محافظتك</h2>
+    <select id="gov" class="govselect" aria-label="اختار محافظتك"></select>
+    <p class="hint" id="gov-hint"></p>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite"></section>
+
+  <section id="sessions" class="sessions" hidden></section>
+
+  <section class="app__how">
+    <h2 class="step__h">إزاي التطبيق بيتعامل مع التواريخ</h2>
+    <ul>
+      <li><b>مفيش تاريخ من عندنا.</b> كل موعد جاي من جدول منشور على <a href="/dates/">صفحة المواعيد</a>، ولينك المصدر جنبه في الكارت.</li>
+      <li><b>حالة المصدر مكتوبة.</b> «صورة جدول رسمي» غير «بيان صحفي» غير «خبر اعتماد» غير «لسه ما أعلنتش» — والعدّاد بيقولك إيه اللي واقف عليه.</li>
+      <li><b>الجدول اللي مصدره مقترح بيتقال عليه مقترح.</b> مفيش «نهائي» على حاجة لسه قابلة للتغيير.</li>
+      <li><b>العدّاد على أول ورقة في المصدر.</b> لو أول ورقة مادة غير مضافة للمجموع، بيقولك اسمها، وبيوريك برضه فترة المواد الأساسية.</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot"><div class="ad-inner">
+  <script>
+    atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/48ccd67ad2223a1a03cfc9fc9bf06224"></script>
+  </div></div>
+
+  <p class="app__foot"><a href="/dates/">كل مواعيد المحافظات</a> · <a href="/">ملفات الصفوف</a> · <a href="/about/">عن الموقع</a></p>
+</main>
+
+<script>
+(function () {
+  try {
+    if (/(?:^|;\s*)(?:emt_ops|yr_ops)=1(?:;|$)/.test(document.cookie)) return;
+    if (/[?&]ops=1(?:&|$)/.test(location.search)) {
+      document.cookie = 'emt_ops=1;path=/;max-age=31536000;samesite=lax';
+      return;
+    }
+  } catch (e) { }
+  var s = document.createElement('script');
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "683b8ec3cae1435eb88e68a5fa929f69"}');
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/app/app.js?v=1" defer></script>
+</body>
+</html>

@@ -109,6 +109,12 @@ jobs:
         # (صفحات تنقّل/قانونية) بس هي اللي مسموح تغيب.
         run: python3 scripts/check_search_index.py dist
 
+      - name: The app data is built from the published pages, not typed by hand
+        # app/data.json هو اللي تطبيق /app/ بيقراه. البوابة بتفشل لو الملف اتبني من
+        # نسخة قديمة من الصفحات أو حد عدّل رقم فيه بإيده: السكربت بيقرا
+        # dates/index.html وdata/schedules-jan2027.json وassets/data/dates-*.json.
+        run: python3 scripts/build_app_data.py --check
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
