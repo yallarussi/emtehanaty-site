@@ -101,7 +101,12 @@ def main(apply=False):
                 h2 += 1
         b.append('<section class="gsec"><h2>اللي مش عندنا</h2><p>%s</p></section>' % esc(g['what_we_dont_have']))
         h2 += 1
-        page = head + '<main>' + '\n'.join(b) + tail
+        STYLE = ('<style id="govfit">main{max-width:100%;overflow-wrap:anywhere}'
+                 'main h1,main h2,main p{overflow-wrap:anywhere;word-break:break-word}'
+                 '.tbl{max-width:100%;display:block;overflow-x:auto}'
+                 'main{padding-inline:12px}</style>')
+        head2 = head.replace('</head>', STYLE + '</head>', 1)
+        page = head2 + '<main>' + '\n'.join(b) + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s | امتحاناتي</title>' % esc(TITLE % name), page, count=1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
