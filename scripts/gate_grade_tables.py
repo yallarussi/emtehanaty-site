@@ -11,6 +11,11 @@ Comparison is deliberately NOT on dates alone: a page can carry the right dates 
 grade's subjects (that is exactly how the Cairo morning/evening swap shipped), so the subject
 list, its count, and the shift label are all checked.
 
+Sections marked data-sched="source" are NOT judged here: they are special-track tables
+(صم / مكفوفين / تعليم مجتمعي / شهادة إتمام الأساسي) that the per-grade model on /dates/ does
+not describe. They are checked instead by gate_sched_rows.py against data/schedules-jan2027.json,
+row for row — the file the tables were transcribed from.
+
 Usage: python3 scripts/gate_grade_tables.py dist [--verbose]
 Exit 0 = every grade page is its own grade; 1 = at least one table belongs to another grade.
 """
@@ -169,7 +174,13 @@ def main():
         s = open(page, encoding='utf-8').read()
         found = 0
         for gov, grade, shift, heading, frag in sections(s):
-            for tb in tables_of(frag):
+            # الجداول المعلّمة data-sched="source" جداول مسارات خاصة (صم/مكفوفين/مجتمعي/شهادة أساسي)
+            # الموديل العام مش بيوصفها — بتتفلتر هنا وبتتفّحص صف-بصف في gate_sched_rows.py
+            for tb_raw in re.findall(r'<table.*?</table>', frag, re.S):
+                if 'data-sched="source"' in tb_raw:
+                    continue
+                tb = [[norm(c) for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, re.S)]
+                      for tr in re.findall(r'<tr.*?</tr>', tb_raw, re.S)]
                 sig = signature(tb)
                 if not sig or len(sig) < 3:
                     continue
