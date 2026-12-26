@@ -63,7 +63,7 @@ echo "== تحذير bidi (مش حاجز بعد): قيم أرقام+رموز بر
 python3 scripts/gate_bidi_values.py dist/dates || true
 
 echo "== gate 2/2: the tree"
-for g in gate_doctype gate_orphans gate_index_type gate_index_sync gate_subject_consistency gate_year_ranges gate_hosted_files gate_paper_years gate_assessment_links gate_paper_has_file gate_ops_guard gate_special_answer_pages gate_paper_text gate_kind_vocab gate_desc_quality gate_index_cover gate_desc_meta_sync gate_perf gate_dates_dupes gate_rights_claims gate_asset_version gate_links_subject gate_pdf_complete gate_source_link gate_type_title gate_links_language gate_grade_tables gate_sched_rows gate_sitemap_hub_parity gate_panel_consistency gate_dist_sync gate_g_hub gate_internal_links gate_index_complete gate_gov_links; do
+for g in gate_doctype gate_orphans gate_index_type gate_index_sync gate_subject_consistency gate_year_ranges gate_hosted_files gate_paper_years gate_assessment_links gate_paper_has_file gate_ops_guard gate_special_answer_pages gate_paper_text gate_kind_vocab gate_desc_quality gate_index_cover gate_desc_meta_sync gate_perf gate_dates_dupes gate_rights_claims gate_asset_version gate_links_subject gate_pdf_complete gate_source_link gate_type_title gate_links_language gate_grade_tables gate_sched_rows gate_sitemap_hub_parity gate_panel_consistency gate_dist_sync gate_g_hub gate_internal_links gate_index_complete gate_gov_links gate_desc_type_sync; do
   if ! out=$(python3 "scripts/$g.py" dist 2>&1); then
     echo "FAIL $g: $out" | head -3
     echo "STOP: $g failed. Nothing was deployed."
