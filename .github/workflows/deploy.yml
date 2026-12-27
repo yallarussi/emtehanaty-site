@@ -200,6 +200,12 @@ jobs:
         # صفحة الهايب بس هي اللي بتوصلها على بعد خطوة من إنها تبقى مش موجودة.
         run: python3 scripts/gate_gov_xlinks.py dist
 
+      - name: Every governorate page has an inbound link from another page
+        # ٢٧ ديسمبر: /gov/dakahlia/ كانت في السيتماب ومفيش ولا صفحة بتوصلها.
+        # البوابة بتقيس كل عائلات صفحات المحافظات (gov/ و dates/gov/)، والاستثناءات
+        # المكتوبة بس هي اللي بتعدّي — من scripts/gov-inbound-exceptions.txt.
+        run: python3 scripts/gate_gov_inbound.py dist
+
       - name: No governorate table repeats a row
         # المكتب: صف واحد لكل (فئة + من + إلى)، والمصادر كلها على الصف الواحد. القياس
         # جوه الجدول الواحد — نفس المادة ونفس الوقت في جدول صف تاني مش تكرار.
