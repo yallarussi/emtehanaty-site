@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""build_subject_index — صفحة فهرس سياقية لكل (صف × مادة)، وكل ورقة موصولة منها.
+
+المشكلة: ٧ صفحات فهرس ضخمة بتوصل ١٣٤١ ورقة (/g/g2s/ لوحدها ٣٧١). الطالب اللي بيدخل
+من جوجل على «أولى ثانوي فيزياء» مش بيلاقي طريق للورقة في ضغطتين.
+
+الحل: صفحة لكل (صف × مادة) بتعرض أوراقها بس، وموصولة من صفحة الصف. البناء بيحطها
+في dist كل مرة، فمولّد الصفحة الأساسي مش بيمسحها.
+
+    python3 scripts/build_subject_index.py dist
+"""
+import html, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEX = 'assets/data/search-index.json'
+GRADE_NAME = {
+    'g1s': 'الأول الثانوي', 'g2s': 'الثاني الثانوي', 'g3s': 'الثالث الثانوي',
+    'g1p': 'الأول الإعدادي', 'g2p': 'الثاني الإعدادي', 'g3p': 'الثالث الإعدادي',
+    'p1': 'الأول الابتدائي', 'p2': 'الثاني الابتدائي', 'p3': 'الثالث الابتدائي',
+    'p4': 'الرابع الابتدائي', 'p5': 'الخامس الابتدائي', 'p6': 'السادس الابتدائي',
+}
+MARK_START = '<!-- subjidx:start -->'
+MARK_END = '<!-- subjidx:end -->'
+
+
+def esc(x):
+    return html.escape(x or '', quote=True)
+
+
+def slug(s):
+    s = re.sub(r'[\\/:*?"<>|#%]+', '-', s.strip())
+    return re.sub(r'\s+', '-', s).strip('-')
+
+
+def shell(title, desc, canonical, body):
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s | امتحاناتي</title>\n'
+            '<meta name="description" content="%s">\n'
+            '<link rel="canonical" href="https://emtehanaty.com%s">\n'
+            '<link rel="stylesheet" href="/assets/style.css">\n</head>\n<body>\n'
+            '<main>\n%s\n</main>\n</body></html>\n' % (esc(title), esc(desc), canonical, body))
+
+
+def main(root='dist'):
+    idx = json.load(open(os.path.join(root, INDEX), encoding='utf-8'))
+    entries = idx if isinstance(idx, list) else idx.get('entries', [])
+    pairs = {}
+    for x in entries:
+        p = x.get('p', '')
+        if not p.startswith('/w/'):
+            continue
+        g, s = (x.get('g') or '').strip(), (x.get('s') or '').strip()
+        # بعض الأوراق ملهاش صف أو مادة في الفهرس (بكالوريا وغيرها). منسيبها مش
+        # موصولة: بناخد الصف من بادئة المسار، والمادة من العنوان، وبنسمّي الناقص.
+        if not g:
+            m = re.match(r'/w/emt-([a-z0-9]+)-', p)
+            g = m.group(1) if m else 'other'
+        if not s:
+            parts = [y.strip() for y in (x.get('t') or '').split('·')]
+            s = parts[1] if len(parts) > 1 and parts[1] else 'متنوع'
+        pairs.setdefault((g, s), []).append((p, x.get('t', '')))
+    made = 0
+    by_grade = {}
+    for (g, s), items in sorted(pairs.items()):
+        items.sort()
+        url = '/idx/%s/%s/' % (g, slug(s))
+        body = ['<nav><a href="/">الرئيسية</a> › <a href="/g/%s/">%s</a> › %s</nav>'
+                % (g, esc(GRADE_NAME.get(g, g)), esc(s))]
+        body.append('<h1>%s — %s</h1>' % (esc(s), esc(GRADE_NAME.get(g, g))))
+        body.append('<p class="h2sub"><bdi dir="ltr">%d</bdi> ورقة</p>' % len(items))
+        body.append('<ul class="files">')
+        for p, t in items:
+            body.append('<li><a href="%s">%s</a></li>' % (esc(p), esc(t or p)))
+        body.append('</ul>')
+        out = os.path.join(root, url.strip('/'), 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w', encoding='utf-8').write(
+            shell('%s — %s' % (s, GRADE_NAME.get(g, g)),
+                  'كل أوراق %s في %s — %d ورقة بروابطها.' % (s, GRADE_NAME.get(g, g), len(items)),
+                  url, '\n'.join(body)))
+        by_grade.setdefault(g, []).append((s, url, len(items)))
+        made += 1
+    # ربط صفحات الصف بالفهارس
+    linked = 0
+    for g, subs in by_grade.items():
+        hub = os.path.join(root, 'g', g, 'index.html')
+        if not os.path.isfile(hub):
+            continue
+        s = open(hub, encoding='utf-8').read()
+        s = re.sub(re.escape(MARK_START) + r'.*?' + re.escape(MARK_END), '', s, flags=re.S)
+        blk = (MARK_START + '<section class="related" id="subjidx"><h2>فهرس المواد</h2><ul class="rel-nav">'
+               + ''.join('<li><a href="%s">%s</a> <span class="muted">(%d)</span></li>'
+                         % (u, esc(n), c) for n, u, c in sorted(subs))
+               + '</ul></section>' + MARK_END)
+        s = s.replace('</main>', blk + '\n</main>', 1)
+        open(hub, 'w', encoding='utf-8').write(s)
+        linked += 1
+    # كل صفحة ورقة: لينك واحد واضح لصفحة (صف × مادة) بتاعتها
+    PMARK_S, PMARK_E = '<!-- subjlink:start -->', '<!-- subjlink:end -->'
+    plinked = 0
+    for (g, s2), items in pairs.items():
+        url = '/idx/%s/%s/' % (g, slug(s2))
+        for pp, _t in items:
+            f = os.path.join(root, pp.strip('/'), 'index.html')
+            if not os.path.isfile(f):
+                continue
+            h = open(f, encoding='utf-8').read()
+            h = re.sub(re.escape(PMARK_S) + r'.*?' + re.escape(PMARK_E), '', h, flags=re.S)
+            ln = (PMARK_S + '<p class="related"><a href="%s">كل %s %s</a></p>'
+                  % (url, esc(s2), esc(GRADE_NAME.get(g, g))) + PMARK_E)
+            h = h.replace('</main>', ln + '\n</main>', 1)
+            open(f, 'w', encoding='utf-8').write(h)
+            plinked += 1
+    print('صفحات فهرس: %d · صفحات صف اتربطت: %d · أوراق مربوطة بفهرسها: %d'
+          % (made, linked, plinked))
+
+
+if __name__ == '__main__':
+    _a = [a for a in sys.argv[1:] if not a.startswith('--')]
+    main(_a[0] if _a else 'dist')
