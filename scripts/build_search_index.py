@@ -306,6 +306,15 @@ def main():
     if dropped:
         print('اتشال من البحث (noindex): %d — %s' % (len(dropped), ', '.join(dropped[:6])))
 
+    # مدخل بيقفز لـ٣٠١ أسوأ من مدخل مش موجود: النتيجة بتبان شغالة وبتنقل الزائر.
+    # القايمة من _redirects نفسها — نفس مصدر build_sitemap.
+    rs = redirect_sources()
+    if rs:
+        before = len(out)
+        out = [e for e in out if (e.get('p') or '').rstrip('/') + '/' not in rs]
+        if before != len(out):
+            print('اتشال من البحث (٣٠١): %d' % (before - len(out)))
+
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'
           % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed, kfixed))
