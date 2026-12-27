@@ -66,8 +66,11 @@ def main(root):
     known_contra = set(base.get('contradiction', []))
     # أرقام مقلوبة في الاستخراج (8102 = 2018) مش سنين — مش بتتحسب مخالفة ولا جديد
     noise = set(base.get('noise', []))
+    # سنة جوّه نص الورقة (سؤال) مش على غلافها — مش ادّعاء عن الورقة
+    body_year = set(base.get('body_year', []))
     checked = 0
     n_noise = 0
+    n_body = 0
     no_year, contra, sitting, internal, new = [], [], [], [], []
     for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'paper-text', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
@@ -87,6 +90,9 @@ def main(root):
         if d['slug'] in noise:
             n_noise += 1
             continue
+        if d['slug'] in body_year:
+            n_body += 1
+            continue
         txt = norm(d['text'])
         # الترويسة بس: سنوات جوّه نص الامتحان (١٩٩٥ في سؤال تاريخ) مش ادّعاء عن الورقة
         paper_years = year_tokens(txt[:700])
@@ -105,8 +111,8 @@ def main(root):
         if page_sits and paper_sits and not (page_sits & paper_sits):
             sitting.append((d['slug'], 'الصفحة بتقول دور %s والورقة %s' % (sorted(page_sits), sorted(paper_sits))))
     bad = bool(new or sitting or internal)
-    print('%s: صفحات عندنا نصها %d · ورقة من غير سنة (معروفة) %d · تعارض سنة (معروف) %d · ضجيج أرقام مقلوبة %d · دور متعارض %d · تعارض داخلي %d · جديد %d'
-          % ('FAIL' if bad else 'OK', checked, len(no_year), len(contra), n_noise, len(sitting), len(internal), len(new)))
+    print('%s: صفحات عندنا نصها %d · ورقة من غير سنة (معروفة) %d · تعارض سنة (معروف) %d · ضجيج أرقام مقلوبة %d · سنة جوّه النص %d · دور متعارض %d · تعارض داخلي %d · جديد %d'
+          % ('FAIL' if bad else 'OK', checked, len(no_year), len(contra), n_noise, n_body, len(sitting), len(internal), len(new)))
     for s_, m in (new + sitting + internal)[:10]:
         print('  -', s_, '::', m)
     if bad:
