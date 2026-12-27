@@ -160,6 +160,7 @@ def main():
     #     المصدر هو خانة «نوع الملف» في الصفحة نفسها. scripts/gate_index_type.py
     #     بيفشل النشر لو الفهرس اختلف عن الصفحة.
     kfixed = 0
+    ufixed = 0
     for e in by_path.values():
         path = e.get('p', '')
         t = read_page(path)
@@ -185,6 +186,13 @@ def main():
             kfixed += 1
         # المادة في الفهرس بتتاخد من حقل «المادة» في الصفحة — مش من مسار الملف.
         # الاشتقاق من المسار (_AR/_EN) كان بيحط اللغة مكان المادة.
+        # لينك التحميل كمان بيتقرا من الصفحة: أرشيف ذوي الاحتياجات اتولد من غير
+        # حقل ملف، فـ١٨ ورقة كانوا بيظهروا في البحث من غير تحميل وصفحاتهم فيها الملف.
+        if not (e.get('u') or '').strip():
+            mf = re.search(r'href="(/files/[^"]+\.pdf)"', t)
+            if mf:
+                e['u'] = mf.group(1)
+                ufixed += 1
         ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
         if ms:
             subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
@@ -218,6 +226,15 @@ def main():
         by_path[path] = e
         added.append(e)
 
+    def file_of(url_path):
+        """لينك التحميل اللي الصفحة نفسها بتعرضه. أرشيف ذوي الاحتياجات مفيهوش حقل ملف،
+        فبنقراه من الصفحة — ١٨ ورقة كانت بتظهر في البحث من غير تحميل."""
+        pg = os.path.join('.', url_path.strip('/'), 'index.html')
+        if not os.path.exists(pg):
+            return ''
+        m = re.search(r'href="(/files/[^"]+\.pdf)"', open(pg, encoding='utf-8', errors='replace').read())
+        return m.group(1) if m else ''
+
     # ٢) أرشيف ذوي الاحتياجات
     sn = json.load(open('scripts/special-needs.json', encoding='utf-8'))
     for it in sn.get('items', []):
@@ -226,7 +243,7 @@ def main():
             continue
         e = {'t': '%s — %s — %s' % (it.get('subject', ''), it.get('grade_label', ''), it.get('category', '')),
              's': it.get('subject', ''), 'g': it.get('grade', ''), 'y': '', 'k': 'ذوي احتياجات',
-             'u': '', 'p': path, 'v': 'special_needs', 'a': it.get('variant_printed', '')}
+             'u': file_of(path), 'p': path, 'v': 'special_needs', 'a': it.get('variant_printed', '')}
         by_path[path] = e
         added.append(e)
 

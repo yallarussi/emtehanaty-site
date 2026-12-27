@@ -7,7 +7,7 @@
 
     python3 scripts/gate_gov_inbound.py dist
 """
-import collections, glob, os, re, sys
+import collections, datetime, glob, os, re, sys
 
 PATTERNS = (('gov', 1), ('dates/gov', 1))
 EXC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gov-inbound-exceptions.txt')
@@ -20,7 +20,7 @@ def load_exc():
             line = line.strip()
             if line and not line.startswith('#'):
                 c = line.split('\t')
-                p[c[0]] = c[1] if len(c) > 1 else ''
+                p[c[0]] = (c[1] if len(c) > 1 else '', c[2].strip() if len(c) > 2 else '')
     return p
 
 
@@ -48,6 +48,11 @@ def main(root):
             if url in hrefs and rel != own:
                 inbound[url] += 1
     exc = load_exc()
+    today = datetime.date.today().isoformat()
+    expired = [u for u, (_, d) in exc.items() if not d or d < today]
+    exc = {u: v for u, v in exc.items() if u not in expired}
+    if expired:
+        print('انتهى الاستثناء: %s — بقوا فشل عادي' % ' · '.join(expired), file=sys.stderr)
     orphan = [(url, own) for url, own in pages if inbound[url] == 0]
     bad = [(url, own) for url, own in orphan if url not in exc]
     known = [url for url, _ in orphan if url in exc]

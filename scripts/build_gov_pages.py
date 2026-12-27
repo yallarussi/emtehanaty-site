@@ -14,7 +14,8 @@ apply = '--apply' in sys.argv
 BAD = 'غير مقروء في المصدر'
 
 GOVS = [
-    ('qalyubia', 'القليوبية', 'القليوبية'),
+    # القليوبية اتشالت ٢٧ ديسمبر: جداولها الـ١٤ اتنقلت لـ/dates/gov/qalyubia/
+    # و/gov/qalyubia/ بقى ٣٠١. إعادة توليدها هنا بترجّع العيلة المكررة.
     ('dakahlia', 'الدقهلية', 'الدقهلية'),
     ('gharbia', 'الغربية', 'الغربية'),
 ]
@@ -77,45 +78,50 @@ def table(g):
     out.append('</section>')
     return '\n'.join(out)
 
-tpl = open('dates/g3p/index.html', encoding='utf-8').read()
-head_end = tpl.find('<main')
-tail_start = tpl.find('</main>')
-head, tail = tpl[:head_end], tpl[tail_start:]
-# صفحة المحافظة مالهاش قسم أسئلة شائعة، فالـFAQPage schema بتاع التمبليت بيتشال — سكيما بتوعد
-# بأسئلة مش موجودة على الصفحة أسوأ من مفيش سكيما.
-head = re.sub(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"FAQPage".*?</script>\s*', '', head, flags=re.S)
-tail = re.sub(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"FAQPage".*?</script>\s*', '', tail, flags=re.S)
+def main():
+    tpl = open('dates/g3p/index.html', encoding='utf-8').read()
+    head_end = tpl.find('<main')
+    tail_start = tpl.find('</main>')
+    head, tail = tpl[:head_end], tpl[tail_start:]
+    # صفحة المحافظة مالهاش قسم أسئلة شائعة، فالـFAQPage schema بتاع التمبليت بيتشال — سكيما بتوعد
+    # بأسئلة مش موجودة على الصفحة أسوأ من مفيش سكيما.
+    head = re.sub(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"FAQPage".*?</script>\s*', '', head, flags=re.S)
+    tail = re.sub(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"FAQPage".*?</script>\s*', '', tail, flags=re.S)
 
-made = []
-for slug, name, key in GOVS:
-    groups = [g for g in DATA['groups'] if g['gov'] == key]
-    if not groups:
-        print('مفيش بيانات لـ', key); continue
-    title = 'جدول امتحانات محافظة %s الترم الأول 2026/2027 | امتحاناتي' % name
-    desc = ('جدول امتحانات الترم الأول 2026/2027 في محافظة %s: %d جدول منقولة من صور رسمية مختومة، '
-            'كل صف جنبه مصدره.' % (name, len(groups)))
-    url = 'https://emtehanaty.com/gov/%s/' % slug
-    h = head
-    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, h, flags=re.S)
-    h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, h, count=1)
-    h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, h, count=1)
-    h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title, h, count=1)
-    h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % desc, h, count=1)
-    h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, h, count=1)
-    body = ['<main>', '<div class="wrap">',
-            '<h1>جدول امتحانات محافظة %s — الترم الأول 2026/2027</h1>' % name,
-            '<p>جداول امتحانات الترم الأول 2026/2027 في محافظة %s، منقولة من صور المستندات الرسمية المختومة. '
-            'الصفوف زي ما هي في الصورة، وأي خانة مش مقروءة مكتوب فيها كده.</p>' % name,
-            '<p class="muted" style="font-size:13px">عدد الجداول على الصفحة: %d · '
-            '<a href="/dates/">كل المحافظات</a></p>' % len(groups)]
-    body += [table(g) for g in groups]
-    body += ['</div>', '</main>']
-    page = h + '\n'.join(body) + tail
-    out = 'gov/%s/index.html' % slug
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    if apply:
-        open(out, 'w', encoding='utf-8').write(page)
-    made.append((slug, name, len(groups), sum(len(g['rows']) for g in groups)))
-for m in made:
-    print('%-10s %-10s جداول=%d صفوف=%d' % m)
-print('%d صفحة · %s' % (len(made), 'اتكتبت' if apply else 'تقرير فقط'))
+    made = []
+    for slug, name, key in GOVS:
+        groups = [g for g in DATA['groups'] if g['gov'] == key]
+        if not groups:
+            print('مفيش بيانات لـ', key); continue
+        title = 'جدول امتحانات محافظة %s الترم الأول 2026/2027 | امتحاناتي' % name
+        desc = ('جدول امتحانات الترم الأول 2026/2027 في محافظة %s: %d جدول منقولة من صور رسمية مختومة، '
+                'كل صف جنبه مصدره.' % (name, len(groups)))
+        url = 'https://emtehanaty.com/gov/%s/' % slug
+        h = head
+        h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, h, flags=re.S)
+        h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, h, count=1)
+        h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, h, count=1)
+        h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title, h, count=1)
+        h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % desc, h, count=1)
+        h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, h, count=1)
+        body = ['<main>', '<div class="wrap">',
+                '<h1>جدول امتحانات محافظة %s — الترم الأول 2026/2027</h1>' % name,
+                '<p>جداول امتحانات الترم الأول 2026/2027 في محافظة %s، منقولة من صور المستندات الرسمية المختومة. '
+                'الصفوف زي ما هي في الصورة، وأي خانة مش مقروءة مكتوب فيها كده.</p>' % name,
+                '<p class="muted" style="font-size:13px">عدد الجداول على الصفحة: %d · '
+                '<a href="/dates/">كل المحافظات</a></p>' % len(groups)]
+        body += [table(g) for g in groups]
+        body += ['</div>', '</main>']
+        page = h + '\n'.join(body) + tail
+        out = 'gov/%s/index.html' % slug
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if apply:
+            open(out, 'w', encoding='utf-8').write(page)
+        made.append((slug, name, len(groups), sum(len(g['rows']) for g in groups)))
+    for m in made:
+        print('%-10s %-10s جداول=%d صفوف=%d' % m)
+    print('%d صفحة · %s' % (len(made), 'اتكتبت' if apply else 'تقرير فقط'))
+
+
+if __name__ == '__main__':
+    main()

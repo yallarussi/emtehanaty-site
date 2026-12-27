@@ -8,8 +8,10 @@
 اليوم بيتحسب من التاريخ، والسنة «٢٠٢٦/٢٠٢٧» ملفوفة bdi ltr.
 """
 import csv, datetime, html, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 S = 'data/gov/'
+FULL_SLUGS = {'qalyubia'}  # محافظات ليها جداول كاملة لازم تفضل في صفحة /dates/gov/
 AD_SLOT = ('<div class="ad-slot"><div class="ad-inner"><script>\n'
            "  atOptions = { 'key' : '48ccd67ad2223a1a03cfc9fc9bf06224', 'format' : 'iframe', "
            "'height' : 250, 'width' : 300, 'params' : {} };\n"
@@ -273,6 +275,11 @@ def main(apply=False):
         page = sub1(page, r'(name="description" content=")(.*?)(")', DESC)
         page = sub1(page, r'(property="og:description" content=")(.*?)(")', DESC)
         page = sub1(page, r'(property="twitter:description" content=")(.*?)(")', DESC)
+        # القليوبية: الجداول الكاملة بتتحقن في الصفحة وقت التوليد. لو اتسابت
+        # كخطوة بعد التوليد، أول إعادة توليد بتمسحها.
+        if slug in FULL_SLUGS:
+            from build_gov_fulltables import block_for
+            page = page.replace('<div class="ad-slot">', block_for(slug) + '\n<div class="ad-slot">', 1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
