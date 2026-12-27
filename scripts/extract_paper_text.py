@@ -31,13 +31,32 @@ def fingerprint(path):
 
 
 def pages():
+    """صفحة → مسار ملفها المستضاف عندنا.
+
+    الأولوية للينك `/files/` اللي في الصفحة نفسها. الصفحة اللي بتوصل للوزارة مباشرة
+    (وملفها عندنا في الميرور) بتاخد مسار نسختنا من `data/mirror-map.json` — برضه
+    ملفنا، مش ملف حد تاني. اللي مش عندنا خالص مبيتلمسش.
+    """
     out = []
     for f in sorted(glob.glob('w/*/index.html')):
+        slug = f.split('/')[1]
         s = open(f, encoding='utf-8', errors='replace').read()
         m = re.search(r'href="(/files/[^"]+\.pdf)"', s)
         if m:
-            out.append((f.split('/')[1], m.group(1)))
+            out.append((slug, m.group(1)))
+            continue
+        e = mirror().get(slug)
+        if e and e.get('mirrored') and e.get('path') and os.path.exists(e['path'].lstrip('/')):
+            out.append((slug, e['path']))
     return out
+
+
+def mirror():
+    p = 'data/mirror-map.json'
+    if not os.path.exists(p):
+        return {}
+    d = json.load(open(p, encoding='utf-8'))
+    return {x['page'].strip('/').split('/')[-1]: x for x in d.get('files', [])}
 
 
 def clean(t):
@@ -87,12 +106,21 @@ def main(argv):
             limit = int(argv[i + 1])
         if a == '--only' and i + 1 < len(argv):
             only = set(argv[i + 1].split(','))
+    inc = set()
+    ip = 'data/incomplete-files.json'
+    if os.path.exists(ip):
+        inc = {x['slug'] for x in json.load(open(ip, encoding='utf-8'))['files']}
     os.makedirs(OUT, exist_ok=True)
     done = 0
     empty = 0
     skipped = 0
     for slug, path in pages():
         if only and slug not in only:
+            continue
+        if slug in inc:
+            # مقطوع عند ١ ميجا ومفيش نسخة كاملة: بلوك «سكان» هنا كذب، والصفحة بتحوّل
+            # للوزارة أصلاً. التسجيل بيتخطّى لحد ما تيجي نسخة كاملة.
+            skipped += 1
             continue
         dst = os.path.join(OUT, slug + '.json')
         if os.path.exists(dst):
