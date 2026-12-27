@@ -22,6 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: The mandatory governorate notes are on the pages
+        # السطور دي بتتحقن بسكربت منفصل، فأي إعادة توليد لصفحات المحافظات بتمسحها
+        # (حصل ليلة ٢٦ ديسمبر: البحيرة ٣ والتجارية ٢ اختفوا). بتتشن من هنا في كل ديبلوي
+        # عشان الغياب يبقى مستحيل، مش ملاحظة على حد.
+        run: python3 scripts/gov_notes.py --apply
+
       - name: List Pages projects
         run: npx --yes wrangler@3 pages project list
         env:
