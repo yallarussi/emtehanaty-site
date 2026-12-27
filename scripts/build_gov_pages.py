@@ -37,7 +37,20 @@ def span(r):
 
 def table(g):
     rows = []
+    # صف مكرر على نفس الجدول = الصفحة بتبان مهملة للطالب ولجوجل. التنضيف هنا في
+    # البناء مش في الداتا، عشان أي إعادة توليد تنضّف معاها. المفتاح = اللي الطالب
+    # بيشوفه: الفئة + اليوم والتاريخ + المادة + الزمن + المدى + ملاحظة المصدر.
+    seen = set()
+    uniq = []
     for r in g['rows']:
+        k = (g['cat'], r['اليوم والتاريخ'], (r['المادة'] or '').strip(),
+             (r['زمن الإجابة'] or '').strip(), (r['من'] or '').strip(),
+             (r['إلى'] or '').strip(), (r['ملاحظة'] or '').strip())
+        if k in seen:
+            continue
+        seen.add(k); uniq.append(r)
+    g['dups_removed'] = len(g['rows']) - len(uniq)
+    for r in uniq:
         note = (r['ملاحظة'] or '').strip()
         if note == 'سطر تحت الجدول':
             note = ''

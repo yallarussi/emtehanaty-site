@@ -33,6 +33,18 @@ for r in rows:
     m = re.search(r'(c\d+)', r['source_status'] or '')
     r['img'] = m.group(1) if m else ''
 pub = [r for r in rows if (r.get('source_url') or '').strip()]
+# صف مكرر على نفس الجدول = الصفحة بتبان مهملة. المفتاح هو اللي الطالب بيشوفه:
+# الصف + اليوم والتاريخ + المادة + الزمن + الوقت + لينك الصورة. التنضيف هنا، في
+# البناء، عشان أي إعادة توليد تنضّف معاها.
+_seen, _uniq = set(), []
+for _r in pub:
+    _k = (_r['grade'], _r.get('date',''), _r.get('subject',''), _r.get('duration',''),
+          _r.get('time',''))
+    if _k in _seen:
+        continue
+    _seen.add(_k); _uniq.append(_r)
+_dups_removed = len(pub) - len(_uniq)
+pub = _uniq
 no_src = len(rows) - len(pub)
 
 order = [g for g in meta['grade_names'] if any(r['grade'] == g for r in pub)]

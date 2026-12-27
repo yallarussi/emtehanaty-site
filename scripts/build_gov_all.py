@@ -85,10 +85,29 @@ def main(apply=False):
         OGT = (g.get('og_title') or '').strip() or ('جدول امتحانات %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد المعلنة' % name)
         DESC = (g.get('description') or '').strip() or ('جدول امتحانات %s الترم الأول ٢٠٢٦/٢٠٢٧ — المواعيد الرسمية اللي أعلنتها المحافظة.' % name)
         rows = [b for b in blocks if b['governorate'] == name]
+        # صف مكرر على نفس الجدول = الصفحة بتبان مهملة للطالب ولجوجل. المفتاح هو اللي
+        # الطالب بيشوفه (الفئة + من + إلى + المصدر)، والتنضيف في البناء نفسه عشان أي
+        # إعادة توليد تنضّف معاها.
+        _seen, _u = set(), []
+        for _r in rows:
+            _k = (_r.get('section_title',''), _r.get('label',''), _r.get('shift',''),
+                  _r.get('from',''), _r.get('to',''), _r.get('source_url',''))
+            if _k in _seen:
+                continue
+            _seen.add(_k); _u.append(_r)
+        rows = _u
         dayrows = []
         p = S+'%s-rows.csv' % slug
         if os.path.exists(p):
             dayrows = list(csv.DictReader(open(p, encoding='utf-8-sig')))
+            _s2, _u2 = set(), []
+            for _r in dayrows:
+                _k = (_r.get('grade',''), _r.get('date',''), _r.get('subject',''),
+                      _r.get('duration',''), _r.get('time',''), _r.get('source_url',''))
+                if _k in _s2:
+                    continue
+                _s2.add(_k); _u2.append(_r)
+            dayrows = _u2
         if slug in ('cairo','giza','qena'):
             continue
         if not rows and not dayrows:
@@ -127,10 +146,26 @@ def main(apply=False):
             b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(ttl), esc(grp[0]['label'])))
             b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>الفئة</b></td><td><b>من</b></td>'
                      '<td><b>إلى</b></td><td><b>المصدر</b></td></tr>')
+            # قاعدة المكتب: صف واحد لكل (فئة + من + إلى)، وكل لينكات المصادر على الصف
+            # الواحد. صف تاني بنفس الفئة وتواريخ مختلفة = تعارض مصادر، مش تكرار،
+            # فبيفضل مع علامة عليه.
+            by_span = []
             for r in grp:
-                to = day(r['date_to']) if (r.get('date_to') or '').strip() else '—'
-                b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
-                         % (esc(ttl), esc(day(r['date_from'])), esc(to), esc(r['source_url'])))
+                key = ((r.get('date_from') or '').strip(), (r.get('date_to') or '').strip())
+                for e in by_span:
+                    if e[0] == key:
+                        if r['source_url'] and r['source_url'] not in e[1]:
+                            e[1].append(r['source_url'])
+                        break
+                else:
+                    by_span.append([key, [r['source_url']] if r['source_url'] else []])
+            conflict = len(by_span) > 1
+            for (f_, t_), srcs in by_span:
+                to = day(t_) if t_ else '—'
+                links = ' · '.join('<a href="%s" rel="nofollow noopener">صورة</a>' % esc(u) for u in srcs)
+                mark = ' <span class="muted" style="font-size:12px">(مصادر بتواريخ مختلفة)</span>' if conflict else ''
+                b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>'
+                         % (esc(ttl), esc(day(f_)), esc(to), links, mark))
                 nsrc += 1
             notes = []
             for r in grp:

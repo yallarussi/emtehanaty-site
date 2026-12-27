@@ -171,6 +171,12 @@ jobs:
         # صفحة الهايب بس هي اللي بتوصلها على بعد خطوة من إنها تبقى مش موجودة.
         run: python3 scripts/gate_gov_xlinks.py dist
 
+      - name: No governorate table repeats a row
+        # المكتب: صف واحد لكل (فئة + من + إلى)، والمصادر كلها على الصف الواحد. القياس
+        # جوه الجدول الواحد — نفس المادة ونفس الوقت في جدول صف تاني مش تكرار.
+        # اتجرّبت بالسلب: صف اتحقن مرتين في جدول سوهاج والفشل ظهر.
+        run: python3 scripts/gate_gov_dups.py dist
+
       - name: The first line of every governorate page matches its own table
         # السطر الأول بيقول «أول امتحانات المحافظة: التاريخ» — وتاريخه في
         # data-lead-date مش في النثر، والبوابة بتقارنه بأقدم تاريخ في جدول نفس
