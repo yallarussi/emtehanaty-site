@@ -55,11 +55,14 @@ def build(pkt, shell):
     # سطر الحزمة بالحرف، فوق الجدول مباشرة
     b.append('<p class="muted" style="font-size:13px">%s</p>' % esc(pkt.get('disclaimer', '')))
     b.append('<div class="tw"><table class="tbl" data-sched="source"><tbody>')
-    b.append('<tr><td><b>الفئة</b></td><td><b>من</b></td><td><b>إلى</b></td><td><b>المواعيد</b></td></tr>')
+    b.append('<tr><td><b>الفئة</b></td><td><b>من</b></td><td><b>إلى</b></td><td><b>المواعيد</b></td><td><b>المصدر</b></td></tr>')
     for r in rows:
-        b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-                 % (esc(r['cat']), day(r['from']), day(r['to']), esc(r.get('note', ''))))
+        b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td style="font-size:12px">%s</td></tr>'
+                 % (esc(r['cat']), day(r['from']), day(r['to']), esc(r.get('note', '')),
+                    esc(r.get('src', pkt.get('source_line', '')))))
     b.append('</tbody></table></div>')
+    if pkt.get('conflict_note'):
+        b.append('<p class="muted" style="font-size:13px">%s</p>' % esc(pkt['conflict_note']))
     pend = pkt.get('pending_rows') or []
     if pend:
         b.append('<section class="gsec"><h2>صفوف لسه</h2><ul>%s</ul></section>'
