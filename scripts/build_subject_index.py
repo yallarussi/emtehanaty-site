@@ -68,7 +68,9 @@ def main(root='dist'):
         body = ['<nav><a href="/">الرئيسية</a> › <a href="/g/%s/">%s</a> › %s</nav>'
                 % (g, esc(GRADE_NAME.get(g, g)), esc(s))]
         body.append('<h1>%s — %s</h1>' % (esc(s), esc(GRADE_NAME.get(g, g))))
-        body.append('<p class="h2sub"><bdi dir="ltr">%d</bdi> ورقة</p>' % len(items))
+        # «ملف» = كل اللي الصفحة بتعرضه، مش نوع واحد — عشان بوابة العدّاد تقارنه
+        # بعدد لينكات الصفحة نفسها (كل الأنواع).
+        body.append('<p class="h2sub"><bdi dir="ltr">%d</bdi> ملف</p>' % len(items))
         body.append('<ul class="files">')
         for p, t in items:
             body.append('<li><a href="%s">%s</a></li>' % (esc(p), esc(t or p)))
