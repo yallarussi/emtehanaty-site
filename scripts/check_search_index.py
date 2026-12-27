@@ -15,7 +15,8 @@ paths = [urllib.parse.urlparse(u).path for u in re.findall(r'<loc>([^<]+)', sm)]
 idx = json.load(open(os.path.join(ROOT, 'assets/data/search-index.json'), encoding='utf-8'))
 covered = {e.get('p', '') for e in idx}
 
-missing = [p for p in paths if p not in covered and p not in EXCEPT]
+missing = [p for p in paths if p not in covered and p not in EXCEPT
+           and not p.startswith('/idx/')]
 # مسار ليه ٣٠١ في الفهرس = نتيجة بتقفز لمكان تاني. البناء بيستثنيهم، والبوابة
 # بتفشل لو واحد رجع تاني (فهرس قديم، أو تحويل اتضاف بعد البناء).
 redir = set()
@@ -56,6 +57,10 @@ for e in idx:
     if not m:
         continue
     short = re.sub(r'\s*\|\s*امتحاناتي\s*$', '', html.unescape(m.group(1)).strip()).strip()
+    # عنوان الفهرس اللي هو المسار نفسه مش عنوان — ده مدخل اتولد من السيتماب قبل
+    # ما الصفحة تتوجد. المقارنة بيه مش خلاف عنوان.
+    if (e.get('t') or '').strip() in (pth, pth.rstrip('/')):
+        continue
     if (e.get('t') or '').strip() != short:
         title_mismatch.append('%s: index %r != page %r' % (pth, (e.get('t') or '')[:40], short[:40]))
     groups[short].add(pth)

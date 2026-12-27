@@ -81,10 +81,12 @@ jobs:
         # dist كل مرة، فمولّد الصفحة الأساسي مش بيمسحها.
         run: python3 scripts/build_subject_index.py dist
 
-      - name: The sitemap is built from the tree that ships
-        # كان بيتشغّل بالإيد، ففضل متأخر: ٥ صفحات موجودة ومش في السيتماب (منهم الأقصر
-        # وكفر الشيخ).
-        run: python3 scripts/build_sitemap.py dist
+      - name: The sitemap and the search index are built from the tree that ships
+        # كانوا بيتشغّلوا بالإيد، ففضلوا متأخرين: ٥ صفحات موجودة ومش في السيتماب
+        # (منهم الأقصر وكفر الشيخ)، وفهرس البحث مكانش فيه صفحات /idx/ الجديدة.
+        run: |
+          python3 scripts/build_sitemap.py dist
+          python3 scripts/build_search_index.py
 
       - name: Every paper is reachable from a contextual index, not just a giant list
         # القياس على صفحات /idx/ بس — «موصولة من أي صفحة» مش تنقّل.
