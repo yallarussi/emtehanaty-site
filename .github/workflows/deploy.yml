@@ -150,6 +150,12 @@ jobs:
         # نفس عيلة السطور اللي بتتمسح: رقم مولّد محدش بيحافظ على تزامنه مع الملف.
         run: python3 scripts/gate_asset_version.py dist
 
+      - name: No page claims a year or a sitting its own paper does not print
+        # ٣ صفحات في يوم واحد: «دور تاني» على ورقة «دور أول»، وسنة ٢٠١٧ على ورقة
+        # مابتقولش سنة، وسنة ٢٠١٨ على ورقة ٢٠١٧. الصفحة وجدولها ممكن يتفقوا والاتنين
+        # يغلطوا، فالمقارنة هنا مع نص الورقة نفسها (data/paper-text).
+        run: python3 scripts/gate_paper_claims.py dist
+
       - name: Every paper page carries its own text, not a repeated block
         run: python3 scripts/gate_paper_text.py dist
 
