@@ -64,7 +64,10 @@ def main(root):
     base = json.load(open(base_p, encoding='utf-8')) if os.path.exists(base_p) else {}
     known_noyear = set(base.get('no_year', []))
     known_contra = set(base.get('contradiction', []))
+    # أرقام مقلوبة في الاستخراج (8102 = 2018) مش سنين — مش بتتحسب مخالفة ولا جديد
+    noise = set(base.get('noise', []))
     checked = 0
+    n_noise = 0
     no_year, contra, sitting, internal, new = [], [], [], [], []
     for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'paper-text', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
@@ -81,18 +84,29 @@ def main(root):
             internal.append((d['slug'], 'العنوان %s وسطر السنة %s' % (sorted(ty), sorted(ry))))
         if not claim:
             continue
+        if d['slug'] in noise:
+            n_noise += 1
+            continue
         txt = norm(d['text'])
-        paper_years = year_tokens(txt)
+        # الترويسة بس: سنوات جوّه نص الامتحان (١٩٩٥ في سؤال تاريخ) مش ادّعاء عن الورقة
+        paper_years = year_tokens(txt[:700])
         paper_sits = sittings(norm(txt[:700]))
-        if not paper_years:
-            (no_year if d['slug'] in known_noyear else new).append((d['slug'], 'الصفحة بتقول %s والورقة مابتقولش سنة' % sorted(claim)))
-        elif not (claim & paper_years):
-            (contra if d['slug'] in known_contra else new).append((d['slug'], 'الصفحة بتقول %s والورقة بتقول %s' % (sorted(claim), sorted(paper_years)[:4])))
+        all_years = year_tokens(txt)
+        if paper_years and (claim & paper_years):
+            pass                                   # الترويسة بتقول نفس السنة
+        elif paper_years:
+            (contra if d['slug'] in known_contra else new).append(
+                (d['slug'], 'الصفحة بتقول %s والورقة بتقول %s' % (sorted(claim), sorted(paper_years)[:4])))
+        elif claim & all_years:
+            pass                                   # السنة مطبوعة في الورقة، بس مش في أول ٧٠٠ حرف
+        else:
+            (no_year if d['slug'] in known_noyear else new).append(
+                (d['slug'], 'الصفحة بتقول %s والورقة مابتقولش سنة' % sorted(claim)))
         if page_sits and paper_sits and not (page_sits & paper_sits):
             sitting.append((d['slug'], 'الصفحة بتقول دور %s والورقة %s' % (sorted(page_sits), sorted(paper_sits))))
     bad = bool(new or sitting or internal)
-    print('%s: صفحات عندنا نصها %d · ورقة من غير سنة (معروفة) %d · تعارض سنة (معروف) %d · دور متعارض %d · تعارض داخلي %d · جديد %d'
-          % ('FAIL' if bad else 'OK', checked, len(no_year), len(contra), len(sitting), len(internal), len(new)))
+    print('%s: صفحات عندنا نصها %d · ورقة من غير سنة (معروفة) %d · تعارض سنة (معروف) %d · ضجيج أرقام مقلوبة %d · دور متعارض %d · تعارض داخلي %d · جديد %d'
+          % ('FAIL' if bad else 'OK', checked, len(no_year), len(contra), n_noise, len(sitting), len(internal), len(new)))
     for s_, m in (new + sitting + internal)[:10]:
         print('  -', s_, '::', m)
     if bad:
