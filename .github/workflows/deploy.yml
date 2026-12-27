@@ -87,6 +87,13 @@ jobs:
         # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
         run: python3 scripts/gate_counts.py dist --strict
 
+      - name: No paper title claims a type its own paper does not have
+        # g/g2s: ورقة غلافها «نموذج اختبار شهر ... 2021-2020» ولافتتها «نموذج استرشادي».
+        # أول جزء من العنوان لو بيبدأ بكلمة نوع، لازم يطابق نوع الورقة في البيانات.
+        # عنوان بيبدأ باسم المادة مش بيدّعي نوع، فبيتخطى. اتجرّب بالسلب: ورقة
+        # امتحان عنوانها اتحوّل «نموذج استرشادي» والفشل ظهر.
+        run: python3 scripts/gate_title_kind.py dist
+
       - name: The stylesheet version is the stylesheet's own hash
         # ٢٧٧٥ صفحة كانت بتطلب style.css?v=b948ca55 والملف نفسه 2dea67f4: الزائر
         # اللي زار قبل كده بيشوف CSS قديم من الكاش، والإصلاح يبان عندنا صح وعنده مكسور.
