@@ -75,6 +75,11 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: The Baccalaureate page carries its content and is linked from the grade pages
+        # المحتوى من data/bac-page.json (حزمة المكتب) مش من الإيد، واللينك بيتحط من
+        # /g/ ومن /g/g1s/ في كل بناء.
+        run: python3 scripts/build_bac_page.py --apply
+
       - name: A contextual index page for every (grade × subject), linked from the grade page
         # ٧ صفحات فهرس ضخمة كانت بتوصل ١٣٤١ ورقة (/g/g2s/ لوحدها ٣٧١). الطالب اللي
         # بيدخل من جوجل على «أولى ثانوي فيزياء» مش بيلاقي طريق. الصفحات دي بتتبني في
