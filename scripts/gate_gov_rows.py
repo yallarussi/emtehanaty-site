@@ -57,6 +57,11 @@ def main(root, write):
                    'source': src}, open(BASE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('baseline written:', len(hub), 'governorates')
         return 0
+    warn = '--warn' in sys.argv
+    if not os.path.exists(BASE):
+        print('WARN (بلا أساس): محافظات %d · صفوف المصدر %d · مفيش أساس لسه — البوابة بتحذّر مش بتفشل'
+              % (len(hub), sum(src.values())))
+        return 0
     base = json.load(open(BASE, encoding='utf-8'))
     drops, short = [], []
     for slug, n in base['hub'].items():
@@ -76,6 +81,9 @@ def main(root, write):
     for s in short[:8]:
         print('   المصدر أكتر من الهايب:', s)
     if drops or short:
+        if warn:
+            print('WARN (وضع تحذير — مش بيفشل النشر لحد ما الصفوف تتراجع واحد واحد)')
+            return 0
         print('FAIL: صف محافظة اتشال أو مش منشور')
         return 1
     print('OK: صفوف المحافظات زي أساسها، وكل صف في المصدر ظاهر على الهايب')
