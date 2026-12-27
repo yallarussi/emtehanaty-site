@@ -162,7 +162,7 @@ jobs:
         # يغلطوا، فالمقارنة هنا مع نص الورقة نفسها (data/paper-text).
         run: python3 scripts/gate_paper_claims.py dist
 
-      - name: Governorate rows: count them on the hub and on each page (warning only)
+      - name: Governorate rows — count them on the hub and on each page (warning only)
         # ٢٧ ديسمبر: توليد الهايب من data/gov/all-blocks.csv شال صفوف كانت في الـHTML بس
         # (الغربية ٣ يناير، الإسماعيلية ٣–٥). الصفوف اتنقلت للمصدر، والبوابة بتعدّ
         # صفوف كل محافظة. **وضع تحذير** لحد ما الصفوف تتراجع واحد واحد، وبعدها بتفشل.
