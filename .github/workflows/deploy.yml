@@ -40,6 +40,12 @@ jobs:
         # والمضيف ولينكات حقيقية) — مش جُمل عامة تتكرر على ألف صفحة.
         run: python3 scripts/render_block_only.py --apply
 
+      - name: Every source row for a governorate reaches its page
+        # صفحات المحافظات بتتبني من مولّدات مختلفة، وصفوف المصدر مش بتوصلها كلها
+        # (بورسعيد ٥ صفوف على الصفحة و١٤ على الهايب). السكربت بيقرا نفس مصدر
+        # الهايب (data/gov/all-blocks.csv) وبيوصّل الصفوف الناقصة.
+        run: python3 scripts/gov_page_rows.py --apply
+
       - name: List Pages projects
         run: npx --yes wrangler@3 pages project list
         env:
