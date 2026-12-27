@@ -75,6 +75,18 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: Every count in a heading comes from the items on that page
+        # «٩ ورقات» في هيدر صفحة فيها ٨ كروت. الرقم بيتحسب من الأوراق اللي الصفحة
+        # نفسها بترسمها (أو من صفحات الأبناء لو دي صفحة فهرس)، ونوع كل ورقة من
+        # data/doctype-verified.json. الصفحات اللي تصنيفها لسه محل خلاف في
+        # scripts/counts-kind-pending.txt بتتخطى — تحويل ٣٧ لـ٠ أسوأ من الرقم الغلط.
+        run: python3 scripts/build_hub_counts.py dist
+
+      - name: No heading count disagrees with the page
+        # العدّاد اللي فوق بيكتب، وده بيرفض ينشر لو حصل خلاف. اتجرّب بالسلب:
+        # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
+        run: python3 scripts/gate_counts.py dist --strict
+
       - name: The stylesheet version is the stylesheet's own hash
         # ٢٧٧٥ صفحة كانت بتطلب style.css?v=b948ca55 والملف نفسه 2dea67f4: الزائر
         # اللي زار قبل كده بيشوف CSS قديم من الكاش، والإصلاح يبان عندنا صح وعنده مكسور.

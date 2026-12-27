@@ -19,6 +19,31 @@ KINDS = os.path.join(ROOT, 'data/doctype-verified.json')
 AR = '٠١٢٣٤٥٦٧٨٩'
 
 # الوحدة في الهيدر → أنواع الأوراق اللي بتتعدّ. جدول صريح، مش تخمين في مكان تاني.
+# الهيدر بيكتب الجمع كتير («٩ ورقات امتحان» · «٤ نماذج») — من غير الخرايط دي
+# الصفحة كانت بتتعدّي من غير ما تتعدّ خالص.
+UNIT_ALIAS = {
+    'ورقات': 'ورقة', 'ورقات امتحان': 'ورقة', 'ورقة امتحان': 'ورقة',
+    'نماذج': 'نموذج استرشادي', 'نماذج استرشادية': 'نموذج استرشادي',
+    'نماذج إجابة': 'نموذج إجابة',
+    'تقييمات أسبوعية': 'تقييم أسبوعي',
+    'ملفات': 'ملف', 'كتب': 'كتاب', 'مواصفات': 'مواصفة',
+}
+
+# الصفحات اللي تصنيف ورقها في البيانات مش متسق مع اسم القسم — نفس قايمة
+# gate_counts. الكتابة فيها بتحوّل ٣٧ لـ٠، فبتتخطى وبتتطبع في التقرير.
+PENDING = os.path.join(ROOT, 'scripts/counts-kind-pending.txt')
+
+
+def pending_pages():
+    out = set()
+    if os.path.exists(PENDING):
+        for line in open(PENDING, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                out.add(line.split('\t')[0])
+    return out
+
+
 UNIT_KINDS = {
     'ورقة': ('ورقة امتحان', 'امتحان', 'امتحان تجريبي'),
     'نموذج استرشادي': ('نموذج استرشادي', 'نموذج استرشادي (غير رسمي)', 'نموذج اختبار', 'نموذج امتحان'),
@@ -32,16 +57,24 @@ UNIT_KINDS = {
 }
 
 
+def got_old(s):
+    return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
+
+
 def ar(n):
     return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
 
 
 def is_hub(root, rel):
-    d = os.path.dirname(rel)
-    if not d:
+    # صفحة الفهرس = صفحتها فيها صفحات أبناء جوّاها (g/g3s/ فيه psychology/ …).
+    # الاختبار القديم كان بيبص على الأقران في نفس المجلد، فصفحة مادة زي
+    # g/g3s/psychology/ كانت بتتحسب فهرس وبتتعدّ ضد كل مواد الصف — ٩ في الهيدر
+    # مقابل ٨ كروت على الصفحة كان بيعدّي من غير ما حد يشوفه.
+    if not os.path.dirname(rel):
         return False
+    here = os.path.join(root, rel, '') if not rel.endswith('index.html') else os.path.join(root, os.path.dirname(rel))
     try:
-        return any(os.path.isfile(os.path.join(root, d, n, 'index.html')) for n in os.listdir(os.path.join(root, d)))
+        return any(os.path.isfile(os.path.join(here, n, 'index.html')) for n in os.listdir(here))
     except OSError:
         return False
 
@@ -61,30 +94,47 @@ def child_links(root, rel):
     return out
 
 
+def page_links(root, rel, hub):
+    """صفحة الفهرس بتتعدّ من صفحاتها الأبناء؛ صفحة المادة من الكروت اللي هي نفسها بترسمها."""
+    if not hub:
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+    return child_links(root, rel)
+
+
 def plan(root='dist'):
     kinds = {k.rstrip('/'): v for k, v in json.load(open(KINDS, encoding='utf-8')).items()}
+    pending = pending_pages()
     out = []
-    for dp, _, fn in os.walk(root):
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
         for f in fn:
             if not f.endswith('.html'):
                 continue
             rel = os.path.relpath(os.path.join(dp, f), root)
-            if not is_hub(root, rel):
+            if rel.replace(os.sep, '/') in pending:
                 continue
+            hub = is_hub(root, rel)
             s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
             m = re.search(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', s, re.S)
             if not m:
                 continue
             head = m.group(2)
-            counts = Counter(kinds.get(l, '?') for l in child_links(root, rel))
+            counts = Counter(kinds.get(l, '?') for l in page_links(root, rel, hub))
             pairs = []
             for pm in re.finditer(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)', head):
-                unit = pm.group(2).strip()
+                raw = pm.group(2).strip()
+                unit = UNIT_ALIAS.get(raw, raw)
                 key = next((k for k in UNIT_KINDS if unit.startswith(k)), None)
                 if not key:
                     continue
                 want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
-                pairs.append((int(''.join(str(AR.index(c)) if c in AR else c for c in pm.group(1))), want, unit, key))
+                if want == 0 and got_old(pm.group(1)) > 0:
+                    # البيانات ملهاش ولا عنصر من النوع ده والصفحة بتقول فيه — ده خلاف
+                    # تصنيف (اسم القسم ≠ نوع الورقة في البيانات)، مش عدّاد غلط.
+                    # الكتابة هنا بتحوّل ٢٠ لـ٠، وده أسوأ من الرقم الغلط.
+                    continue
+                pairs.append((int(''.join(str(AR.index(c)) if c in AR else c for c in pm.group(1))), want, raw, key))
             if pairs:
                 out.append((rel, head, pairs))
     return out
@@ -98,7 +148,8 @@ def rewrite(head, pairs):
 
 
 def main(argv):
-    root = 'dist'
+    _args = [a for a in argv if not a.startswith('--')]
+    root = _args[0] if _args else 'dist'
     rows = plan(root)
     changed = [(rel, [(o, n, u) for o, n, u, _ in pairs if o != n]) for rel, _, pairs in rows]
     changed = [c for c in changed if c[1]]

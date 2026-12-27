@@ -49,11 +49,15 @@ def to_int(s):
 
 
 def is_hub(root, rel):
-    d = os.path.dirname(rel)
-    if not d:
+    # صفحة الفهرس = صفحتها فيها صفحات أبناء جوّاها (g/g3s/ فيه psychology/ …).
+    # الاختبار القديم كان بيبص على الأقران في نفس المجلد، فصفحة مادة زي
+    # g/g3s/psychology/ كانت بتتحسب فهرس وبتتعدّ ضد كل مواد الصف — ٩ في الهيدر
+    # مقابل ٨ كروت على الصفحة كان بيعدّي من غير ما حد يشوفه.
+    if not os.path.dirname(rel):
         return False
+    here = os.path.join(root, rel, '') if not rel.endswith('index.html') else os.path.join(root, os.path.dirname(rel))
     try:
-        return any(os.path.isfile(os.path.join(root, d, n, 'index.html')) for n in os.listdir(os.path.join(root, d)))
+        return any(os.path.isfile(os.path.join(here, n, 'index.html')) for n in os.listdir(here))
     except OSError:
         return False
 

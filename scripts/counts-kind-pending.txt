@@ -20,6 +20,6 @@ g/g3s/chemistry/index.html	تصنيف: نوع الورقة في البيانات
 g/g3s/index.html	عدّاد في الباسلاين	ورقة 110/72
 g/g3s/national/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 7/2
 g/g3s/philosophy/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 9/2
-g/g3s/psychology/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	ورقة 9/5
 g/library-skills/index.html	عدّاد في الباسلاين	ملف 1/5
 special-needs/index.html	عدّاد في الباسلاين	ورقة 378/336 · نموذج إجابة 11/33 · نموذج استرشادي 3/49
+g/g2s/physics-french/index.html	تصنيف: نوع الورقة في البيانات ≠ اسم القسم	تقييم أسبوعي 6/0
