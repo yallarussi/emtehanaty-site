@@ -6,11 +6,28 @@
 
 النطاق: ملفاتنا المستضافة فقط (`/files/…`). ملفات طرف تالت مبتتنزّلش ومبتتلمسش.
 
+بيسجّل كمان `file_sha256` و`file_bytes` لكل ملف: البوابة بتقارن بصمة الملف نفسه،
+مش النص المستخرج. نص واحد لملفين مختلفين حاجة عادية (الوزارة بتنشر نفس الأسئلة في
+طبعتين)، فمقارنة النص بتفشّل على محتوى سليم.
+
     python3 scripts/extract_paper_text.py [--limit N] [--only slug1,slug2]
+    python3 scripts/extract_paper_text.py --backfill   # يضيف البصمة للسجلات القديمة
 """
 import glob, hashlib, json, os, re, subprocess, sys
 
 OUT = 'data/paper-text'
+
+
+def fingerprint(path):
+    """بصمة الملف وحجمه — من نسختنا في الريبو لو موجودة، وإلا من الملف اللي اتنزّل."""
+    local = path.lstrip('/')
+    if os.path.exists(local):
+        b = open(local, 'rb').read()
+    elif os.path.exists('/tmp/pt_last.pdf'):
+        b = open('/tmp/pt_last.pdf', 'rb').read()
+    else:
+        return None, None
+    return hashlib.sha256(b).hexdigest(), len(b)
 
 
 def pages():
@@ -38,7 +55,31 @@ def clean(t):
     return '\n'.join(lines)
 
 
+def backfill():
+    """يضيف file_sha256/file_bytes للسجلات اللي اتكتبت قبل وجود الحقلين."""
+    n = 0
+    miss = []
+    for f in sorted(glob.glob(os.path.join(OUT, '*.json'))):
+        d = json.load(open(f, encoding='utf-8'))
+        if d.get('file_sha256') and d.get('file_bytes'):
+            continue
+        sha, size = fingerprint(d['path'])
+        if not sha:
+            miss.append(d['slug'])
+            continue
+        d['file_sha256'] = sha
+        d['file_bytes'] = size
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+        n += 1
+    print('اتضافتبصمة لـ%d سجل | ملف مش موجود عندنا: %d' % (n, len(miss)))
+    for m in miss[:10]:
+        print('  ', m)
+    return 0
+
+
 def main(argv):
+    if '--backfill' in argv:
+        return backfill()
     limit = None
     only = None
     for i, a in enumerate(argv):
@@ -66,6 +107,7 @@ def main(argv):
         if os.path.exists(tmp) and os.path.getsize(tmp) > 2000:
             p = subprocess.run(['pdftotext', '-q', tmp, '-'], capture_output=True, text=True)
             txt = clean(p.stdout or '')
+        sha, size = fingerprint(path)
         try:
             os.remove(tmp)
         except OSError:
@@ -74,12 +116,14 @@ def main(argv):
         if len(body) < 200:
             empty += 1
             json.dump({'slug': slug, 'path': path, 'chars': len(body), 'text': '',
+                       'file_sha256': sha, 'file_bytes': size,
                        'note': 'مفيش طبقة نص — سكان'},
                       open(dst, 'w', encoding='utf-8'), ensure_ascii=False)
         else:
             done += 1
             json.dump({'slug': slug, 'path': path, 'chars': len(body),
                        'sha': hashlib.sha256(body.encode()).hexdigest()[:16],
+                       'file_sha256': sha, 'file_bytes': size,
                        'text': txt}, open(dst, 'w', encoding='utf-8'), ensure_ascii=False)
     print('بنص: %d | من غير نص: %d | متخطّي (متسجّل قبل كده): %d' % (done, empty, skipped))
     return 0
