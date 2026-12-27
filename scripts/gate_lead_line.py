@@ -49,7 +49,9 @@ def lead_attrs(html):
 def table_first(html, year=2027):
     best = None
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', html, flags=re.S | re.I):
-        for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I):
+        # أول ٣ خانات بس (الفئة · من · إلى). خانة المصدر فيها تاريخ النشر، ولو
+        # اتقريت كتاريخ امتحان الصفحة كلها تبقى غلط.
+        for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)[:3]:
             for d, mo, y in DATE_RE.findall(strip(c).translate(AR)):
                 v = date(int(y) if y else year, MONTHS[mo], int(d))
                 if best is None or v < best:
