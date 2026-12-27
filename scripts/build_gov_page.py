@@ -28,6 +28,11 @@ META = {
 meta = META[slug]
 name = meta['name']
 rows = list(csv.DictReader(open('data/gov/%s-rows.csv' % slug, encoding='utf-8-sig')))
+# المكتب قرا الـ١٥ صورة: الكود مش إدارة — ده صف + فترة. الفترة هي اللي بتفرّق
+# الصفوف على الجدول، مش اسم الإدارة (مفيش ولا اسم إدارة في الصور).
+PERIOD = {'c01': 'صباحي', 'c02': 'صباحي', 'c03': 'صباحي', 'c04': 'مسائي', 'c05': 'مسائي',
+          'c06': 'مسائي', 'c07': 'صباحي', 'c08': 'مسائي', 'c09': 'صباحي', 'c10': 'مسائي',
+          'c11': 'صباحي', 'c12': 'مسائي', 'c13': 'صباحي', 'c14': 'مسائي', 'c15': '—'}
 for r in rows:
     r['grade'] = r['source_page'].strip('/').split('/')[-1]
     m = re.search(r'(c\d+)', r['source_status'] or '')
@@ -76,8 +81,23 @@ for prop in ('og:description', 'twitter:description'):
     head = re.sub(r'<meta (?:property|name)="%s" content="[^"]*">' % prop, '<meta property="%s" content="%s">' % (prop, desc), head, count=1)
 head = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, head, count=1)
 
+_first = min((r['date'] for r in pub), key=lambda d: day_key(d)) if pub else ''
+_first_iso = ''
+if pub:
+    _d = min(pub, key=lambda r: day_key(r['date']))
+    _m = re.search(r'(\d+)\s*(\S+)', _d['date'])
+    _MON = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7,
+            'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+    if _m and _m.group(2) in _MON:
+        _first_iso = '2027-%02d-%02d' % (_MON[_m.group(2)], int(_m.group(1)))
 b = ['<main>', '<div class="wrap">',
      '<h1>جدول امتحانات محافظة %s الترم الأول ٢٠٢٧</h1>' % name,
+     # السطر الأول: بوابة gate_lead_line بتقارنه بأول تاريخ في الجدول. كان بيتحط
+     # بعد التوليد، فأول إعادة توليد بتمسحه.
+     ('<p class="lead" data-lead-date="%s">أول امتحانات %s: %s — المواد اللي ما تضافش للمجموع.</p>'
+      % (_first_iso, name, _first)) if _first_iso else '',
+     '<p class="muted" style="font-size:13px">الجدول مجمّع من %d صورة من مديرية التربية والتعليم بالقاهرة — '
+     'الفترات (صباحي/مسائي) مختلفة، وكل صف مكتوب جنبه فترته ومصدره.</p>' % len({r['img'] for r in pub if r['img']}),
      '<p>مديرية التربية والتعليم بالقاهرة نشرت <b>جداول مقترحة</b> لامتحانات الترم الأول <bdi dir="ltr">٢٠٢٦/٢٠٢٧</bdi>، '
      'من الأول الابتدائي لتاني ثانوي (نظام قديم). اللي تحت <b>%d موعد</b>، كل واحد بلينك صورته من المديرية. '
      '<b>الجداول دي مقترحة من المديرية، ولسه قابلة للتغيير.</b> الصفوف اللي مش عندنا مكتوبة في آخر الصفحة.</p>' % n_rows,
@@ -106,12 +126,14 @@ for g, rs in by_grade.items():
     b.append('<p class="muted" style="font-size:13px">المصدر: صورة من مديرية التربية والتعليم بالقاهرة — %d موعد. '
              'الجداول مقترحة من المديرية.</p>' % len(rs))
     b.append('<table class="tbl" data-sched="source"><tbody>')
-    b.append('<tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td><td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
+    b.append('<tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td><td><b>الزمن</b></td><td><b>الوقت</b></td>'
+             '<td><b>الفترة</b></td><td><b>المصدر</b></td></tr>')
     for r in rs:
-        b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
+        per = PERIOD.get(r['img'], '—')
+        b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td><td>%s</td>'
                  '<td><a href="%s" rel="nofollow noopener" style="font-size:12px">%s</a></td></tr>'
                  % (esc(r['date']), esc(r['subject']), esc(r['duration']),
-                    '<bdi dir="ltr">%s</bdi>' % esc(r['time']),
+                    '<bdi dir="ltr">%s</bdi>' % esc(r['time']), esc(per),
                     esc(r['source_url']), esc(r['img'] or 'الصورة')))
     b.append('</tbody></table></section>')
 
