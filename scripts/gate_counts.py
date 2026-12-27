@@ -206,6 +206,34 @@ def load_pending():
     return p
 
 
+DESC = re.compile(r'content="[^"]*?([٠-٩0-9]+) ملف متحقق')
+
+
+def audit_desc(root='dist'):
+    """الوصف اللي جوجل بيعرضه فيه عدّاد «N ملف متحقق» — لازم يطابق اللي الصفحة بترسمه."""
+    kinds = {k.rstrip('/') for k in json.load(open(os.path.join(ROOT, 'data/doctype-verified.json'), encoding='utf-8'))}
+    out = []
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = DESC.search(s)
+            if not m:
+                continue
+            hub = is_hub(root, rel)
+            if hub:
+                w = links(root, rel, True)
+            else:
+                w = {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+            want = sum(1 for x in w if x in kinds)
+            if to_int(m.group(1)) != want:
+                out.append((rel, to_int(m.group(1)), want))
+    return out
+
+
 def main_strict(root='dist'):
     pending = load_pending()
     rows = audit_strict(root)
@@ -213,6 +241,12 @@ def main_strict(root='dist'):
     new = [(r, w) for r, w in rows if r not in pending]
     if known:
         print('تحذير: %d صفحة تصنيفها غير متسق مع المعروض (تحذير، مش حاجز — في counts-kind-pending.txt)' % len(known))
+    desc = audit_desc(root)
+    if desc:
+        for rel, got, want in desc[:25]:
+            print('  FAIL %s — الوصف: %d ملف متحقق والمقاس %d' % (rel, got, want), file=sys.stderr)
+        print('FAIL: عدّاد الوصف مش مطابق للصفحة', file=sys.stderr)
+        return 1
     if new:
         for rel, wrong in new[:25]:
             print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)

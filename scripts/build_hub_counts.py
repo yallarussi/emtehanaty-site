@@ -140,6 +140,39 @@ def plan(root='dist'):
     return out
 
 
+DESC = re.compile(r'(content="[^"]*?)([٠-٩0-9]+)( ملف متحقق)')
+
+
+def files_phrase(n):
+    """عربي صح مع أي عدد: «ملف واحد» · «ملفان» · «٥ ملفات» · «١٢ ملفًا»."""
+    if n == 1:
+        return 'ملف واحد متحقق'
+    if n == 2:
+        return 'ملفان متحققان'
+    if 3 <= n <= 10:
+        return '%s ملفات متحققة' % ar(n)
+    return '%s ملفًا متحققًا' % ar(n)
+
+
+def verified_count(root, rel, kinds):
+    """عدد الملفات اللي الصفحة بترسمها وليها نوع متحقق في البيانات."""
+    hub = is_hub(root, rel)
+    return sum(1 for l in page_links(root, rel, hub) if l in kinds)
+
+
+def fix_desc(root, rel, kinds):
+    p = os.path.join(root, rel)
+    s = open(p, encoding='utf-8', errors='replace').read()
+    n = verified_count(root, rel, kinds)
+    if not DESC.search(s):
+        return None
+    new = DESC.sub(lambda m: m.group(1) + files_phrase(n), s)
+    if new == s:
+        return None
+    open(p, 'w', encoding='utf-8').write(new)
+    return n
+
+
 def rewrite(head, pairs):
     for old, new, unit, key in pairs:
         head = re.sub(r'<bdi dir="ltr">%s</bdi>(\s*%s)' % (re.escape(ar(old)), re.escape(unit)),
@@ -164,6 +197,18 @@ def main(argv):
             return 1
         print('OK: %d صفحة فهرس عدّادها من الداتا' % len(rows))
         return 0
+    kinds = {k.rstrip('/'): v for k, v in json.load(open(KINDS, encoding='utf-8')).items()}
+    desc_changed = []
+    # الوصف في كل صفحة فيها العدّاد، مش بس الصفحات اللي ليها هيدر بعدّاد.
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            n = fix_desc(root, rel, kinds)
+            if n is not None:
+                desc_changed.append((rel, n))
     for rel, head, pairs in rows:
         new_head = rewrite(head, pairs)
         if new_head == head:
@@ -173,6 +218,9 @@ def main(argv):
         s = s.replace(head, new_head, 1)
         open(p, 'w', encoding='utf-8').write(s)
     print('hub counts written from data: %d pages changed' % len(changed))
+    print('وصف الصفحة اتكتب من الداتا: %d صفحة' % len(desc_changed))
+    for rel, n in desc_changed[:10]:
+        print('  %-44s %s ملف متحقق' % (rel, ar(n)))
     return 0
 
 
