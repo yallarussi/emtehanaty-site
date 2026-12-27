@@ -9,7 +9,7 @@
 
     python3 scripts/build_subject_index.py dist
 """
-import html, json, os, re, sys
+import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = 'assets/data/search-index.json'
@@ -118,6 +118,43 @@ def main(root='dist'):
             h = h.replace('</main>', ln + '\n</main>', 1)
             open(f, 'w', encoding='utf-8').write(h)
             plinked += 1
+    # صفوف ملهاش صفحة /g/ (البكالوريا وغيرها): فهرسها بيتوصل من صفحة الصفوف /g/.
+    orphan_grades = [g for g in by_grade if not os.path.isfile(os.path.join(root, 'g', g, 'index.html'))]
+    if orphan_grades:
+        gp = os.path.join(root, 'g', 'index.html')
+        if os.path.isfile(gp):
+            h = open(gp, encoding='utf-8').read()
+            h = re.sub(re.escape(MARK_START) + r'.*?' + re.escape(MARK_END), '', h, flags=re.S)
+            parts = []
+            for g in sorted(orphan_grades):
+                parts.append('<li><b>%s</b>: ' % esc(g) + ' · '.join(
+                    '<a href="%s">%s</a>' % (u, esc(n)) for n, u, _c in sorted(by_grade[g])) + '</li>')
+            blk = (MARK_START + '<section class="related" id="subjidx"><h2>فهرس المواد — صفوف من غير صفحة</h2><ul>'
+                   + ''.join(parts) + '</ul></section>' + MARK_END)
+            h = h.replace('</main>', blk + '\n</main>', 1)
+            open(gp, 'w', encoding='utf-8').write(h)
+            print('فهرس الصفوف من غير صفحة: %d صف' % len(orphan_grades))
+
+    # صفوف التربية الخاصة (sng*) ملهاش صفحة /g/، فالفهرس بتاعها بيتوصل من صفحات
+    # /special-needs/ اللي بتعرض أوراقها.
+    sn = 0
+    for f in glob.glob(os.path.join(root, 'special-needs', '**', 'index.html'), recursive=True):
+        h = open(f, encoding='utf-8', errors='replace').read()
+        gs = {g for g in ('sng1s', 'sng2s', 'sng3s') if '/w/emt-%s-' % g in h}
+        new = h
+        for g in gs:
+            if '/idx/%s/' % g in new:
+                continue
+            subs = by_grade.get(g, [])
+            if not subs:
+                continue
+            lst = ' · '.join('<a href="%s">%s</a>' % (u, esc(n)) for n, u, _c in sorted(subs))
+            new = new.replace('</main>', '<p class="related">فهرس %s — تربية خاصة: %s</p>\n</main>'
+                              % (GRADE_NAME.get(g, g), lst), 1)
+        if new != h:
+            open(f, 'w', encoding='utf-8').write(new)
+            sn += 1
+    print('صفحات تربية خاصة اتربطت: %d' % sn)
     print('صفحات فهرس: %d · صفحات صف اتربطت: %d · أوراق مربوطة بفهرسها: %d'
           % (made, linked, plinked))
 
