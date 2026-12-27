@@ -63,6 +63,12 @@ jobs:
           fi
           echo "files to upload: $(find dist -type f | wc -l)"
 
+      - name: The stylesheet version is the stylesheet's own hash
+        # ٢٧٧٥ صفحة كانت بتطلب style.css?v=b948ca55 والملف نفسه 2dea67f4: الزائر
+        # اللي زار قبل كده بيشوف CSS قديم من الكاش، والإصلاح يبان عندنا صح وعنده مكسور.
+        # الرقم بيتولّد من هاش الملف في كل ديبلوي، والبوابة بعد كده بتفشل لو اتنازعوا.
+        run: python3 scripts/bump_asset_version.py dist
+
       - name: Check the gate scripts are the reviewed versions
         # اسم الملف واحد والنسخ بتختلف — الـhash هو اللي يحدد أنهي نسخة شغالة.
         run: |
@@ -139,6 +145,10 @@ jobs:
         # data-lead-date مش في النثر، والبوابة بتقارنه بأقدم تاريخ في جدول نفس
         # الصفحة. صفحة من غير data-lead-date = فشل، مش تعدّي.
         run: python3 scripts/gate_lead_line.py dist/dates/gov/*/index.html
+
+      - name: No page asks for a stylesheet version that is not the file
+        # نفس عيلة السطور اللي بتتمسح: رقم مولّد محدش بيحافظ على تزامنه مع الملف.
+        run: python3 scripts/gate_asset_version.py dist
 
       - name: Every paper page carries its own text, not a repeated block
         run: python3 scripts/gate_paper_text.py dist
