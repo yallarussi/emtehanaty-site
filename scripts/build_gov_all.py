@@ -103,7 +103,7 @@ def main(apply=False):
             _s2, _u2 = set(), []
             for _r in dayrows:
                 _k = (_r.get('grade',''), _r.get('date',''), _r.get('subject',''),
-                      _r.get('duration',''), _r.get('time',''), _r.get('source_url',''))
+                      _r.get('duration',''), _r.get('time',''))
                 if _k in _s2:
                     continue
                 _s2.add(_k); _u2.append(_r)

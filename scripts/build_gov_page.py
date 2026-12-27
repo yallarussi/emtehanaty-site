@@ -92,6 +92,15 @@ for g, rs in by_grade.items():
 b.append('</tbody></table></section>')
 
 for g, rs in by_grade.items():
+    # صف اليوم المكرر: المفتاح هو اللي الطالب بيشوفه في الصف (التاريخ · المادة · الزمن
+    # · الوقت)، والمصادر بتتعلّق على الصف الواحد. التنضيف جوه جدول الصف الواحد.
+    _s, _u = set(), []
+    for _r in rs:
+        _k = (_r.get('date',''), _r.get('subject',''), _r.get('duration',''), _r.get('time',''))
+        if _k in _s:
+            continue
+        _s.add(_k); _u.append(_r)
+    rs = _u
     b.append('<section class="gsec">')
     b.append('<h2>%s — الجدول المقترح</h2>' % esc(meta['grade_names'][g]))
     b.append('<p class="muted" style="font-size:13px">المصدر: صورة من مديرية التربية والتعليم بالقاهرة — %d موعد. '
