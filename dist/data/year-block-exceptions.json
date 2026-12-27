@@ -1,6 +1,6 @@
 {
  "counts": {
-  "extra_block": 89,
+  "extra_block": 87,
   "missing_block": 45,
   "stale_links": 55
  },
@@ -81,7 +81,6 @@
    "emt-sng3s-43d623",
    "emt-sng3s-458a31",
    "emt-sng3s-51a7ce",
-   "emt-sng3s-5c4a3c",
    "emt-sng3s-655aee",
    "emt-sng3s-76b05d",
    "emt-sng3s-78b50a",
@@ -93,7 +92,6 @@
    "emt-sng3s-c66472",
    "emt-sng3s-d7cb9f",
    "emt-sng3s-d8268c",
-   "emt-sng3s-dfd9a6",
    "emt-sng3s-fc088a"
   ],
   "missing_block": [
