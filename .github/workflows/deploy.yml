@@ -28,6 +28,12 @@ jobs:
         # عشان الغياب يبقى مستحيل، مش ملاحظة على حد.
         run: python3 scripts/gov_notes.py --apply
 
+      - name: Paper text on the page, from the file itself
+        # ٧٤٢ صفحة اتقرأت «crawled, currently not indexed»: قوالب رقيقة والمحتوى ورا
+        # لينك PDF. النص المستخرج بيتحفظ في data/paper-text/ وبيترندر هنا في كل ديبلوي
+        # عشان أي إعادة بناء مش تمسحه.
+        run: python3 scripts/render_paper_text.py --apply
+
       - name: List Pages projects
         run: npx --yes wrangler@3 pages project list
         env:
@@ -133,6 +139,9 @@ jobs:
         # data-lead-date مش في النثر، والبوابة بتقارنه بأقدم تاريخ في جدول نفس
         # الصفحة. صفحة من غير data-lead-date = فشل، مش تعدّي.
         run: python3 scripts/gate_lead_line.py dist/dates/gov/*/index.html
+
+      - name: Every paper page carries its own text, not a repeated block
+        run: python3 scripts/gate_paper_text.py dist
 
       - name: No two cards on the same hub say the same thing
         # قرار المالك ٢٦ ديسمبر: الكارت بياخد اللي بيفرّقه عن الكروت التانية على نفس
