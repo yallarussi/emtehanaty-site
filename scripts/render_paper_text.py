@@ -44,18 +44,49 @@ def block_text(d, m):
             '<div class="paper-text__body">%s</div></section>' % (html.escape(m['type'] or 'ورقة'), html.escape(m['subject']), body))
 
 
-def block_scan(d, m):
+def siblings(slug):
+    """ورق تاني لنفس المادة والصف — من صفحة هب المادة نفسها (كارتها بتحمل عناوين ورقها)."""
+    s = open('w/%s/index.html' % slug, encoding='utf-8').read()
+    m = re.search(r'<div class="crumbs2">.*?<a href="(?:https://emtehanaty\.com)?(/g/[^"]+/[^"]+/)">', s, re.S)
+    if not m:
+        return []
+    hub = m.group(1)
+    p = hub.strip('/') + '/index.html'
+    if not os.path.exists(p):
+        return []
+    h = open(p, encoding='utf-8').read()
+    out = []
+    for sl, t in re.findall(r'<a class="file-t" href="/w/([^/]+)/">(.*?)</a>', h, re.S):
+        if sl == slug:
+            continue
+        out.append((sl, re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()))
+        if len(out) >= 5:
+            break
+    return out
+
+
+def block_scan(d, m, slug=''):
+    sib = siblings(slug) if slug else []
     mb = round((d.get('bytes') or 0) / 1048576, 1)
     pages = d.get('pages')
+    facts = []
+    if m['subject']:
+        facts.append('المادة: %s' % html.escape(m['subject']))
+    if m['type']:
+        facts.append('نوع الملف: %s' % html.escape(m['type']))
+    if m['grade']:
+        facts.append(html.escape(m['grade']))
+    links = ''
+    if sib:
+        links = ('<p class="small">ورق تاني في نفس المادة والصف:</p><ul class="rel-nav">'
+                 + ''.join('<li><a href="/w/%s/">%s</a></li>' % (sl, html.escape(t)) for sl, t in sib)
+                 + '</ul>')
     return ('<section class="paper-text paper-text--scan" id="paper-text">'
             '<h2>عن الورقة</h2>'
             '<p>الملف <b>سكان</b> — صورة صفحة مش نص، فمفيش نص يتعرض هنا. الملف %s صفحة%s، '
             'وبيفتح من الزرار اللي فوق.</p>'
-            '<p>%s%s · %s%s</p></section>'
-            % (pages if pages else '؟', ('، %.1f ميجا' % mb) if mb else '',
-               ('المادة: %s · ' % html.escape(m['subject'])) if m['subject'] else '',
-               ('نوع الملف: %s · ' % html.escape(m['type'])) if m['type'] else '',
-               html.escape(m['grade']), ''))
+            '<p>%s</p>%s</section>'
+            % (pages if pages else '؟', ('، %.1f ميجا' % mb) if mb else '', ' · '.join(facts), links))
 
 
 def main(apply_):
@@ -68,7 +99,7 @@ def main(apply_):
             continue
         s = open(p, encoding='utf-8').read()
         m = meta(s)
-        blk = OPEN + (block_text(d, m) if d['chars'] >= 200 else block_scan(d, m)) + CLOSE
+        blk = OPEN + (block_text(d, m) if d['chars'] >= 200 else block_scan(d, m, d['slug'])) + CLOSE
         if OPEN in s:
             s2 = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), lambda _: blk, s, flags=re.S)
         else:
