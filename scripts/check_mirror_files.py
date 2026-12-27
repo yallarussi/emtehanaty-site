@@ -14,10 +14,10 @@ if not os.path.exists(MAP):
     print('no mirror map yet: nothing has been switched, nothing to check')
     sys.exit(0)
 
-manifest = {m['mirror'].split('emtehanaty.com')[-1]: m for m in json.load(open(MAP, encoding='utf-8'))}
+_map = json.load(open(MAP, encoding='utf-8'))
+# الخريطة قاموس فيه files: كل عنصر له path (مسارنا) و sha256
+manifest = {m['path']: m for m in _map.get('files', []) if m.get('path') and m.get('sha256')}
 missing, wrong, referenced = [], [], set()
-for f in os.listdir(root) and []:
-    pass
 
 for dirpath, _, files in os.walk(os.path.join(root, 'w')):
     for name in files:

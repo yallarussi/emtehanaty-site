@@ -184,6 +184,12 @@ jobs:
         # dates/index.html وdata/schedules-jan2027.json وassets/data/dates-*.json.
         run: python3 scripts/build_app_data.py --check
 
+      - name: Every /files/ link points at a file the deploy actually carries
+        # الملفات المستضافة مش في الريبو كاملة، وأي clone نضيف بينشر موقع من غيرها:
+        # الصفحة تفضل شغالة والملف يرجع ٤٠٤ في صمت. البوابة كانت مكسورة (بتقرا
+        # الخريطة غلط) فمكانتش بتحرس حاجة — اتصلحت ٢٧ ديسمبر.
+        run: python3 scripts/check_mirror_files.py dist
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
