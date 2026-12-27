@@ -11,9 +11,11 @@
 
     python3 scripts/gate_paper_text.py dist
 """
-import collections, glob, json, os, re, sys
+import collections, glob, hashlib, json, os, re, sys
 
 OPEN, CLOSE = '<!-- papertext:start -->', '<!-- papertext:end -->'
+BOPEN, BCLOSE = '<!-- paperbrief:start -->', '<!-- paperbrief:end -->'
+MIN_BRIEF = 200         # حروف لبلوك «الورقة في سطر» — الطول مش المعيار، التفرّد هو
 MIN_TEXT = 400          # حروف بلا مسافات لصفحة بنص
 MIN_SCAN = 80           # حروف للبلوك البديل
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,7 +46,8 @@ def main(root):
     art = []
     nohash = []
     seen = []
-    n_text = n_scan = 0
+    n_text = n_scan = n_brief = 0
+    brief_dup = collections.defaultdict(list)
     for p in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
         s = open(p, encoding='utf-8', errors='replace').read()
         m = re.search(re.escape(OPEN) + r'(.*?)' + re.escape(CLOSE), s, re.S)
@@ -66,6 +69,22 @@ def main(root):
         if 'األ' in blk or 'اإل' in blk:
             art.append(slug)
 
+    # بلوك «الورقة في سطر»: صفحة ملفها مش عندنا — لازم يكون صادق عليها ومتفرّد
+    for p in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
+        s = open(p, encoding='utf-8', errors='replace').read()
+        m = re.search(re.escape(BOPEN) + r'(.*?)' + re.escape(BCLOSE), s, re.S)
+        if not m:
+            continue
+        slug = os.path.basename(os.path.dirname(p))
+        body = re.sub(r'<[^>]+>', ' ', m.group(1))
+        chars = len(re.sub(r'\s+', '', body))
+        n_brief += 1
+        if chars < MIN_BRIEF:
+            empty.append((slug, 'بلوك سطر أقصر من %d حرف (%d)' % (MIN_BRIEF, chars)))
+        h = hashlib.sha256(re.sub(r'\s+', '', body).encode()).hexdigest()[:16]
+        brief_dup[h].append(slug)
+    bdup = {k: v for k, v in brief_dup.items() if len(v) > 1}
+
     rec = records()
     allowed, pending, resolved = load_dupes()
     by_hash = collections.defaultdict(list)
@@ -84,9 +103,9 @@ def main(root):
     regressed = [x for x in resolved
                  if x['removed'] in seen and x.get('kept') in seen]
 
-    bad = bool(empty or dups or art or nohash or regressed)
-    print('%s: صفحات بنص %d · بلوك سكان %d · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · مستني قرار المكتب %d'
-          % ('FAIL' if bad else 'OK', n_text, n_scan, len(empty),
+    bad = bool(empty or dups or art or nohash or regressed or bdup)
+    print('%s: صفحات بنص %d · بلوك سكان %d · بلوك سطر %d · بلوك سطر مكرر %d · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · مستني قرار المكتب %d'
+          % ('FAIL' if bad else 'OK', n_text, n_scan, n_brief, sum(len(v) for v in bdup.values()), len(empty),
              sum(len(v) for v in dups.values()), len(art), len(nohash),
              sum(len(v) for v in waiting.values())))
     for x in empty[:5]:
@@ -95,6 +114,8 @@ def main(root):
         print('   نفس الملف على أكتر من صفحة:', '، '.join(v[:4]))
     for x in art[:5]:
         print('   أثر ليجاتور:', x)
+    for k, v in list(bdup.items())[:3]:
+        print('   بلوك سطر مكرر:', '، '.join(v[:4]))
     for k, v in list(waiting.items())[:5]:
         print('   مستني قرار المكتب:', '، '.join(v[:4]))
     for x in nohash[:5]:

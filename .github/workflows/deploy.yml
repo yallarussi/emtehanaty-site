@@ -34,6 +34,12 @@ jobs:
         # عشان أي إعادة بناء مش تمسحه.
         run: python3 scripts/render_paper_text.py --apply
 
+      - name: A block from the page's own facts where the file is not ours
+        # ٢٠٢٦ صفحة ملفها على مضيف الوزارة أو blob جهة تانية: مفيش نص نستخرجه.
+        # البلوك هنا من بيانات الصفحة نفسها (المادة والصف والنوع والسنة واسم الملف
+        # والمضيف ولينكات حقيقية) — مش جُمل عامة تتكرر على ألف صفحة.
+        run: python3 scripts/render_block_only.py --apply
+
       - name: List Pages projects
         run: npx --yes wrangler@3 pages project list
         env:
