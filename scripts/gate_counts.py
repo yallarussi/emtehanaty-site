@@ -20,6 +20,7 @@
 Exit 0 = كل جزء مطابق أو في الباسلاين. 1 = فيه فشل جديد.
 """
 import json, os, re, sys
+from datetime import date
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -287,7 +288,8 @@ def load_exc():
             c = line.split('\t')
             out[c[0].strip()] = (c[1].strip() if len(c) > 1 else '',
                                  c[2].strip() if len(c) > 2 else '',
-                                 c[3].strip() if len(c) > 3 else '')
+                                 c[3].strip() if len(c) > 3 else '',
+                                 c[4].strip() if len(c) > 4 else '')
     return out
 
 
@@ -306,6 +308,14 @@ def audit_covered(root):
     «بتتخطى» مستحيلة: صفحة بهيدر ومفيش فيها كروت ومش في الملف = فشل.
     """
     exc = load_exc()
+    today = date.today().isoformat()
+    expired = sorted(p for p, v in exc.items() if not (len(v) > 3 and v[3] >= today))
+    if expired:
+        for p in expired[:25]:
+            print('  FAIL %s — استثناء منتهي أو من غير تاريخ انتهاء (تاريخ الانتهاء لازم يكون بعد %s)' % (p, today),
+                  file=sys.stderr)
+        print('FAIL: %d استثناء منتهي — يا الصفحة اتصلحت يا الاستثناء يتجدد بسبب' % len(expired), file=sys.stderr)
+        return 1, expired
     out = []
     for dp, dirs, fn in os.walk(root):
         dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
@@ -326,6 +336,8 @@ def audit_covered(root):
 def main_strict(root='dist'):
     rows = audit_strict(root)
     uncovered, exc = audit_covered(root)
+    if isinstance(exc, list):
+        return 1
     if uncovered:
         for rel in uncovered[:25]:
             print('  FAIL %s — ليها هيدر عدّادات ومفيش فيها كروت تتعدّ، ومش في counts-kind-exceptions.txt' % rel,
