@@ -303,6 +303,13 @@ jobs:
         # ٢٨ ديسمبر: ١٧ مدخل تحت بادئة عربية كانوا ٤٠٤. مدخل ميت = فشل بناء.
         run: python3 scripts/gate_search_paths.py dist
 
+      - name: The file a page names is the file it shows
+        # ٢٨ ديسمبر: ٩٣٨ صفحة الإطار فيها الورقة الصح وcontentUrl فيها كتاب دين لأولى
+        # إعدادي (وملف واحد مربوط بـ٩٣٩ صفحة). الطالب بياخد الصح، وجوجل بياخد الغلط.
+        # البوابة: contentUrl = ملف الإطار · مفيش ملف يخدم أكتر من ٥ صفحات · كل ورقة
+        # ليها ملف واحد (أو ملفات بنفس الاسم لورقة من أكتر من صفحة).
+        run: python3 scripts/gate_paper_file.py
+
       - name: Every date on a page or in the sitemap is a real date from git
         # ٢٨ ديسمبر: صفر صفحة فيها datePublished، و٣٢٤٦ lastmod كلهم وقت البناء.
         # البوابة بتفشل لو تاريخ على صفحة مش أول ظهورها، أو تاريخ مخترع لصفحة ملهاش

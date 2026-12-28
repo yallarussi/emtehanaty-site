@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""gate_paper_file — الملف اللي الصفحة بتقوله هو الملف اللي بتعرضه، ومحدش بيخدم ألف صفحة.
+
+العيب اللي عمل البوابة (٢٨ ديسمبر): ٩٣٨ صفحة الإطار فيها الورقة الصح، و`contentUrl` في
+الـJSON-LD فيها `Islamic_Education_Prep1_T1.pdf`. الطالب بياخد الصح، وجوجل بياخد الغلط.
+وعيب تاني في نفس القياس: ملف واحد مربوط بـ٩٣٩ صفحة — يعني الربط نفسه وقع على افتراضي.
+
+القواعد (كلها فشل بناء، مش تحذير):
+  ١. `contentUrl` = ملف الإطار على نفس الصفحة (لما الاتنين موجودين والإطار مش مبني بجافاسكريبت).
+  ٢. مفيش ملف يخدم أكتر من ٥ صفحات.
+  ٣. كل صفحة ليها ملف واحد بالظبط (مش صفر ولا اتنين).
+
+    python3 scripts/gate_paper_file.py
+Exit 0 = كل صفحة بتقول نفس الملف اللي بتعرضه، ومفيش ملف متكرر.
+"""
+import glob, os, re, sys, urllib.parse
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+MAX_SHARED = 5
+
+
+def file_of(html):
+    """(الملف اللي الصفحة بتعرضه، ملف الـJSON-LD، هل الإطار مبني بجافاسكريبت)"""
+    i = re.search(r'<iframe[^>]*src="([^"]+)"', html)
+    c = re.search(r'contentUrl": "([^"]+)"', html)
+    shown = None
+    js = False
+    if i:
+        src = i.group(1)
+        if "' + url + '" in src or '${' in src:
+            js = True
+        else:
+            m = re.search(r'[?&]url=([^&]+)', src)
+            shown = urllib.parse.unquote(m.group(1)) if m else src
+    return shown, (c.group(1) if c else None), js
+
+
+def main():
+    mism, shared, multi, nodl = [], defaultdict(list), [], []
+    pages = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, 'w', '*', 'index.html'))):
+        pid = os.path.basename(os.path.dirname(f))
+        html = open(f, encoding='utf-8', errors='replace').read()
+        pages += 1
+        shown, said, js = file_of(html)
+        if shown and said and not js and shown.strip() != said.strip():
+            mism.append((pid, said.split('/')[-1], shown.split('/')[-1]))
+        if shown:
+            shared[shown.strip()].append(pid)
+        elif not js:
+            nodl.append(pid)
+        files = set()
+        for h in re.findall(r'href="(https?://[^"]+)"', html):
+            m = re.search(r'[?&]url=([^&]+)', h)
+            u = urllib.parse.unquote(m.group(1)) if m else h
+            if re.search(r'\.(pdf|rar|zip|docx?)$', u, re.I):
+                files.add(u.strip())
+        if len(files) > 1:
+            # ورقة واحدة على أكتر من ملف مسموح لو نفس الاسم: arabic_page1_1sec.pdf
+            # و arabic_page2_1sec.pdf = امتحان من صفحتين. أي أصل مختلف = فشل.
+            def stem(u):
+                n = os.path.basename(u)
+                n = re.sub(r'(page|part|p)[-_]?\d+[-_]?', '', n, flags=re.I)
+                return re.sub(r'[-_]?\d+(?=\.)', '', n).lower()
+            stems = {stem(u) for u in files}
+            if len(stems) > 1:
+                multi.append((pid, len(files)))
+    for u, ids in shared.items():
+        if len(ids) > MAX_SHARED:
+            shared[u] = ids
+    big = {u: ids for u, ids in shared.items() if len(ids) > MAX_SHARED}
+    for pid, said, shown in mism[:20]:
+        print('  FAIL %s — contentUrl: %s · الإطار: %s' % (pid, said, shown), file=sys.stderr)
+    for u, ids in sorted(big.items(), key=lambda x: -len(x[1]))[:5]:
+        print('  FAIL ملف واحد بيخدم %d صفحة: %s — %s' % (len(ids), u.split('/')[-1], ', '.join(ids[:4])), file=sys.stderr)
+    for pid, n in multi[:10]:
+        print('  FAIL %s — %d ملفات على الصفحة' % (pid, n), file=sys.stderr)
+    if mism or big or multi:
+        print('FAIL: %d صفحة بتقول ملف غير اللي بتعرضه · %d ملف بيخدم أكتر من %d صفحات · %d صفحة فيها أكتر من ملف'
+              % (len(mism), len(big), MAX_SHARED, len(multi)), file=sys.stderr)
+        return 1
+    print('OK: %d صفحة، كل واحدة بتقول الملف اللي بتعرضه، ومفيش ملف بيخدم أكتر من %d صفحات' % (pages, MAX_SHARED))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

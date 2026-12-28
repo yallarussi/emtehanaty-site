@@ -74,6 +74,9 @@ def papers():
         if not grade:
             if '—' in h2t:
                 grade = h2t.split('—')[-1].strip()
+            elif len(segs) >= 2:
+                # فتات من غير شرطة: «الصفوف / الأول الثانوي / اللغة العربية» — الصف قبل الأخير.
+                grade = segs[-2]
         if not cat:
             if dist and '—' in dist:
                 cat = [x.strip() for x in dist.split('—') if x.strip()][0]
