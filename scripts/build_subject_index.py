@@ -13,15 +13,9 @@ import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = 'assets/data/search-index.json'
-GRADE_NAME = {
-    'g1s': 'الأول الثانوي', 'g2s': 'الثاني الثانوي', 'g3s': 'الثالث الثانوي',
-    'g1p': 'الأول الإعدادي', 'g2p': 'الثاني الإعدادي', 'g3p': 'الثالث الإعدادي',
-    'p1': 'الأول الابتدائي', 'p2': 'الثاني الابتدائي', 'p3': 'الثالث الابتدائي',
-    'p4': 'الرابع الابتدائي', 'p5': 'الخامس الابتدائي', 'p6': 'السادس الابتدائي',
-}
-# بعض مدخلات الفهرس بتكتب الصف باسمه العربي بدل الكود، فتتولد صفحتين لنفس
-# (صف × مادة) بنفس العنوان. التوحيد هنا قبل التجميع.
-GRADE_CODE = {v: k for k, v in GRADE_NAME.items()}
+# خريطة الصف مكان واحد: scripts/grademap.py — بتستخدمها صفحات /idx/ وفهرس البحث.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grademap import GRADE_NAME, GRADE_CODE, grade_code, normalize_path  # noqa: E402
 MARK_START = '<!-- subjidx:start -->'
 MARK_END = '<!-- subjidx:end -->'
 
@@ -56,7 +50,7 @@ def main(root='dist'):
         g, s = (x.get('g') or '').strip(), (x.get('s') or '').strip()
         # بعض الأوراق ملهاش صف أو مادة في الفهرس (بكالوريا وغيرها). منسيبها مش
         # موصولة: بناخد الصف من بادئة المسار، والمادة من العنوان، وبنسمّي الناقص.
-        g = GRADE_CODE.get(g, g)
+        g = grade_code(g)
         if not g:
             m = re.match(r'/w/emt-([a-z0-9]+)-', p)
             g = m.group(1) if m else 'other'

@@ -10,7 +10,9 @@
 يبحث عنه الزائر. أي صفحة تانية في السيتماب لازم تبقى في الفهرس، و
 scripts/check_search_index.py بيفشل النشر لو واحدة غابت.
 """
-import json, os, re, glob, html, urllib.parse
+import json, os, re, glob, html, urllib.parse, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grademap import normalize_path  # noqa: E402
 
 ROOT = '.'
 OUT = 'assets/data/search-index.json'
@@ -314,6 +316,31 @@ def main():
         out = [e for e in out if (e.get('p') or '').rstrip('/') + '/' not in rs]
         if before != len(out):
             print('اتشال من البحث (٣٠١): %d' % (before - len(out)))
+
+    # ٣) التطبيع والتنضيف قبل الكتابة:
+    #    - أي مسار بادئته عربية (‏/idx/الثالث الثانوي/…) بيتحوّل لكوده (‏/idx/g3s/…).
+    #    - أي مسار مش موجود في الشجرة بيخرج: مدخل بيرجّع ٤٠٤ أسوأ من مدخل مش موجود.
+    seen_paths = set()
+    norm_out = []
+    dup = dead = 0
+    for e in out:
+        p0 = e.get('p') or ''
+        p1 = normalize_path(p0)
+        if p1 != p0:
+            e['p'] = p1
+            dup += 1
+        fp = os.path.join(ROOT, p1.strip('/'), 'index.html') if p1.endswith('/') else os.path.join(ROOT, p1.lstrip('/'))
+        if not os.path.exists(fp):
+            dead += 1
+            continue
+        if p1 in seen_paths:
+            dead += 1
+            continue
+        seen_paths.add(p1)
+        norm_out.append(e)
+    out = norm_out
+    if dup or dead:
+        print('اتطبّع: %d مسار عربي · اتشال: %d مدخل (مش في الشجرة أو مكرر بعد التطبيع)' % (dup, dead))
 
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'

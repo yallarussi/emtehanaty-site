@@ -273,6 +273,10 @@ jobs:
         # /g/g1s/integrated-science/ واثنين في weekly-english — القارئ مش قادر يختار.
         run: python3 scripts/gate_hub_cards_unique.py dist
 
+      - name: Every search-index path is a page that exists
+        # ٢٨ ديسمبر: ١٧ مدخل تحت بادئة عربية كانوا ٤٠٤. مدخل ميت = فشل بناء.
+        run: python3 scripts/gate_search_paths.py dist
+
       - name: Every page in the sitemap is searchable
         # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب
         # ومش موجودين في assets/data/search-index.json، فالبحث مكانش بيلاقيهم.
