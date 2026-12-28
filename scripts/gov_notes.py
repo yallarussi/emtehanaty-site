@@ -29,6 +29,11 @@ NOTES = {
     '(<a href="%s" rel="nofollow noopener">النشرة</a> · <a href="%s" rel="nofollow noopener">التعديل</a>)</p>'
     % (SHARKIA_NASHRA, SHARKIA_UPDATE)),
  ],
+ 'suez': [
+   ('after-table:الشهادة الإعدادية',
+    '<p class="note"><b>١٩ يناير ٢٠٢٧ إجازة عيد الغطاس</b> — من ملتزم نيوز (٢٠ ديسمبر ٢٠٢٦)، '
+    'مصدر واحد بس، مش مؤكد.</p>'),
+ ],
 }
 OPEN, CLOSE = '<!-- govnote:start -->', '<!-- govnote:end -->'
 

@@ -47,6 +47,22 @@ def esc(s):
     return html.escape(s or '', quote=True)
 
 
+# خلية المصدر بتسمّي نوع المصدر بدل ما تسمّي كل حاجة «صورة»: الصف اللي مصدره بيان
+# أو خبر مكتوب مش صورة، والقارئ بيفرق. النوع من source_kind في ملف البيانات.
+SRC_LABEL = {'image': 'صورة', 'statement': 'خبر بالتواريخ', 'news': 'خبر بالتواريخ', 'press': 'خبر بالتواريخ'}
+
+
+def src_label(kind):
+    # النوع الفاضي معناه «مش معروف» — والسلوك القديم «صورة» بيفضل زي ما هو
+    return SRC_LABEL.get((kind or '').strip(), 'صورة')
+
+
+def src_cell(url, kind, fallback=''):
+    if (url or '').strip():
+        return '<a href="%s" rel="nofollow noopener">%s</a>' % (esc(url), esc(src_label(kind)))
+    return esc(fallback or '—')
+
+
 def parse_day(txt):
     # «السبت 9 يناير» → تاريخ 2027، واليوم بيتحسب من التاريخ مش منقول
     m = re.search(r'(\d{1,2})\s+(\S+)', txt or '')
@@ -124,7 +140,13 @@ def main(apply=False):
             if (L.get('lead_most') or '').strip():
                 attrs += ' data-lead-most="%s"' % esc(L['lead_most'].strip())
             b.append('<p class="lead"%s>%s</p>' % (attrs, esc(L.get('one_line') or '')))
-        if not dayrows:
+            # سطر التحفّظ: من نفس الليد في ملف البيانات، مش مكتوب في الـHTML
+            if (L.get('disclaimer') or '').strip():
+                b.append('<p class="muted" style="font-size:13px">%s</p>' % esc(L['disclaimer'].strip()))
+        _intro = (L.get('intro') or '').strip() if L else ''
+        if _intro:
+            b.append('<p>%s</p>' % esc(_intro))
+        elif not dayrows:
             # الجملة القديمة كانت بتقول «المواعيد الرسمية اللي أعلنها المحافظ» — وده
             # كلام مش صحيح لما المصدر بيان صحفي أو صورة جدول أو الجدول الموحّد من
             # الوزارة (السويس). بنسمّي المصدر زي ما هو بدل ما ندّعي اعتماد المحافظ.
@@ -174,7 +196,11 @@ def main(apply=False):
             conflict = len(by_span) > 1
             for (f_, t_), srcs in by_span:
                 to = day(t_) if t_ else '—'
-                links = ' · '.join('<a href="%s" rel="nofollow noopener">صورة</a>' % esc(u) for u in srcs)
+                _kinds = {}
+                for _r in grp:
+                    if (_r.get('source_url') or '').strip():
+                        _kinds[_r['source_url']] = _r.get('source_kind', '')
+                links = ' · '.join(src_cell(u, _kinds.get(u, '')) for u in srcs) or '—'
                 mark = ' <span class="muted" style="font-size:12px">(مصادر بتواريخ مختلفة)</span>' if conflict else ''
                 b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>'
                          % (esc(ttl), esc(day(f_)), esc(to), links, mark))
@@ -214,8 +240,10 @@ def main(apply=False):
                          '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
                 for r in sorted(grp, key=lambda x: day_of(x['date'])):
                     b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
-                             '<td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
-                             % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']), esc(r['source_url'])))
+                             '<td>%s</td></tr>'
+                             % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']),
+                                src_cell(r.get('source_url'), r.get('source_kind'),
+                                         (r.get('source_status') or '').split(' — ')[0].strip())))
                     nsrc += 1
                 b.append('</tbody></table></div></section>')
                 h2 += 1
