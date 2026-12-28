@@ -125,8 +125,18 @@ def main(apply=False):
                 attrs += ' data-lead-most="%s"' % esc(L['lead_most'].strip())
             b.append('<p class="lead"%s>%s</p>' % (attrs, esc(L.get('one_line') or '')))
         if not dayrows:
-            b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد الرسمية '
-                     'اللي أعلنها المحافظ، %d فئات بالمدى.</p>' % (esc(name), len({r['category'] for r in rows})))
+            # الجملة القديمة كانت بتقول «المواعيد الرسمية اللي أعلنها المحافظ» — وده
+            # كلام مش صحيح لما المصدر بيان صحفي أو صورة جدول أو الجدول الموحّد من
+            # الوزارة (السويس). بنسمّي المصدر زي ما هو بدل ما ندّعي اعتماد المحافظ.
+            _kinds = {(r.get('source_kind') or '').strip() for r in rows}
+            if _kinds <= {'image'}:
+                _src = 'صورة جدول منشورة'
+            elif _kinds & {'press', 'statement'}:
+                _src = 'بيان منشور'
+            else:
+                _src = 'مصدر منشور'
+            b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد اللي في '
+                     '%s، %d فئات بالمدى.</p>' % (esc(name), esc(_src), len({r['category'] for r in rows})))
         b.append('<p class="muted">اللافتة: <b>%s</b> · %s</p>' % (esc(label), esc(g['coverage_note'])))
         h2 = 0; nsrc = 0
         # بلوكات المدى، مجموعة بالقسم
