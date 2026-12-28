@@ -15,6 +15,7 @@
 """
 import glob, html, os, re, sys
 
+SPECIAL = ('مكفوفين', 'صم', 'ضعاف السمع', 'إعاقة', 'احتياجات', 'دمج')
 MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 DATE = re.compile(r'(\d{1,2})\s*(' + '|'.join(MON) + r')\s*(20\d\d)')
@@ -34,7 +35,12 @@ def dates_of(s):
     """تواريخ من وإلى بس — مش تواريخ المصادر المكتوبة في خانة الملاحظة
     («القاهرة مباشر ٢٦ ديسمبر» مكانش تاريخ امتحان)."""
     out = []
-    for t in TBL.findall(s):
+    for tm in TBL.finditer(s):
+        t = tm.group(0)
+        # جدول فئة خاصة (مكفوفين/صم/…) مش هو اللي الوصف بيوصفه: الطالب العادي
+        # بيدخل يعرف امتحانه هو. سطور الفئات لسه على الصفحة، بس مش بتحدد «أول موعد».
+        if is_special(label_before(s, tm.start())):
+            continue
         hdr = re.sub(r'<[^>]+>', ' ', t.split('</tr>')[0])
         if not ('من' in hdr and 'إلى' in hdr):
             continue
@@ -44,6 +50,16 @@ def dates_of(s):
                 for d, mo, y in DATE.findall(c.translate(AR)):
                     out.append('%s-%02d-%02d' % (y, MON.index(mo) + 1, int(d)))
     return out
+
+
+def label_before(s, pos):
+    """لافتة الجدول: أقرب <h2> قبله على نفس الصفحة."""
+    heads = re.findall(r'<h2[^>]*>(.*?)</h2>', s[:pos], re.S)
+    return re.sub(r'<[^>]+>', '', heads[-1]).strip() if heads else ''
+
+
+def is_special(label):
+    return any(w in label for w in SPECIAL)
 
 
 def main(root):
