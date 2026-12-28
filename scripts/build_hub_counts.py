@@ -29,21 +29,6 @@ UNIT_ALIAS = {
     'ملفات': 'ملف', 'كتب': 'كتاب', 'مواصفات': 'مواصفة',
 }
 
-# الصفحات اللي تصنيف ورقها في البيانات مش متسق مع اسم القسم — نفس قايمة
-# gate_counts. الكتابة فيها بتحوّل ٣٧ لـ٠، فبتتخطى وبتتطبع في التقرير.
-PENDING = os.path.join(ROOT, 'scripts/counts-kind-pending.txt')
-
-
-def pending_pages():
-    out = set()
-    if os.path.exists(PENDING):
-        for line in open(PENDING, encoding='utf-8'):
-            line = line.strip()
-            if line and not line.startswith('#'):
-                out.add(line.split('\t')[0])
-    return out
-
-
 UNIT_KINDS = {
     # قواعد المكتب (٢٧ ديسمبر): الأنواع اللي الطالب مش بيفرّق بينها بتتدمج تحت لافتة
     # واحدة، و«غير رسمي» لافتة لوحدها مش مع الرسمي.
