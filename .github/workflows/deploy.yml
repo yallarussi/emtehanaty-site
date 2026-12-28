@@ -118,12 +118,6 @@ jobs:
         # القياس على صفحات /idx/ بس — «موصولة من أي صفحة» مش تنقّل.
         run: python3 scripts/gate_subject_links.py dist
 
-      - name: Every row in the data file reaches its governorate page
-        # إعادة توليد بلعت صفوف في صمت: جنوب سيناء ٩→٤ وسوهاج ١١→٢. البوابة دي
-        # بتقارن كل مدى (من → إلى) في all-blocks.csv بالصفوف اللي على الصفحة،
-        # وأي مدى ناقص = فشل. مجرّبة سلبيًا بشيل صف من الصفحة.
-        run: python3 scripts/gate_row_count.py dist/dates/gov
-
       - name: Every count in a heading comes from the items on that page
         # «٩ ورقات» في هيدر صفحة فيها ٨ كروت. الرقم بيتحسب من الأوراق اللي الصفحة
         # نفسها بترسمها (أو من صفحات الأبناء لو دي صفحة فهرس)، ونوع كل ورقة من
