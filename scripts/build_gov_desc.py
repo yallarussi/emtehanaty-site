@@ -39,7 +39,7 @@ def main(root):
         if not m:
             continue
         old = html.unescape(m.group(1))
-        tabs = re.findall(r'<table class="tbl">.*?</table>', s, re.S)
+        tabs = re.findall(r'<table class="tbl"[^>]*>.*?</table>', s, re.S)
         # عدد «الصفوف» = صفوف جداول المدى (الصف · من · إلى · المصدر)، مش جداول
         # يوم بيوم (اليوم والتاريخ · المادة …) — دي مواد مش صفوف. صفحة مالهاش
         # جدول مدى، عددها مش مقيس من صفحتها، فبنسبه زي ما هو.
@@ -48,16 +48,34 @@ def main(root):
         rows = sum(t.count('<tr') - 1 for t in range_tabs) if range_tabs else None
         ds = []
         for t in tabs:
-            for d, mo, y in DATE.findall(t.translate(AR)):
-                ds.append((int(y), MON.index(mo) + 1, int(d)))
+            hdr = re.sub(r'<[^>]+>', ' ', t.split('</tr>')[0])
+            if not ('من' in hdr and 'إلى' in hdr):
+                continue
+            for r in re.findall(r'<tr>(.*?)</tr>', t, re.S)[1:]:
+                cells = [re.sub(r'<[^>]+>', '', c) for c in re.findall(r'<td>(.*?)</td>', r, re.S)]
+                for c in cells[1:3]:
+                    for d, mo, y in DATE.findall(c.translate(AR)):
+                        ds.append((int(y), MON.index(mo) + 1, int(d)))
         lead = re.search(r'data-lead-date="(\d{4})-(\d{2})-(\d{2})"', s)
         if not ds:
             continue
         first = (int(lead.group(1)), int(lead.group(2)), int(lead.group(3))) if lead else min(ds)
         last = max(ds)
         new = old
+        # اللافتة على الصفحة نفسها: «اللافتة: جدول رسمي · ٦ صف بالمدى من جدول رسمي»
+        # — الرقم ده جاي من summary.csv وكان بيخالف الجدول اللي تحته على نفس الصفحة
+        # (الغربية ٦ والجدول ٤). بقى بيتحسب من الجدول. «صف يوم بيوم» مش بيتلمس.
+        banner_fixed = None
+        if rows is not None:
+            bm = re.search(r'([٠-٩0-9]+)(\s*صف بالمدى)', s)
+            if bm and int(bm.group(1).translate(AR)) != rows:
+                banner_fixed = (bm.group(1), str(rows).translate(TOAR))
+                s = s[:bm.start(1)] + banner_fixed[1] + s[bm.end(1):]
         cnt = re.search(r'([٠-٩0-9]+)\s*صف', new)
-        if cnt and rows is not None:
+        if cnt and rows is None:
+            # مفيش جدول مدى على الصفحة، فمفيش رقم مقيس منها: الرقم بيتشال.
+            new = re.sub(r'([٠-٩0-9]+)\s*صف[^،]*،\s*', '', new, count=1)
+        elif cnt:
             new = new[:cnt.start(1)] + str(rows).translate(TOAR) + new[cnt.end(1):]
         fm = re.search(r'أول موعد\s+\S+\s+[٠-٩0-9]+\s+\S+\s+[٠-٩0-9]+', new)
         if fm:
@@ -65,8 +83,13 @@ def main(root):
         lm = re.search(r'آخر موعد\s+\S+\s+[٠-٩0-9]+\s+\S+\s+[٠-٩0-9]+', new)
         if lm:
             new = new[:lm.start()] + 'آخر موعد ' + day(last) + new[lm.end():]
-        if new == old:
+        if new == old and not banner_fixed:
             same += 1
+            continue
+        if new == old:
+            open(p, 'w', encoding='utf-8').write(s)
+            changed.append((os.path.basename(os.path.dirname(p)), 'اللافتة: %s صف بالمدى' % banner_fixed[0],
+                            'اللافتة: %s صف بالمدى' % banner_fixed[1]))
             continue
         s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + esc(new) + x.group(2), s, count=1)
         s = re.sub(r'(property="og:description" content=")[^"]*(")', lambda x: x.group(1) + esc(new) + x.group(2), s, count=1)
