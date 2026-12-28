@@ -195,6 +195,13 @@ def main():
             if mf:
                 e['u'] = mf.group(1)
                 ufixed += 1
+            else:
+                # ملف الوزارة على blob أو moe: الرابط في الصفحة، والفهرس كان بيطلع
+                # من غيره — يعني نتيجة بحث بتوعد بملف ومفيهاش رابط (اليابانية).
+                mb = re.search(r'href="(https://[^"]*(?:blob\.core\.windows\.net|moe\.gov\.eg)[^"]*)"', t)
+                if mb:
+                    e['u'] = mb.group(1)
+                    ufixed += 1
         ms = re.search(r'<th>المادة</th>\s*<td>(.*?)</td>', t, re.S)
         if ms:
             subj = clean(re.sub('<[^>]+>', '', ms.group(1)))
