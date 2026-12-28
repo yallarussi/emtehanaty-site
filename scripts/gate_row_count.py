@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """gate_row_count — كل صف في data/gov/all-blocks.csv لازم يبان على صفحة محافظته.
 
+التعريف (قرار المكتب ٢٨ ديسمبر ٢٠٢٦): مجموع(الصفوف المرسومة + الأرقام اللي في لافتات
+«مجموع N صف») = عدد صفوف الملف. التجميع مسموح والفقد ممنوع: الصف المتجمّع بيعلن كام
+صف بيمثّل، والبوابة بتجمع الأرقام دي مع الصفوف المفردة وتقارنها بالملف. لو حد شال
+لافتة «مجموع N صف»، البوابة تفشل — اللافتة جزء من العقد، مش تحسين شكلي.
+
 العيب اللي بيمنعه: إعادة توليد بتبلع صفوف في صمت. جنوب سيناء عندها ٩ صفوف في
 الملف والمولّد رسم ٤، وسوهاج ١١ ورسم ٢ — من غير ما حد ياخد باله.
 
@@ -77,14 +82,28 @@ def main(base='dates/gov'):
         # الحضور بالمدى نفسه: كل (من → إلى) في الملف لازم يلاقي صف بيه على الصفحة.
         # المقارنة بعنوان القسم مش موثوقة — صفحة واحدة بتجمع صفوف في قسم واحد
         # («المرحلة الابتدائية») والملف بيفرّدها بأسماء الصفوف. المدى هو اللي بيفرق.
+        # الصفوف المرسومة + الأرقام المعلنة في لافتات «مجموع N صف»
+        body = open(p, encoding='utf-8').read()
+        declared = sum(int(x.translate(AR)) for x in re.findall(r'مجموع\s*([٠-٩0-9]+)\s*صف', body))
         page_spans = {(g[1], g[2] or '') for g in got}
         missing = []
         for span in dict.fromkeys(((r.get('date_from') or '').strip(), (r.get('date_to') or '').strip()) for r in rs):
             if span not in page_spans:
                 missing.append('%s → %s' % (span[0], span[1] or '—'))
-        if missing:
+        drawn = len(got)
+        count_bad = ''
+        # كل صف متجمّع بيمثّل نفسه + اللي أعلنه في اللافتة ناقص واحد (الصف نفسه)
+        total_on_page = drawn + sum(int(x.translate(AR)) - 1 for x in re.findall(r'مجموع\s*([٠-٩0-9]+)\s*صف', body))
+        if total_on_page != len(rs):
+            count_bad = 'العدد: الملف %d صف، الصفحة %d (مرسوم %d + معلن في اللافتات)' % (len(rs), total_on_page, drawn)
+        if missing or count_bad:
             fails += 1
-            print('FAIL %s — %d مدى في الملف مش على الصفحة: %s' % (sl, len(missing), ' · '.join(missing[:5])))
+            _msg = []
+            if missing:
+                _msg.append('%d مدى مش على الصفحة: %s' % (len(missing), ' · '.join(missing[:4])))
+            if count_bad:
+                _msg.append(count_bad)
+            print('FAIL %s — %s' % (sl, ' | '.join(_msg)))
     if fails:
         print('فشل %d صفحة من %d' % (fails, checked))
         return 1
