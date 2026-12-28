@@ -134,7 +134,9 @@ def main(apply=False):
                     continue
                 _s2.add(_k); _u2.append(_r)
             dayrows = _u2
-        if slug in ('cairo','giza','qena'):
+        # الصفحات اللي مولّد تاني بيرسمها: القاهرة والجيزة وقنا (جداول يوم بيوم)
+        # والقليوبية (جداول كاملة). build_gov_all لو رسمها بيقلّد الجداول ويقلل الصفوف.
+        if slug in ('cairo','giza','qena') or slug in FULL_SLUGS:
             continue
         if not rows and not dayrows:
             out.append((name, slug, 0, 0, 0)); continue
@@ -170,8 +172,19 @@ def main(apply=False):
                 _src = 'مصدر منشور'
             b.append('<p>مديرية %s ما نشرتش جدول مواد يوم بيوم. اللي تحت هو المواعيد اللي في '
                      '%s، %d فئات بالمدى.</p>' % (esc(name), esc(_src), len({r['category'] for r in rows})))
-        b.append('<p class="muted">اللافتة: <b>%s</b> · %s</p>' % (esc(label), esc(g['coverage_note'])))
-        h2 = 0; nsrc = 0
+        # اللافتة بتقول اللي على الشاشة: عدد الصفوف المرسومة، ولو الملف فيه أكتر
+        # بتقول كام صف في الملف. «٩ صف» فوق جدول فيه ٥ كان أسوأ من مفيش رقم.
+        _note_txt = re.sub(r'[٠-٩0-9]+ صف بالمدى', '@@SPAN@@', g['coverage_note'] or '', count=1)
+        # «أول موعد» و«آخر موعد» في الوصف بيتحسبوا من الصفوف، مش من نص مكتوب بالإيد:
+        # بورسعيد كان الوصف بيقول ٩ يناير والجدول بيبدأ ٢ يناير.
+        _froms = sorted(r['date_from'] for r in rows if (r.get('date_from') or '').strip())
+        if _froms:
+            _tos = sorted(((r.get('date_to') or r.get('date_from')).strip()) for r in rows if (r.get('date_from') or '').strip())
+            DESC = re.sub(r'(أول موعد )[^،.]+', lambda m: m.group(1) + day(_froms[0]), DESC, count=1)
+            DESC = re.sub(r'(آخر موعد )[^،.]+', lambda m: m.group(1) + day(_tos[-1]), DESC, count=1)
+        b.append('<p class="muted">اللافتة: <b>%s</b> · %s</p>' % (esc(label), esc(_note_txt)))
+        _label_ph = len(b) - 1
+        h2 = 0; nsrc = 0; nrange = 0
         # بلوكات المدى، مجموعة بالقسم
         seen = []
         shifts_by_title = {}
@@ -201,11 +214,16 @@ def main(apply=False):
                     if e[0] == key:
                         if r['source_url'] and r['source_url'] not in e[1]:
                             e[1].append(r['source_url'])
+                        e[2] += 1     # كام صف من الملف اتجمّع في الصف المرسوم ده
                         break
                 else:
-                    by_span.append([key, [r['source_url']] if r['source_url'] else []])
+                    by_span.append([key, [r['source_url']] if r['source_url'] else [], 1])
             conflict = len(by_span) > 1
-            for (f_, t_), srcs in by_span:
+            for (f_, t_), srcs, _cnt in by_span:
+                # نفس تعريف «صف» في gate_page_numbers: أقسام الفئات الخاصة
+                # (مكفوفين/صم/…) ليها جداولها بس مش هي اللي الرقم بيوصفها
+                if not any(w in ttl for w in ('مكفوفين', 'صم', 'ضعاف السمع', 'إعاقة', 'احتياجات', 'دمج')):
+                    nrange += 1
                 to = day(t_) if t_ else '—'
                 _kinds = {}
                 for _r in grp:
@@ -213,8 +231,10 @@ def main(apply=False):
                         _kinds[_r['source_url']] = _r.get('source_kind', '')
                 links = ' · '.join(src_cell(u, _kinds.get(u, '')) for u in srcs) or '—'
                 mark = ' <span class="muted" style="font-size:12px">(مصادر بتواريخ مختلفة)</span>' if conflict else ''
-                b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>'
-                         % (esc(ttl), esc(day(f_)), esc(to), links, mark))
+                # التجميع مشروع، بس ما يخفاش: الصف بيقول كام صف من الملف بيمثّل
+                grp_note = (' <span class="muted" style="font-size:12px">(مجموع %s صف)</span>' % ar_num(_cnt)) if _cnt > 1 else ''
+                b.append('<tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>'
+                         % (esc(ttl), grp_note, esc(day(f_)), esc(to), links, mark))
                 nsrc += 1
             notes = []
             for r in grp:
@@ -310,6 +330,13 @@ def main(apply=False):
                  'color:#8a6d3b;margin:2px 0 10px;text-align:center}}'
                  'main{padding-inline:12px}</style>')
         head2 = head.replace('</head>', STYLE + '</head>', 1)
+        # الرقم في اللافتة = اللي على الشاشة. ولو الملف فيه أكتر (صفوف متجمّعة أو
+        # مكررة بنفس القسم والتواريخ) بنقول كام صف في الملف — الرقم ما يخفاش.
+        _rep = ar_num(nrange) if nrange else '٠'
+        _span = '%s صف بالمدى' % _rep
+        if rows and len(rows) != nrange:
+            _span += ' (من %s صف في الملف)' % ar_num(len(rows))
+        b[_label_ph] = b[_label_ph].replace('@@SPAN@@', _span)
         page = head2 + '<main>' + '\n'.join(b) + tail
         page = re.sub(r'<title>.*?</title>', '<title>%s | امتحاناتي</title>' % esc(TITLE % name), page, count=1)
         own = 'https://emtehanaty.com/dates/gov/%s/' % slug
@@ -322,6 +349,8 @@ def main(apply=False):
         page = sub1(page, r'(property="og:title" content=")(.*?)(")', OGT)
         page = sub1(page, r'(property="twitter:title" content=")(.*?)(")', OGT)
         page = sub1(page, r'(name="description" content=")(.*?)(")', DESC)
+        # الرقم في الميتا التلاتة = نفس رقم اللافتة (بعد ما DESC اتحط)
+        page = re.sub(r'(content="[^"]*?)[٠-٩0-9]+( صف)', lambda m: m.group(1) + _rep + m.group(2), page, count=3)
         page = sub1(page, r'(property="og:description" content=")(.*?)(")', DESC)
         page = sub1(page, r'(property="twitter:description" content=")(.*?)(")', DESC)
         # القليوبية: الجداول الكاملة بتتحقن في الصفحة وقت التوليد. لو اتسابت
