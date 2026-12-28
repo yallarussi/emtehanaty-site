@@ -30,6 +30,10 @@ NOTES = {
     % (SHARKIA_NASHRA, SHARKIA_UPDATE)),
  ],
  'suez': [
+   # الجدول اليومي (ملتزم نيوز ٢٠ ديسمبر) كان بيقرا كأنه مؤكد: ٦ صفوف مواد بيومها
+   # من خبر واحد، وجدول المدى فوقه هو اللي عليه سطر التحفّظ بس.
+   ('after-table:الشهادة الإعدادية|ملتزم',
+    '<p class="note"><b>الجدول اليومي من ملتزم نيوز — ٢٠ ديسمبر، ولسه ما اتأكدتش.</b></p>'),
    ('after-table:الشهادة الإعدادية',
     '<p class="note"><b>١٩ يناير ٢٠٢٧ إجازة عيد الغطاس</b> — من ملتزم نيوز (٢٠ ديسمبر ٢٠٢٦)، '
     'مصدر واحد بس، مش مؤكد.</p>'),
@@ -54,9 +58,15 @@ def main(apply=False):
                 if not m: print('SKIP intro', slug); continue
                 s = s[:m.end()] + '\n' + blk + s[m.end():]
             elif where.startswith('after-table:'):
-                name = where.split(':', 1)[1]
-                m = re.search(r'<h2>[^<]*' + re.escape(name) + r'[^<]*</h2>.*?</table>', s, re.S)
-                if not m: print('SKIP table', slug, name); continue
+                # الاسم ممكن يكون أكتر من جزء مفصول بـ| — «الشهادة الإعدادية|ملتزم» بيمسك
+                # الجدول اليومي مش جدول المدى اللي فوقه، لأن الاتنين بنفس القسم.
+                parts = [x for x in where.split(':', 1)[1].split('|') if x.strip()]
+                m = None
+                for cand in re.finditer(r'<h2>([^<]*)</h2>.*?</table>', s, re.S):
+                    if all(x in cand.group(1) for x in parts):
+                        m = cand
+                        break
+                if not m: print('SKIP table', slug, '|'.join(parts)); continue
                 s = s[:m.end()] + '\n' + blk + s[m.end():]
             n += 1
         if apply and s != orig:
