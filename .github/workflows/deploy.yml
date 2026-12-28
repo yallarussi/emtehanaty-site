@@ -100,8 +100,10 @@ jobs:
       - name: Every count in a heading comes from the items on that page
         # «٩ ورقات» في هيدر صفحة فيها ٨ كروت. الرقم بيتحسب من الأوراق اللي الصفحة
         # نفسها بترسمها (أو من صفحات الأبناء لو دي صفحة فهرس)، ونوع كل ورقة من
-        # data/doctype-verified.json. الصفحات اللي تصنيفها لسه محل خلاف في
-        # scripts/counts-kind-pending.txt بتتخطى — تحويل ٣٧ لـ٠ أسوأ من الرقم الغلط.
+        # data/doctype-verified.json. مفيش قايمة تحذير خلاص: أي جزء مش مطابق = فشل.
+        # الصفحات اللي مفيهاش عناصر تتعدّ أصلًا (صفحة روابط وزارة، صفحة فهرس بتجمّع)
+        # مسجّلة باسم وسبب ومراجع وتاريخ في scripts/counts-kind-exceptions.txt، وأي
+        # صفحة بهيدر عدّادات ومش قابلة للعدّ ومش مسجّلة = فشل.
         run: python3 scripts/build_hub_counts.py dist
 
       - name: No heading count disagrees with the page
@@ -236,6 +238,13 @@ jobs:
         # المكتوبة بس هي اللي بتعدّي — من scripts/gov-inbound-exceptions.txt.
         run: python3 scripts/gate_gov_inbound.py dist
 
+      - name: One governorate never lives in two families
+        # ٢٨ ديسمبر: الغربية والقليوبية كان لكل واحدة صفحة في /gov/ وصفحة في
+        # /dates/gov/ بأرقام مختلفة. الصفحة القديمة اتنقلت، والبوابة بتمنع رجوعها
+        # وبتمنع أي عائلة تالتة، وبتطلب 301 لأي مجلد قديم فضل فاضي.
+        # اتجرّبت بالسلب: رجّعت صفحة الغربية في gov/ والفشل ظهر.
+        run: python3 scripts/gate_gov_one_family.py dist
+
       - name: No governorate table repeats a row
         # المكتب: صف واحد لكل (فئة + من + إلى)، والمصادر كلها على الصف الواحد. القياس
         # جوه الجدول الواحد — نفس المادة ونفس الوقت في جدول صف تاني مش تكرار.
@@ -276,6 +285,12 @@ jobs:
       - name: Every search-index path is a page that exists
         # ٢٨ ديسمبر: ١٧ مدخل تحت بادئة عربية كانوا ٤٠٤. مدخل ميت = فشل بناء.
         run: python3 scripts/gate_search_paths.py dist
+
+      - name: Every /w/ search result has a real file behind it
+        # ٢٨ ديسمبر: ١٨ ورقة في assets/data/search-index.json كان `u` بتاعها مسار
+        # صفحة أو مسار ملف مش موجود — البحث بيودّي الزائر على صفحة بدل ما ينزّل
+        # الورقة. اتجرّبت بالسلب بتلات حالات: u = الصفحة، u = ملف مش موجود، u فاضي.
+        run: python3 scripts/gate_search_urls.py dist
 
       - name: Every page in the sitemap is searchable
         # ٢٢ ورقة امتحان مدرسة وعيلة intellectual-disability كانوا لايف في السيتماب

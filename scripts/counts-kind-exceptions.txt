@@ -1,0 +1,10 @@
+# صفحات مش قابلة للعدّ بعدّاد /w/ — مسار \t سبب \t مراجع \t تاريخ
+# أي صفحة هنا لازم يكون سببها إن الصفحة نفسها مفيهاش عناصر تتعدّ، مش إن العدّاد مش فاهمها.
+assessments/index.html	صفحة فهرس: التقييمات مجموعين من صفحات أبناء داخلية، مش عناصر على الصفحة نفسها	الوكيل	2026-12-28
+special-needs/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/ على الصفحة	الوكيل	2026-12-28
+special-needs/disability/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28
+special-needs/cerebral-palsy/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28
+special-needs/motor-disability/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28
+special-needs/blind/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28
+special-needs/visual-impairment/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28
+special-needs/slow-learning/index.html	روابط ملفات الوزارة مباشرة (moe.gov.eg) — مفيش كروت /w/	الوكيل	2026-12-28

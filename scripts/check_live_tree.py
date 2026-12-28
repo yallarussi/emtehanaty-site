@@ -23,10 +23,31 @@ UA = {'User-Agent': 'live-tree-check/1.0'}
 CF = re.compile(r'<script[^>]*src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[^"]*"[^>]*>\s*</script>\s*', re.S)
 
 
-def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as f:
-        return f.read().decode('utf-8', 'replace')
+ATTEMPTS = 3
+BACKOFF = 30
+
+
+def get(url, attempts=ATTEMPTS, backoff=BACKOFF):
+    """٣ محاولات بـ٣٠ ثانية بينهم. فشل كلهم = None، ومفيش نجاح من غير قراءة.
+
+    قبل كده أي استثناء (٥٠٣ من الكلاودفلير، timeout، سيتماب قديم في الكاش) كان
+    بيوقّف السكربت بـtraceback، وأول ما السيتماب يرجع فاضي كان الفحص بيقول OK
+    وهو مشافش ولا صفحة. الاتنين اتصلحوا: مفيش قراءة = فشل، مش نجاح.
+    """
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as f:
+                return f.read().decode('utf-8', 'replace')
+        except Exception as e:  # noqa: BLE001 — أي فشل شبكة/HTTP بيتعاد
+            last = e
+            if i < attempts - 1:
+                print('  … محاولة %d/%d فشلت (%s: %s) — استنى %d ثانية'
+                      % (i + 1, attempts, type(e).__name__, e, backoff))
+                time.sleep(backoff)
+    print('::error::مقدرتش أقرأ %s بعد %d محاولات (%s)' % (url, attempts, last))
+    return None
 
 
 def local(path, page='/'):
@@ -70,7 +91,11 @@ def err(msg):
     print('  -', msg)
 
 
-locs = re.findall(r'<loc>([^<]+)</loc>', get(BASE + '/sitemap.xml'))
+sitemap_live = get(BASE + '/sitemap.xml')
+if sitemap_live is None:
+    print('FAIL: سيتماب اللايف مش مقروء — الفحص مش هيعدّي من غير قراءة')
+    sys.exit(1)
+locs = re.findall(r'<loc>([^<]+)</loc>', sitemap_live)
 counts_bad = []
 live_count = len(locs)
 tree_sitemap = os.path.join(DIST, 'sitemap.xml')
@@ -82,12 +107,21 @@ if os.path.exists(tree_sitemap):
 else:
     counts_bad.append('the tree has no sitemap.xml to compare against')
 
+if not locs:
+    print('FAIL: سيتماب اللايف فاضي — صفر صفحة مش «مطابق»')
+    sys.exit(1)
 step = max(1, len(locs) // N)
 sample = locs[::step][:N]
+if not sample:
+    print('FAIL: مفيش عيّنة صفحات أصلًا')
+    sys.exit(1)
 bad, assets, missing_assets = [], set(), []
 for u in sample:
     path = urllib.parse.unquote(urllib.parse.urlparse(u).path)
     live = get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1')
+    if live is None:
+        bad.append('%s: الصفحة مش مقروءة من اللايف بعد %d محاولات' % (path, ATTEMPTS))
+        continue
     f = local(path)
     if not os.path.exists(f):
         bad.append('%s: live page has no file in the tree' % path)
@@ -97,7 +131,10 @@ for u in sample:
     if ls != ts:
         for _ in range(3):
             time.sleep(4)
-            ls = shape(get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1'))
+            again = get(BASE + urllib.parse.quote(path, safe='/') + '?livecheck=1', attempts=1, backoff=0)
+            if again is None:
+                continue
+            ls = shape(again)
             if ls == ts:
                 break
     if ls != ts:

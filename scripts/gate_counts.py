@@ -29,13 +29,13 @@ BASE = os.path.join(HERE, 'counts-baseline.txt')
 UNIT_KINDS = {
     # قواعد المكتب (٢٧ ديسمبر): الأنواع اللي الطالب مش بيفرّق بينها بتتدمج تحت لافتة
     # واحدة، و«غير رسمي» لافتة لوحدها مش مع الرسمي.
-    'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
+    'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
     'نماذج اختبار شهري': ('نموذج اختبار شهري',),
     'نموذج اختبار شهري': ('نموذج اختبار شهري',),
     'نماذج اختبار': ('نموذج اختبار',),
     'نموذج اختبار': ('نموذج اختبار',),
-    'ورقة امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
-    'ورقة': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
+    'ورقة امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
+    'ورقة': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
     'نماذج استرشادية (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
     'نموذج استرشادي (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
     'نماذج استرشادية': ('نموذج استرشادي',),
@@ -57,7 +57,10 @@ UNIT_KINDS = {
     'امتحانات إدارة تعليمية': ('امتحان إدارة تعليمية',),
 }
 HEAD = re.compile(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', re.S)
-PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي]+)')
+PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)')
+# «· نموذج اختبار» في آخر الهيدر لافتة من غير رقم: الرقم اللي قبلها مش شامل النوع ده.
+# (المكتب كتبها في g/g3s/chemistry: «٥ ورق امتحان · نموذج اختبار» والصفحة ٦ أوراق.)
+BARE_MODEL = re.compile(r'·\s*نموذج اختبار\s*$')
 # الوحدة لازم تكون الكلمة اللي بعد الرقم بالظبط. «مواصفات الورقة» اسم قسم فيه كلمة «ورقة»،
 # ومش عدّاد أوراق — عشان كده المطابقة على الكلمة الأولى، مش substring.
 UNIT_ALIAS = {'نماذج اختبار شهري': 'نماذج اختبار شهري', 'نموذج اختبار شهري': 'نموذج اختبار شهري',
@@ -84,6 +87,15 @@ def is_hub(root, rel):
         return any(os.path.isfile(os.path.join(here, n, 'index.html')) for n in os.listdir(here))
     except OSError:
         return False
+
+
+BOOK = re.compile(r'href="(/g/[a-z0-9]+/[a-z0-9-]+/)"')
+
+
+def book_count(root, rel):
+    # «٧ كتب» مش كروت /w/ — الكتب بطاقات مواد، كل كتاب رابطه /g/<صف>/<مادة>/.
+    s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+    return len(set(BOOK.findall(s)))
 
 
 def links(root, rel, hub=None):
@@ -127,7 +139,13 @@ def audit(root='dist'):
                 key = unit if unit in UNIT_KINDS else None
                 if not key:
                     continue
-                want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
+                bare = BARE_MODEL.search(re.sub(r'<[^>]+>', '', m.group(2)))
+                if unit in ('كتب', 'كتاب'):
+                    want = book_count(root, rel)
+                else:
+                    want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
+                if bare and key in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
+                    want -= counts.get('نموذج اختبار', 0)
                 got = to_int(pm.group(1))
                 if got != want:
                     wrong.append((unit, got, want))
@@ -148,14 +166,15 @@ def audit(root='dist'):
 # يحسم تصنيفها وتتشال من الملف، أي خلاف فيها بيبقى فشل — عيب جديد مش مشكلة قديمة.
 PENDING = os.path.join(HERE, 'counts-kind-pending.txt')
 PHRASES = ('نماذج اختبار شهري', 'نموذج اختبار شهري', 'امتحانات إدارة تعليمية', 'امتحان إدارة تعليمية',
+           'نماذج استرشادية (غير رسمي)', 'نموذج استرشادي (غير رسمي)',
            'نموذج إجابة', 'نماذج إجابة', 'نموذج استرشادي', 'نماذج استرشادية',
-           'تقييم أسبوعي', 'تقييمات أسبوعية', 'ورقة امتحان', 'ورقات امتحان',
+           'تقييم أسبوعي', 'تقييمات أسبوعية', 'ورقة امتحان', 'ورقات امتحان', 'ورق امتحان',
            'حزمة دمج', 'مواصفات الورقة')
 STRICT_ALIAS = {
     'نماذج اختبار شهري': 'نماذج اختبار شهري', 'نموذج اختبار شهري': 'نموذج اختبار شهري',
     'امتحان إدارة تعليمية': 'امتحان إدارة تعليمية', 'امتحانات إدارة تعليمية': 'امتحانات إدارة تعليمية',
     'مواصفات': 'مواصفة', 'مواصفات الورقة': 'مواصفة',
-    'ورقات': 'ورقة', 'ورقات امتحان': 'ورقة', 'ورقة امتحان': 'ورقة',
+    'ورقات': 'ورقة', 'ورقات امتحان': 'ورقة', 'ورقة امتحان': 'ورقة', 'ورق امتحان': 'ورقة',
     'نماذج': 'نموذج استرشادي', 'نموذج': 'نموذج استرشادي',
     'نماذج استرشادية': 'نموذج استرشادي', 'نموذج استرشادي': 'نموذج استرشادي',
     'نماذج إجابة': 'نموذج إجابة', 'نموذج إجابة': 'نموذج إجابة',
@@ -172,7 +191,8 @@ def strict_parts(header_html):
             continue
         rest = re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
         unit = None
-        for ph in PHRASES:
+        # أطول عبارة تفوز: «نماذج استرشادية (غير رسمي)» مش «نماذج استرشادية».
+        for ph in sorted(PHRASES, key=len, reverse=True):
             if rest.startswith(ph):
                 unit = ph
                 break
@@ -198,12 +218,15 @@ def audit_strict(root='dist'):
             if not w:
                 continue
             counts = Counter(kinds.get(x, '?') for x in w)
+            bare = BARE_MODEL.search(re.sub(r'<[^>]+>', '', m.group(2)))
             wrong = []
             for got, raw in strict_parts(m.group(2)):
                 unit = STRICT_ALIAS.get(raw, raw)
                 if unit not in UNIT_KINDS:
                     continue
                 want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else sum(counts.values())
+                if bare and unit in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
+                    want -= counts.get('نموذج اختبار', 0)
                 if got != want:
                     wrong.append((unit, got, want))
             if wrong:
@@ -250,25 +273,77 @@ def audit_desc(root='dist'):
     return out
 
 
+EXC = os.path.join(HERE, 'counts-kind-exceptions.txt')
+
+
+def load_exc():
+    """صفحات مش قابلة للعدّ أصلًا (صفحة روابط مش كروت): المسار + السبب + مين راجعها + التاريخ."""
+    out = {}
+    if os.path.exists(EXC):
+        for line in open(EXC, encoding='utf-8'):
+            line = line.rstrip('\n')
+            if not line.strip() or line.lstrip().startswith('#'):
+                continue
+            c = line.split('\t')
+            out[c[0].strip()] = (c[1].strip() if len(c) > 1 else '',
+                                 c[2].strip() if len(c) > 2 else '',
+                                 c[3].strip() if len(c) > 3 else '')
+    return out
+
+
+def has_counts_header(header_text):
+    # هيدر عدّادات = رقم وراه وحدة معروفة. عنوان زي «الأول الابتدائي» مش عدّاد.
+    txt = re.sub(r'<[^>]+>', '', header_text)
+    for u in sorted(set(list(PHRASES) + list(STRICT_ALIAS) + ['كتب', 'كتاب']), key=len, reverse=True):
+        if re.search(r'[٠-٩0-9]+\s*' + re.escape(u), txt):
+            return True
+    return False
+
+
+def audit_covered(root):
+    """كل صفحة ليها هيدر عدّادات ولازم تكون قابلة للعدّ، أو مسجّلة في ملف الاستثناءات.
+
+    «بتتخطى» مستحيلة: صفحة بهيدر ومفيش فيها كروت ومش في الملف = فشل.
+    """
+    exc = load_exc()
+    out = []
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = HEAD.search(s)
+            if not m or not has_counts_header(m.group(2)):
+                continue
+            w = links(root, rel, is_hub(root, rel))
+            if not w and not book_count(root, rel) and rel not in exc:
+                out.append(rel)
+    return out, exc
+
+
 def main_strict(root='dist'):
-    pending = load_pending()
     rows = audit_strict(root)
-    known = [(r, w) for r, w in rows if r in pending]
-    new = [(r, w) for r, w in rows if r not in pending]
-    if known:
-        print('تحذير: %d صفحة تصنيفها غير متسق مع المعروض (تحذير، مش حاجز — في counts-kind-pending.txt)' % len(known))
+    uncovered, exc = audit_covered(root)
+    if uncovered:
+        for rel in uncovered[:25]:
+            print('  FAIL %s — ليها هيدر عدّادات ومفيش فيها كروت تتعدّ، ومش في counts-kind-exceptions.txt' % rel,
+                  file=sys.stderr)
+        print('FAIL: صفحة مش قابلة للعدّ ومش مسجّلة بسبب ومراجع', file=sys.stderr)
+        return 1
     desc = audit_desc(root)
     if desc:
         for rel, got, want in desc[:25]:
             print('  FAIL %s — الوصف: %d ملف متحقق والمقاس %d' % (rel, got, want), file=sys.stderr)
         print('FAIL: عدّاد الوصف مش مطابق للصفحة', file=sys.stderr)
         return 1
-    if new:
-        for rel, wrong in new[:25]:
+    if rows:
+        for rel, wrong in rows[:25]:
             print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)
-        print('FAIL: عدّاد بيعدّ حاجة غير اللي بيسمّيها، والصفحة مش في قايمة التحذير', file=sys.stderr)
+        print('FAIL: عدّاد بيعدّ حاجة غير اللي بيسمّيها', file=sys.stderr)
         return 1
-    print('{"strict":"ok","warned":%d,"failed":0}' % len(known))
+    print('{"strict":"ok","warned":0,"failed":0,"exceptions":%d}' % len(exc))
     return 0
 
 

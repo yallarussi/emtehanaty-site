@@ -47,13 +47,13 @@ def pending_pages():
 UNIT_KINDS = {
     # قواعد المكتب (٢٧ ديسمبر): الأنواع اللي الطالب مش بيفرّق بينها بتتدمج تحت لافتة
     # واحدة، و«غير رسمي» لافتة لوحدها مش مع الرسمي.
-    'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
+    'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
     'نماذج اختبار شهري': ('نموذج اختبار شهري',),
     'نموذج اختبار شهري': ('نموذج اختبار شهري',),
     'نماذج اختبار': ('نموذج اختبار',),
     'نموذج اختبار': ('نموذج اختبار',),
-    'ورقة امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
-    'ورقة': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'),
+    'ورقة امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
+    'ورقة': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
     'نماذج استرشادية (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
     'نموذج استرشادي (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
     'نماذج استرشادية': ('نموذج استرشادي',),
@@ -127,23 +127,30 @@ def plan(root='dist'):
             if not f.endswith('.html'):
                 continue
             rel = os.path.relpath(os.path.join(dp, f), root)
-            if rel.replace(os.sep, '/') in pending:
-                continue
             hub = is_hub(root, rel)
             s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
             m = re.search(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', s, re.S)
             if not m:
                 continue
             head = m.group(2)
+            # «· نموذج اختبار» في آخر الهيدر لافتة من غير رقم: الرقم اللي قبلها مش
+            # شامل النوع ده (g/g3s/chemistry: «٥ ورق امتحان · نموذج اختبار»).
+            bare = re.search(r'·\s*نموذج اختبار\s*$', re.sub(r'<[^>]+>', '', head))
             counts = Counter(kinds.get(l, '?') for l in page_links(root, rel, hub))
             pairs = []
             for pm in re.finditer(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)', head):
                 raw = pm.group(2).strip()
                 unit = UNIT_ALIAS.get(raw, raw)
-                key = next((k for k in UNIT_KINDS if unit.startswith(k)), None)
+                # «(غير رسمي)» لافتة لوحدها: اللي بعد الرقم «نماذج استرشادية (غير رسمي)»
+                # نوعه مختلف عن «نماذج استرشادية». الـregex بيوقف عند القوس، فبنبص بعده.
+                if head[pm.end():pm.end() + 14].lstrip().startswith('(غير رسمي)'):
+                    unit = 'نماذج استرشادية (غير رسمي)'
+                key = max((k for k in UNIT_KINDS if unit.startswith(k)), key=len, default=None)
                 if not key:
                     continue
                 want = sum(counts.get(k, 0) for k in UNIT_KINDS[key]) if UNIT_KINDS[key] else sum(counts.values())
+                if bare and key in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
+                    want -= counts.get('نموذج اختبار', 0)
                 if want == 0 and got_old(pm.group(1)) > 0:
                     # البيانات ملهاش ولا عنصر من النوع ده والصفحة بتقول فيه — ده خلاف
                     # تصنيف (اسم القسم ≠ نوع الورقة في البيانات)، مش عدّاد غلط.
