@@ -66,7 +66,24 @@ def papers():
             cat = cat.strip('/ ').strip()
         fm = re.search(r'<tr><th>اسم الملف</th><td>(.*?)</td></tr>', s, re.S)
         fname = re.sub(r'<[^>]+>', '', fm.group(1)).strip() if fm else ''
+        # بدائل: مش كل الصفحات فتاتها بنفس الشكل (صفحات المدرسة والدمج مثلًا).
+        h2 = re.search(r'<p class="h2sub">(.*?)</p>', s, re.S)
+        h2t = html.unescape(re.sub(r'<[^>]+>', '', h2.group(1))).strip() if h2 else ''
+        dis = re.search(r'<p class="dis-line">(.*?)</p>', s, re.S)
+        dist = html.unescape(re.sub(r'<[^>]+>', '', dis.group(1))).strip() if dis else ''
+        if not grade:
+            if '—' in h2t:
+                grade = h2t.split('—')[-1].strip()
+        if not cat:
+            if dist and '—' in dist:
+                cat = [x.strip() for x in dist.split('—') if x.strip()][0]
+            elif '—' in h2t:
+                cat = h2t.split('—')[0].strip()
+        if not fname:
+            dl = re.search(r'href="(/files/[^"]+)"', s)
+            fname = os.path.basename(dl.group(1)) if dl else ''
         if not (grade and cat and fname):
+            out.append({'id': i, 'year': y, 'grade': grade, 'cat': cat, 'file': fname, 'broken': True})
             continue
         out.append({'id': i, 'year': y, 'grade': grade, 'cat': cat, 'file': fname})
     return out
