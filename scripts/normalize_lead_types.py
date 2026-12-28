@@ -15,14 +15,14 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TYPES = ('أساسية', 'مستوى رفيع', 'المواد غير المضافة للمجموع', 'مكفوفين', 'صم', 'غير محدّد')
+TYPES = ('أساسية', 'مستوى رفيع', 'المواد غير المضافة للمجموع', 'مكفوفين', 'صم', 'نوع الامتحان مش مذكور في المصدر')
 VARIANTS = ('ما تضافش', 'ما بتتضافش', 'ما تضاف', 'غير المضافة', 'خارج المجموع')
 
 
 def kind(row):
     t = (row.get('section_title') or '') + ' ' + (row.get('label') or '')
-    if 'غير محدّد' in t:
-        return 'غير محدّد'
+    if 'نوع الامتحان مش مذكور في المصدر' in t:
+        return 'نوع الامتحان مش مذكور في المصدر'
     if 'مكفوفين' in t:
         return 'مكفوفين'
     if 'صم' in t or 'ضعاف السمع' in t:
