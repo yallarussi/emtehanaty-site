@@ -109,6 +109,11 @@ jobs:
           python3 scripts/build_sitemap.py dist
           python3 scripts/build_search_index.py
 
+      - name: Every URL in every sitemap is ASCII-encoded
+        # ٤٥٨ رابط عربي من ٣٢٤٥ كانوا مش مُرمّزين، وكلهم بيردوا ٤٠٠ لأي زاحف صارم
+        # أو لينك بيتنسخ من السايتماب (قرار المكتب ٢٨ ديسمبر ٢٠٢٦). صفر استثناءات.
+        run: python3 scripts/gate_sitemap_ascii.py dist
+
       - name: Every paper is reachable from a contextual index, not just a giant list
         # القياس على صفحات /idx/ بس — «موصولة من أي صفحة» مش تنقّل.
         run: python3 scripts/gate_subject_links.py dist

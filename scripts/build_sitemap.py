@@ -1,3 +1,4 @@
+from urllib.parse import quote
 #!/usr/bin/env python3
 """يبني sitemap.xml من الشجرة نفسها.
 
@@ -14,6 +15,12 @@
 الاستخدام: python3 scripts/build_sitemap.py dist [--dry]
 """
 import json, os, re, subprocess, sys
+
+def enc(path):
+    """الروابط العربية في السايتماب لازم تبقى مُرمّزة: ٤٥٨ رابط من ٣٢٤٥ كانوا بيوصلوا
+    ٤٠٠ عند أي زاحف صارم أو لينك بيتنسخ من السايتماب (قرار المكتب ٢٨ ديسمبر ٢٠٢٦)."""
+    return quote(path, safe="/-._~!$&'()*+,;=:@%?")
+
 
 BASE = 'https://emtehanaty.com'
 HOSTED = {}
@@ -145,9 +152,9 @@ def main():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, lm in rows:
         if lm:
-            body.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, path, lm))
+            body.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, enc(path), lm))
         else:
-            body.append('  <url><loc>%s%s</loc></url>' % (BASE, path))
+            body.append('  <url><loc>%s%s</loc></url>' % (BASE, enc(path)))
     body.append('</urlset>')
     xml = '\n'.join(body) + '\n'
     print('صفحات في السيتماب: %d | اتضاف: %d | اتشال (noindex): %d | عندها lastmod: %d | مش متاح فمش في السيتماب: %d'
