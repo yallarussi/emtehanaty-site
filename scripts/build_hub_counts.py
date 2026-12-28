@@ -104,7 +104,6 @@ def page_links(root, rel, hub=None):
 
 def plan(root='dist'):
     kinds = {k.rstrip('/'): v for k, v in json.load(open(KINDS, encoding='utf-8')).items()}
-    pending = pending_pages()
     out = []
     for dp, dirs, fn in os.walk(root):
         dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
