@@ -23,10 +23,15 @@ TBL = re.compile(r'<table class="tbl"[^>]*>.*?</table>', re.S)
 
 
 def rows_of(s):
+    """صفوف جدول الطالب العادي: جداول «الفئة · من · إلى»، بعد استبعاد أقسام
+    الفئات الخاصة (مكفوفين/صم/…). نفس تعريف build_gov_desc — رقم واحد لكل الصفحة."""
     n = 0
-    for t in TBL.findall(s):
+    for tm in TBL.finditer(s):
+        if is_special(label_before(s, tm.start())):
+            continue
+        t = tm.group(0)
         hdr = re.sub(r'<[^>]+>', ' ', t.split('</tr>')[0])
-        if 'من' in hdr and 'إلى' in hdr:
+        if 'الفئة' in hdr and 'من' in hdr and 'إلى' in hdr:
             n += t.count('<tr') - 1
     return n
 
