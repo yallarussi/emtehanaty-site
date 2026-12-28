@@ -40,9 +40,25 @@ NOTES = {
  ],
 }
 OPEN, CLOSE = '<!-- govnote:start -->', '<!-- govnote:end -->'
+# سطور التحفّظ بتيجي من ملف بيانات كمان، مش من الكود بس (قاعدة ٢٨ ديسمبر: المحتوى
+# بيدخل من ملف البيانات). الأعمدة: slug,where,text
+CAVEATS = 'data/gov/caveats.csv'
+
+
+def load_caveats():
+    import csv, os
+    if not os.path.exists(CAVEATS):
+        return
+    with open(CAVEATS, encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f):
+            slug, where, txt = (r.get('slug') or '').strip(), (r.get('where') or '').strip(), (r.get('text') or '').strip()
+            if not (slug and where and txt):
+                continue
+            NOTES.setdefault(slug, []).append((where, '<p class="note">%s</p>' % txt))
 
 
 def main(apply=False):
+    load_caveats()
     n = 0
     for slug, items in NOTES.items():
         f = 'dates/gov/%s/index.html' % slug
@@ -56,6 +72,19 @@ def main(apply=False):
             if where == 'intro':
                 m = re.search(r'</h1>', s)
                 if not m: print('SKIP intro', slug); continue
+                s = s[:m.end()] + '\n' + blk + s[m.end():]
+            elif where.startswith('after-table-nth:'):
+                # الجدول رقم N (بالترتيب في الصفحة) اللي فيه عمود «المصدر». ده أنسب من
+                # الاسم لما الصفحة فيها أكتر من جدول بنفس العنوان أو جدول من غير عنوان.
+                try:
+                    idx = int(where.split(':', 1)[1])
+                except ValueError:
+                    print('SKIP nth', slug, where); continue
+                tables = [m for m in re.finditer(r'<table class="tbl"[^>]*>.*?</table>', s, re.S)
+                          if 'المصدر' in re.sub(r'<[^>]+>', ' ', m.group(0).split('</tr>')[0])]
+                if idx >= len(tables):
+                    print('SKIP nth', slug, idx, 'من', len(tables)); continue
+                m = tables[idx]
                 s = s[:m.end()] + '\n' + blk + s[m.end():]
             elif where.startswith('after-table:'):
                 # الاسم ممكن يكون أكتر من جزء مفصول بـ| — «الشهادة الإعدادية|ملتزم» بيمسك

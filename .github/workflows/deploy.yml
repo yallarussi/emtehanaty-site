@@ -256,6 +256,12 @@ jobs:
         # التاريخين بيتقروا من data-lead-date — مقارنة تواريخ، مش نثر.
         run: python3 scripts/gate_hub_first_date.py dist
 
+      - name: Every table from a non-approved source carries a caveat line
+        # ٧١ جدول على ١٠ صفحات كان مصدرها صورة أو صحافة أو خبر اعتماد، ومفيش تحتهم
+        # سطر تحفّظ: القارئ بياخدها كأنها مؤكدة. السطور بتتحقن من gov_notes.py
+        # (data/gov/caveats.csv)، والبوابة بتفشل لو أي جدول غير معتمد من غيرها.
+        run: python3 scripts/gate_source_caveat.py dist/dates/gov
+
       - name: Every governorate page has at least three inbound links, one from the hub
         # صفحة الهايب بس هي اللي بتوصلها على بعد خطوة من إنها تبقى مش موجودة.
         run: python3 scripts/gate_gov_xlinks.py dist
