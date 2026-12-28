@@ -150,17 +150,18 @@ jobs:
         # file" button pointing at it, and an index page carried three more links.
         run: python3 scripts/check_dead_hosts.py dist
 
+      - name: The governorate description's numbers come from the page
+        # ٢٨ ديسمبر: وصف صفحة المحافظة كان فيه رقم صفوف وتاريخ «أول موعد» مكتوبين
+        # بالإيد في summary.csv — ٤ صفحات كان جوجل بيعرض فيها تاريخ والصفحة بتقول
+        # تاريخ تاني. الأرقام بتتقرا من الصفحة، والصياغة تفضل صياغة المكتب.
+        run: python3 scripts/build_gov_desc.py dist
+
       - name: Every number on a governorate page matches that page's own table
         # ٢٨ ديسمبر: ١١ صفحة كانت بتقول فوق الجدول «اللافتة: ٦ صف بالمدى» والجدول
         # تحتها ٤ — الرقم من summary.csv والجدول من all-blocks. المقارنة جوه
         # الصفحة الواحدة بس؛ مقارنة ملف بملف مؤجلة بقرار المكتب.
         run: python3 scripts/gate_page_numbers.py dist/dates/gov
 
-      - name: The governorate description's numbers come from the page
-        # ٢٨ ديسمبر: وصف صفحة المحافظة كان فيه رقم صفوف وتاريخ «أول موعد» مكتوبين
-        # بالإيد في summary.csv — ٤ صفحات كان جوجل بيعرض فيها تاريخ والصفحة بتقول
-        # تاريخ تاني. الأرقام بتتقرا من الصفحة، والصياغة تفضل صياغة المكتب.
-        run: python3 scripts/build_gov_desc.py dist
 
       - name: A file type has a verified source, never a guess
         run: python3 scripts/gate_doctype.py dist
