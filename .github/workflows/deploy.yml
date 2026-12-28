@@ -156,6 +156,12 @@ jobs:
         # تاريخ تاني. الأرقام بتتقرا من الصفحة، والصياغة تفضل صياغة المكتب.
         run: python3 scripts/build_gov_desc.py dist
 
+      - name: The governorate's rows in /dates/ are the same rows as its page
+        # ٢٨ ديسمبر: جدول بورسعيد في /dates/ كان فيه صفين مش على صفحة المحافظة.
+        # الاستثناءات المقيسة في scripts/dates-gov-exceptions.txt بتاريخ انتهاء
+        # (٢٢ يناير) — بعدها أي اختلاف = فشل.
+        run: python3 scripts/gate_dates_gov_rows.py dist
+
       - name: Every number on a governorate page matches that page's own table
         # ٢٨ ديسمبر: ١١ صفحة كانت بتقول فوق الجدول «اللافتة: ٦ صف بالمدى» والجدول
         # تحتها ٤ — الرقم من summary.csv والجدول من all-blocks. المقارنة جوه
