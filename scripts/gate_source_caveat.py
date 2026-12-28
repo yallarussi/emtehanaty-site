@@ -14,6 +14,7 @@
 import glob, html, os, re, sys
 
 EXEMPT = ('جدول رسمي', 'بيان')
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 CAVEAT = ('ما اتأكدتش', 'ما اتأكدش', 'مش مؤكد', 'مصدر واحد')
 TBL = re.compile(r'<table class="tbl"[^>]*>.*?</table>', re.S)
 
@@ -37,6 +38,11 @@ def main(base='dist/dates/gov'):
             # (زي «اللي مش عندنا») مش بيقول مصدره أصلًا، فمش هو المقصود.
             hdr = text_of(m.group(0).split('</tr>')[0])
             if 'المصدر' not in hdr:
+                continue
+            # لازم يكون جدول مواعيد فعلًا: فيه تاريخ في خلاياه. «اللي مش عندنا» جدول
+            # قائمة صفوف مفيهاش تواريخ، مش جدول امتحانات، ومش هو المقصود بالتحفّظ.
+            if not re.search(r'[٠-٩0-9]+\s*(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)',
+                             text_of(m.group(0)).translate(AR)):
                 continue
             head = s[:m.start()]
             h2 = re.findall(r'<h2>([^<]*)</h2>', head)
