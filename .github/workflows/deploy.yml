@@ -21,6 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # تاريخ git هو مصدر lastmod و datePublished. بالـcheckout الضحل (الافتراضي)
+          # كل ملف بيرجع كوميت واحد = وقت البناء، وده اللي خلّى ٣٢٤٦ رابط في السيتماب
+          # بنفس الـlastmod.
+          fetch-depth: 0
+
+      - name: Real dates for every page, from git
+        # أول ظهور للرابط وآخر كوميت لمس الملف. مفيش تاريخ = مفيش تاج (ممنوع وقت البناء).
+        run: python3 scripts/build_page_dates.py
 
       - name: The mandatory governorate notes are on the pages
         # السطور دي بتتحقن بسكربت منفصل، فأي إعادة توليد لصفحات المحافظات بتمسحها
@@ -90,6 +99,7 @@ jobs:
         # كانوا بيتشغّلوا بالإيد، ففضلوا متأخرين: ٥ صفحات موجودة ومش في السيتماب
         # (منهم الأقصر وكفر الشيخ)، وفهرس البحث مكانش فيه صفحات /idx/ الجديدة.
         run: |
+          python3 scripts/build_published_dates.py dist
           python3 scripts/build_sitemap.py dist
           python3 scripts/build_search_index.py
 
@@ -285,6 +295,12 @@ jobs:
       - name: Every search-index path is a page that exists
         # ٢٨ ديسمبر: ١٧ مدخل تحت بادئة عربية كانوا ٤٠٤. مدخل ميت = فشل بناء.
         run: python3 scripts/gate_search_paths.py dist
+
+      - name: Every date on a page or in the sitemap is a real date from git
+        # ٢٨ ديسمبر: صفر صفحة فيها datePublished، و٣٢٤٦ lastmod كلهم وقت البناء.
+        # البوابة بتفشل لو تاريخ على صفحة مش أول ظهورها، أو تاريخ مخترع لصفحة ملهاش
+        # تاريخ، أو lastmod مش آخر كوميت لمس الصفحة. اتجرّبت بالسلب بأربع حالات.
+        run: python3 scripts/gate_page_dates.py dist
 
       - name: Every /w/ search result has a real file behind it
         # ٢٨ ديسمبر: ١٨ ورقة في assets/data/search-index.json كان `u` بتاعها مسار

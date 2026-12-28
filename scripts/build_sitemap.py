@@ -13,7 +13,7 @@
 
 الاستخدام: python3 scripts/build_sitemap.py dist [--dry]
 """
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
 
 BASE = 'https://emtehanaty.com'
 HOSTED = {}
@@ -24,6 +24,7 @@ try:
 except OSError:
     HOSTED = {}
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = HERE
 
 
 def redirect_sources():
@@ -92,17 +93,39 @@ def _newer(a, b):
         return a > b
 
 
+DATES = None
+
+
+def page_dates():
+    """خريطة المسار → آخر كوميت لمس الملف، من data/page-dates.json.
+
+    قبل كده كل ملف كان بيتعمله `git log` لوحده، وفي CI (checkout ضحل) كل ملف بيرجع
+    كوميت واحد = وقت البناء، فـ٣٢٤٦ رابط طلعوا بنفس الـlastmod. دلوقتي: تاريخ حقيقي
+    من الخريطة، ومفيش تاريخ = مفيش lastmod. ومفيش «نكمّل على اللي في السيتماب القديم»
+    — القيم القديمة كانت كلها وقت البناء، فتمريرها كان بيثبّت الكدب للأبد.
+    """
+    global DATES
+    if DATES is None:
+        f = os.path.join(ROOT, 'data/page-dates.json')
+        if not os.path.isfile(f):
+            # مفيش خريطة = مفيش lastmod لأي صفحة، وده بيبان كإنه «مفيش تغيير».
+            # الفشل هنا أوضح من سيتماب ساكت من غير تواريخ.
+            raise SystemExit('FAIL: data/page-dates.json مش موجود — شغّل scripts/build_page_dates.py')
+        DATES = json.load(open(f, encoding='utf-8'))['paths']
+    return DATES
+
+
 def git_date(rel):
-    try:
-        d = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%cI', '--', rel],
-                           capture_output=True, text=True).stdout.strip()
-        return d
-    except Exception:
-        return ''
+    d = page_dates().get(rel.replace(os.sep, '/'))
+    return d['last'] if d else ''
 
 
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else 'dist'
+    if os.path.isdir(os.path.join(root, 'dist')) or os.path.isdir(os.path.join(root, 'scripts')):
+        # تشغيل المولّد على جذر الريبو بيضم dist/ جواه: طلع ٦٤٩٢ رابط فيهم /dist/about/.
+        # المولّد بيقرا الشجرة اللي هتتنشر بس.
+        raise SystemExit('FAIL: %s جذر ريبو مش مجلد نشر — شغّله على dist' % root)
     dry = '--dry' in sys.argv
     prev = old_lastmod(os.path.join(root, 'sitemap.xml'))
     rows, added, dropped, dated = [], [], [], 0
@@ -112,10 +135,7 @@ def main():
             if path in prev:
                 dropped.append(path)
             continue
-        lm = prev.get(path, '')
-        gd = git_date(os.path.join(root, disk).replace(root + os.sep, ''))
-        if gd and (not lm or _newer(gd, lm)):
-            lm = gd
+        lm = git_date(os.path.join(root, disk).replace(root + os.sep, ''))
         if lm:
             dated += 1
         rows.append((path, lm))
