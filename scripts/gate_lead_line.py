@@ -46,9 +46,20 @@ def lead_attrs(html):
     return (d.group(1) if d else None), (mo.group(1) if mo else None)
 
 
+SPECIAL = ('مكفوفين', 'صم', 'ضعاف السمع', 'إعاقة', 'احتياجات', 'دمج')
+
+
+def drop_special(html):
+    """يشيل أقسام الفئات الخاصة (مكفوفين/صم/…): الـlead بيوصف الطالب العادي،
+    وسطور الفئات ليها تواريخها الأقدم — فمش هي اللي تحدد «أول امتحان»."""
+    def keep(m):
+        return '' if any(w in m.group(1) for w in SPECIAL) else m.group(0)
+    return re.sub(r'<section class="gsec">\s*<h2>(.*?)</h2>.*?</section>', keep, html, flags=re.S)
+
+
 def table_first(html, year=2027):
     best = None
-    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', html, flags=re.S | re.I):
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', drop_special(html), flags=re.S | re.I):
         # أول ٣ خانات بس (الفئة · من · إلى). خانة المصدر فيها تاريخ النشر، ولو
         # اتقريت كتاريخ امتحان الصفحة كلها تبقى غلط.
         for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)[:3]:
