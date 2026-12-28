@@ -29,14 +29,21 @@ def slug(s):
     return re.sub(r'\s+', '-', s).strip('-')
 
 
+BEACON = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beacon.html'),
+              encoding='utf-8').read()
+
+
 def shell(title, desc, canonical, body):
-    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head>\n<meta charset="utf-8">\n'
+    # البيكن كان ناقص من كل صفحات /idx/ (٤٥٨ صفحة) — العائلة الوحيدة اللي مش بتعدّ
+    # زوارها. البلوك واحد، متقرأ من ملف بدل ما يتنسخ في كل مولّد.
+    head = ('<!doctype html>\n<html lang="ar" dir="rtl"><head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s | امتحاناتي</title>\n'
             '<meta name="description" content="%s">\n'
             '<link rel="canonical" href="https://emtehanaty.com%s">\n'
-            '<link rel="stylesheet" href="/assets/style.css">\n</head>\n<body>\n'
-            '<main>\n%s\n</main>\n</body></html>\n' % (esc(title), esc(desc), canonical, body))
+            '<link rel="stylesheet" href="/assets/style.css">\n')
+    return (head + BEACON + '\n</head>\n<body>\n<main>\n%s\n</main>\n</body></html>\n') % (
+        esc(title), esc(desc), canonical, body)
 
 
 def main(root='dist'):
