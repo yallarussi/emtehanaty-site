@@ -249,7 +249,7 @@ def main(apply=False):
                 b.append('<section class="gsec"><h2>%s — %s</h2>' % (esc(sec), esc(lab)))
                 b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
                          '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
-                for r in sorted(grp, key=lambda x: day_of(x['date'])):
+                for r in sorted(grp, key=lambda x: (parse_day(x['date']) or datetime.date(2099, 1, 1))):
                     b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
                              '<td>%s</td></tr>'
                              % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']),
@@ -285,7 +285,7 @@ def main(apply=False):
                         b.append('<p class="muted" style="font-size:13px">اللافتة: <b>%s</b> · <a href="%s" rel="nofollow noopener">المصدر — شبابيك 23 ديسمبر 2026</a></p>' % (esc(lab), esc(grp[0]['source_url'])))
                         b.append('<div class="tw"><table class="tbl"><tbody><tr><td><b>اليوم والتاريخ</b></td><td><b>المادة</b></td>'
                                  '<td><b>الزمن</b></td><td><b>الوقت</b></td><td><b>المصدر</b></td></tr>')
-                        for r in sorted(grp, key=lambda x: day_of(x['date'])):
+                        for r in sorted(grp, key=lambda x: (parse_day(x['date']) or datetime.date(2099, 1, 1))):
                             b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><bdi dir="ltr">%s</bdi></td>'
                                      '<td><a href="%s" rel="nofollow noopener">صورة</a></td></tr>'
                                      % (esc(day_of(r['date'])), esc(r['subject']), esc(r['duration']), esc(r['time']), esc(r['source_url'])))
