@@ -30,6 +30,7 @@ UA = "Mozilla/5.0 (compatible; emtehanaty-audit/1.0)"
 
 
 def get(url, timeout=20):
+    url = enc(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -39,8 +40,16 @@ def get(url, timeout=20):
         return f"__ERR__{e}"
 
 
+def enc(url):
+    """المسار العربي لازم يتبعت مُرمّز. الرابط الخام بيرجع ٤٠٠ من الحافة،
+    وده كان بيتسجل «مش ٢٠٠» على ٥ صفحات سليمة في عيّنة اللايف."""
+    p = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path), p.query, ''))
+
+
 def head_status(url, timeout=12):
     """الحالة من غير تتبع تحويلات — ٣٠١ مش ٢٠٠."""
+    url = enc(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
 
     class NoRedirect(urllib.request.HTTPRedirectHandler):
