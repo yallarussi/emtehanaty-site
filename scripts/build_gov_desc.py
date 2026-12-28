@@ -52,6 +52,8 @@ def main(root):
                       and 'إلى' in re.sub(r'<[^>]+>', ' ', t.split('</tr>')[0])]
         rows = sum(t.count('<tr') - 1 for t in range_tabs) if range_tabs else None
         ds = []
+        # التواريخ من كل جدول فيه «من/إلى» — صف «المواد اللي ما تضافش» عند بورسعيد
+        # `date_to` بتاعه فاضي (يوم واحد)، وكان بيتحسب مش موجود فيرفع أول موعد.
         for t in tabs:
             hdr = re.sub(r'<[^>]+>', ' ', t.split('</tr>')[0])
             if not ('من' in hdr and 'إلى' in hdr):

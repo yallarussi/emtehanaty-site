@@ -46,6 +46,7 @@ def lead_attrs(html):
     return (d.group(1) if d else None), (mo.group(1) if mo else None)
 
 
+TYPE_WORDS = ('أساسية', 'مستوى رفيع', 'غير مضافة', 'غير المضافة', 'مكفوفين', 'صم', 'ضعاف السمع')
 SPECIAL = ('مكفوفين', 'صم', 'ضعاف السمع', 'إعاقة', 'احتياجات', 'دمج')
 
 
