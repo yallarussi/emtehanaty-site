@@ -200,6 +200,12 @@ jobs:
         # صفحة الهايب بس هي اللي بتوصلها على بعد خطوة من إنها تبقى مش موجودة.
         run: python3 scripts/gate_gov_xlinks.py dist
 
+      - name: The first-exam line and the lead line say the same day
+        # ٢٨ ديسمبر: بورسعيد كان سطرها «أول امتحان ٩ يناير» واللي تحته «٢ يناير».
+        # القاعدة: التاريخين متساويين، إلا لو السطر سمّى نطاقه وسطر أول امتحان سمّى
+        # نطاقه كمان. وأي عدد صفوف على السطر لازم يساوي صفوف الجدول تحته.
+        run: python3 scripts/gate_first_exam_line.py dist/dates/index.html
+
       - name: Every governorate page has an inbound link from another page
         # ٢٧ ديسمبر: /gov/dakahlia/ كانت في السيتماب ومفيش ولا صفحة بتوصلها.
         # البوابة بتقيس كل عائلات صفحات المحافظات (gov/ و dates/gov/)، والاستثناءات
