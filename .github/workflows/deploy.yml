@@ -156,6 +156,11 @@ jobs:
         # تاريخ تاني. الأرقام بتتقرا من الصفحة، والصياغة تفضل صياغة المكتب.
         run: python3 scripts/build_gov_desc.py dist
 
+      - name: The non-added-subjects table comes from one file, on both pages
+        # ٢٨ ديسمبر: الجدول ده كان مكتوب بالإيد في /dates/ بس. المكتب قرر يظهر في
+        # المكانين — نفس البلوك من data/gov/<slug>-nonadded.csv.
+        run: python3 scripts/build_gov_nonadded.py --apply dist
+
       - name: The governorate's rows in /dates/ are the same rows as its page
         # ٢٨ ديسمبر: جدول بورسعيد في /dates/ كان فيه صفين مش على صفحة المحافظة.
         # الاستثناءات المقيسة في scripts/dates-gov-exceptions.txt بتاريخ انتهاء
