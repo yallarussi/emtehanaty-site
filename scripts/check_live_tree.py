@@ -103,6 +103,20 @@ if os.path.exists(tree_sitemap):
     tree_count = len(re.findall(r'<loc>([^<]+)</loc>', open(tree_sitemap, encoding='utf-8').read()))
     print('sitemap urls: live %d | tree %d' % (live_count, tree_count))
     if live_count != tree_count:
+        # الـCDN ممكن يخدم سيتماب النسخة القديمة لثواني بعد الرفع (run ٣٤٤: ٣٢٤٦ مقابل ٣٢٤٥
+        # والفرق اتقفل لوحده). بنعيد القراءة قبل ما نفشل — الفحص مش هيعدّي بفرق حقيقي.
+        for i in range(3):
+            time.sleep(8)
+            again = get(BASE + '/sitemap.xml?livecheck=%d' % (i + 2), attempts=1, backoff=0)
+            if again is None:
+                continue
+            n = len(re.findall(r'<loc>([^<]+)</loc>', again))
+            print('  إعادة قراءة السيتماب %d: live %d' % (i + 1, n))
+            if n == tree_count:
+                locs = re.findall(r'<loc>([^<]+)</loc>', again)
+                live_count = n
+                break
+    if live_count != tree_count:
         counts_bad.append('sitemap count: live %d, tree %d' % (live_count, tree_count))
 else:
     counts_bad.append('the tree has no sitemap.xml to compare against')

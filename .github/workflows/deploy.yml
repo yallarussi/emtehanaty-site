@@ -219,6 +219,12 @@ jobs:
         # فجوجل شاف ٧ صفحات بتقول إنها القاهرة واختار واحدة. الفحص بالإيد مش كفاية.
         run: python3 scripts/gate_gov_meta.py --dir dist/dates/gov
 
+      - name: No two blocks share a label on the same governorate page
+        # ٢٨ ديسمبر، القليوبية: بلوكين لافتتهم «تغطية صحيفية» — واحد لكل أيام الامتحان
+        # والتاني للمواد الأساسية. الطالب بيقرا سطرين لنفس الصف وميعرفش يفرّق.
+        # البوابة بتفشل لو نفس الصف (محافظة + لافتة + اسم الصف) جاي من نوعين مصدر.
+        run: python3 scripts/gate_gov_labels.py
+
       - name: Refuse to publish a tree that loses live pages
         # The pages the live sitemap advertises are the promise this deploy keeps.
         # A branch built from a stale clone, or a rebuild that skips a folder, takes
