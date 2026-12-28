@@ -113,7 +113,7 @@ def main(apply=False):
         _seen, _u = set(), []
         for _r in rows:
             _k = (_r.get('section_title',''), _r.get('label',''), _r.get('shift',''),
-                  _r.get('from',''), _r.get('to',''), _r.get('source_url',''))
+                  _r.get('date_from',''), _r.get('date_to',''), _r.get('source_url',''))
             if _k in _seen:
                 continue
             _seen.add(_k); _u.append(_r)
