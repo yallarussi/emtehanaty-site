@@ -17,6 +17,8 @@
 import sys, re, json, argparse
 from datetime import date
 
+TYPES = ('أساسية', 'مستوى رفيع', 'المواد غير المضافة للمجموع', 'مكفوفين', 'صم')
+VARIANTS = ('ما تضافش', 'ما بتتضافش', 'ما تضاف', 'غير المضافة', 'خارج المجموع')
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'])}
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
@@ -86,6 +88,13 @@ def check(path, year=2027):
             return {'file': path, 'ok': False, 'why': f'data-lead-most مش ISO: {raw_most!r}'}
         if lm < ld:
             return {'file': path, 'ok': False, 'why': f'data-lead-most {lm} قبل data-lead-date {ld}'}
+    # تاريخ بلا نوع ممنوع: القارئ لازم يعرف نوع أول امتحان. الأنواع خمسة، والنوع
+    # بيتولّد من البيانات في lead.csv (scripts/normalize_lead_types.py).
+    pm = re.search(r'<p[^>]*class="[^"]*\blead\b[^"]*"[^>]*>(.*?)</p>', html, re.S | re.I)
+    lead_txt = re.sub(r'<[^>]+>', '', pm.group(1)) if pm else ''
+    if not any(t in lead_txt for t in TYPES) and not any(v in lead_txt for v in VARIANTS):
+        return {'file': path, 'ok': False, 'lead_date': str(ld),
+                'why': 'الـlead فيه تاريخ من غير نوع (أساسية · مستوى رفيع · غير المضافة · مكفوفين · صم)'}
     tf = table_first(html, year)
     if tf is None:
         return {'file': path, 'ok': False, 'why': 'مفيش تواريخ في الجدول', 'lead_date': str(ld)}
