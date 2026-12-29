@@ -27,8 +27,25 @@ COUNT = re.compile(r'([٠-٩\d]+)\s+صور')
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 
+EXC = os.path.join(ROOT, 'scripts', 'image-claims-exceptions.txt')
+
+
+def exceptions():
+    out = {}
+    if os.path.exists(EXC):
+        for line in open(EXC, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            parts = line.split('\t')
+            if len(parts) >= 2:
+                out[parts[0]] = parts[1]
+    return out
+
+
 def main(paths):
     fails = []
+    exc = exceptions()
     for p in paths:
         s = open(p, encoding='utf-8').read()
         slug = os.path.basename(os.path.dirname(p))
@@ -48,6 +65,8 @@ def main(paths):
             line += ' · الادّعاء بيقول %d' % need
         if ok:
             print('✅', line)
+        elif slug in exc:
+            print('⚠️ ', line, '— مستثناة: %s' % exc[slug])
         else:
             why = []
             if bad_words:
