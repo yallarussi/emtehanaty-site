@@ -1,0 +1,529 @@
+{
+ "package": "g3s-g1s-books-29dec",
+ "built_at": "2026-12-29T09:47+02:00",
+ "source": "studentbooks.moe.gov.eg books.json — الفصل الدراسى الأول",
+ "method_year": "pdftoppm دقة ٥٥ + قص الشريط السفلي ٢٦٪ من الغلاف + لصق ١٠ أغلفة في صورة. الفحص على الشريط السفلي مش الغلاف كامل — سنة مطبوعة أعلى الغلاف مش هتظهر.",
+ "g3s": {
+  "total": 38,
+  "ours": 0,
+  "missing": 38,
+  "year_2026_2027": 25,
+  "items": [
+   {
+    "subject": "اللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة العربية-القصة",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Story_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة العربية-القواعد الأساسية للنحو والصرف",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_NAHO_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإنجليزية-لغة أجنبية أولى",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإنجليزية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى-القصة",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الألمانية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإيطالية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Italiano_language_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإسبانية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Espanol_language_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "التربية الدينية الإسلامية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "التربية الدينية المسيحية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الكيمياء باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الكيمياء باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الكيمياء باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الفيزياء باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الفيزياء باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الفيزياء باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الأحياء باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الأحياء باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الأحياء باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "التاريخ",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الجغرافيا السياسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Geography_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "تكنولوجيا المعلومات والاتصالات باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_AR_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "تكنولوجيا المعلومات والاتصالات باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_EN_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "التربية الوطنية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "علم النفس والاجتماع",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Psychology_Sociology_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات البحتة باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ARABIC_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات البحتة باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ENGLISH_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات البحتة باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_FRENCH_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات التطبيقية باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ARABIC_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات التطبيقية باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ENGLISH_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات التطبيقية باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_FRENCH_Sec3.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "الإحصاء باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Arabic_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الإحصاء باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_English_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الإحصاء باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Fr_Sec3.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   }
+  ],
+  "no_label": 13
+ },
+ "g1s": {
+  "total": 24,
+  "ours": 4,
+  "missing": 20,
+  "year_2026_2027": 3,
+  "items": [
+   {
+    "subject": "اللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf",
+    "ours": true,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة العربية-القصة",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Arabic_language_STORY_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة العربية-القواعد الأساسية للنحو والصرف",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf",
+    "ours": true,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإنجليزية-لغة أجنبية أولى",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإنجليزية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_second_language_secondary1.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "العلوم المتكاملة باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "العلوم المتكاملة باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "العلوم المتكاملة باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_AR_Tr1_Secondary.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات باللغة الإنجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_EN_Tr1_Secondary.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الرياضيات باللغة الفرنسية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_FR_Tr1_Secondary.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "التاريخ",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/History_Sec1_Tr1.pdf",
+    "ours": true,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "الفلسفة والمنطق",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Philosophy_and_Logic_Tr1_1sec.pdf",
+    "ours": true,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_Sec1_Tr1.pdf.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_WB_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": "طبعة ٢٠٢٦/٢٠٢٧",
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية أولى-القصة",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_STORY_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الفرنسية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الألمانية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Deutschl_anguage_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإيطالية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Italiano_language_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "اللغة الإسبانية-لغة أجنبية ثانية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Espanol_language_Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "التربية الدينية الإسلامية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/deen_islamy_1sec_t1_t2.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "التربية الدينية المسيحية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Christian_1sec_t1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "البرمجة والذكاء الاصطناعي باللغة العربية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_AR__Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   },
+   {
+    "subject": "البرمجة والذكاء الاصطناعي باللغة الانجليزية",
+    "type": "كتاب الطالب",
+    "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_EN__Sec1_Tr1.pdf",
+    "ours": false,
+    "year_label": null,
+    "kind": "PDF"
+   }
+  ],
+  "no_label": 21
+ },
+ "old_editions_found": 0,
+ "rules": [
+  "السنة من الغلاف بالعين — مش من المسار ومش من الطبقة النصية.",
+  "سنة ظهرت → لافتة «طبعة ٢٠٢٦/٢٠٢٧».",
+  "سنة مش ظاهرة → **مفيش لافتة خالص**. لا «غير مطبوع» ولا «غير معروف». السكوت مش كدب، والادّعاء كدب.",
+  "عنوان الصفحة «كتب الوزارة للعام الدراسي ٢٠٢٦/٢٠٢٧» — ده عن القايمة، وده صح.",
+  "حدّ الفحص: الشريط السفلي ٢٦٪ من الغلاف — سنة مطبوعة فوق مش هتظهر، وده سبب غياب اللافتة مش غياب السنة."
+ ],
+ "note_changed": "اتشالت لافتة «الغلاف مش مطبوع عليه سنة» بقرار الأب ٢٩/١٢ ٩:٤٧ — لأن الفحص على جزء من الغلاف مش الغلاف كله."
+}
