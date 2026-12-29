@@ -25,8 +25,9 @@ def build_in_tmp():
                     ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     os.makedirs(os.path.join(tmp, 'dates', 'gov', 'cairo'))
     shutil.copy2(SHELL, os.path.join(tmp, 'dates', 'gov', 'cairo', 'index.html'))
+    env = dict(os.environ, GEN_DRIFT_INNER='1')  # من غير الحارس، وإلا ندور على نفسنا
     r = subprocess.run([sys.executable, 'scripts/build_gov_all.py', '--apply'],
-                       cwd=tmp, capture_output=True, text=True)
+                       cwd=tmp, capture_output=True, text=True, env=env)
     if r.returncode != 0:
         shutil.rmtree(tmp, ignore_errors=True)
         print('FAIL check-gen-drift: المولّد نفسه وقع')

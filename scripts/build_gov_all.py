@@ -93,6 +93,25 @@ def day(d):
     return '%s %d %s %d' % (WD[dt.weekday()], dt.day, MON[dt.month-1], dt.year)
 
 
+def drift_guard(apply_):
+    """الكتابة في الشجرة ممنوعة من غير ما تشوف الانحراف الأول.
+
+    البوابة اليومية بتصرخ، لكن ده مش كفاية: اللي بيشغّل المولّد بالإيد مش بيفتح CI.
+    فالرفض هنا — والاستثناء الوحيد --force، وبيطبع نفس الجدول قبل ما يكتب.
+    """
+    import subprocess
+    if not apply_ or os.environ.get('GEN_DRIFT_INNER') == '1':
+        return
+    r = subprocess.run([sys.executable, 'scripts/check-gen-drift.py'],
+                       capture_output=True, text=True)
+    out = (r.stdout or '').strip()
+    if out:
+        print(out)
+    if r.returncode != 0 and '--force' not in sys.argv:
+        print('FAIL: المولّد رفض يكتب. الفرق فوق — شوفه، وبعدها --force لو قبلته.')
+        sys.exit(1)
+
+
 def main(apply=False):
     summ = list(csv.DictReader(open(S+'summary.csv', encoding='utf-8-sig')))
     leads = {}
@@ -348,4 +367,5 @@ def main(apply=False):
 
 
 if __name__ == '__main__':
+    drift_guard('--apply' in sys.argv)
     main('--apply' in sys.argv)
