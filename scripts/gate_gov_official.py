@@ -24,9 +24,10 @@ STRIP = re.compile(r'<(nav|header|footer)[^>]*>.*?</\1>', re.S)
 
 def page_state(path):
     h = open(path, encoding='utf-8', errors='replace').read()
+    # الصفحة كلها: العنوان وog:description بيدّعوا «رسمي» برضه، والزائر بيشوفهم في
+    # نتيجة البحث. جيزة والسويس بيدّعوا في الهيدر بس — ولذلك الاتنين محسوبين.
     body = STRIP.sub('', h)
-    main = body.split('<main', 1)[-1].split('</main>', 1)[0] if '<main' in body else body
-    claims = bool(WORD.search(main))
+    claims = bool(WORD.search(body))
     has_link = any(o in h for o in OFFICIAL)
     return claims, has_link
 
@@ -49,9 +50,7 @@ def main(argv):
             except Exception as e:
                 bad.append(slug + '(fetch)')
                 continue
-            body = STRIP.sub('', h)
-            main_html = body.split('<main', 1)[-1].split('</main>', 1)[0] if '<main' in body else body
-            if WORD.search(main_html) and not any(o in h for o in OFFICIAL):
+            if WORD.search(STRIP.sub('', h)) and not any(o in h for o in OFFICIAL):
                 bad.append(slug)
         print('FAIL gate_gov_official: %d من %d صفحة بتقول «رسمي» من غير رابط حكومي' % (len(bad), total)
               if bad else 'OK gate_gov_official: %d صفحة، كل «رسمي» معاه رابط' % total)
