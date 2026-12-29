@@ -62,7 +62,7 @@ def table(g):
                       for i, s in enumerate(g['sources']))
     out = ['<section class="gsec">',
            '<h2>%s — %s</h2>' % (g['cat'], g['grade']),
-           '<p class="muted" style="font-size:13px">صورة جدول من المديرية: المستند مختوم وموقّع من مديرية التربية والتعليم، '
+           '<p class="muted" style="font-size:13px">صورة جدول من المديرية: المستند الصادر من مديرية التربية والتعليم، '
            'والصور مستضافة عند صباح مصر (%s)، والتجميع على <a href="%s" rel="nofollow noopener">مرصد</a>.</p>'
            % (imgs, g['sources'][0]['page']),
            '<table class="tbl" data-sched="source"><tbody>',
@@ -95,7 +95,7 @@ def main():
         if not groups:
             print('مفيش بيانات لـ', key); continue
         title = 'جدول امتحانات محافظة %s الترم الأول 2026/2027 | امتحاناتي' % name
-        desc = ('جدول امتحانات الترم الأول 2026/2027 في محافظة %s: %d جدول منقولة من صور رسمية مختومة، '
+        desc = ('جدول امتحانات الترم الأول 2026/2027 في محافظة %s: %d جدول منقولة من صور المستند الصادر من المديرية، '
                 'كل صف جنبه مصدره.' % (name, len(groups)))
         url = 'https://emtehanaty.com/gov/%s/' % slug
         h = head
@@ -107,7 +107,7 @@ def main():
         h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, h, count=1)
         body = ['<main>', '<div class="wrap">',
                 '<h1>جدول امتحانات محافظة %s — الترم الأول 2026/2027</h1>' % name,
-                '<p>جداول امتحانات الترم الأول 2026/2027 في محافظة %s، منقولة من صور المستندات الرسمية المختومة. '
+                '<p>جداول امتحانات الترم الأول 2026/2027 في محافظة %s، منقولة من صور المستندات الرسمية الصادرة من المديرية. '
                 'الصفوف زي ما هي في الصورة، وأي خانة مش مقروءة مكتوب فيها كده.</p>' % name,
                 '<p class="muted" style="font-size:13px">عدد الجداول على الصفحة: %d · '
                 '<a href="/dates/">كل المحافظات</a></p>' % len(groups)]

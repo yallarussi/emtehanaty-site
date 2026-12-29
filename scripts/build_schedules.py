@@ -98,7 +98,7 @@ def block_html(title, g):
     page = g['sources'][0]['page']
     out = ['<section class="gsec">',
            '<h3>%s</h3>' % title,
-           '<p class="muted" style="font-size:13px">صورة جدول من المديرية: المستند مختوم وموقّع من مديرية التربية والتعليم، '
+           '<p class="muted" style="font-size:13px">صورة جدول من المديرية: المستند الصادر من مديرية التربية والتعليم، '
            'والصور مستضافة عند صباح مصر (%s)، والتجميع على <a href="%s" rel="nofollow noopener">مرصد</a>. '
            'الصفوف منقولة من الصور زي ما هي، وأي خانة مش مقروءة مكتوب فيها كده.</p>' % (imgs, page),
            '<table class="tbl" data-sched="source"><tbody>',

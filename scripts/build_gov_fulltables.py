@@ -29,7 +29,7 @@ def block_for(slug, key=None):
     rows = sum(len(g['rows']) for g in groups)
     block = [START,
              '<section class="gsec"><h2 id="fulltables">الجداول الكاملة من مستند المديرية</h2>',
-             '<p class="muted" style="font-size:13px">%d جدول · %d صف، منقولة من صور المستند المختوم '
+             '<p class="muted" style="font-size:13px">%d جدول · %d صف، منقولة من صور المستند الصادر من المديرية '
              'والموقّع. نفس الجداول اللي كانت على <code>/gov/%s/</code> قبل ما تتنقل هنا.</p>'
              % (len(groups), rows, slug)]
     block += [table(g) for g in groups]
@@ -48,7 +48,7 @@ def main(apply_):
         rows = sum(len(g['rows']) for g in groups)
         block = [START,
                  '<section class="gsec"><h2 id="fulltables">الجداول الكاملة من مستند المديرية</h2>',
-                 '<p class="muted" style="font-size:13px">%d جدول · %d صف، منقولة من صور المستند المختوم '
+                 '<p class="muted" style="font-size:13px">%d جدول · %d صف، منقولة من صور المستند الصادر من المديرية '
                  'والموقّع. نفس الجداول اللي كانت على <code>/gov/%s/</code> قبل ما تتنقل هنا.</p>'
                  % (len(groups), rows, slug)]
         block += [table(g) for g in groups]
