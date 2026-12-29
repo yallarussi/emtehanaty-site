@@ -102,7 +102,7 @@ def drift_guard(apply_):
     فالرفض هنا — والاستثناء الوحيد --force، وبيطبع نفس الجدول قبل ما يكتب.
     """
     import subprocess
-    if not apply_ or os.environ.get('GEN_DRIFT_INNER') == '1':
+    if not apply_ or os.environ.get('GEN_DRIFT_INNER') == '1' or only_slugs():
         return
     r = subprocess.run([sys.executable, 'scripts/check-gen-drift.py'],
                        capture_output=True, text=True)
@@ -119,6 +119,21 @@ def drift_guard(apply_):
         print('متكملش قبل ما مكتب نافذة يناير يقول أيها صح.')
         print('!' * 72)
         print()
+
+
+def only_slugs():
+    """--only <slug>[,<slug>]: اكتب الصفحات دي بس.
+
+    السبب: أي إعادة توليد شاملة بتمسح اللي الخطوات اللي بعدها ضافته (الملاحظات،
+    سطر الفرق، الجداول الكاملة). لما المطلوب صفحة واحدة جديدة، مفيش سبب نلمس ٢٣ صفحة.
+    مع --only الانحراف مبيتحسبش، لأن اللي بيتكتب صفحات مش موجودة أصلًا.
+    """
+    for i, a in enumerate(sys.argv):
+        if a == '--only' and i + 1 < len(sys.argv):
+            return {x.strip() for x in sys.argv[i + 1].split(',') if x.strip()}
+        if a.startswith('--only='):
+            return {x.strip() for x in a.split('=', 1)[1].split(',') if x.strip()}
+    return set()
 
 
 def main(apply=False):
@@ -167,6 +182,9 @@ def main(apply=False):
                 _s2.add(_k); _u2.append(_r)
             dayrows = _u2
         if slug in ('cairo','giza','qena'):
+            continue
+        ONLY = only_slugs()
+        if ONLY and slug not in ONLY:
             continue
         if not rows and not dayrows:
             out.append((name, slug, 0, 0, 0)); continue

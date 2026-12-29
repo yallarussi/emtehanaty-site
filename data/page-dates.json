@@ -1,5 +1,5 @@
 {
-"source": "git log --diff-filter=AMR --name-only (546 commits)",
+"source": "git log --diff-filter=AMR --name-only (550 commits)",
 "paths": {
 "404.html": {
 "first": "2026-12-19",
@@ -11895,7 +11895,7 @@
 },
 "g/g1s/integrated-science/index.html": {
 "first": "2026-12-20",
-"last": "2026-12-26"
+"last": "2026-12-29"
 },
 "g/g1s/italian-arabic-history/index.html": {
 "first": "2026-12-19",
@@ -11983,7 +11983,7 @@
 },
 "g/g1s/weekly-arabic/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-chinese-second-language-old/index.html": {
 "first": "2026-12-19",
@@ -11995,15 +11995,15 @@
 },
 "g/g1s/weekly-christian-education/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-english-first-language/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-french-first-language/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-french-second-language/index.html": {
 "first": "2026-12-19",
@@ -12011,7 +12011,7 @@
 },
 "g/g1s/weekly-german-second-language/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-history/index.html": {
 "first": "2026-12-19",
@@ -12027,11 +12027,11 @@
 },
 "g/g1s/weekly-islamic-education/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-italian-second-language/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-math-arabic/index.html": {
 "first": "2026-12-19",
@@ -12039,7 +12039,7 @@
 },
 "g/g1s/weekly-math-english/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-philosophy-logic/index.html": {
 "first": "2026-12-19",
@@ -12047,7 +12047,7 @@
 },
 "g/g1s/weekly-programming-ai-arabic/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g1s/weekly-programming-ai-english/index.html": {
 "first": "2026-12-19",
@@ -12055,7 +12055,7 @@
 },
 "g/g1s/weekly-spanish-second-language/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g2p/agriculture-skills/index.html": {
 "first": "2026-12-20",
@@ -12595,15 +12595,15 @@
 },
 "g/g3s/arabic/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/biology/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/chemistry/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/chinese2/index.html": {
 "first": "2026-12-19",
@@ -12611,7 +12611,7 @@
 },
 "g/g3s/dynamics/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/economics/index.html": {
 "first": "2026-12-19",
@@ -12619,7 +12619,7 @@
 },
 "g/g3s/english2/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/french/index.html": {
 "first": "2026-12-19",
@@ -12627,15 +12627,15 @@
 },
 "g/g3s/french1/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/french2/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/geography/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/geology/index.html": {
 "first": "2026-12-19",
@@ -12651,11 +12651,15 @@
 },
 "g/g3s/german2/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/history/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
+},
+"g/g3s/ict/index.html": {
+"first": "2026-12-29",
+"last": "2026-12-29"
 },
 "g/g3s/index.html": {
 "first": "2026-12-19",
@@ -12667,11 +12671,11 @@
 },
 "g/g3s/italian2/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/math_pure_alg/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/math_pure_calc/index.html": {
 "first": "2026-12-19",
@@ -12683,7 +12687,7 @@
 },
 "g/g3s/national/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-29"
 },
 "g/g3s/philosophy/index.html": {
 "first": "2026-12-19",
@@ -12691,19 +12695,19 @@
 },
 "g/g3s/physics/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/psychology/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-29"
 },
 "g/g3s/rel_christian/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/rel_islamic/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/science/index.html": {
 "first": "2026-12-19",
@@ -12711,15 +12715,15 @@
 },
 "g/g3s/spanish2/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/statics/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/statistics/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-27"
+"last": "2026-12-29"
 },
 "g/g3s/stats/index.html": {
 "first": "2026-12-19",
