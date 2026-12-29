@@ -1,0 +1,31 @@
+name: gen-drift
+
+# بوابة انحراف المولّد: هل build_gov_all بيطلّع نفس صفحات /dates/gov/ اللي على الموقع؟
+#
+# ٢٩ ديسمبر ٢٠٢٦: تشغيله على الشجرة غيّر ١٨ صفحة، و٥ منها كانت هتخسر صفوف حقيقية
+# (بورسعيد −١٢، جنوب سيناء −٧، القليوبية −٧، سوهاج −٤). السبب إن خطوات بعد التوليد
+# بتضيف جداول، وأول إعادة توليد بتمسحها. البوابة بتولّد في مجلد مؤقت وتقارن — مش بتصلّح.
+#
+# مش في deploy.yml عن قصد: الفشل هنا بيعرّض الانحراف كل يوم من غير ما يقفل خط النشر.
+# لو المطلوب إنه يقفل النشر كمان، انقله كخطوة في deploy.yml.
+
+on:
+  schedule:
+    - cron: '40 6 * * *'   # ٠٨:٤٠ القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: The generator still produces the live pages
+        run: python3 scripts/check-gen-drift.py
