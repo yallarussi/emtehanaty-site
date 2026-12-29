@@ -10,6 +10,10 @@
 import csv, datetime, html, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+GOV_NOTE = ("بنعدّ كل امتحان في الجدول — بما فيها المواد غير المضافة للمجموع زي التربية الدينية. "
+            "بعض المواقع بتعدّ المواد الأساسية بس، فبتلاقي أول امتحان عندها بعد التاريخ اللي عندنا. "
+            "الرقمين صح، بس بيقيسوا حاجة مختلفة.")
+
 S = 'data/gov/'
 FULL_SLUGS = {'qalyubia'}  # محافظات ليها جداول كاملة لازم تفضل في صفحة /dates/gov/
 AD_SLOT = ('<div class="ad-slot"><div class="ad-inner"><script>\n'
@@ -329,6 +333,10 @@ def main(apply=False):
         if slug in FULL_SLUGS:
             from build_gov_fulltables import block_for
             page = page.replace('<div class="ad-slot">', block_for(slug) + '\n<div class="ad-slot">', 1)
+        # سطر فرق التواريخ (حزمة v20، ٢٩ ديسمبر): تحت جدول المواعيد، مرة واحدة على الصفحة.
+        # مكانه في المولّد مش خطوة بعده — أي إعادة توليد كانت هتمسحه.
+        if GOV_NOTE not in page and '</table>' in page:
+            page = page.replace('</table>', '</table>\n<p class="muted" style="font-size:13px;margin:.6rem 0 .2rem">' + GOV_NOTE + '</p>', 1)
         dst = 'dates/gov/%s/index.html' % slug
         if apply:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
