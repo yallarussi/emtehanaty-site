@@ -364,6 +364,12 @@ jobs:
         # الخريطة غلط) فمكانتش بتحرس حاجة — اتصلحت ٢٧ ديسمبر.
         run: python3 scripts/check_mirror_files.py dist
 
+      - name: Every image claim is backed by a displayed, self-hosted image
+        # تلات مرات في يوم: «صورة معتمدة» على الغربية، «مختومة» على الدقهلية، «٥ صور» على المنيا
+        # وصورة واحدة معروضة. الجيت بيفشل لو الادّعاء موجود ومفيش صورة، أو الصورة hotlink،
+        # أو الملف مش في الشجرة. اتجرّب بالسلب: شيل الصور من الدقهلية → فشل.
+        run: python3 scripts/gate_image_claims.py
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
