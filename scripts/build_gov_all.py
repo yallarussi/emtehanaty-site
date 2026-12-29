@@ -93,6 +93,8 @@ def day(d):
     return '%s %d %s %d' % (WD[dt.weekday()], dt.day, MON[dt.month-1], dt.year)
 
 
+# قاعدة: أي تيست للمولّد يشتغل في مجلد مؤقت أو clone نضيف، و--apply ممنوع في التيست.
+# ٢٩ ديسمبر ٢٠٢٦: تيست شغّل --apply على شجرة العمل وعدّل ١٨ صفحة، واترجعت بـgit checkout.
 def drift_guard(apply_):
     """الكتابة في الشجرة ممنوعة من غير ما تشوف الانحراف الأول.
 
@@ -110,6 +112,13 @@ def drift_guard(apply_):
     if r.returncode != 0 and '--force' not in sys.argv:
         print('FAIL: المولّد رفض يكتب. الفرق فوق — شوفه، وبعدها --force لو قبلته.')
         sys.exit(1)
+    if r.returncode != 0:
+        print()
+        print('!' * 72)
+        print('تحذير: الحيّ فيه بيانات أكتر من المولّد — التوليد هيمسحها.')
+        print('متكملش قبل ما مكتب نافذة يناير يقول أيها صح.')
+        print('!' * 72)
+        print()
 
 
 def main(apply=False):
