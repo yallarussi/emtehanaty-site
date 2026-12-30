@@ -56,9 +56,23 @@ def redirect_sources():
     return src
 
 
+def excluded_prefixes():
+    """مسارات بتفضل على الموقع وبتخرج من الـsitemap — كل سطر ليه سبب مكتوب."""
+    out = []
+    try:
+        for line in open(os.path.join(HERE, 'data', 'sitemap-exclude.txt'), encoding='utf-8'):
+            line = line.split('#')[0].split('\t')[0].strip()
+            if line:
+                out.append(line)
+    except OSError:
+        pass
+    return out
+
+
 def pages(root, empty=None):
     out = []
     redirected = redirect_sources()
+    skip = excluded_prefixes()
     for dp, dn, fn in os.walk(root):
         if 'index.html' not in fn:
             continue
@@ -67,6 +81,8 @@ def pages(root, empty=None):
         html = open(os.path.join(dp, 'index.html'), encoding='utf-8', errors='replace').read()
         if path in redirected:
             continue          # رابط بيعمل تحويل، مش صفحة
+        if any(path.startswith(x) for x in skip):
+            continue          # صفحة شغالة بس مش بنطلب فهرستها (data/sitemap-exclude.txt)
         m = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html)
         robots = (m.group(1) if m else '').lower()
         # القرار من الداتا مش من نص البانل. نص معروض للزائر بيتغيّر لغويًا في أي وقت، ومولّد
