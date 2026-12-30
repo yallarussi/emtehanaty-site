@@ -1,5 +1,5 @@
 {
-"source": "git log --diff-filter=AMR --name-only (577 commits)",
+"source": "git log --diff-filter=AMR --name-only (593 commits)",
 "paths": {
 "404.html": {
 "first": "2026-12-19",
@@ -291,7 +291,7 @@
 },
 "bac/activities-financialliteracy/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-26"
+"last": "2026-12-30"
 },
 "bac/chinese/index.html": {
 "first": "2026-12-19",
@@ -327,7 +327,7 @@
 },
 "bac/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "bac/italy/index.html": {
 "first": "2026-12-19",
@@ -12323,7 +12323,7 @@
 },
 "g/g2s/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "g/g2s/italian-english/index.html": {
 "first": "2026-12-19",
@@ -12679,7 +12679,7 @@
 },
 "g/g3s/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "g/g3s/italian/index.html": {
 "first": "2026-12-19",
@@ -13447,7 +13447,7 @@
 },
 "special-needs/index.html": {
 "first": "2026-12-20",
-"last": "2026-12-27"
+"last": "2026-12-30"
 },
 "special-needs/integration/g1s/index.html": {
 "first": "2026-12-20",
@@ -13699,7 +13699,7 @@
 },
 "w/emt-bac-a4e06e/index.html": {
 "first": "2026-12-20",
-"last": "2026-12-27"
+"last": "2026-12-30"
 },
 "w/emt-bac-a75448/index.html": {
 "first": "2026-12-20",
@@ -13823,107 +13823,107 @@
 },
 "w/emt-bac2-05b1f6/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-19abcf/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-2fdf58/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-35640e/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-4989b4/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-4ad78f/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-628ed9/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-693c23/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-6aa84b/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-6c8de1/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-79576f/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-7e7b7a/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-830b47/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-86670e/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-86b8f5/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-a29a43/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-a864ba/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-b6c0e2/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-b9f683/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-c9f271/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-cf64ef/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-d8d188/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-daefa5/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-e68d6f/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-e8d110/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-bac2-f0d215/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-28"
+"last": "2026-12-30"
 },
 "w/emt-g1p-00d5d6/index.html": {
 "first": "2026-12-21",
