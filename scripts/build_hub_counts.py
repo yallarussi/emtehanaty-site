@@ -143,12 +143,53 @@ def plan(root='dist'):
                     # الكتابة هنا بتحوّل ٢٠ لـ٠، وده أسوأ من الرقم الغلط.
                     continue
                 pairs.append((int(''.join(str(AR.index(c)) if c in AR else c for c in pm.group(1))), want, raw, key))
-            if pairs:
-                out.append((rel, head, pairs))
+            books = books_on_page(s)
+            if pairs or books:
+                out.append((rel, head, pairs, books))
     return out
 
 
 DESC = re.compile(r'(content="[^"]*?)([٠-٩0-9]+)( ملف متحقق)')
+
+
+def books_phrase(n):
+    """عربي صح مع أي عدد كتب: «كتاب واحد» · «كتابان» · «٣ كتب» · «١٢ كتابًا»."""
+    if n == 1:
+        return 'كتاب واحد'
+    if n == 2:
+        return 'كتابان'
+    if 3 <= n <= 10:
+        return '%s كتب' % ar(n)
+    return '%s كتابًا' % ar(n)
+
+
+BOOK_BLOCK = re.compile(r'<!-- books:start -->(.*?)<!-- books:end -->', re.S)
+BOOK_CLAUSE = re.compile(r'<bdi dir="ltr">[٠-٩0-9]+</bdi>\s*كتاب')
+
+
+def books_on_page(s):
+    """عدد كروت الكتب اللي الصفحة بترسمها.
+
+    ٣٠ ديسمبر ٢٠٢٦: بعد ما نزلت كتب الوزارة، الهيدر فضل بيعدّ ورق الامتحانات بس
+    (`/g/g3s/arabic/`: ٦ كروت والهيدر «٣ ورقات امتحان»). الكتاب مش ورقة في
+    `doctype-verified.json`، فعدّاد الأوراق عمره ما شافه.
+    """
+    m = BOOK_BLOCK.search(s)
+    return m.group(1).count('<div class="doc">') if m else 0
+
+
+def add_books(head, books):
+    """يحط عدد الكتب في الهيدر: يصلّح رقم موجود، أو يضيف جملة بعد أول عدّاد."""
+    if not books:
+        return head
+    if BOOK_CLAUSE.search(head):
+        return BOOK_CLAUSE.sub('<bdi dir="ltr">%s</bdi> كتاب' % ar(books), head, count=1)
+    m = re.search(r'<bdi dir="ltr">[٠-٩0-9]+</bdi>\s*[ء-ي][ء-ي ]*', head)
+    if not m:
+        return head
+    # المسافة في آخر المطابقة بتاعة الوحدة؛ لو حطينا بعدها على طول بيطلع «امتحان  و٣ كتب».
+    at = m.start() + len(m.group(0).rstrip())
+    return head[:at] + ' و' + books_phrase(books) + head[at:]
 
 
 def files_phrase(n):
@@ -181,22 +222,27 @@ def fix_desc(root, rel, kinds):
     return n
 
 
-def rewrite(head, pairs):
+def rewrite(head, pairs, books=0):
     for old, new, unit, key in pairs:
         head = re.sub(r'<bdi dir="ltr">%s</bdi>(\s*%s)' % (re.escape(ar(old)), re.escape(unit)),
                       '<bdi dir="ltr">%s</bdi>\\1' % ar(new), head, count=1)
-    return head
+    return add_books(head, books)
 
 
 def main(argv):
     _args = [a for a in argv if not a.startswith('--')]
     root = _args[0] if _args else 'dist'
     rows = plan(root)
-    changed = [(rel, [(o, n, u) for o, n, u, _ in pairs if o != n]) for rel, _, pairs in rows]
-    changed = [c for c in changed if c[1]]
+    changed = [(rel, [(o, n, u) for o, n, u, _ in pairs if o != n],
+                add_books(head, books) != head, books)
+               for rel, head, pairs, books in rows]
+    changed = [c for c in changed if c[1] or c[2]]
     if '--dry' in argv:
-        for rel, ch in changed:
-            print('  %-42s %s' % (rel, ' · '.join('%s→%s (%s)' % (ar(o), ar(n), u) for o, n, u in ch)))
+        for rel, ch, books_changed, books in changed:
+            bits = ['%s→%s (%s)' % (ar(o), ar(n), u) for o, n, u in ch]
+            if books_changed:
+                bits.append('كتب: %s' % ar(books))
+            print('  %-42s %s' % (rel, ' · '.join(bits)))
         print('dry: %d صفحة هتتغيّر من %d' % (len(changed), len(rows)))
         return 0
     if '--check' in argv:
@@ -217,8 +263,8 @@ def main(argv):
             n = fix_desc(root, rel, kinds)
             if n is not None:
                 desc_changed.append((rel, n))
-    for rel, head, pairs in rows:
-        new_head = rewrite(head, pairs)
+    for rel, head, pairs, books in rows:
+        new_head = rewrite(head, pairs, books)
         if new_head == head:
             continue
         p = os.path.join(root, rel)

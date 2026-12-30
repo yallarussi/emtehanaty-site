@@ -94,8 +94,13 @@ BOOK = re.compile(r'href="(/g/[a-z0-9]+/[a-z0-9-]+/)"')
 
 
 def book_count(root, rel):
-    # «٧ كتب» مش كروت /w/ — الكتب بطاقات مواد، كل كتاب رابطه /g/<صف>/<مادة>/.
+    # الكتب مش كروت /w/. الصفحة اللي فيها بلوك «كتب الوزارة» بتعرض كل كتاب في
+    # <div class="doc"> — ده العدد اللي الهيدر بيعدّه. الصفحة اللي مفيهاش البلوك
+    # (صفحة صف بتحط بطاقات مواد) بتتعدّ من لينكات /g/<صف>/<مادة>/ زي الأول.
     s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+    blk = re.search(r'<!-- books:start -->(.*?)<!-- books:end -->', s, re.S)
+    if blk:
+        return blk.group(1).count('<div class="doc">')
     return len(set(BOOK.findall(s)))
 
 
@@ -332,7 +337,44 @@ def audit_covered(root):
     return out, exc
 
 
+def audit_books_in_header(root):
+    """صفحة فيها كتب وورق، والهيدر بيعدّ واحد منهم بس.
+
+    ٣٠ ديسمبر ٢٠٢٦: `/g/g3s/arabic/` كان فيها ٦ كروت (٣ كتب + ٣ ورق) والهيدر
+    «٣ ورقات امتحان · مفيش نماذج إجابة منشورة». الرقم صح في مصدره (ورق الامتحانات)
+    وغلط لقاريه، لأن الكتاب مش ورقة في `doctype-verified.json` فعدّاد الأوراق عمره
+    ما شافه. القاعدة: لو الصفحة فيها كتب، الهيدر لازم يقول عددهم.
+    """
+    bad = []
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = HEAD.search(s)
+            if not m or not has_counts_header(m.group(2)):
+                continue
+            # عدد الكتب = كروت الكتب اللي بيعرضها بلوك «كتب الوزارة»، مش أي لينك /g/.
+            blk = re.search(r'<!-- books:start -->(.*?)<!-- books:end -->', s, re.S)
+            books = blk.group(1).count('<div class="doc">') if blk else 0
+            if not books:
+                continue
+            txt = re.sub(r'<[^>]+>', '', m.group(2))
+            if not re.search(r'كتاب|كتب', txt):
+                bad.append((rel, books, len(links(root, rel, is_hub(root, rel)))))
+    return bad
+
+
 def main_strict(root='dist'):
+    books_bad = audit_books_in_header(root)
+    if books_bad:
+        for rel, books, papers in books_bad[:25]:
+            print('  FAIL %s — %d كتب و%d ورقة في الصفحة، والهيدر مش بيذكر الكتب' % (rel, books, papers),
+                  file=sys.stderr)
+        print('FAIL: هيدر بيعدّ الورق بس والصفحة فيها كتب', file=sys.stderr)
+        return 1
     rows = audit_strict(root)
     uncovered, exc = audit_covered(root)
     if isinstance(exc, list):
@@ -359,6 +401,13 @@ def main_strict(root='dist'):
 
 
 def main(root='dist'):
+    books_bad = audit_books_in_header(root)
+    if books_bad:
+        for rel, books, papers in books_bad[:25]:
+            print('  FAIL %s — %d كتب و%d ورقة في الصفحة، والهيدر مش بيذكر الكتب' % (rel, books, papers),
+                  file=sys.stderr)
+        print('FAIL: هيدر بيعدّ الورق بس والصفحة فيها كتب', file=sys.stderr)
+        return 1
     base = load_base()
     rows = audit(root)
     bad, known = [], []
