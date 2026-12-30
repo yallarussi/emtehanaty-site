@@ -172,7 +172,10 @@ def main(argv):
         if not dry:
             open(p, 'w', encoding='utf-8').write(out)
         done.append((slug, mode, bool(man.get(slug) and man[slug].get('pages'))))
-    print('اتغيّرت: %d · اتخطّت: %d' % (len(done), len(skipped)))
+    from collections import Counter
+    modes = Counter(m for _, m, _ in done)
+    print('اتغيّرت: %d · اتخطّت: %d · %s' % (len(done), len(skipped),
+          ' · '.join('%s=%d' % (k, v) for k, v in sorted(modes.items()))))
     for slug, mode, has_pages in done[:5]:
         print('  %-22s %-20s شارة=%s' % (slug, mode, 'أيوه' if has_pages else 'لأ'))
     if skipped:
