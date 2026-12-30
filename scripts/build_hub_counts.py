@@ -538,6 +538,30 @@ def main(argv):
                            'empty_segment': bool(re.search(r'·\s*·', head)),
                            'header': re.sub('<[^>]+>', '', head).strip()}
             ids[rel] = links
+    # صفحة كتب من غير عدد في هيدرها خسارة (قرار المكتب ٣٠ ديسمبر): بنطبع عدد
+    # الكتب من المانيفست. مقصورة على صفحات /books/ — مش بنضيف سيجمنت لصفحات تانية.
+    books_fixed = 0
+    for rel, rec in counts.items():
+        if not rel.endswith('/books/index.html') or rec.get('parts'):
+            continue
+        n = (rec.get('units') or {}).get('كتاب')
+        if not n:
+            continue
+        p = os.path.join(root, rel)
+        s = open(p, encoding='utf-8', errors='replace').read()
+        m = re.search(r'(<p class="h2sub">)(.*?)(</p>)', s, re.S)
+        if not m:
+            continue
+        head = m.group(2).strip()
+        new_head = '<bdi dir="ltr">%s</bdi> كتابًا%s' % (ar(n), (' · ' + head) if head else '')
+        open(p, 'w', encoding='utf-8').write(s.replace(m.group(0), m.group(1) + new_head + m.group(3), 1))
+        rec['parts'] = [[n, 'كتاب']]
+        rec['n'] = n
+        rec['unit'] = 'كتاب'
+        rec['header'] = re.sub('<[^>]+>', '', new_head).strip()
+        books_fixed += 1
+    if books_fixed:
+        print('صفحة كتب اخدت عددها من المانيفست: %d' % books_fixed)
     ddir = os.path.join(root, 'data')
     os.makedirs(ddir, exist_ok=True)
     # الشكل اللي المكتب بيقراه من برّه: {"pages": {path: {unit: n}}} — العدّادات
