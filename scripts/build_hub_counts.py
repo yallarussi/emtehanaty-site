@@ -63,6 +63,9 @@ UNIT_KINDS = {
 }
 
 
+KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
+
+
 def got_old(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
@@ -253,6 +256,9 @@ def fix_desc(root, rel, kinds):
 
 
 def rewrite(head, pairs, books=0):
+    # السيجمنت الفاضي «· ·» ميتطبعش خالص (قرار المكتب ٣٠ ديسمبر): هيدر بيقول
+    # «١ مواصفة · · ١٣ تقييم» بيقرا كإن فيه حاجة ناقصة، والزائر مش عارف إيه.
+    head = re.sub(r'\s*·\s*·\s*', ' · ', head)
     for old, new, unit, key in pairs:
         head = re.sub(r'<bdi dir="ltr">%s</bdi>(\s*%s)' % (re.escape(ar(old)), re.escape(unit)),
                       '<bdi dir="ltr">%s</bdi>\\1' % ar(new), head, count=1)
@@ -310,6 +316,45 @@ def main(argv):
                          '--write', '--root', root], capture_output=True, text=True)
     for line in (rc.stdout or '').strip().splitlines()[-1:]:
         print(line)
+    # المانيفست: مصدر واحد للحقيقة. البوابة بتقارن المطبوع بالمانيفست، ومش بتعيد الحساب
+    # بنفسها — اتنين بيحسبوا هيختلفوا على الحالات الحدّية دايمًا (قرار المكتب ٣٠ ديسمبر).
+    # counts.json: صفحة → العدد والوحدة (+ هل فيه سيجمنت فاضي). count-ids.json: صفحة → الـids
+    # اللي اتعدّت، عشان أي خلاف بيننا وبين أداة المكتب يتسمّى بالملف مش بالعدد.
+    counts, ids = {}, {}
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if f != 'index.html':
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            page = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            m = re.search(r'<p class="h2sub">(.*?)</p>', page, re.S)
+            if not m:
+                continue
+            head = m.group(1)
+            parts = []
+            for pm in re.finditer(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)', head):
+                unit = UNIT_ALIAS.get(pm.group(2).strip(), pm.group(2).strip())
+                parts.append([got_old(pm.group(1)), unit])
+            if not parts:
+                # هيدر بيطبع رقم كنص عادي مش جوّه <bdi> (صفحات /assessments/ مثلًا)
+                plain = re.match(r'\s*([٠-٩0-9]+)\s*([ء-ي][ء-ي ]*)', re.sub('<[^>]+>', '', head).strip())
+                # الرقم ما يتحسبش عدّاد غير لو وراه وحدة معروفة: «٢٠٢٦/٢٠٢٧» سنة مش عدد.
+                if plain and plain.group(2).strip() in KNOWN_UNITS:
+                    parts = [[got_old(plain.group(1)), plain.group(2).strip()]]
+            links = sorted(page_links(root, rel, is_hub(root, rel)))
+            counts[rel] = {'parts': parts,
+                           'n': parts[0][0] if parts else None,
+                           'unit': parts[0][1] if parts else None,
+                           'links': len(links),
+                           'empty_segment': bool(re.search(r'·\s*·', head)),
+                           'header': re.sub('<[^>]+>', '', head).strip()}
+            ids[rel] = links
+    ddir = os.path.join(root, 'data')
+    os.makedirs(ddir, exist_ok=True)
+    json.dump(counts, open(os.path.join(ddir, 'counts.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    json.dump(ids, open(os.path.join(ddir, 'count-ids.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    print('manifest: %d صفحة في counts.json · %d في count-ids.json' % (len(counts), len(ids)))
     print('hub counts written from data: %d pages changed' % len(changed))
     print('وصف الصفحة اتكتب من الداتا: %d صفحة' % len(desc_changed))
     for rel, n in desc_changed[:10]:

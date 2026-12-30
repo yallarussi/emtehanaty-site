@@ -482,7 +482,54 @@ def audit_assessment_merge(root='dist'):
     return bad
 
 
+KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
+
+
+def audit_counts_manifest(root='dist'):
+    """المطبوع على الصفحة == الرقم اللي البناء كتبه في المانيفست.
+
+    البوابة مش بتعيد الحساب: البناء بيكتب `data/counts.json` (صفحة → العدد والوحدة)،
+    والبوابة بتقارن المطبوع بيه. اتنين بيحسبوا هيختلفوا على الحالات الحدّية دايمًا
+    (ملف في الداتا مش مرسوم، ورقة تحت مادتين، صفحة مش متلينكة) — والمانيفست بيخلّي
+    فيه مصدر واحد للحقيقة، وأي فرق بعد كده باج حقيقي مش خلاف مساطر.
+    """
+    mf = os.path.join(root, 'data', 'counts.json')
+    if not os.path.exists(mf):
+        return [('data/counts.json', 'المانيفست مش موجود — البناء ما كتبهوش')]
+    counts = json.load(open(mf, encoding='utf-8'))
+    bad = []
+    for rel, rec in counts.items():
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        s = open(p, encoding='utf-8', errors='replace').read()
+        m = HEAD.search(s)
+        if not m:
+            continue
+        # نفس ترتيب المانيفست: رقم جوّه <bdi> الأول، وإلا أول رقم في نص الهيدر.
+        first = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>', m.group(2)) or re.search(r'([٠-٩0-9]+)', re.sub('<[^>]+>', ' ', m.group(2)))
+        printed = to_int(first.group(1)) if first else None
+        want = rec.get('n')
+        if want is None and printed is not None:
+            # رقم مش عدّاد (سنة، تاريخ) مش خلاف — لازم وراه وحدة معروفة.
+            tail = re.sub('<[^>]+>', ' ', m.group(2))
+            mm = re.search(r'[٠-٩0-9]+\s*([ء-ي][ء-ي ]*)', tail)
+            if mm and mm.group(1).strip() in KNOWN_UNITS:
+                bad.append((rel, 'الصفحة بتطبع %d %s والمانيفست مالهاش عدّاد' % (printed, mm.group(1).strip())))
+        elif want is not None and printed is None:
+            bad.append((rel, 'المانيفست بيقول %d والصفحة مش بتطبع رقم' % want))
+        elif want is not None and printed != want:
+            bad.append((rel, 'مطبوع %d · مانيفست %d' % (printed, want)))
+    return bad
+
+
 def main_strict(root='dist'):
+    mf_bad = audit_counts_manifest(root)
+    if mf_bad:
+        for rel, why in mf_bad[:20]:
+            print('  FAIL %s — %s' % (rel, why))
+        print('FAIL: %d صفحة مطبوعها مش اللي في المانيفست' % len(mf_bad))
+        return 1
     merge_bad = audit_assessment_merge(root)
     if merge_bad:
         for rel, why in merge_bad[:25]:
