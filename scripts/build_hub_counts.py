@@ -80,6 +80,26 @@ KIND_LABEL = {
 }
 
 
+# لافتة الهيدر → وحدة المانيفست. الاتنين لازم يستخدموا نفس الجدول، وإلا البوابة
+# بتقارن «كتب» بـ«كتاب» وتفشل صفحة سليمة.
+UNIT_NORM = {
+    'ملفات': 'ملف', 'ملف': 'ملف',
+    'كتب': 'كتاب', 'كتاب': 'كتاب', 'كتابا': 'كتاب', 'كتاب الطالب': 'كتاب',
+    'ورقة': 'ورق امتحان', 'ورقة امتحان': 'ورق امتحان', 'ورقات امتحان': 'ورق امتحان',
+    'ورق امتحان': 'ورق امتحان', 'ورقات': 'ورق امتحان',
+    'مواصفة': 'مواصفة', 'مواصفات': 'مواصفة', 'مواصفات الورقة': 'مواصفة',
+    'نماذج استرشادية': 'نماذج استرشادية', 'نموذج استرشادي': 'نماذج استرشادية',
+    'نماذج': 'نماذج استرشادية', 'نموذج': 'نماذج استرشادية',
+    'نماذج إجابة': 'نموذج إجابة', 'نموذج إجابة': 'نموذج إجابة',
+    'كراسات إجابة': 'نموذج إجابة', 'كراسة إجابة': 'نموذج إجابة',
+    'تقييم أسبوعي': 'تقييم أسبوعي', 'تقييمات أسبوعية': 'تقييم أسبوعي',
+    'حزم ملفات': 'حزم ملفات', 'حزمة دمج': 'حزم ملفات',
+    'نموذج اختبار شهري': 'نماذج اختبار شهري', 'نماذج اختبار شهري': 'نماذج اختبار شهري',
+    'امتحان إدارة تعليمية': 'امتحان إدارة تعليمية', 'امتحانات إدارة تعليمية': 'امتحان إدارة تعليمية',
+    'أداءات وتقييمات': 'أداءات وتقييمات', 'نموذج اختبار': 'نموذج اختبار',
+}
+
+
 def kind_phrase(kind, n):
     one, two, few, many = KIND_LABEL.get(kind, (kind, kind, kind, kind))
     if n == 1:
@@ -173,6 +193,48 @@ def page_links(root, rel, hub=None):
         return own | child_links(root, rel)
     s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
     return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+
+
+# عنوان القسم اللي الكارت تحته → الوحدة اللي الهيدر بيسمّيها.
+SECTION_UNIT = (
+    ('مواصفات', 'مواصفة'),
+    ('كراسة إجابة', 'نموذج إجابة'), ('نماذج إجابة', 'نموذج إجابة'),
+    ('نموذج إجابة', 'نموذج إجابة'),
+    ('نموذج استرشادي', 'نماذج استرشادية'), ('نماذج استرشادية', 'نماذج استرشادية'),
+    ('كتب الوزارة', 'كتاب'), ('كتاب الوزارة', 'كتاب'), ('كتاب الطالب', 'كتاب'),
+    ('الكتب', 'كتاب'),
+    ('ورق امتحان', 'ورق امتحان'), ('ورقة امتحان', 'ورق امتحان'), ('امتحانات', 'ورق امتحان'),
+    ('ملفات', 'ملف'),
+)
+
+
+def ext_card_units(s):
+    """كروت الصفحة اللي ببتدي ملف مش /w/ (عند الوزارة أو عندنا) — بعدّها بالوحدة.
+
+    الكارت اللي قبله `<div class="doc">كتاب الطالب</div>` بيقول نوعه، وإلا بنقرا
+    عنوان الكارت نفسه. ده اللي الهيدر بيعدّه فعلًا: «٥ ملفات» = ٥ كروت على الصفحة.
+    """
+    out = {}
+    label = None
+    for m in re.finditer(r'<div class="(doc|file)">(.*?)</div>', s, re.S):
+        kind, body = m.group(1), m.group(2)
+        if kind == 'doc':
+            label = re.sub('<[^>]+>', ' ', body).strip()
+            continue
+        if '/w/' in body:
+            continue
+        href = re.search(r'href="([^"]+)"', body)
+        if not href:
+            continue
+        text = label or ''
+        text += ' ' + re.sub('<[^>]+>', ' ', body)
+        unit = 'ملف'
+        for word, u in SECTION_UNIT:
+            if word in text:
+                unit = u
+                break
+        out[unit] = out.get(unit, 0) + 1
+    return out
 
 
 def plan(root='dist'):
@@ -448,6 +510,20 @@ def main(argv):
                 if lab:
                     lab = canon_unit(lab)
                     units[lab] = units.get(lab, 0) + 1
+            # الكروت اللي بتفتح ملف الوزارة (مش /w/) ملفات بتقدّمها الصفحة برضه،
+            # والهيدر بيعدّها. نوعها من عنوان القسم اللي هي تحته (قرار المكتب ٣٠ ديسمبر:
+            # «الكارت اللي بيفتح ملف الوزارة لسه ملف بتقدّمه»).
+            # صفحة الباب بتعدّ شجرتها بالـ/w/ (قرار المكتب: الشجرة بلا تكرار)؛
+            # صفحة المادة بتعدّ كروتها، ومنها اللي بيفتح ملف الوزارة.
+            for lab, n in ({} if is_hub(root, rel) else ext_card_units(page)).items():
+                units[lab] = units.get(lab, 0) + n
+                if lab != 'ملف':
+                    units['ملف'] = units.get('ملف', 0) + n
+            nu = {}
+            for k, v in units.items():
+                k2 = UNIT_NORM.get(k, k)
+                nu[k2] = nu.get(k2, 0) + v
+            units = nu
             counts[rel] = {'parts': parts, 'units': units,
                            'n': parts[0][0] if parts else None,
                            'unit': parts[0][1] if parts else None,
@@ -457,7 +533,17 @@ def main(argv):
             ids[rel] = links
     ddir = os.path.join(root, 'data')
     os.makedirs(ddir, exist_ok=True)
-    json.dump(counts, open(os.path.join(ddir, 'counts.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    # الشكل اللي المكتب بيقراه من برّه: {"pages": {path: {unit: n}}} — العدّادات
+    # مفرودة على مستوى الصفحة، والحاجات اللي مش عدّاد بتبدأ بـ_ (parts/header/n).
+    pub = {'pages': {}}
+    for rel, rec in counts.items():
+        row = {k: v for k, v in (rec.get('units') or {}).items()}
+        row['_parts'] = rec.get('parts') or []
+        row['_header'] = rec.get('header') or ''
+        row['_n'] = rec.get('n')
+        row['_unit'] = rec.get('unit')
+        pub['pages'][rel] = row
+    json.dump(pub, open(os.path.join(ddir, 'counts.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     json.dump(ids, open(os.path.join(ddir, 'count-ids.json'), 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     print('manifest: %d صفحة في counts.json · %d في count-ids.json' % (len(counts), len(ids)))
     print('hub counts written from data: %d pages changed' % len(changed))

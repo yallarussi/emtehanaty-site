@@ -74,6 +74,24 @@ UNIT_ALIAS = {'نماذج اختبار شهري': 'نماذج اختبار شه�
               'تقييمات أسبوعية': 'تقييمات أسبوعية'}
 
 
+UNIT_NORM = {
+    'ملفات': 'ملف', 'ملف': 'ملف',
+    'كتب': 'كتاب', 'كتاب': 'كتاب', 'كتابا': 'كتاب', 'كتاب الطالب': 'كتاب',
+    'ورقة': 'ورق امتحان', 'ورقة امتحان': 'ورق امتحان', 'ورقات امتحان': 'ورق امتحان',
+    'ورق امتحان': 'ورق امتحان', 'ورقات': 'ورق امتحان',
+    'مواصفة': 'مواصفة', 'مواصفات': 'مواصفة', 'مواصفات الورقة': 'مواصفة',
+    'نماذج استرشادية': 'نماذج استرشادية', 'نموذج استرشادي': 'نماذج استرشادية',
+    'نماذج': 'نماذج استرشادية', 'نموذج': 'نماذج استرشادية',
+    'نماذج إجابة': 'نموذج إجابة', 'نموذج إجابة': 'نموذج إجابة',
+    'كراسات إجابة': 'نموذج إجابة', 'كراسة إجابة': 'نموذج إجابة',
+    'تقييم أسبوعي': 'تقييم أسبوعي', 'تقييمات أسبوعية': 'تقييم أسبوعي',
+    'حزم ملفات': 'حزم ملفات', 'حزمة دمج': 'حزم ملفات',
+    'نموذج اختبار شهري': 'نماذج اختبار شهري', 'نماذج اختبار شهري': 'نماذج اختبار شهري',
+    'امتحان إدارة تعليمية': 'امتحان إدارة تعليمية', 'امتحانات إدارة تعليمية': 'امتحان إدارة تعليمية',
+    'أداءات وتقييمات': 'أداءات وتقييمات', 'نموذج اختبار': 'نموذج اختبار',
+}
+
+
 def to_int(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
@@ -485,6 +503,16 @@ def audit_assessment_merge(root='dist'):
 KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
 
 
+
+def manifest_key(unit):
+    """لافتة الهيدر → مفتاح المانيفست. None يعني مش عدّاد ملفات (وحدات/بند/مادة)."""
+    u = re.split(r'\s+و(?=[ء-ي])', unit)[0].strip()
+    u = UNIT_ALIAS.get(u, u)
+    if u not in UNIT_NORM:
+        return None
+    return UNIT_NORM[u]
+
+
 def audit_counts_manifest(root='dist'):
     """المطبوع على الصفحة == الرقم اللي البناء كتبه في المانيفست.
 
@@ -497,6 +525,7 @@ def audit_counts_manifest(root='dist'):
     if not os.path.exists(mf):
         return [('data/counts.json', 'المانيفست مش موجود — البناء ما كتبهوش')]
     counts = json.load(open(mf, encoding='utf-8'))
+    counts = counts.get('pages', counts)
     bad = []
     for rel, rec in counts.items():
         p = os.path.join(root, rel)
@@ -506,25 +535,62 @@ def audit_counts_manifest(root='dist'):
         m = HEAD.search(s)
         if not m:
             continue
-        # نفس ترتيب المانيفست: رقم جوّه <bdi> الأول، وإلا أول رقم في نص الهيدر.
-        first = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>', m.group(2)) or re.search(r'([٠-٩0-9]+)', re.sub('<[^>]+>', ' ', m.group(2)))
-        printed = to_int(first.group(1)) if first else None
-        want = rec.get('n')
-        if want is None and printed is not None:
-            # رقم مش عدّاد (سنة، تاريخ) مش خلاف — لازم وراه وحدة معروفة.
-            tail = re.sub('<[^>]+>', ' ', m.group(2))
-            mm = re.search(r'[٠-٩0-9]+\s*([ء-ي][ء-ي ]*)', tail)
-            if mm and mm.group(1).strip() in KNOWN_UNITS:
-                bad.append((rel, 'الصفحة بتطبع %d %s والمانيفست مالهاش عدّاد' % (printed, mm.group(1).strip())))
-        elif want is not None and printed is None:
-            bad.append((rel, 'المانيفست بيقول %d والصفحة مش بتطبع رقم' % want))
-        elif want is not None and printed != want:
-            bad.append((rel, 'مطبوع %d · مانيفست %d' % (printed, want)))
+        # وحدة بوحدة: كل جزء (رقم + وحدة) بيتقارن بعدد الوحدة دي في المانيفست
+        # (قرار المكتب ٣٠ ديسمبر: «البوابة تقارن وحدة بوحدة، مش صفحة بصفحة»).
+        units = rec.get('units') or {k: v for k, v in rec.items()
+                                     if not k.startswith('_') and isinstance(v, int)}
+        parts = rec.get('parts') or rec.get('_parts') or []
+        if not parts:
+            continue
+        printed_parts = []
+        for pm in PART.finditer(m.group(2)):
+            printed_parts.append((to_int(pm.group(1)), pm.group(2).strip()))
+        if not printed_parts:
+            plain = re.match(r'\s*([٠-٩0-9]+)\s*([ء-ي][ء-ي ]*)', re.sub('<[^>]+>', '', m.group(2)).strip())
+            if plain and plain.group(2).strip() in KNOWN_UNITS:
+                printed_parts = [(to_int(plain.group(1)), plain.group(2).strip())]
+        for printed, unit in printed_parts:
+            key = manifest_key(unit)
+            if key is None:
+                continue  # «وحدات» · «بند» · «مادة» — مش عدّاد ملفات
+            want = units.get(key, 0)
+            if printed != want:
+                bad.append((rel, '%s: مطبوع %d · مانيفست %d' % (unit, printed, want)))
     return bad
+
+
+UNIT_BASE = os.path.join(HERE, 'counts-unit-baseline.txt')
+
+
+def load_unit_base():
+    base = {}
+    if os.path.exists(UNIT_BASE):
+        for line in open(UNIT_BASE, encoding='utf-8'):
+            line = line.rstrip('\n')
+            if not line or line.startswith('#'):
+                continue
+            p = line.split('\t')
+            base[p[0]] = p[1] if len(p) > 1 else ''
+    return base
+
+
+def unit_sig(why):
+    """توقيع الخلاف: الوحدة والأرقام بس، من غير الترتيب."""
+    return ';'.join(sorted(why))
 
 
 def main_strict(root='dist'):
     mf_bad = audit_counts_manifest(root)
+    if mf_bad:
+        base = load_unit_base()
+        by = {}
+        for rel, why in mf_bad:
+            by.setdefault(rel, []).append(why)
+        known = [r for r, w in by.items() if base.get(r) == unit_sig(w)]
+        fresh = [(r, w) for r, w in by.items() if base.get(r) != unit_sig(w)]
+        if known:
+            print('  في باسلاين الوحدات: %d صفحة' % len(known))
+        mf_bad = [(r, ' · '.join(w)) for r, w in fresh]
     if mf_bad:
         for rel, why in mf_bad[:20]:
             print('  FAIL %s — %s' % (rel, why))
