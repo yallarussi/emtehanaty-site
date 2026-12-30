@@ -66,6 +66,60 @@ UNIT_KINDS = {
 KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
 
 
+
+# نوع الورقة في البيانات → لافتة الهيدر. أي نوع موجود في الشجرة ومش له لافتة بيطلع
+# سيجمنت ناقص، فمجموع الأجزاء يقل عن عدد الملفات (g1s: ٢٥٣ مقابل ٢٧٣).
+KIND_LABEL = {
+    'كتاب الطالب': ('كتاب', 'كتابان', 'كتب', 'كتابًا'),
+    'مواصفات الورقة': ('مواصفة', 'مواصفتان', 'مواصفات', 'مواصفة'),
+    'أداءات وتقييمات': ('أداء وتقييم', 'أداءان وتقييمان', 'أداءات وتقييمات', 'أداء وتقييم'),
+    'نموذج اختبار': ('نموذج اختبار', 'نموذجان', 'نماذج اختبار', 'نموذج اختبار'),
+    'كراسة إجابة': ('كراسة إجابة', 'كراستا إجابة', 'كراسات إجابة', 'كراسة إجابة'),
+    'حزمة ملفات': ('حزمة ملفات', 'حزمتان', 'حزم ملفات', 'حزمة ملفات'),
+    'امتحان تجريبي': ('امتحان تجريبي', 'امتحانان تجريبيان', 'امتحانات تجريبية', 'امتحانًا تجريبيًا'),
+}
+
+
+def kind_phrase(kind, n):
+    one, two, few, many = KIND_LABEL.get(kind, (kind, kind, kind, kind))
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    if 3 <= n <= 10:
+        return '%s %s' % (ar(n), few)
+    return '%s %s' % (ar(n), many)
+
+
+
+# نوع الورقة في البيانات → الوحدة اللي بتتكتب في الهيدر. المانيفست بيعدّ لكل وحدة
+# على حدة، والبوابة بتقارن كل جزء في الهيدر بوحدته — مفيش «صفحة صح وصفحة غلط».
+KIND_TO_LABEL = {
+    'كتاب الطالب': 'كتاب',
+    'مواصفات الورقة': 'مواصفة',
+    'تقييم أسبوعي': 'تقييم أسبوعي',
+    'نموذج استرشادي': 'نماذج استرشادية',
+    'نموذج استرشادي (غير رسمي)': 'نماذج استرشادية (غير رسمي)',
+    'نموذج إجابة': 'نماذج إجابة',
+    'كراسة إجابة': 'نماذج إجابة',
+    'نموذج اختبار شهري': 'نماذج اختبار شهري',
+    'نموذج اختبار': 'نموذج اختبار',
+    'امتحان إدارة تعليمية': 'امتحان إدارة تعليمية',
+    'حزمة ملفات': 'حزم ملفات',
+    'أداءات وتقييمات': 'أداءات وتقييمات',
+}
+for _k in ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي'):
+    KIND_TO_LABEL.setdefault(_k, 'ورق امتحان')
+
+
+
+
+def canon_unit(u):
+    """اللافتة في الهيدر → الوحدة القانونية اللي المانيفست بيعدّ بيها."""
+    u = UNIT_ALIAS.get(u, u)
+    key = max((k for k in UNIT_KINDS if u.startswith(k)), key=len, default=None)
+    return key or u
+
 def got_old(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
@@ -161,8 +215,17 @@ def plan(root='dist'):
                     continue
                 pairs.append((int(''.join(str(AR.index(c)) if c in AR else c for c in pm.group(1))), want, raw, key))
             books = books_on_page(s)
+            # أنواع موجودة في الشجرة ومش ليها جزء في الهيدر: بتتضاف، عشان مجموع
+            # الأجزاء يساوي عدد الملفات (قرار المكتب ٣٠ ديسمبر: المطبوع == المحسوب).
+            # الأجزاء اللي في الهيدر بس — مفيش سيجمنت جديد بيتضاف (قرار المكتب:
+            # إضافة سيجمنت تحسين محتوى مش تصليح رقم، وبتتأجل).
+            units = {}
+            for kind, n in counts.items():
+                lab = KIND_TO_LABEL.get(kind)
+                if lab:
+                    units[lab] = units.get(lab, 0) + n
             if pairs or books:
-                out.append((rel, head, pairs, books))
+                out.append((rel, head, pairs, books, units))
     return out
 
 
@@ -260,7 +323,7 @@ def fix_desc(root, rel, kinds):
     return n
 
 
-def rewrite(head, pairs, books=0):
+def rewrite(head, pairs, books=0, extra=()):
     # السيجمنت الفاضي «· ·» ميتطبعش خالص (قرار المكتب ٣٠ ديسمبر): هيدر بيقول
     # «١ مواصفة · · ١٣ تقييم» بيقرا كإن فيه حاجة ناقصة، والزائر مش عارف إيه.
     head = re.sub(r'\s*·\s*·\s*', ' · ', head)
@@ -270,6 +333,8 @@ def rewrite(head, pairs, books=0):
     for old, new, unit, key in pairs:
         head = re.sub(r'<bdi dir="ltr">%s</bdi>(\s*%s)' % (re.escape(ar(old)), re.escape(unit)),
                       '<bdi dir="ltr">%s</bdi>\\1' % ar(new), head, count=1)
+    for n, phrase in extra:
+        head = head.rstrip() + ' · ' + phrase
     return add_books(head, books)
 
 
@@ -278,8 +343,8 @@ def main(argv):
     root = _args[0] if _args else 'dist'
     rows = plan(root)
     changed = [(rel, [(o, n, u) for o, n, u, _ in pairs if o != n],
-                add_books(head, books) != head, books)
-               for rel, head, pairs, books in rows]
+                rewrite(head, pairs, books) != head, books)
+               for rel, head, pairs, books, units in rows]
     changed = [c for c in changed if c[1] or c[2]]
     if '--dry' in argv:
         for rel, ch, books_changed, books in changed:
@@ -307,7 +372,7 @@ def main(argv):
             n = fix_desc(root, rel, kinds)
             if n is not None:
                 desc_changed.append((rel, n))
-    for rel, head, pairs, books in rows:
+    for rel, head, pairs, books, units in rows:
         new_head = rewrite(head, pairs, books)
         if new_head == head:
             continue
@@ -351,7 +416,15 @@ def main(argv):
                 if plain and plain.group(2).strip() in KNOWN_UNITS:
                     parts = [[got_old(plain.group(1)), plain.group(2).strip()]]
             links = sorted(page_links(root, rel, is_hub(root, rel)))
-            counts[rel] = {'parts': parts,
+            # عدد لكل وحدة على حدة + «ملف» = كل الملفات الفريدة.
+            allk = {k.rstrip('/'): v for k, v in json.load(open(KINDS, encoding='utf-8')).items()}
+            units = {'ملف': len(links)}
+            for l in links:
+                lab = KIND_TO_LABEL.get(allk.get(l, '?'))
+                if lab:
+                    lab = canon_unit(lab)
+                    units[lab] = units.get(lab, 0) + 1
+            counts[rel] = {'parts': parts, 'units': units,
                            'n': parts[0][0] if parts else None,
                            'unit': parts[0][1] if parts else None,
                            'links': len(links),
