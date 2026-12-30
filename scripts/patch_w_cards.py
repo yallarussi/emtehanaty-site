@@ -78,6 +78,8 @@ def build_card(slug, pdf, rec, title=''):
         '    <img src="/covers/%s.jpg" alt="%s" width="250" height="354" loading="lazy" decoding="async">%s\n'
         '  </a>\n'
         '  <a class="pcard__btn" href="%s" target="_blank" rel="noopener">افتح الملف</a>\n'
+        '  <p class="panel__t">بيتفتح في تاب لوحده</p>\n'
+        '  <p>بنعرض الغلاف وعدد الصفحات الأول عشان الصفحة تفتح بسرعة.</p>\n'
         '</figure>'
     ) % (slug, pdf, slug, alt, badge, pdf)
 
