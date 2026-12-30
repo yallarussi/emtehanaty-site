@@ -43,8 +43,11 @@ def get(url, timeout=20):
 def enc(url):
     """المسار العربي لازم يتبعت مُرمّز. الرابط الخام بيرجع ٤٠٠ من الحافة،
     وده كان بيتسجل «مش ٢٠٠» على ٥ صفحات سليمة في عيّنة اللايف."""
+    # safe="/%" ضروري: روابط الـsitemap مُرمّزة أصلًا، وquote بلا safe بترمّز الـ%
+    # تاني (%D8 → %25D8) فالصفحة السليمة بترجع ٤٠٤. ده كان بيسجّل ٥ صفحات سليمة
+    # «مش ٢٠٠» في كل فحص يومي.
     p = urllib.parse.urlsplit(url)
-    return urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path), p.query, ''))
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path, safe="/%"), p.query, ''))
 
 
 def head_status(url, timeout=12):
