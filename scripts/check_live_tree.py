@@ -98,6 +98,58 @@ if sitemap_live is None:
 locs = re.findall(r'<loc>([^<]+)</loc>', sitemap_live)
 counts_bad = []
 live_count = len(locs)
+# ٣٠ ديسمبر ٢٠٢٦: نفس الكوميت عدّى الفحص بعد ثانيتين من ما السكربت قال FAILED (حصل في
+# مينتكاش). الفحص كان بيقيس توقيت الـedge مش النشر. فبقى يستنى الديبلويم الجديد يوصل،
+# بمحاولات متباعدة، وكل محاولة بتتحقق إن صفحة غيّرها الكوميت ده بقت مطابقة للشجرة —
+# يعني اللي متشال هو الجديد، مش نسخة قديمة شبه صح.
+DEPLOY_DELAYS = (2, 4, 8, 15, 30)
+
+
+def changed_pages():
+    """صفحات HTML اللي الكوميت ده غيّرها."""
+    try:
+        import subprocess
+        out = subprocess.run(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'],
+                             capture_output=True, text=True, timeout=30).stdout.split()
+    except Exception:
+        return []
+    return [x for x in out if x.endswith('.html') and not x.startswith(('scripts/', '.github/'))]
+
+
+def wait_for_deploy():
+    pages = changed_pages()
+    cands = []
+    for rel in pages:
+        path = '/' + (rel[len('dist/'):] if rel.startswith('dist/') else rel)
+        if path.endswith('/index.html'):
+            path = path[:-len('index.html')]
+        f = local(path)
+        if os.path.exists(f):
+            cands.append((path, f))
+        if len(cands) >= 2:
+            break
+    if not cands:
+        print('deploy wait: مفيش صفحة موجودة في الشجرة اتغيّرت في الكوميت ده — مفيش دليل كوميت أتحقق منه')
+        return
+    for i, d in enumerate(DEPLOY_DELAYS):
+        for path, f in cands:
+            live = get(BASE + urllib.parse.quote(path, safe='/') + '?deploycheck=%d' % (i + 1),
+                       attempts=1, backoff=0)
+            if live is not None and shape(live) == shape(open(f, encoding='utf-8', errors='replace').read()):
+                print('deploy wait: الديبلويم الجديد وصل — محاولة %d/%d (%s)'
+                      % (i + 1, len(DEPLOY_DELAYS), path))
+                return
+        if i < len(DEPLOY_DELAYS) - 1:
+            print('deploy wait: محاولة %d/%d — اللايف لسه مش الجديد، استنى %d ثانية'
+                  % (i + 1, len(DEPLOY_DELAYS), d))
+            time.sleep(d)
+        else:
+            print('deploy wait: محاولة %d/%d — no attempts left' % (i + 1, len(DEPLOY_DELAYS)))
+    print('FAIL: اللايف مش بيخدم الشجرة الجديدة بعد %d محاولات' % len(DEPLOY_DELAYS))
+    sys.exit(1)
+
+
+wait_for_deploy()
 tree_sitemap = os.path.join(DIST, 'sitemap.xml')
 if os.path.exists(tree_sitemap):
     tree_count = len(re.findall(r'<loc>([^<]+)</loc>', open(tree_sitemap, encoding='utf-8').read()))
