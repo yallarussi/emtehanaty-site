@@ -164,7 +164,27 @@ def books_phrase(n):
 
 
 BOOK_BLOCK = re.compile(r'<!-- books:start -->(.*?)<!-- books:end -->', re.S)
-BOOK_CLAUSE = re.compile(r'<bdi dir="ltr">[٠-٩0-9]+</bdi>\s*كتاب')
+# جملة الكتب = عدّاد + «كتب»/«كتاب» وبعده نهاية الجملة أو «·». «كتاب الطالب» مش
+# جملة كتب — ده نوع ورقة في `doctype-verified.json`، ولو خدنا رقمه غلطنا العدّاد.
+# الشكلين اللي المولّد بيكتبهم لازم يتقروا: «<bdi>٣</bdi> كتب» و«كتاب واحد»/«كتابان».
+BOOK_CLAUSE = re.compile(
+    r'\s*و?(?:<bdi dir="ltr">[٠-٩0-9]+</bdi>\s*(?:كتب|كتاب)'
+    r'|كتاب واحد|كتابان|[٠-٩0-9]+\s*(?:كتب|كتابًا))(?=\s*(?:·|$))')
+
+
+def strip_books(head):
+    """يشيل كل جمل الكتب من الهيدر — التكرار كان بيتراكم لما الجملة مش بتتقرا.
+
+    ٣٠ ديسمبر ٢٠٢٦: أول نسخة من الإصلاح كتبت «وكتاب واحد» لكل تشغيل، والـregex
+    مكانش بيعرفها، فـ١٩ صفحة طلع فيها «وكتاب واحد» خمس مرات. المولّد بينضّف نفسه.
+    """
+    # التكرار المتراكم بيلزق جملة ورا جملة («وكتاب واحد وكتاب واحد … ·»)، والـregex
+    # بيمسك اللي قبل «·» بس. فبنشيل واحدة كل لفة لحد ما مفيش.
+    prev = None
+    while prev != head:
+        prev = head
+        head = BOOK_CLAUSE.sub('', head, count=1)
+    return head
 
 
 def books_on_page(s):
@@ -179,17 +199,17 @@ def books_on_page(s):
 
 
 def add_books(head, books):
-    """يحط عدد الكتب في الهيدر: يصلّح رقم موجود، أو يضيف جملة بعد أول عدّاد."""
+    """يحط عدد الكتب في الهيدر: جملة واحدة، بعد أول عدّاد، مهما اتشغّل."""
+    head = strip_books(head)
     if not books:
         return head
-    if BOOK_CLAUSE.search(head):
-        return BOOK_CLAUSE.sub('<bdi dir="ltr">%s</bdi> كتاب' % ar(books), head, count=1)
     m = re.search(r'<bdi dir="ltr">[٠-٩0-9]+</bdi>\s*[ء-ي][ء-ي ]*', head)
     if not m:
         return head
     # المسافة في آخر المطابقة بتاعة الوحدة؛ لو حطينا بعدها على طول بيطلع «امتحان  و٣ كتب».
     at = m.start() + len(m.group(0).rstrip())
-    return head[:at] + ' و' + books_phrase(books) + head[at:]
+    clause = ('<bdi dir="ltr">%s</bdi> كتب' % ar(books)) if books > 2 else books_phrase(books)
+    return head[:at] + ' و' + clause + head[at:]
 
 
 def files_phrase(n):
