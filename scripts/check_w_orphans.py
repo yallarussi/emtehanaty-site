@@ -159,7 +159,9 @@ def main():
     ap.add_argument("--full", action="store_true", help="ازحف كل الصفحات وابنِ جراف اللينكات (دقايق)")
     ap.add_argument("--limit", type=int, default=0, help="اختبر على أول N صفحة بس (للتجربة)")
     ap.add_argument("--threads", type=int, default=12)
-    ap.add_argument("--live", action="store_true", help="الوضع القديم: ازحف الدومين كله (٢٧٦٤ طلب)")
+    ap.add_argument("--live", action="store_true",
+                    help="الوضع القديم: ازحف الدومين كله. ممنوع من ٣٠ ديسمبر — بيضيف عشرين ألف طلب في اليوم على الموقع")
+
     ap.add_argument("--dist", default="dist", help="الشجرة اللي بتتقاس (الوضع المحلي)")
     ap.add_argument("--sample-live", type=int, default=40, help="عدد صفحات اللايف في العيّنة (0 = بدون)")
     ap.add_argument("--sitemap-file", default="", help="قايمة الـsitemap من ملف محلي (اللي اترفع دلوقتي) بدل اللايف — الدومين بيتأخر عن الـpreview")
@@ -167,6 +169,12 @@ def main():
 
     cb = int(time.time())
     base = args.base.rstrip("/")
+    if args.live and os.environ.get("ALLOW_LIVE_CRAWL") != "1":
+        print("FAIL: الزحف الكامل للدومين ممنوع (٣٠ ديسمبر ٢٠٢٦).\n"
+              "  السبب: emtehanaty-audit عمل ٢٠٬٦٩٠ طلب في يوم ٢٩ ديسمبر — ٨٠٪ من طلبات الموقع.\n"
+              "  البديل: شغّل من غير --live — بيفحص dist محليًا وبيسأل ٤٠ صفحة لايف بس.\n"
+              "  لو محتاج الزحف فعلًا: ALLOW_LIVE_CRAWL=1 وقول ليه في التقرير.")
+        return 2
     if not args.live:
         out = local_audit(args.dist, base, sample_live=args.sample_live, threads=args.threads)
         if args.json:
