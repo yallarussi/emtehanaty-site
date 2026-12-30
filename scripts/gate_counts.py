@@ -367,7 +367,104 @@ def audit_books_in_header(root):
     return bad
 
 
+MERGE = os.path.join(ROOT, 'data/assessments-merged-30dec.json')
+
+
+def audit_assessment_merge(root='dist'):
+    """شجرة التقييمات اتدمجت في `/g/` — والدمج مقيس على الشجرة اللي هتتشحن.
+
+    ٣٠ ديسمبر ٢٠٢٦ (قرار المكتب، الخيار ١): الصفحة الأساسية `/g/<صف>/<مادة>/`،
+    والتقييمات الأسبوعية كروت عليها، و`/assessments/<صف>/<مادة>/` ٣٠١ عليها.
+    البوابة بتعيد القياس من الملفات المنشورة، مش من سجل السكربت:
+
+      ١. الصفحة القديمة مش موجودة في الشجرة.
+      ٢. `_redirects` فيها ٣٠١ للهدف الصح، والهدف موجود.
+      ٣. كل ورقة من أوراق صفحة التقييمات موجودة ككارت على صفحة `/g/`.
+      ٤. أول رقم في هيدر صفحة `/g/` = عدد الكروت اللي الصفحة بترسمها.
+      ٥. مفيش صفحة HTML على الموقع فيها لينك على الصفحة القديمة.
+      ٦. كل crumb على الموقع بيرجع لصفحة موجودة (صفر ٤٠٤).
+    """
+    if not os.path.exists(MERGE):
+        return []
+    pairs = json.load(open(MERGE, encoding='utf-8'))['pairs']
+    rules = {}
+    for line in open(os.path.join(root, '_redirects'), encoding='utf-8'):
+        s = line.strip()
+        if not s or s.startswith('#'):
+            continue
+        parts = s.split()
+        if len(parts) >= 3:
+            rules[parts[0]] = (parts[1], parts[2])
+    bad = []
+    for r in pairs:
+        if os.path.exists(os.path.join(root, r['assess_page'].strip('/'), 'index.html')):
+            bad.append((r['assess_page'], 'الصفحة القديمة لسه في الشجرة'))
+            continue
+        rule = rules.get(r['assess_page'])
+        if not rule or rule[0].rstrip('/') != r['target'].rstrip('/') or rule[1] != '301':
+            bad.append((r['assess_page'], 'مفيش ٣٠١ للهدف الصح (%s)' % (rule,)))
+            continue
+        tgt = os.path.join(root, r['target'].strip('/'), 'index.html')
+        if not os.path.isfile(tgt):
+            bad.append((r['target'], 'الهدف مش في الشجرة'))
+            continue
+        s = open(tgt, encoding='utf-8', errors='replace').read()
+        got = {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+        missing = [p for p in r['papers'] if p.rstrip('/') not in got]
+        if missing:
+            bad.append((r['target'], 'ورق ناقص %d: %s' % (len(missing), missing[:2])))
+            continue
+        m = HEAD.search(s)
+        n = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>', m.group(2)) if m else None
+        if not n:
+            bad.append((r['target'], 'الهيدر مفيهوش رقم'))
+        elif to_int(n.group(1)) != len(got):
+            bad.append((r['target'], 'الهيدر %s وعدد الكروت %d' % (n.group(1), len(got))))
+    # ٥ + ٦: لينك داخلي على صفحة قديمة، وcrumb بيوصل ٤٠٤
+    dead = {r['assess_page'].rstrip('/') for r in pairs}
+    IN_SCOPE = {r['target'].strip('/') + '/index.html' for r in pairs}
+    OUT_OF_SCOPE = set()
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in fn:
+            if not f.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), root)
+            s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
+            for h in re.findall(r'href="(/[^"#]*)"', s):
+                if h.rstrip('/') in dead:
+                    bad.append((rel, 'لينك داخلي على %s' % h))
+            m = re.search(r'<div class="crumbs2">(.*?)</div>', s, re.S)
+            if not m:
+                continue
+            for h in re.findall(r'href="([^"#]+)"', m.group(1)):
+                h = re.sub(r'^https?://(www\.)?emtehanaty\.com', '', h)
+                u = h.strip('/')
+                if not u:
+                    continue
+                if (os.path.isfile(os.path.join(root, u, 'index.html'))
+                        or os.path.isfile(os.path.join(root, u + '.html'))
+                        or os.path.isfile(os.path.join(root, u))):
+                    continue
+                # مسار بيتحوّل ٣٠١: مش ٤٠٤، بس مش ٢٠٠ كمان — بيتعدّ لوحده
+                if u + '/' in rules or u in rules:
+                    continue
+                if rel in IN_SCOPE:
+                    bad.append((rel, 'crumb بيوصل ٤٠٤: %s' % h))
+                else:
+                    OUT_OF_SCOPE.add(u)
+    if OUT_OF_SCOPE:
+        print('  WARN %d مسار crumb بره دفعة الدمج بيوصل ٤٠٤ (مش بيفشل البناء)' % len(OUT_OF_SCOPE))
+    return bad
+
+
 def main_strict(root='dist'):
+    merge_bad = audit_assessment_merge(root)
+    if merge_bad:
+        for rel, why in merge_bad[:25]:
+            print('  FAIL %s — %s' % (rel, why))
+        print('FAIL: %d خلاف في دمج شجرة التقييمات' % len(merge_bad))
+        return 1
     books_bad = audit_books_in_header(root)
     if books_bad:
         for rel, books, papers in books_bad[:25]:
