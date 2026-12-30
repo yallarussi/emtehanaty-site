@@ -136,7 +136,8 @@ def add_cards(html, subject, slugs):
         w = week_of(slug)
         if not w:
             raise SystemExit('FAIL: مفيش رقم أسبوع في %s' % slug)
-        block.append(CARD % (slug, w, subject, slug))
+        href = slug if slug.endswith('/') else slug + '/'
+        block.append(CARD % (href, w, subject, href))
     body = ''.join(block)
     if H2 in html:
         i = html.index(H2) + len(H2)
@@ -174,8 +175,36 @@ def walk_text_files():
                 yield os.path.join(dp, f)
 
 
+def fix_slash(write_mode):
+    """الشرطة الأخيرة في لينكات /w/ على صفحات الدمج.
+
+    ٣٠ ديسمبر ٢٠٢٦ (مكتب امتحاناتي): الكارت الجديد كان بيبني href من الـslug بعد rstrip('/')،
+    فطلع ٧٢٠ لينك على ٢٦ صفحة كلهم ٣٠٨. الرندر القديم بيبني بالشرطة؛ الجديد كان بيشيلها.
+    """
+    n_pages = n_links = 0
+    if not os.path.exists(OUT):
+        print('مفيش سجل دمج — مفيش صفحات يتصلح فيها')
+        return 0
+    for row in json.load(open(OUT, encoding='utf-8'))['pairs']:
+        g, s = row['grade'], row['subject_slug']
+        p = os.path.join(ROOT, 'g', g, s, 'index.html')
+        h = read(p)
+        o = h
+        h, k = re.subn(r'href="(/w/[^"/]+)"', r'href="\1/"', h)
+        if k:
+            n_pages += 1
+            n_links += k
+            if write_mode:
+                write(p, h)
+    print('%s: %d لينك /w/ بدون شرطة في %d صفحة' % ('اتصلح' if write_mode else 'هيتصلح', n_links, n_pages))
+    return n_links
+
+
 def main(argv):
     write_mode = '--write' in argv
+    if '--fix-slash' in argv:
+        fix_slash(write_mode)
+        return 0
     ps = pairs()
     pkg = {}
     if os.path.exists(PKG):
