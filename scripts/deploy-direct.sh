@@ -9,7 +9,7 @@
 #
 # الاستخدام:  bash scripts/deploy-direct.sh [--check-only]
 #
-# التوكن: من CLOUDFLARE_API_TOKEN، وإلا من ملف الـvault المحلي.
+# التوكن: من CLOUDFLARE_API_TOKEN، وإلا من الملف اللي في CLOUDFLARE_TOKEN_FILE.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,8 +18,9 @@ PROJECT="${PAGES_PROJECT:-emtehanaty}"
 DOMAIN="${PAGES_DOMAIN:-https://emtehanaty.com}"
 AD_KEY="48ccd67ad2223a1a03cfc9fc9bf06224"
 TOKEN="${CLOUDFLARE_API_TOKEN:-}"
-if [ -z "$TOKEN" ] && [ -f /home/sandbox/.vault/cloudflare-api-token-mintkash-reliability-d1-pages-workers-72cace/password ]; then
-  TOKEN="$(cat /home/sandbox/.vault/cloudflare-api-token-mintkash-reliability-d1-pages-workers-72cace/password)"
+# مسار ملف التوكن بيتحدد من CLOUDFLARE_TOKEN_FILE — مش مكتوب في الريبو.
+if [ -z "$TOKEN" ] && [ -n "${CLOUDFLARE_TOKEN_FILE:-}" ] && [ -f "$CLOUDFLARE_TOKEN_FILE" ]; then
+  TOKEN="$(cat "$CLOUDFLARE_TOKEN_FILE")"
 fi
 [ -n "$TOKEN" ] || { echo "FAIL: مفيش توكن كلاودفلير (CLOUDFLARE_API_TOKEN)"; exit 1; }
 
