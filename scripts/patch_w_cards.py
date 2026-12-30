@@ -84,7 +84,9 @@ def build_card(slug, pdf, rec, title=''):
     ) % (slug, pdf, slug, alt, badge, pdf)
 
 
-PDF_RE = re.compile(r'https?://[^"\'\s>]+\.pdf[^"\'\s>]*|/files/[^"\'\s>]+\.pdf', re.I)
+# مش كل ورقة PDF: فيه .rar و.docx وملفات تانية على موقع الوزارة.
+PDF_RE = re.compile(r'https?://[^"\'\s>]+\.(?:pdf|rar|zip|docx?|xlsx?|pptx?)[^"\'\s>]*'
+                    r'|/files/[^"\'\s>]+\.(?:pdf|rar|zip|docx?|xlsx?|pptx?)', re.I)
 
 
 def patch_page(path, slug, rec):
