@@ -380,6 +380,30 @@ def main(argv):
         s = open(p, encoding='utf-8', errors='replace').read()
         s = s.replace(head, new_head, 1)
         open(p, 'w', encoding='utf-8').write(s)
+    # السيجمنت الفاضي في هيدر مفيهوش عدّاد: المولّد مش بيعيد كتابته، فالشرطة الزايدة
+    # بتفضل. التنضيف مستقل عن العدّاد (قرار المكتب ٣٠ ديسمبر).
+    cleaned = 0
+    for dp, dirs, fn in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('dist', '.git', 'node_modules')]
+        for f in sorted(fn):
+            if f != 'index.html':
+                continue
+            pth = os.path.join(dp, f)
+            page = open(pth, encoding='utf-8', errors='replace').read()
+            m = re.search(r'(<p class="h2sub">)(.*?)(</p>)', page, re.S)
+            if not m:
+                continue
+            head = m.group(2)
+            parts = [x.strip() for x in head.split('·')]
+            if len(parts) > 1 and any(not re.search(r'[ء-يA-Za-z0-9]', re.sub('<[^>]+>', '', x)) for x in parts):
+                new_head = re.sub(r'\s*·\s*·\s*', ' · ', head)
+                new_head = re.sub(r'^\s*·\s*', '', new_head)
+                new_head = re.sub(r'\s*·\s*$', '', new_head)
+                if new_head != head:
+                    open(pth, 'w', encoding='utf-8').write(page.replace(m.group(0), m.group(1) + new_head + m.group(3), 1))
+                    cleaned += 1
+    if cleaned:
+        print('سيجمنت فاضي اتشال من %d صفحة مفيهاش عدّاد' % cleaned)
     # «صف عندنا» في كروت /dates/ بيتحسب من صفحات المحافظات اللي في نفس الشجرة اللي
     # بتتنشر (dist)، مش من الشجرة اللي في الريبو: صفحات المحافظات بتتبني في dist
     # وأرقامها ممكن تختلف عن نسخة الريبو. (٣٠ ديسمبر ٢٠٢٦: مينيا ٣٠ في الريبو و٣٣ في dist)
