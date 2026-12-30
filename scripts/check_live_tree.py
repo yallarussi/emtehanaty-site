@@ -126,7 +126,10 @@ def wait_for_deploy():
         f = local(path)
         if os.path.exists(f):
             cands.append((path, f))
-        if len(cands) >= 2:
+        # صفحات .html اللي بتتحوّل ٣٠٨ لمسار نضيف: الاثنين بيتجرّبوا.
+        if path.endswith('.html'):
+            cands.append((path[:-len('.html')], f))
+        if len(cands) >= 8:
             break
     if not cands:
         print('deploy wait: مفيش صفحة موجودة في الشجرة اتغيّرت في الكوميت ده — مفيش دليل كوميت أتحقق منه')
