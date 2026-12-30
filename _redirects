@@ -155,3 +155,9 @@
 /assessments/p4/christian-education/  /g/p4/christian-education/  301
 /assessments/p4/ict-arabic/  /g/p4/ict-arabic/  301
 /assessments/p4/islamic-education/  /g/p4/islamic-education/  301
+# اختبار سقف _redirects (٣٠ ديسمبر ٢٠٢٦) — ٥ قواعد وهمية هتتشال بعد القياس
+/__captest1/  /  301
+/__captest2/  /  301
+/__captest3/  /  301
+/__captest4/  /  301
+/__captest5/  /  301
