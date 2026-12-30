@@ -13,3 +13,5 @@
   .pcard__btn{font-size:.8rem;padding:.42rem .3rem}
   .pcard__pages{font-size:.68rem;padding:.1rem .35rem}
 }
+/* كارت من غير غلاف (٥٨٣ صفحة مالها غلاف في covers/): صندوق محايد بدل صورة مكسورة */
+.pcard__thumb:not(:has(> img)){aspect-ratio:250/354;background:repeating-linear-gradient(45deg,#efece3,#efece3 8px,#e7e3d8 8px,#e7e3d8 16px)}

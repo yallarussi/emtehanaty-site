@@ -71,17 +71,19 @@ def build_card(slug, pdf, rec, title=''):
     badge = ''
     if rec and rec.get('pages'):
         badge = '\n    <span class="pcard__pages">%s</span>' % pages_phrase(rec['pages'])
+    img = ''
+    if os.path.isfile(os.path.join(ROOT, 'covers', slug + '.jpg')):
+        img = '\n    <img src="/covers/%s.jpg" alt="%s" width="250" height="354" loading="lazy" decoding="async">' % (slug, alt)
     return (
         '<figure class="pcard pcard--single" data-slug="%s">\n'
         '  \n'
-        '  <a class="pcard__thumb" href="%s" target="_blank" rel="noopener">\n'
-        '    <img src="/covers/%s.jpg" alt="%s" width="250" height="354" loading="lazy" decoding="async">%s\n'
+        '  <a class="pcard__thumb" href="%s" target="_blank" rel="noopener">%s%s\n'
         '  </a>\n'
         '  <a class="pcard__btn" href="%s" target="_blank" rel="noopener">افتح الملف</a>\n'
         '  <p class="panel__t">بيتفتح في تاب لوحده</p>\n'
         '  <p>بنعرض الغلاف وعدد الصفحات الأول عشان الصفحة تفتح بسرعة.</p>\n'
         '</figure>'
-    ) % (slug, pdf, slug, alt, badge, pdf)
+    ) % (slug, pdf, img, badge, pdf)
 
 
 # مش كل ورقة PDF: فيه .rar و.docx وملفات تانية على موقع الوزارة.
