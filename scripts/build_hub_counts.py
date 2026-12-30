@@ -291,6 +291,15 @@ def main(argv):
         s = open(p, encoding='utf-8', errors='replace').read()
         s = s.replace(head, new_head, 1)
         open(p, 'w', encoding='utf-8').write(s)
+    # «صف عندنا» في كروت /dates/ بيتحسب من صفحات المحافظات اللي في نفس الشجرة اللي
+    # بتتنشر (dist)، مش من الشجرة اللي في الريبو: صفحات المحافظات بتتبني في dist
+    # وأرقامها ممكن تختلف عن نسخة الريبو. (٣٠ ديسمبر ٢٠٢٦: مينيا ٣٠ في الريبو و٣٣ في dist)
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    rc = subprocess.run([sys.executable, os.path.join(here, 'count_gov_rows.py'),
+                         '--write', '--root', root], capture_output=True, text=True)
+    for line in (rc.stdout or '').strip().splitlines()[-1:]:
+        print(line)
     print('hub counts written from data: %d pages changed' % len(changed))
     print('وصف الصفحة اتكتب من الداتا: %d صفحة' % len(desc_changed))
     for rel, n in desc_changed[:10]:
