@@ -521,6 +521,9 @@ def main(argv):
                 # (bac: ٧٦ كارت، شجرتها ١٠٢) هيدرها بيعدّ كروتها مش شجرتها.
                 units['ملف'] = own_cards
             for lab, n in ({} if is_hub(root, rel) else ext_card_units(page)).items():
+                # «ملف» = عدد كروت الصفحة. كارت الوزارة كارت، فميتضافش تاني.
+                if lab == 'ملف' and own_cards:
+                    continue
                 units[lab] = units.get(lab, 0) + n
                 if lab != 'ملف' and not own_cards:
                     units['ملف'] = units.get('ملف', 0) + n
@@ -562,6 +565,24 @@ def main(argv):
         books_fixed += 1
     if books_fixed:
         print('صفحة كتب اخدت عددها من المانيفست: %d' % books_fixed)
+    # /bac/: الهيدر كان بيطبع ٧٦ و«ملف» في المانيفست ١٠٢ — مسارين لنفس الحاجة.
+    # المانيفست هو المصدر، والجزء بيطبع رقمه. مقصورة على /bac/ عن قصد:
+    # تعميمها على كل الصفحات بغيّر أرقام صفحات تانية من غير تعريف محسوم.
+    if 'bac/index.html' in counts:
+        rec = counts['bac/index.html']
+        want = (rec.get('units') or {}).get('ملف')
+        p = os.path.join(root, 'bac/index.html')
+        s = open(p, encoding='utf-8', errors='replace').read()
+        m = re.search(r'(<p class="h2sub">)(.*?)(</p>)', s, re.S)
+        if want and m:
+            new_head = re.sub(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>(\s*ملف)',
+                              '<bdi dir="ltr">%s</bdi>\2' % ar(want), m.group(2), count=1)
+            if new_head != m.group(2):
+                open(p, 'w', encoding='utf-8').write(s.replace(m.group(0), m.group(1) + new_head + m.group(3), 1))
+                rec['parts'] = [[want if u.strip() == 'ملف' else n, u] for n, u in rec.get('parts') or []]
+                rec['n'] = sum(x[0] for x in rec['parts']) if rec['parts'] else None
+                rec['header'] = re.sub('<[^>]+>', '', new_head).strip()
+                print('/bac/: الهيدر بقى %s ملف من المانيفست' % ar(want))
     ddir = os.path.join(root, 'data')
     os.makedirs(ddir, exist_ok=True)
     # الشكل اللي المكتب بيقراه من برّه: {"pages": {path: {unit: n}}} — العدّادات

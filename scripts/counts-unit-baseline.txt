@@ -1,20 +1,18 @@
-# أجزاء هيدر مش مطابقة لوحدتها — مسجّلة للمكتب، والقايمة تنقص بس.
-# المسار	توقيع الخلاف
-g/g1p/japanese/index.html	ملفات: مطبوع 5 · مانيفست 9
-g/g1s/integrated-science/index.html	كتب: مطبوع 3 · مانيفست 6
-g/g1s/weekly-arabic/index.html	كتاب الطالب: مطبوع 1 · مانيفست 2
-g/g3s/index.html	نماذج استرشادية: مطبوع 5 · مانيفست 10;ورقة امتحان: مطبوع 91 · مانيفست 90
-g/g3s/psychology/index.html	نماذج استرشادية: مطبوع 3 · مانيفست 0
-special-needs/cerebral-palsy/g3s/index.html	ورقة امتحان: مطبوع 105 · مانيفست 99
-special-needs/cerebral-palsy/index.html	ورقة امتحان: مطبوع 105 · مانيفست 99
-special-needs/hearing-impairment/g3s/index.html	ورقة امتحان: مطبوع 65 · مانيفست 61
-special-needs/hearing-impairment/index.html	ورقة امتحان: مطبوع 66 · مانيفست 62
-special-needs/index.html	كراسات إجابة: مطبوع 3 · مانيفست 32;نماذج استرشادية: مطبوع 3 · مانيفست 19;ورقة امتحان: مطبوع 365 · مانيفست 360
-special-needs/integration/g3s/index.html	ورقة امتحان: مطبوع 13 · مانيفست 17
-special-needs/integration/index.html	ورقة امتحان: مطبوع 14 · مانيفست 18
-special-needs/intellectual-disability/g6p/index.html	ورقة امتحان: مطبوع 2 · مانيفست 3
-special-needs/intellectual-disability/index.html	ورقة امتحان: مطبوع 2 · مانيفست 3
-special-needs/motor-disability/g3s/index.html	ورقة امتحان: مطبوع 74 · مانيفست 71
-special-needs/motor-disability/index.html	ورقة امتحان: مطبوع 74 · مانيفست 71
-special-needs/visual-impairment/g3s/index.html	ورقة امتحان: مطبوع 118 · مانيفست 105
-special-needs/visual-impairment/index.html	ورقة امتحان: مطبوع 118 · مانيفست 105
+# أجزاء هيدر مش مطابقة لوحدتها — تعارض موثّق للمكتب ٣٠ ديسمبر. القايمة تنقص بس، وأي صفحة برّاها بتفشل البناء.
+# المسار	توقيع الخلاف	السبب
+g/g1s/integrated-science/index.html	كتب: مطبوع 3 · مانيفست 6	نفس الكتاب ظاهر ككارت /w/ وكارت وزارة، فالمانيفست بيعدّه مرتين
+g/g1s/weekly-arabic/index.html	كتاب الطالب: مطبوع 1 · مانيفست 2	نفس الكتاب ظاهر ككارت /w/ وكارت وزارة، فالمانيفست بيعدّه مرتين
+g/g3s/index.html	ورقة امتحان: مطبوع 91 · مانيفست 90	فرق ورقة واحدة: نوعها في البيانات مش مصنّف «ورقة امتحان»
+special-needs/cerebral-palsy/g3s/index.html	ورقة امتحان: مطبوع 105 · مانيفست 99	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/cerebral-palsy/index.html	ورقة امتحان: مطبوع 105 · مانيفست 99	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/hearing-impairment/g3s/index.html	ورقة امتحان: مطبوع 65 · مانيفست 61	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/hearing-impairment/index.html	ورقة امتحان: مطبوع 66 · مانيفست 62	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/index.html	كراسات إجابة: مطبوع 3 · مانيفست 32;ورقة امتحان: مطبوع 365 · مانيفست 360	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/integration/g3s/index.html	ورقة امتحان: مطبوع 13 · مانيفست 17	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/integration/index.html	ورقة امتحان: مطبوع 14 · مانيفست 18	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/intellectual-disability/g6p/index.html	ورقة امتحان: مطبوع 2 · مانيفست 3	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/intellectual-disability/index.html	ورقة امتحان: مطبوع 2 · مانيفست 3	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/motor-disability/g3s/index.html	ورقة امتحان: مطبوع 74 · مانيفست 71	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/motor-disability/index.html	ورقة امتحان: مطبوع 74 · مانيفست 71	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/visual-impairment/g3s/index.html	ورقة امتحان: مطبوع 118 · مانيفست 105	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها
+special-needs/visual-impairment/index.html	ورقة امتحان: مطبوع 118 · مانيفست 105	كروت الوزارة على سيرفرهم مش مصنّفة في doctype-verified.json، فالهيدر بيعدّ نوعًا واحدًا والمانيفست بيعدّ الكروت كلها

@@ -506,6 +506,8 @@ KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
 
 def manifest_key(unit):
     """لافتة الهيدر → مفتاح المانيفست. None يعني مش عدّاد ملفات (وحدات/بند/مادة)."""
+    if unit.startswith('نماذج استرشادية (غير رسمي)'):
+        return 'نماذج استرشادية (غير رسمي)'
     u = re.split(r'\s+و(?=[ء-ي])', unit)[0].strip()
     u = UNIT_ALIAS.get(u, u)
     if u not in UNIT_NORM:
@@ -544,7 +546,10 @@ def audit_counts_manifest(root='dist'):
             continue
         printed_parts = []
         for pm in PART.finditer(m.group(2)):
-            printed_parts.append((to_int(pm.group(1)), pm.group(2).strip()))
+            unit = pm.group(2).strip()
+            if m.group(2)[pm.end():pm.end() + 16].lstrip().startswith('(غير رسمي)'):
+                unit = 'نماذج استرشادية (غير رسمي)'
+            printed_parts.append((to_int(pm.group(1)), unit))
         if not printed_parts:
             plain = re.match(r'\s*([٠-٩0-9]+)\s*([ء-ي][ء-ي ]*)', re.sub('<[^>]+>', '', m.group(2)).strip())
             if plain and plain.group(2).strip() in KNOWN_UNITS:
