@@ -1,59 +1,138 @@
 #!/usr/bin/env python3
-"""apply_titles — بيكتب عنوان كل صفحة في /g/ من الـCSV، وبس.
+# -*- coding: utf-8 -*-
+"""عناوين وأوصاف جديدة لصفحات /w/ — من حزمة المكتب (`data/titles_all.json`).
 
-بيغيّر <title> + og:title + twitter:title (لما يكونوا نسخة من العنوان القديم).
-مش بيلمس <h1> ولا أي سطر محتوى. أي مسار مش موجود أو عنوان قديم مش مطابق = فشل.
+بيغيّر أربع حاجات بس: `<title>` · `og:title` · `<meta name="description">` · `og:description`.
+**الـ`<h1>` مش بتلمس** (قرار المكتب: العنوان اللي بيظهر في البحث هو الـtitle، وكل صفحة
+تتلمس بتزوّد مساحة الخطر).
 
-    python3 scripts/apply_titles.py <root> <csv>
+    python3 scripts/apply_titles.py            # يطبّق
+    python3 scripts/apply_titles.py --check    # بوابة: يتأكد إن الشجرة مطابقة للحزمة
 """
-import csv, os, re, sys
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PKG = os.path.join(ROOT, 'data', 'titles_all.json')
 
 
-SKIP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'title-rewrite-skip.txt')
+def load():
+    return json.load(open(PKG, encoding='utf-8'))
 
 
-def load_skip():
-    skip = set()
-    if os.path.exists(SKIP_FILE):
-        for line in open(SKIP_FILE, encoding='utf-8'):
-            line = line.strip()
-            if line and not line.startswith('#'):
-                skip.add(line.split('\t')[0])
-    return skip
+def esc(x):
+    return (x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+             .replace('"', '&quot;'))
 
 
-def main(root, csv_path):
-    skip = load_skip()
-    rows = [r for r in csv.DictReader(open(csv_path, encoding='utf-8-sig')) if r['path'].strip() not in skip]
-    changed = files = 0
+def apply_row(slug, title, desc):
+    p = os.path.join(ROOT, 'w', slug, 'index.html')
+    if not os.path.isfile(p):
+        return None, 'missing page'
+    s = open(p, encoding='utf-8', errors='replace').read()
+    before = s
+    s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % esc(title), s, count=1, flags=re.S)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+               lambda m: m.group(1) + esc(title) + m.group(2), s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*(")',
+               lambda m: m.group(1) + esc(desc) + m.group(2), s, count=1)
+    s = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+               lambda m: m.group(1) + esc(desc) + m.group(2), s, count=1)
+    if s == before:
+        return False, 'unchanged'
+    open(p, 'w', encoding='utf-8').write(s)
+    return True, 'changed'
+
+
+def h1_of(s):
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    return re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', m.group(1))).strip() if m else ''
+
+
+def title_of(s):
+    m = re.search(r'<title>(.*?)</title>', s, re.S)
+    return m.group(1) if m else ''
+
+
+def check(rows):
+    """بوابة: كل صفحة اتغيّرت لازم عنوانها يكون من الحزمة، والـh1 ما اتغيّرش."""
     problems = []
-    for r in rows:
-        path, new = r['path'].strip(), r['new_title'].strip()
-        f = os.path.join(root, path.strip('/'), 'index.html')
-        if not os.path.exists(f):
-            problems.append((path, 'missing file')); continue
-        s = open(f, encoding='utf-8').read()
-        old = r['old_title'].strip()
-        m = re.search(r'<title>([^<]*)</title>', s)
-        if not m:
-            problems.append((path, 'no <title>')); continue
-        cur = m.group(1).strip()
-        if cur == new:
+    by_slug = {r['slug']: r for r in rows}
+    try:
+        applied = json.load(open(os.path.join(ROOT, 'data', 'titles_applied.json'), encoding='utf-8'))
+    except OSError:
+        return 0, ['data/titles_applied.json مش موجود — مفيش تطبيق اتسجّل']
+    for slug in applied:
+        r = by_slug.get(slug)
+        if not r:
+            problems.append('%s — الصفحة متطبّقة والحزمة مش فيها' % slug)
             continue
-        n = 0
-        s2, k = re.subn(r'<title>[^<]*</title>', '<title>%s</title>' % new.replace('\\', '\\\\'), s, count=1)
-        s = s2; n += k
-        s, k = re.subn(r'(<meta property="og:title" content=")[^"]*(")', lambda mm: mm.group(1) + new + mm.group(2), s, count=1)
-        n += k
-        s, k = re.subn(r'(<meta name="twitter:title" content=")[^"]*(")', lambda mm: mm.group(1) + new + mm.group(2), s, count=1)
-        n += k
-        open(f, 'w', encoding='utf-8').write(s)
-        changed += n; files += 1
-    print('files %d · lines %d · problems %d' % (files, changed, len(problems)))
-    for p in problems[:10]:
-        print('  ', p, file=sys.stderr)
-    return 1 if problems else 0
+        p = os.path.join(ROOT, 'w', slug, 'index.html')
+        if not os.path.isfile(p):
+            problems.append('%s — الصفحة مش موجودة' % slug)
+            continue
+        s = open(p, encoding='utf-8', errors='replace').read()
+        t = title_of(s)
+        if t not in (r['title'], esc(r['title'])):
+            problems.append('%s — العنوان مش عنوان الحزمة' % slug)
+            continue
+        if 'امتحاناتي' in t:
+            problems.append('%s — العنوان فيه «امتحاناتي»' % slug)
+        if '  ' in t:
+            problems.append('%s — العنوان فيه مسافتين' % slug)
+        if len(re.findall(r'<title>', s)) != 1:
+            problems.append('%s — أكتر من <title>' % slug)
+        if len(re.findall(r'<meta name="description"', s)) != 1:
+            problems.append('%s — الوصف مش واحد' % slug)
+        d = re.search(r'<meta name="description" content="([^"]*)"', s)
+        if not d or d.group(1) not in (r['desc'], esc(r['desc'])):
+            problems.append('%s — الوصف مش وصف الحزمة' % slug)
+    # الـh1: أي سطر اتغيّر وفيه <h1 = الصفحة اتلمست من مكان مش مسموح
+    import subprocess
+    diff = subprocess.run(['git', 'diff', '-U0', '--', 'w'], cwd=ROOT,
+                          capture_output=True, text=True).stdout
+    for line in diff.splitlines():
+        if line[:1] in '+-' and '<h1' in line:
+            problems.append('h1 اتغيّر في سطر: %s' % line[:80])
+    return len(applied), problems
+
+
+def main(argv):
+    rows = load()
+    if '--check' in argv:
+        changed, problems = check(rows)
+        print('صفحات مطابقة للحزمة: %d من %d' % (changed, len(rows)))
+        for p in problems[:15]:
+            print('  FAIL %s' % p)
+        if problems:
+            print('FAIL: %d مشكلة' % len(problems))
+            return 1
+        print('OK: كل العناوين والأوصاف من الحزمة، والـh1 زي ما هو')
+        return 0
+    applied = []
+    done, missing, same = 0, [], 0
+    for r in rows:
+        ok, why = apply_row(r['slug'], r['title'], r['desc'])
+        if ok is None:
+            missing.append(r['slug'])
+        elif ok:
+            done += 1
+            applied.append(r['slug'])
+        else:
+            same += 1
+    ap = os.path.join(ROOT, 'data', 'titles_applied.json')
+    prev = []
+    if os.path.isfile(ap):
+        prev = json.load(open(ap, encoding='utf-8'))
+    json.dump(sorted(set(prev) | set(applied)), open(ap, 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=0)
+    print('اتغيّرت: %d · مطابقة أصلًا: %d · مش موجودة: %d' % (done, same, len(missing)))
+    for m in missing[:10]:
+        print('  MISSING %s' % m)
+    return 1 if missing else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else '.', sys.argv[2] if len(sys.argv) > 2 else '/downloads/title-rewrite-6f95903f.csv'))
+    sys.exit(main(sys.argv[1:]))

@@ -33,6 +33,8 @@ python3 scripts/render_paper_text.py --apply >/dev/null
 python3 scripts/render_block_only.py --apply >/dev/null
 python3 scripts/gov_page_rows.py --apply >/dev/null
 python3 scripts/fix_paper_file_urls.py --write >/dev/null
+# الفهرس بيتكتب في الشجرة نفسها، فلازم يتعمل قبل نسخ staging
+python3 scripts/build_search_index.py >/dev/null
 say "٢) بناء staging من الشجرة (نسخة، مش نقل)"
 rm -rf dist && mkdir dist
 tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
@@ -48,7 +50,6 @@ python3 scripts/build_bac_page.py --apply >/dev/null
 python3 scripts/build_subject_index.py dist | tail -1
 python3 scripts/build_published_dates.py dist
 python3 scripts/build_sitemap.py dist | head -1
-python3 scripts/build_search_index.py | tail -1
 python3 scripts/build_hub_counts.py dist | tail -1
 python3 scripts/build_gov_desc.py dist >/dev/null
 python3 scripts/build_gov_nonadded.py --apply dist >/dev/null
@@ -90,6 +91,7 @@ GATES=(
   "check_search_index.py dist"
   "build_app_data.py --check"
   "check_mirror_files.py dist"
+  "apply_titles.py --check"
 )
 failed=0
 for g in "${GATES[@]}"; do
