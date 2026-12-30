@@ -515,9 +515,14 @@ def main(argv):
             # «الكارت اللي بيفتح ملف الوزارة لسه ملف بتقدّمه»).
             # صفحة الباب بتعدّ شجرتها بالـ/w/ (قرار المكتب: الشجرة بلا تكرار)؛
             # صفحة المادة بتعدّ كروتها، ومنها اللي بيفتح ملف الوزارة.
+            own_cards = len(re.findall(r'<div class="file">', page))
+            if own_cards:
+                # «ملف» في الهيدر = كروت الصفحة نفسها. صفحة الباب اللي ليها كروت
+                # (bac: ٧٦ كارت، شجرتها ١٠٢) هيدرها بيعدّ كروتها مش شجرتها.
+                units['ملف'] = own_cards
             for lab, n in ({} if is_hub(root, rel) else ext_card_units(page)).items():
                 units[lab] = units.get(lab, 0) + n
-                if lab != 'ملف':
+                if lab != 'ملف' and not own_cards:
                     units['ملف'] = units.get('ملف', 0) + n
             nu = {}
             for k, v in units.items():
@@ -525,7 +530,9 @@ def main(argv):
                 nu[k2] = nu.get(k2, 0) + v
             units = nu
             counts[rel] = {'parts': parts, 'units': units,
-                           'n': parts[0][0] if parts else None,
+                           # n = مجموع الأجزاء. الحقل اللي بياخد الجزء الأول بس
+                           # بيردّ رقم غير الهيدر على ٤٦ صفحة (تقرير المكتب ٣٠ ديسمبر).
+                           'n': sum(p[0] for p in parts) if parts else None,
                            'unit': parts[0][1] if parts else None,
                            'links': len(links),
                            'empty_segment': bool(re.search(r'·\s*·', head)),
