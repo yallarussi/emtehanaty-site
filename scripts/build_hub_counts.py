@@ -576,7 +576,7 @@ def main(argv):
         m = re.search(r'(<p class="h2sub">)(.*?)(</p>)', s, re.S)
         if want and m:
             new_head = re.sub(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>(\s*ملف)',
-                              '<bdi dir="ltr">%s</bdi>\2' % ar(want), m.group(2), count=1)
+                              '<bdi dir="ltr">%s</bdi>\\g<2>' % ar(want), m.group(2), count=1)
             if new_head != m.group(2):
                 open(p, 'w', encoding='utf-8').write(s.replace(m.group(0), m.group(1) + new_head + m.group(3), 1))
                 rec['parts'] = [[want if u.strip() == 'ملف' else n, u] for n, u in rec.get('parts') or []]
