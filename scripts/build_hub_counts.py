@@ -111,7 +111,12 @@ def page_links(root, rel, hub=None):
     تتعدّ مرة واحدة بالـ/w/ id بتاعها).
     """
     if hub:
-        return child_links(root, rel)
+        # كروت الصفحة نفسها + كروت كل اللي تحتها، بلا تكرار بالـ/w/ id.
+        # ٣٠ ديسمبر: /g/g1p/ بتطبع /w/emt-g1p-s01/ و s02/ على سطرها الأول ومش تحت أي
+        # مادة — الشجرة من غير سطرها كانت بتطلع ٦٩ والصح ٧١.
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        own = {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
+        return own | child_links(root, rel)
     s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
     return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
 
