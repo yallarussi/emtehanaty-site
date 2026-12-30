@@ -264,6 +264,9 @@ def rewrite(head, pairs, books=0):
     # السيجمنت الفاضي «· ·» ميتطبعش خالص (قرار المكتب ٣٠ ديسمبر): هيدر بيقول
     # «١ مواصفة · · ١٣ تقييم» بيقرا كإن فيه حاجة ناقصة، والزائر مش عارف إيه.
     head = re.sub(r'\s*·\s*·\s*', ' · ', head)
+    # سيجمينت فاضي في الأول أو في الآخر كمان، مش في النص بس.
+    head = re.sub(r'^\s*·\s*', '', head)
+    head = re.sub(r'\s*·\s*$', '', head)
     for old, new, unit, key in pairs:
         head = re.sub(r'<bdi dir="ltr">%s</bdi>(\s*%s)' % (re.escape(ar(old)), re.escape(unit)),
                       '<bdi dir="ltr">%s</bdi>\\1' % ar(new), head, count=1)
