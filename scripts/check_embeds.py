@@ -38,8 +38,12 @@ for f in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
         without += 1
         # السبب لازم يكون مكتوب ومقروء: عنوان بانل + شرح تحته. الصياغة مش مهمة،
         # المهم إن الزائر يعرف ليه الملف مش جوّه الصفحة.
+        # التفسير بيتقبل بشكلين: بانل قديم (`panel__t` + فقرة) أو سطر الكارت الجديد
+        # (`pcard__hint`) — الشرط زي ما هو: نص مقروء ≥٣٠ حرف. الشكل اتغيّر، الشرط لأ.
         panel = re.search(r'<p class="panel__t">(.+?)</p>\s*<p>(.+?)</p>', t, re.S)
-        if not panel or len(re.sub(r'<[^>]+>', '', panel.group(2)).strip()) < 30:
+        hint = re.search(r'<span class="pcard__hint">(.+?)</span>', t, re.S)
+        body = panel.group(2) if panel else (hint.group(1) if hint else '')
+        if len(re.sub(r'<[^>]+>', '', body).strip()) < 30:
             unexplained.append(rel)
 
 print('paper pages on a store we can embed: %d | shown straight away: %d | shown when the reader asks: %d | link only: %d'
