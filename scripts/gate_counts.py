@@ -28,6 +28,8 @@ ROOT = os.path.dirname(HERE)
 AR = '٠١٢٣٤٥٦٧٨٩'
 BASE = os.path.join(HERE, 'counts-baseline.txt')
 UNIT_KINDS = {
+    'ملف': (),            # كل الملفات الفريدة — الوحدة الموحّدة (٣٠ ديسمبر)
+    'ملفات': (),
     # قواعد المكتب (٢٧ ديسمبر): الأنواع اللي الطالب مش بيفرّق بينها بتتدمج تحت لافتة
     # واحدة، و«غير رسمي» لافتة لوحدها مش مع الرسمي.
     'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
@@ -105,8 +107,20 @@ def book_count(root, rel):
 
 
 def links(root, rel, hub=None):
-    # الهيدر بيوصف اللي الصفحة نفسها بترسمه. صفحات الأبناء ليها هيدرها، ووصولها من
-    # هنا ضغطة واحدة — مش سبب لضم أوراقها لعدّاد الأب (ده اللي خلّى g/g2s يطلع ٣٣).
+    # صفحة مادة = كروتها. صفحة باب = شجرتها كلها بلا تكرار (قرار المكتب ٣٠ ديسمبر:
+    # «فيه كام ملف» = كل اللي يوصل له، والورقة تحت مادتين تتعدّ مرة واحدة).
+    if hub:
+        out, base = set(), os.path.dirname(rel)
+        for dp, _, fn in os.walk(os.path.join(root, base)):
+            for f in fn:
+                if f != 'index.html':
+                    continue
+                q = os.path.join(dp, f)
+                if os.path.relpath(q, root) == rel:
+                    continue
+                s2 = open(q, encoding='utf-8', errors='replace').read()
+                out |= {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s2)}
+        return out
     s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
     return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
 
