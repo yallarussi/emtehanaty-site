@@ -1,0 +1,126 @@
+{
+ "package": "bac-merge-30dec",
+ "status": "جاهزة للنشر، مستنية قرار main",
+ "built_at": "2026-12-30T11:41:59+0200",
+ "measured_at": "2026-12-30T11:41+0200",
+ "order": "١) نقل الكروت ٢) تصليح الـcrumb ٣) علامة «إنجليزي» ٤) التحويلات ٣٠١ — التحويل آخر خطوة، مفيش تحويل قبل نقل الكروت",
+ "part1_cards": {
+  "target": "/bac/activities-financialliteracy/",
+  "cards_now": 2,
+  "cards_now_titles": [
+   "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · عربي · 2026/2027",
+   "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · 2026/2027"
+  ],
+  "header_now": "2 ملف · 2026/2027",
+  "to_add_arabic": {
+   "count": 13,
+   "pages": [
+    "/w/emt-bac2-05b1f6/",
+    "/w/emt-bac2-2fdf58/",
+    "/w/emt-bac2-6aa84b/",
+    "/w/emt-bac2-7e7b7a/",
+    "/w/emt-bac2-86670e/",
+    "/w/emt-bac2-86b8f5/",
+    "/w/emt-bac2-a29a43/",
+    "/w/emt-bac2-a864ba/",
+    "/w/emt-bac2-c9f271/",
+    "/w/emt-bac2-cf64ef/",
+    "/w/emt-bac2-daefa5/",
+    "/w/emt-bac2-e68d6f/",
+    "/w/emt-bac2-f0d215/"
+   ]
+  },
+  "to_add_english": {
+   "count": 13,
+   "pages": [
+    "/w/emt-bac2-19abcf/",
+    "/w/emt-bac2-35640e/",
+    "/w/emt-bac2-4989b4/",
+    "/w/emt-bac2-4ad78f/",
+    "/w/emt-bac2-628ed9/",
+    "/w/emt-bac2-693c23/",
+    "/w/emt-bac2-6c8de1/",
+    "/w/emt-bac2-79576f/",
+    "/w/emt-bac2-830b47/",
+    "/w/emt-bac2-b6c0e2/",
+    "/w/emt-bac2-b9f683/",
+    "/w/emt-bac2-d8d188/",
+    "/w/emt-bac2-e8d110/"
+   ]
+  },
+  "cards_after": 28,
+  "header_must_equal": 28,
+  "header_after_suggested": "28 ملف · 2026/2027"
+ },
+ "part2_crumb": {
+  "old": [
+   "/",
+   "(بكالوريا ٢ — نص غير موصول)",
+   "(الثقافة المالية — نص غير موصول)"
+  ],
+  "new": [
+   "/",
+   "/bac/",
+   "/bac/activities-financialliteracy/"
+  ],
+  "applies_to": {
+   "assessment_pages": [
+    "/bac/activities-financialliteracy/",
+    "/bac/activities-financialliteracy/"
+   ],
+   "w_pages": [
+    "/w/emt-bac2-05b1f6/",
+    "/w/emt-bac2-2fdf58/",
+    "/w/emt-bac2-6aa84b/",
+    "/w/emt-bac2-7e7b7a/",
+    "/w/emt-bac2-86670e/",
+    "/w/emt-bac2-86b8f5/",
+    "/w/emt-bac2-a29a43/",
+    "/w/emt-bac2-a864ba/",
+    "/w/emt-bac2-c9f271/",
+    "/w/emt-bac2-cf64ef/",
+    "/w/emt-bac2-daefa5/",
+    "/w/emt-bac2-e68d6f/",
+    "/w/emt-bac2-f0d215/",
+    "/w/emt-bac2-19abcf/",
+    "/w/emt-bac2-35640e/",
+    "/w/emt-bac2-4989b4/",
+    "/w/emt-bac2-4ad78f/",
+    "/w/emt-bac2-628ed9/",
+    "/w/emt-bac2-693c23/",
+    "/w/emt-bac2-6c8de1/",
+    "/w/emt-bac2-79576f/",
+    "/w/emt-bac2-830b47/",
+    "/w/emt-bac2-b6c0e2/",
+    "/w/emt-bac2-b9f683/",
+    "/w/emt-bac2-d8d188/",
+    "/w/emt-bac2-e8d110/"
+   ],
+   "w_pages_count": 26
+  },
+  "reason": "/g/bac2/ بيرجع ٤٠٤، فالمستويين في النص مش لينكات. البكالوريا مفيهاش صفوف، فالأب الصح /bac/."
+ },
+ "part3_english_label": {
+  "w_page": "/w/emt-bac-a4e06e/",
+  "file": "FinancialLiteracy-En-EB-part1.pdf",
+  "evidence": "أول صفحة الـPDF: «Grade — Second Year Baccalaureate — FINANCIAL LITERACY» (نص إنجليزي). النسخة العربية أول صفحتها «الصف الثاني بكالوريا».",
+  "card_old": "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · ٢٠٢٦/٢٠٢٧",
+  "card_new": "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · إنجليزي · ٢٠٢٦/٢٠٢٧",
+  "title_old": "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · 2026-2027 | امتحاناتي",
+  "title_new": "كتاب الطالب · الثقافة المالية (FinancialLiteracy) · الجزء ١ · إنجليزي · 2026-2027 | امتحاناتي",
+  "arabic_sibling": "/w/emt-bac-a75448/ — معلَّم «عربي» بالفعل، مايتغيّرش"
+ },
+ "part4_redirects": [
+  {
+   "from": "/bac/activities-financialliteracy/",
+   "to": "/bac/activities-financialliteracy/",
+   "code": 301
+  },
+  {
+   "from": "/bac/activities-financialliteracy/",
+   "to": "/bac/activities-financialliteracy/",
+   "code": 301
+  }
+ ],
+ "guard": "بعد النشر: الهيدر على /bac/activities-financialliteracy/ لازم يساوي 28، وكل ورقة من الـ٢٦ الـcrumb بتاعها ['/', '/bac/', '/bac/activities-financialliteracy/']، والتحويلين ٣٠١."
+}

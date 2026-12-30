@@ -1,0 +1,73 @@
+{
+ "generated": "2026-12-30",
+ "target": "/bac/activities-financialliteracy/",
+ "cards_after": 28,
+ "redirects": [
+  {
+   "assess_page": "/assessments/bac2/financial-literacy/",
+   "target": "/bac/activities-financialliteracy/",
+   "code": 301,
+   "papers": [
+    "/w/emt-bac2-05b1f6/",
+    "/w/emt-bac2-2fdf58/",
+    "/w/emt-bac2-6aa84b/",
+    "/w/emt-bac2-7e7b7a/",
+    "/w/emt-bac2-86670e/",
+    "/w/emt-bac2-86b8f5/",
+    "/w/emt-bac2-a29a43/",
+    "/w/emt-bac2-a864ba/",
+    "/w/emt-bac2-c9f271/",
+    "/w/emt-bac2-cf64ef/",
+    "/w/emt-bac2-daefa5/",
+    "/w/emt-bac2-e68d6f/",
+    "/w/emt-bac2-f0d215/",
+    "/w/emt-bac2-19abcf/",
+    "/w/emt-bac2-35640e/",
+    "/w/emt-bac2-4989b4/",
+    "/w/emt-bac2-4ad78f/",
+    "/w/emt-bac2-628ed9/",
+    "/w/emt-bac2-693c23/",
+    "/w/emt-bac2-6c8de1/",
+    "/w/emt-bac2-79576f/",
+    "/w/emt-bac2-830b47/",
+    "/w/emt-bac2-b6c0e2/",
+    "/w/emt-bac2-b9f683/",
+    "/w/emt-bac2-d8d188/",
+    "/w/emt-bac2-e8d110/"
+   ]
+  },
+  {
+   "assess_page": "/assessments/bac2/financial-literacy-english/",
+   "target": "/bac/activities-financialliteracy/",
+   "code": 301,
+   "papers": [
+    "/w/emt-bac2-05b1f6/",
+    "/w/emt-bac2-2fdf58/",
+    "/w/emt-bac2-6aa84b/",
+    "/w/emt-bac2-7e7b7a/",
+    "/w/emt-bac2-86670e/",
+    "/w/emt-bac2-86b8f5/",
+    "/w/emt-bac2-a29a43/",
+    "/w/emt-bac2-a864ba/",
+    "/w/emt-bac2-c9f271/",
+    "/w/emt-bac2-cf64ef/",
+    "/w/emt-bac2-daefa5/",
+    "/w/emt-bac2-e68d6f/",
+    "/w/emt-bac2-f0d215/",
+    "/w/emt-bac2-19abcf/",
+    "/w/emt-bac2-35640e/",
+    "/w/emt-bac2-4989b4/",
+    "/w/emt-bac2-4ad78f/",
+    "/w/emt-bac2-628ed9/",
+    "/w/emt-bac2-693c23/",
+    "/w/emt-bac2-6c8de1/",
+    "/w/emt-bac2-79576f/",
+    "/w/emt-bac2-830b47/",
+    "/w/emt-bac2-b6c0e2/",
+    "/w/emt-bac2-b9f683/",
+    "/w/emt-bac2-d8d188/",
+    "/w/emt-bac2-e8d110/"
+   ]
+  }
+ ]
+}

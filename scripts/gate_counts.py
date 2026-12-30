@@ -386,7 +386,14 @@ def audit_assessment_merge(root='dist'):
     """
     if not os.path.exists(MERGE):
         return []
-    pairs = json.load(open(MERGE, encoding='utf-8'))['pairs']
+    pairs = list(json.load(open(MERGE, encoding='utf-8'))['pairs'])
+    # دفعة البكالوريا: نفس القاعدة على `/bac/activities-financialliteracy/`
+    bac = os.path.join(ROOT, 'data', 'bac-merged-30dec.json')
+    if os.path.exists(bac):
+        b = json.load(open(bac, encoding='utf-8'))
+        for r in b['redirects']:
+            pairs.append({'assess_page': r['assess_page'], 'target': r['target'],
+                          'papers': r['papers'], 'cards_after': b['cards_after']})
     rules = {}
     for line in open(os.path.join(root, '_redirects'), encoding='utf-8'):
         s = line.strip()
@@ -415,7 +422,10 @@ def audit_assessment_merge(root='dist'):
             bad.append((r['target'], 'ورق ناقص %d: %s' % (len(missing), missing[:2])))
             continue
         m = HEAD.search(s)
+        # الرقم إما جوّه <bdi> أو نص عادي أول الهيدر (صفحات البكالوريا)
         n = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>', m.group(2)) if m else None
+        if m and not n:
+            n = re.match(r'\s*([٠-٩0-9]+)', m.group(2))
         if not n:
             bad.append((r['target'], 'الهيدر مفيهوش رقم'))
         elif to_int(n.group(1)) != len(got):
