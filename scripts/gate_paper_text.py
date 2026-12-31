@@ -40,6 +40,21 @@ def load_dupes():
     return allowed, pending, resolved
 
 
+def load_brief_allowed():
+    """استثناءات مسمّاة بالاسم لبلوك «الورقة في سطر».
+
+    نفس الورقة عند الوزارة في مجلدين (نفس اسم الملف، مجلد مختلف)، فبلوكها متطابق
+    بالحرف وده صح مش غلط. كل استثناء بيسجّل اسم الملف والمجلدين والصفحتين — عدد
+    معروف ومحدد، مش تخفيف للبوابة: أي تكرار مش مذكور هنا بيفشّل النشر، واستثناء
+    مش مستخدم بيفشّل النشر كمان (استثناء بلا حالة = استثناء بيكدب).
+    """
+    p = os.path.join(ROOT, 'data', 'paper-brief-dupes.json')
+    if not os.path.exists(p):
+        return {}
+    d = json.load(open(p, encoding='utf-8'))
+    return {frozenset(x['pages']): x for x in d.get('allowed', [])}
+
+
 def records():
     out = {}
     for f in glob.glob(os.path.join(ROOT, 'data', 'paper-text', '*.json')):
@@ -104,7 +119,11 @@ def main(root):
         key = re.sub(r'<[^>]+>', ' ', ' | '.join(ps[:2]))
         h = hashlib.sha256(re.sub(r'\s+', '', key).encode()).hexdigest()[:16]
         brief_dup[h].append(slug)
-    bdup = {k: v for k, v in brief_dup.items() if len(v) > 1}
+    all_bdup = {k: v for k, v in brief_dup.items() if len(v) > 1}
+    brief_allowed = load_brief_allowed()
+    bdup = {k: v for k, v in all_bdup.items() if frozenset(v) not in brief_allowed}
+    seen_brief = {frozenset(v) for v in all_bdup.values()}
+    stale_brief = [x for k, x in brief_allowed.items() if k not in seen_brief]
 
     rec = records()
     allowed, pending, resolved = load_dupes()
@@ -124,11 +143,14 @@ def main(root):
     regressed = [x for x in resolved
                  if x['removed'] in seen and x.get('kept') in seen]
 
-    bad = bool(empty or dups or art or nohash or regressed or bdup or nodir)
-    print('%s: صفحات بنص %d · بلوك سكان %d · بلوك سطر %d · بلوك سطر مكرر %d · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · بلوك من غير dir %d · مستني قرار المكتب %d'
-          % ('FAIL' if bad else 'OK', n_text, n_scan, n_brief, sum(len(v) for v in bdup.values()), len(empty),
+    bad = bool(empty or dups or art or nohash or regressed or bdup or nodir or stale_brief)
+    print('%s: صفحات بنص %d · بلوك سكان %d · بلوك سطر %d · بلوك سطر مكرر %d (استثناء مسمّى %d) · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · بلوك من غير dir %d · مستني قرار المكتب %d'
+          % ('FAIL' if bad else 'OK', n_text, n_scan, n_brief, sum(len(v) for v in bdup.values()),
+             sum(len(v) for v in all_bdup.values()) - sum(len(v) for v in bdup.values()), len(empty),
              sum(len(v) for v in dups.values()), len(art), len(nohash), len(nodir),
              sum(len(v) for v in waiting.values())))
+    for x in stale_brief[:5]:
+        print('   استثناء بلا حالة (اشيله من data/paper-brief-dupes.json):', '، '.join(x['pages']))
     for x in nodir[:5]:
         print('   بلوك نص من غير dir:', x)
     for x in empty[:5]:

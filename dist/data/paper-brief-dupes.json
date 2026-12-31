@@ -1,0 +1,101 @@
+{
+ "note": "نفس الورقة عند الوزارة في مجلدين: الاسم واحد والملف مختلف. التكرار في بلوك «الورقة في سطر» صح. القرار (صفحة واحدة ولا اتنين) للمكتب بعد يناير ٢٠٢٧ — البيانات دي بتسمّي الاستثناء بعدد، والبوابة بتفشل على أي تكرار مش مذكور هنا.",
+ "allowed": [
+  {
+   "file": "Arabic_sec_1_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng1s-54169a",
+    "emt2-0001"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Islamic_sec_1_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng1s-6cf76a",
+    "emt2-0014"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Christian_sec_1_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng1s-92e190",
+    "emt2-0015"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Ai_program_sec_1.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng1s-ceea1b",
+    "emt2-0002"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "History_sec_1_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng1s-f3b180",
+    "emt2-0013"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Geography_sec_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng2s-1d2799",
+    "emt2-0022"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Psychology_sec_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng2s-60aad6",
+    "emt2-0018"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  },
+  {
+   "file": "Physics_sec_2.pdf",
+   "folders": [
+    "Inclusive_Education_TR1",
+    "General_education"
+   ],
+   "pages": [
+    "emt-sng2s-927adc",
+    "emt2-0021"
+   ],
+   "host": "elearnningcontent.blob.core.windows.net"
+  }
+ ]
+}

@@ -52,7 +52,7 @@ def src_parts(u):
     return parts[2:] if len(parts) > 2 else parts
 
 
-def build(slug, t, index, qualify=False):
+def build(slug, t, index):
     subject = cell(t, 'المادة')
     grade = cell(t, 'الصف')
     typ = cell(t, 'نوع الملف')
@@ -68,11 +68,9 @@ def build(slug, t, index, qualify=False):
         full = tail[-1] if tail else ''
         if full and (not fname or fname.rstrip('…').rstrip() != full):
             fname = full
-        # اسم الملف لوحده مش هوية: الوزارة بتنشر «Arabic_sec_1_2.pdf» في مجلدين
-        # (General_education وInclusive_Education_TR1)، فبصفحتين مختلفتين ونفس الاسم
-        # بيطلع بلوك «الورقة في سطر» بالحرف. لو الاسم متكرر، بنسمّي مجلده معاه.
-        if qualify and full and len(tail) > 1:
-            fname = tail[-2] + '/' + full
+        # اسم الملف بس، من غير المجلد: مسار زي General_education/Arabic_sec_1_2.pdf
+        # ضجيج للطالب. التكرار اللي بيسيب المجلد يحلّه استثناء مسمّى في البوابة
+        # (data/paper-brief-dupes.json) — نفس الورقة عند الوزارة في مجلدين.
     ours = bool(re.search(r'href="/files/', t))
     bits = []
     if typ:
@@ -160,9 +158,7 @@ def main(argv):
             if not os.path.exists(p):
                 continue
             s = open(p, encoding='utf-8').read()
-            e1 = [u for u in re.findall(r'href="(https?://[^"]+)"', s) if 'emtehanaty.com' not in u]
-            t1 = src_parts(e1[0]) if e1 else []
-            blk = build(slug, s, index, qualify=bool(t1 and t1[-1] in collide))
+            blk = build(slug, s, index)
             if OPEN in s:
                 s2 = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), lambda _: blk, s, flags=re.S)
             else:
