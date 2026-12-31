@@ -39,8 +39,8 @@ say "٢) بناء staging من الشجرة (نسخة، مش نقل)"
 rm -rf dist && mkdir dist
 tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
         --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
-        --exclude=./.gitignore --exclude=./scripts --exclude=./gen . | tar -x -C dist
-for p in .git .github .assetsignore DECISIONS.md README.md scripts gen; do
+        --exclude=./.gitignore --exclude=./scripts --exclude=./gen --exclude=./docs . | tar -x -C dist
+for p in .git .github .assetsignore DECISIONS.md README.md scripts gen docs; do
   [ -e "dist/$p" ] && { echo "FAIL: $p دخل staging"; exit 1; }
 done
 [ -e dist/index.html ] || { echo "FAIL: index.html مش موجود"; exit 1; }

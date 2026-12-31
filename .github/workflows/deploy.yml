@@ -77,8 +77,8 @@ jobs:
           rm -rf dist && mkdir dist
           tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
                   --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
-                  --exclude=./.gitignore --exclude=./scripts --exclude=./gen . | tar -x -C dist
-          for p in .git .github .assetsignore DECISIONS.md README.md scripts gen; do
+                  --exclude=./.gitignore --exclude=./scripts --exclude=./gen --exclude=./docs . | tar -x -C dist
+          for p in .git .github .assetsignore DECISIONS.md README.md scripts gen docs; do
             if [ -e "dist/$p" ]; then
               echo "refusing to publish: $p is in the staging directory"
               exit 1
