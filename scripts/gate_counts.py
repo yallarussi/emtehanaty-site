@@ -254,23 +254,40 @@ STRICT_ALIAS = {
 }
 
 
+AR2ASCII = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+# رقم جنبه «/» أو في سياق سنة مش عدّ: «2015/2016» · «٢٠١٧/٢٠٢٢».
+YEARISH = re.compile(r'^[0-9]{4}/[0-9]{4}$')
+
+
+def norm_digits(t):
+    """الهيدر بيتكتب بأرقام عربية وبأرقام إنجليزي في نفس الموقع — العدّاد لازم يقرا الاتنين."""
+    return t.translate(AR2ASCII)
+
+
 def strict_parts(header_html):
     """أجزاء الهيدر: (الرقم، الوحدة) — بالشكلين اللي الهيدر بيتكتب بيهم.
 
     الشكل القديم بيحط الرقم في `<bdi dir="ltr">`، والتاني بيحطه نص عادي
     («١٤ ملف · ١٣ تقييم أسبوعي»). الأول كان بيخلّي ١٢ هيدر غير مرئيين للعدّ:
     الجارد بيقول «صفر مخالفات» وهو مش شايفهم — وده أخطر من مفيش جارد.
+
+    الأرقام بتتطبّع (عربي/إنجليزي) قبل القراية، وأي رقم في سياق سنة (`2015/2016`)
+    مش عدّ — السنة مش عنصر.
     """
     out = []
     for seg in header_html.split('·'):
-        m = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*(.*)', seg, re.S)
+        seg = norm_digits(seg)
+        m = re.search(r'<bdi dir="ltr">([0-9]+)</bdi>\s*(.*)', seg, re.S)
         if m:
-            got, rest = to_int(m.group(1)), re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
+            got, rest = int(m.group(1)), re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
         else:
-            m = re.match(r'\s*([٠-٩0-9]+)\s+(\S.*)', re.sub(r'<[^>]+>', ' ', seg).strip(), re.S)
+            raw = re.sub(r'<[^>]+>', ' ', seg).strip()
+            m = re.match(r'\s*([0-9]+)\s+(\S.*)', raw, re.S)
             if not m:
                 continue
-            got, rest = to_int(m.group(1)), m.group(2).strip()
+            got, rest = int(m.group(1)), m.group(2).strip()
+        if YEARISH.match(rest.split()[0]) if rest.split() else False:
+            continue
         unit = None
         # أطول عبارة تفوز: «نماذج استرشادية (غير رسمي)» مش «نماذج استرشادية».
         for ph in sorted(PHRASES, key=len, reverse=True):
@@ -295,36 +312,127 @@ def kinds_map():
     return _KINDS
 
 
+FILE_EL = re.compile(r'<div class="file"')
+
+
+def items_of(root, rel, hub=None):
+    """عناصر الصفحة (أو شجرتها لو هاب): {مفتاح: نوع}.
+
+    العنصر = لينك `/w/` فريد **+ كل `<div class="file">` بلا أي لينك**. اللينك مش هو
+    العنصر الوحيد: `bac/italy` فيها ٣ عناصر و٢ لينك (واحد بلا رابط)، والهيدر
+    «٣ ملف · ٢ متاحين» صح — العدّ باللينكات كان بيعدّ العنصر اللي بلا رابط صفر.
+
+    الشكل القديم (لينكات فريدة) بيفضل هو الأساس عشان صفحات الصفوف ماتتغيّرش، وبيتضاف
+    عليه بس اللي مالوش لينك خالص.
+    """
+    kinds = kinds_map()
+    pages = [(rel, os.path.join(root, rel))]
+    if hub:
+        base = os.path.dirname(rel)
+        for dp, _, fn in os.walk(os.path.join(root, base)):
+            for f in fn:
+                if f != 'index.html':
+                    continue
+                q = os.path.join(dp, f)
+                r2 = os.path.relpath(q, root)
+                if r2 == rel:
+                    continue
+                pages.append((r2, q))
+    out = {}
+    for r2, q in pages:
+        s = open(q, encoding='utf-8', errors='replace').read()
+        for h in re.findall(r'href="(/w/[^"]+)"', s):
+            key = h.rstrip('/')
+            out.setdefault(key, kinds.get(key, '?'))
+        pos = [m.start() for m in FILE_EL.finditer(s)]
+        for i, p in enumerate(pos):
+            seg = s[p:pos[i + 1] if i + 1 < len(pos) else len(s)]
+            if re.search(r'href="', seg):
+                continue            # العنصر ده موصول — اتحسب بلينكه
+            out.setdefault('#%s#%d' % (r2, i), '?')
+    return out
+
+
+YEARSEG = re.compile(r'^من\s+[٠-٩0-9]{4}\s+لـ')
+VOCAB = tuple(PHRASES) + tuple(UNIT_KINDS)
+
+
+def header_is_structured(header_html, parts):
+    """الهيدر ينفع عليه فحص المجموع؟ لازم كل جزء فيه رقم يكون نوع معروف، ومفيش عدّ نصي
+    جنبه («٢ ورقة امتحان وكتاب واحد» — الكتاب مش جزء مرقّم)، ومفيش جزء مش مفهوم.
+
+    الهيدرز اللي فيها عدّ نصي أو جمل («مفيش نماذج إجابة منشورة») بتتفحص بالوحدة زي الأول.
+    """
+    if not parts:
+        return False
+    segs = [x for x in header_html.split('·')]
+    digit_segs = [x for x in segs if re.search(r'[٠-٩0-9]', re.sub(r'<[^>]+>', '', x))]
+    digit_segs = [x for x in digit_segs if not YEARSEG.match(re.sub(r'<[^>]+>', '', x).strip())]
+    if len(digit_segs) != len(parts):
+        return False
+    for seg in digit_segs:
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', seg)).strip()
+        m = re.match(r'\s*[٠-٩0-9]+\s+(.*)$', txt)
+        rest = m.group(1) if m else txt
+        unit = None
+        for ph in sorted(VOCAB, key=len, reverse=True):
+            if rest.startswith(ph):
+                unit = ph
+                break
+        if unit is None:
+            return False
+        if any(v in rest[len(unit):] for v in VOCAB):
+            return False
+    return True
+
+
 def analyze(rel, html, root='dist'):
     """صفحة واحدة: أجزاء الهيدر مقابل عناصرها. {} لو مفيش هيدر أو مفيش عناصر تتعدّ.
 
     القاعدة هنا وبس. gate_counts (اللايف) وcheck_counts/gate_h2sub (الـdist) بينادوا
     الدالة دي — لو القاعدة اتغيّرت، تتغيّر في مكان واحد.
+
+    **الجارد بيقارن عدّ، مش تصنيف:**
+    * `problems` = فرق عدّ: مجموع أجزاء الهيدر ≠ عدد العناصر. ده اللي بيفشل النشر.
+    * `warnings` = فرق تصنيف: المجموع متطابق والتقسيم مختلف (الهيدر بيسمّي نوع،
+      و`data/doctype-verified.json` بيسمّيه نوع تاني). ده عيب بيانات مش عدّاد،
+      وبيتطبع تحذير — `gate_counts` نفسه بيقول إنه مش من حق الـdeploy lane.
     """
     m = HEAD.search(html)
     if not m:
         return {}
-    w = links(root, rel, is_hub(root, rel))
-    if not w:
+    items = items_of(root, rel, is_hub(root, rel))
+    if not items:
         return {}
-    counts = Counter(kinds_map().get(x, '?') for x in w)
+    counts = Counter(items.values())
     bare = BARE_MODEL.search(re.sub(r'<[^>]+>', '', m.group(2)))
-    wrong = []
-    for got, raw in strict_parts(m.group(2)):
+    parts = strict_parts(m.group(2))
+    wrong, counted, header_total = [], 0, 0
+    for got, raw in parts:
         unit = STRICT_ALIAS.get(raw, raw)
         if unit not in UNIT_KINDS:
             continue
-        want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else sum(counts.values())
+        header_total += got
+        counted += 1
+        want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else len(items)
         if bare and unit in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
             want -= counts.get('نموذج اختبار', 0)
         if got != want:
             wrong.append((unit, got, want))
+    problems, warnings = [], []
+    if wrong:
+        line = ['%s: الهيدر %d والعناصر %d' % w for w in wrong]
+        # المجموع متطابق والتقسيم مختلف = تصنيف (بيانات)، مش عدّاد.
+        # المجموع مش متطابق = عدّاد ناقص أو زيادة: فشل.
+        (warnings if header_total == len(items) else problems).extend(line)
     return {'path': rel, 'header': re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(2))).strip(),
-            'items': len(w), 'types': dict(counts), 'wrong': wrong}
+            'items': len(items), 'types': dict(counts), 'problems': problems,
+            'warnings': warnings, 'wrong': wrong}
 
 
 def audit_strict(root='dist'):
-    out = []
+    """(مخالفات عدّ، تحذيرات تصنيف، عدد الصفحات اللي اتفحصت عدّ حقيقي)."""
+    bad, warn, checked = [], [], 0
     for dp, _, fn in os.walk(root):
         for f in sorted(fn):
             if not f.endswith('.html'):
@@ -332,9 +440,15 @@ def audit_strict(root='dist'):
             rel = os.path.relpath(os.path.join(dp, f), root)
             s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
             r = analyze(rel, s, root)
-            if r.get('wrong'):
-                out.append((rel, r['wrong']))
-    return out
+            if not r:
+                continue
+            if r.get('problems') or r.get('warnings'):
+                checked += 1
+            if r.get('problems'):
+                bad.append((rel, r['problems']))
+            elif r.get('warnings'):
+                warn.append((rel, r['warnings']))
+    return bad, warn, checked
 
 
 def load_pending():
@@ -680,7 +794,7 @@ def main_strict(root='dist'):
                   file=sys.stderr)
         print('FAIL: هيدر بيعدّ الورق بس والصفحة فيها كتب', file=sys.stderr)
         return 1
-    rows = audit_strict(root)
+    rows, warn_rows, checked = audit_strict(root)
     uncovered, exc = audit_covered(root)
     if isinstance(exc, list):
         return 1
@@ -699,15 +813,19 @@ def main_strict(root='dist'):
     base = load_base_strict()
     today = date.today().isoformat()
     fresh, known, expired, stale = [], [], [], []
-    for rel, wrong in rows:
-        sig = sig_of(wrong)
+    for rel, problems in rows:
+        sig = '|'.join(problems)
         e = base.get(rel)
         if not e or e[0] != sig:
-            fresh.append((rel, wrong))
+            fresh.append((rel, problems))
         elif e[2] and today > e[2]:
-            expired.append((rel, wrong, e[2]))
+            expired.append((rel, problems, e[2]))
         else:
-            known.append((rel, wrong))
+            known.append((rel, problems))
+    if warn_rows:
+        print('تحذيرات تصنيف (مش عدّ، مبتوقفش النشر): %s صفحة' % ar_num(len(warn_rows)))
+        for rel, w in warn_rows[:6]:
+            print('   %s — %s' % (rel, ' · '.join(w)))
     used = {rel for rel, _ in known} | {rel for rel, _, _ in expired}
     stale = [rel for rel in base if rel not in used]
     if known:
@@ -716,17 +834,18 @@ def main_strict(root='dist'):
     if stale:
         print('  (باسلاين مش مستخدم — الصفحة اتصلحت أو اتغيّر رقمها: %s)' % '، '.join(stale[:6]))
     if expired:
-        for rel, wrong, exp in expired[:25]:
-            print('  FAIL %s — الباسلاين انتهى في %s: %s' % (rel, exp, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)),
+        for rel, problems, exp in expired[:25]:
+            print('  FAIL %s — الباسلاين انتهى في %s: %s' % (rel, exp, ' · '.join(problems)),
                   file=sys.stderr)
         print('FAIL: %s صفحة باسلاينها انتهى ومحدش صلّحها' % ar_num(len(expired)), file=sys.stderr)
         return 1
     if fresh:
-        for rel, wrong in fresh[:25]:
-            print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)
+        for rel, problems in fresh[:25]:
+            print('  FAIL %s — %s' % (rel, ' · '.join(problems)), file=sys.stderr)
         print('FAIL: عدّاد بيعدّ حاجة غير اللي بيسمّيها', file=sys.stderr)
         return 1
-    print('{"strict":"ok","warned":0,"failed":0,"known":%d,"exceptions":%d}' % (len(known), len(exc)))
+    print('{"strict":"ok","warned":%d,"failed":0,"known":%d,"exceptions":%d}'
+          % (len(warn_rows), len(known), len(exc)))
     return 0
 
 

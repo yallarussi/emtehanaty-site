@@ -32,9 +32,8 @@ def analyze(path, html, root=None):
     r = gate_counts.analyze(rel_of(path), html, root or DIST)
     if not r:
         return {}
-    problems = ['%s: الهيدر %d والعناصر %d' % w for w in r['wrong']]
-    return {'path': path, 'header': r['header'], 'items': r['items'],
-            'types': r['types'], 'problems': problems}
+    return {'path': path, 'header': r['header'], 'items': r['items'], 'types': r['types'],
+            'problems': r.get('problems') or [], 'warnings': r.get('warnings') or []}
 
 
 def check(path, html=None, root=None):
