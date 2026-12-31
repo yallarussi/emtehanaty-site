@@ -107,3 +107,31 @@
 يعني الجارد أعمى عليهم. القياس المتساهل على الـ١١ اللي منهم عندهم عناصر: كلهم مطابقين
 النهاردة، بس غلطة جاية فيهم مش هتتمسك. الحل مكانه `strict_parts` في `gate_counts` (قاعدة
 واحدة)، ومحتاج قرار المكتب قبل التغيير.
+
+## ٣١ ديسمبر ٢٠٢٦ — `strict_parts` بقت تشوف الشكلين (وثغرة اتقفلت)
+
+الهيدر بيتكتب بشكلين: رقم جوه `<bdi dir="ltr">`، ورقم نص عادي («١٤ ملف · ١٣ تقييم
+أسبوعي»). `strict_parts` كانت بتقرا الأول بس، فـ١٢ هيدر في `/g/` كانوا **مش موجودين**
+بالنسبة للعدّ: الجارد بيقول «صفر مخالفات» وهو مش شايفهم.
+
+اتوسّعت في `strict_parts` نفسها (مكان واحد للحقيقة). **اتجرّبت سالب** على واحد منهم:
+`/g/g2s/math-applied/` من ١٤ لـ١٥ → «ملف: الهيدر ١٥ والعناصر ١٤» وexit 1.
+
+**التغطية بعد التوسيع على ٢١٢ صفحة `/g/`:**
+- **١٧٧ صفحة فيها عدّاد اتقارن فعلاً** (كان ١٦٦ قبل التوسيع).
+- ١ صفحة ملهاش هيدر h2sub: `g/index.html`.
+- ٧ صفحات هيدرها موجود ومفيش عناصر تتعدّ: `g/abroad-specs/` · `g/g3s/ict/` ·
+  `g/g2s/specs-philosophy-logic/` · `g/g1p/physical-education/` · `g/g1p/japanese/` ·
+  `g/p3/math-arabic/` · `g/p4/science-french/`.
+- ٢٧ صفحة هيدرها من غير أي عدّاد (h2sub فاضي): كل `/g/p1/` و`/g/p2/` و`/g/p3/` و`/g/p4/`
+  ما عدا اللي فوق، و`g/library-skills/`، و`g/g1s/geometry-languages/` (هيدرها «نموذج
+  استرشادي» من غير رقم).
+
+فـ«صفر مخالفات» في `gate_h2sub` معناها: صفر على ١٧٧ + ٣٥ معروفة بالاسم فوق.
+
+**⚠️ والتوسيع كشف ١٣ صفحة برّه `/g/` عدّاداتها غلط فعلاً** (كانت مستخبية بنفس السبب،
+والـ`gate_counts --strict` بقى بيفشل عليها): `bac/italy` · `special-needs/integration` ·
+`/integration/g3s` · `/cerebral-palsy` · `/cerebral-palsy/g3s` · `/hearing-impairment` ·
+`/hearing-impairment/g3s` · `/motor-disability` · `/motor-disability/g3s` ·
+`/intellectual-disability` · `/intellectual-disability/g6p` · `/visual-impairment` ·
+`/visual-impairment/g3s`. مش متصلّحة بإيد (قرار المكتب: توليد ولا استثناء بسبب).

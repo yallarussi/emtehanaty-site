@@ -221,12 +221,22 @@ STRICT_ALIAS = {
 
 
 def strict_parts(header_html):
+    """أجزاء الهيدر: (الرقم، الوحدة) — بالشكلين اللي الهيدر بيتكتب بيهم.
+
+    الشكل القديم بيحط الرقم في `<bdi dir="ltr">`، والتاني بيحطه نص عادي
+    («١٤ ملف · ١٣ تقييم أسبوعي»). الأول كان بيخلّي ١٢ هيدر غير مرئيين للعدّ:
+    الجارد بيقول «صفر مخالفات» وهو مش شايفهم — وده أخطر من مفيش جارد.
+    """
     out = []
     for seg in header_html.split('·'):
         m = re.search(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*(.*)', seg, re.S)
-        if not m:
-            continue
-        rest = re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
+        if m:
+            got, rest = to_int(m.group(1)), re.sub(r'<[^>]+>', ' ', m.group(2)).strip()
+        else:
+            m = re.match(r'\s*([٠-٩0-9]+)\s+(\S.*)', re.sub(r'<[^>]+>', ' ', seg).strip(), re.S)
+            if not m:
+                continue
+            got, rest = to_int(m.group(1)), m.group(2).strip()
         unit = None
         # أطول عبارة تفوز: «نماذج استرشادية (غير رسمي)» مش «نماذج استرشادية».
         for ph in sorted(PHRASES, key=len, reverse=True):
@@ -235,7 +245,7 @@ def strict_parts(header_html):
                 break
         if unit is None:
             unit = rest.split()[0] if rest.split() else ''
-        out.append((to_int(m.group(1)), unit))
+        out.append((got, unit))
     return out
 
 
