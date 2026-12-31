@@ -143,6 +143,40 @@ def links(root, rel, hub=None):
     return {h.rstrip('/') for h in re.findall(r'href="(/w/[^"]+)"', s)}
 
 
+AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar_num(n):
+    return ''.join(AR_DIGITS[int(c)] if c.isdigit() else c for c in str(n))
+
+
+def sig_of(wrong):
+    """توقيع أرقام المخالفة: أي رقم يتغيّر في الصفحة، التوقيع يتغيّر، والباسلاين مبيعدّيش."""
+    return '|'.join('%s:%d/%d' % w for w in wrong)
+
+
+def load_base_strict():
+    """الباسلاين في الوضع الشديد: path -> (التوقيع، السبب، تاريخ الانتهاء).
+
+    السطر: المسار \t التوقيع \t السبب \t ينتهي=YYYY-MM-DD
+    الانتهاء إلزامي في السطور الجديدة: الباسلاين سجل دين، مش إذن دائم. بعد التاريخ
+    البليد بيفشل حتى لو محدش صلّح.
+    """
+    out = {}
+    if os.path.exists(BASE):
+        for line in open(BASE, encoding='utf-8'):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            p = line.split('\t')
+            exp = ''
+            if len(p) > 3:
+                m = re.search(r'(\d{4}-\d{2}-\d{2})', p[3])
+                exp = m.group(1) if m else ''
+            out[p[0]] = (p[1] if len(p) > 1 else '', p[2] if len(p) > 2 else '', exp)
+    return out
+
+
 def load_base():
     base = {}
     if os.path.exists(BASE):
@@ -662,12 +696,37 @@ def main_strict(root='dist'):
             print('  FAIL %s — الوصف: %d ملف متحقق والمقاس %d' % (rel, got, want), file=sys.stderr)
         print('FAIL: عدّاد الوصف مش مطابق للصفحة', file=sys.stderr)
         return 1
-    if rows:
-        for rel, wrong in rows[:25]:
+    base = load_base_strict()
+    today = date.today().isoformat()
+    fresh, known, expired, stale = [], [], [], []
+    for rel, wrong in rows:
+        sig = sig_of(wrong)
+        e = base.get(rel)
+        if not e or e[0] != sig:
+            fresh.append((rel, wrong))
+        elif e[2] and today > e[2]:
+            expired.append((rel, wrong, e[2]))
+        else:
+            known.append((rel, wrong))
+    used = {rel for rel, _ in known} | {rel for rel, _, _ in expired}
+    stale = [rel for rel in base if rel not in used]
+    if known:
+        print('باسلاين: صفر مخالفات جديدة · %s معروفة (تنتهي %s)'
+              % (ar_num(len(known)), sorted({base[r][2] for r, _ in known if base[r][2]})[0] if any(base[r][2] for r, _ in known) else '—'))
+    if stale:
+        print('  (باسلاين مش مستخدم — الصفحة اتصلحت أو اتغيّر رقمها: %s)' % '، '.join(stale[:6]))
+    if expired:
+        for rel, wrong, exp in expired[:25]:
+            print('  FAIL %s — الباسلاين انتهى في %s: %s' % (rel, exp, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)),
+                  file=sys.stderr)
+        print('FAIL: %s صفحة باسلاينها انتهى ومحدش صلّحها' % ar_num(len(expired)), file=sys.stderr)
+        return 1
+    if fresh:
+        for rel, wrong in fresh[:25]:
             print('  FAIL %s — %s' % (rel, ' · '.join('%s: %d والمقاس %d' % w for w in wrong)), file=sys.stderr)
         print('FAIL: عدّاد بيعدّ حاجة غير اللي بيسمّيها', file=sys.stderr)
         return 1
-    print('{"strict":"ok","warned":0,"failed":0,"exceptions":%d}' % len(exc))
+    print('{"strict":"ok","warned":0,"failed":0,"known":%d,"exceptions":%d}' % (len(known), len(exc)))
     return 0
 
 
