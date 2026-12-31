@@ -34,14 +34,29 @@ def meta(page):
             'grade': re.sub(r'<[^>]+>', '', html.unescape(grade.group(1))).strip() if grade else ''}
 
 
+LAT = re.compile(r'[A-Za-z]')
+AR = re.compile(r'[\u0600-\u06FF]')
+
+
+def text_dir(t):
+    """اتجاه البلوك من نصه نفسه: نصه لاتيني أكتر من نصه عربي → ltr، وإلا rtl.
+
+    الاتجاه مش من اسم المادة: ١٣١ صفحة اسمها بيقول «إنجليزي» ونصها عربي، وصفحات
+    «دمج» نصها إنجليزي واسمها عربي. الصفحة بترث dir="rtl" من <html>، فبلوك إنجليزي
+    من غير dir بيتقلب للقارئ.
+    """
+    lat, ar = len(LAT.findall(t)), len(AR.findall(t))
+    return 'ltr' if (lat + ar) and lat / float(lat + ar) >= 0.5 else 'rtl'
+
+
 def block_text(d, m):
     paras = [p.strip() for p in norm(d['text']).split('\n') if p.strip()]
     body = ''.join('<p>%s</p>' % html.escape(p, quote=False) for p in paras)
-    return ('<section class="paper-text" id="paper-text">'
+    return ('<section class="paper-text" dir="%s" id="paper-text">'
             '<h2>نص الورقة</h2>'
             '<p class="muted" style="font-size:13px">النص ده مستخرج من ملف الورقة نفسه (%s · %s) '
             'ومعروض هنا للنص والبحث — الملف الأصلي زي ما هو فوق.</p>'
-            '<div class="paper-text__body">%s</div></section>' % (html.escape(m['type'] or 'ورقة'), html.escape(m['subject']), body))
+            '<div class="paper-text__body">%s</div></section>' % (text_dir(d['text']), html.escape(m['type'] or 'ورقة'), html.escape(m['subject']), body))
 
 
 def siblings(slug):

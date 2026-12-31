@@ -44,7 +44,15 @@ def siblings(index, subject, grade, me, n=4):
     return out[:n]
 
 
-def build(slug, t, index):
+def src_parts(u):
+    """أجزاء مسار الملف عند المصدر، من غير السكيم والهوست."""
+    import urllib.parse as _up
+    path = _up.unquote(u.split('?')[0].rstrip('/'))
+    parts = [x for x in path.split('/') if x]
+    return parts[2:] if len(parts) > 2 else parts
+
+
+def build(slug, t, index, qualify=False):
     subject = cell(t, 'المادة')
     grade = cell(t, 'الصف')
     typ = cell(t, 'نوع الملف')
@@ -56,10 +64,15 @@ def build(slug, t, index):
     # خلية «اسم الملف» في الصفحة مبتورة («Christian_AR_Prep2_TR1_…»)، ف١٤ ورقة أسبوعية
     # بتطلع بنفس الاسم ونفس بلوك «الورقة في سطر» بالحرف. الاسم الكامل في لينك المصدر.
     if ext:
-        import urllib.parse as _up
-        full = _up.unquote(ext[0].split('?')[0].rstrip('/').rsplit('/', 1)[-1])
+        tail = src_parts(ext[0])
+        full = tail[-1] if tail else ''
         if full and (not fname or fname.rstrip('…').rstrip() != full):
             fname = full
+        # اسم الملف لوحده مش هوية: الوزارة بتنشر «Arabic_sec_1_2.pdf» في مجلدين
+        # (General_education وInclusive_Education_TR1)، فبصفحتين مختلفتين ونفس الاسم
+        # بيطلع بلوك «الورقة في سطر» بالحرف. لو الاسم متكرر، بنسمّي مجلده معاه.
+        if qualify and full and len(tail) > 1:
+            fname = tail[-2] + '/' + full
     ours = bool(re.search(r'href="/files/', t))
     bits = []
     if typ:
@@ -125,6 +138,19 @@ def main(argv):
             only = set(argv[i + 1].split(','))
     index = json.load(open(INDEX, encoding='utf-8'))
     pages = json.load(open(INPUT, encoding='utf-8'))['pages']
+    # اسم الملف المتكرر على أكتر من صفحة: بيتسمّى بمجلده عشان البلوك يفضل متفرّد
+    names = {}
+    for slug in pages:
+        p = os.path.join('w', slug, 'index.html')
+        if not os.path.exists(p):
+            continue
+        s0 = open(p, encoding='utf-8').read()
+        e0 = [u for u in re.findall(r'href="(https?://[^"]+)"', s0) if 'emtehanaty.com' not in u]
+        if e0:
+            tail = src_parts(e0[0])
+            if tail:
+                names.setdefault(tail[-1], []).append(slug)
+    collide = {k for k, v in names.items() if len(v) > 1}
     n = skip = 0
     for slug in sorted(pages):
         if only and slug not in only:
@@ -134,7 +160,9 @@ def main(argv):
             if not os.path.exists(p):
                 continue
             s = open(p, encoding='utf-8').read()
-            blk = build(slug, s, index)
+            e1 = [u for u in re.findall(r'href="(https?://[^"]+)"', s) if 'emtehanaty.com' not in u]
+            t1 = src_parts(e1[0]) if e1 else []
+            blk = build(slug, s, index, qualify=bool(t1 and t1[-1] in collide))
             if OPEN in s:
                 s2 = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), lambda _: blk, s, flags=re.S)
             else:

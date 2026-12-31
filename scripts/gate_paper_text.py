@@ -9,6 +9,13 @@
 ببصمة النص: الوزارة بتنشر نفس الأسئلة في طبعتين (عادية وكفيف) بفرق ٣٦–١٨٠ بايت، والنص
 بيطلع واحد. بوابة بتفشل على محتوى سليم بتتقفل أول ما حد يستعجل، وده مش حماية.
 
+وبوابة اتجاه: كل بلوك نص لازم يكون عليه `dir` صريح. الصفحة بترث `rtl` من `<html>`،
+فبلوك نصه لاتيني من غير dir بيتقلب على القارئ — وده كان حاصل في ٨٥ صفحة قديمة،
+والعدّاد القديم كان بيعدّ `dir` في أي حاجة جوه البلوك (bdi في اللينكات) فيقول tamam.
+
+وتفرّد «الورقة في سطر» بيتقاس بالجملة اللي بتعرّف الورقة (أول فقرتين)، مش بالبلوك
+كله: البلوك كله بيختلف في لينكات «ورق تاني» حتى لما الورقة نفسها تكون واحدة.
+
     python3 scripts/gate_paper_text.py dist
 """
 import collections, glob, hashlib, json, os, re, sys
@@ -69,6 +76,16 @@ def main(root):
         if 'األ' in blk or 'اإل' in blk:
             art.append(slug)
 
+    # اتجاه كل بلوك نص: لازم dir صريح على البلوك نفسه (مش على bdi جوّاه)
+    nodir = []
+    for p in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
+        s = open(p, encoding='utf-8', errors='replace').read()
+        for tag in re.findall(r'<section class="paper-text"[^>]*>', s):
+            if 'paper-text--scan' in tag:
+                continue        # بلوك سكان: جمل عربية من عندنا، مش نص ملف
+            if not re.search(r'dir="(ltr|rtl|auto)"', tag):
+                nodir.append(os.path.basename(os.path.dirname(p)))
+
     # بلوك «الورقة في سطر»: صفحة ملفها مش عندنا — لازم يكون صادق عليها ومتفرّد
     for p in sorted(glob.glob(os.path.join(root, 'w', '*', 'index.html'))):
         s = open(p, encoding='utf-8', errors='replace').read()
@@ -81,7 +98,11 @@ def main(root):
         n_brief += 1
         if chars < MIN_BRIEF:
             empty.append((slug, 'بلوك سطر أقصر من %d حرف (%d)' % (MIN_BRIEF, chars)))
-        h = hashlib.sha256(re.sub(r'\s+', '', body).encode()).hexdigest()[:16]
+        # التفرّد بالجملة اللي بتعرّف الورقة: نوعها ومادتها وصفها وسنتها وملفها وعدده.
+        # البلوك كله مش مقياس — لينكات «ورق تاني» بتختلف حتى لما الورقة واحدة.
+        ps = re.findall(r'<p>(.*?)</p>', m.group(1), re.S)
+        key = re.sub(r'<[^>]+>', ' ', ' | '.join(ps[:2]))
+        h = hashlib.sha256(re.sub(r'\s+', '', key).encode()).hexdigest()[:16]
         brief_dup[h].append(slug)
     bdup = {k: v for k, v in brief_dup.items() if len(v) > 1}
 
@@ -103,11 +124,13 @@ def main(root):
     regressed = [x for x in resolved
                  if x['removed'] in seen and x.get('kept') in seen]
 
-    bad = bool(empty or dups or art or nohash or regressed or bdup)
-    print('%s: صفحات بنص %d · بلوك سكان %d · بلوك سطر %d · بلوك سطر مكرر %d · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · مستني قرار المكتب %d'
+    bad = bool(empty or dups or art or nohash or regressed or bdup or nodir)
+    print('%s: صفحات بنص %d · بلوك سكان %d · بلوك سطر %d · بلوك سطر مكرر %d · فاضي/قصير %d · ملفات مكررة %d · آثار استخراج %d · بلا بصمة %d · بلوك من غير dir %d · مستني قرار المكتب %d'
           % ('FAIL' if bad else 'OK', n_text, n_scan, n_brief, sum(len(v) for v in bdup.values()), len(empty),
-             sum(len(v) for v in dups.values()), len(art), len(nohash),
+             sum(len(v) for v in dups.values()), len(art), len(nohash), len(nodir),
              sum(len(v) for v in waiting.values())))
+    for x in nodir[:5]:
+        print('   بلوك نص من غير dir:', x)
     for x in empty[:5]:
         print('  ', x)
     for k, v in list(dups.items())[:3]:
