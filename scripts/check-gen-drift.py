@@ -11,10 +11,24 @@
     python3 scripts/check-gen-drift.py            # فحص
     python3 scripts/check-gen-drift.py --pages 3  # عيّنة في الخرج
 """
-import os, shutil, subprocess, sys, tempfile
+import glob, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL = os.path.join(ROOT, 'dates', 'gov', 'cairo', 'index.html')
+DATES = os.path.join(ROOT, 'dates', 'index.html')
+
+# /dates/index.html بيتعدّل بالإيد من ٢٦ ديسمبر، ومفيش مولّد شغّال بيطلّعه (build_dates.py
+# بيقف بـ«العدّاد مش موجود» قبل ما يكتب). فالبلوكات دي المولّد مش بيعرفها، وأي إعادة
+# كتابة للصفحة بتمسحها من غير ما حد ياخد باله.
+HAND_BLOCKS = [
+    ('بلوك جداول الصفوف (٨ لينكات /dates/<صف>/)',
+     ['href="/dates/p1-p3/"', 'href="/dates/p4/"', 'href="/dates/g5p-g6p/"',
+      'href="/dates/g1p/"', 'href="/dates/g2p/"', 'href="/dates/g3p/"',
+      'href="/dates/g1s/"', 'href="/dates/g2s/"']),
+    ('بانر ١٩ يناير', ['href="/dates/19jan/"']),
+]
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 DATES = os.path.join(ROOT, 'dates', 'index.html')
 
 # /dates/index.html بيتعدّل بالإيد من ٢٦ ديسمبر، والمولّد build_dates.py بقى بيدوّر على
@@ -74,6 +88,54 @@ def build_in_tmp():
         print((r.stderr or r.stdout).strip()[-600:])
         sys.exit(1)
     return tmp
+
+
+def arabic_date(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return '%d %s %d' % (d, MONTHS[m - 1], y)
+
+
+def iso_of(day, rest):
+    """«31 ديسمبر 2026» → 2026-12-31، وأي حاجة مش مفهومة → None."""
+    try:
+        parts = rest.split()
+        year = int(parts[-1])
+        return '%04d-%02d-%02d' % (year, MONTHS.index(' '.join(parts[:-1])) + 1, int(day))
+    except Exception:
+        return None
+
+
+def dates_page_problems():
+    """سؤال /dates/: البلوكات اللي المولّد مش بيعرفها لسه موجودة؟ والتواريخ مكتوبة صح؟
+
+    التاريخ بيتقاس بالحقيقة اللي تحته: «آخر تحديث» = آخر كوميت لمس الصفحة (من git).
+    «آخر فحص» = يوم مراجعة المصادر، ومفيش له قيمة واحدة في البيانات لكل الصفحات
+    (الصفحات فيها ٢٤ و٣٠ و٣١ ديسمبر، والبيانات فيها ٢٥)، فبيتأكد إنه مش في المستقبل بس.
+    """
+    if not os.path.isfile(DATES):
+        return ['/dates/index.html مش موجود']
+    page = open(DATES, encoding='utf-8').read()
+    problems = []
+    for name, marks in HAND_BLOCKS:
+        missing = [m for m in marks if m not in page]
+        if missing:
+            problems.append('%s — ناقص: %s' % (name, ', '.join(missing[:3])))
+    m = re.search(r'آخر تحديث: <bdi dir="ltr">([^<]*)</bdi>', page)
+    if m:
+        last = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=format:%Y-%m-%d', '--', DATES],
+                              cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if last and m.group(1).strip() != arabic_date(last):
+            problems.append('«آخر تحديث» مكتوب «%s» وآخر كوميت للصفحة %s — لازم «%s»'
+                            % (m.group(1).strip(), last, arabic_date(last)))
+    today = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=format:%Y-%m-%d'],
+                           cwd=ROOT, capture_output=True, text=True).stdout.strip() or '9999-12-31'
+    for f in sorted(glob.glob(os.path.join(ROOT, 'dates', '**', 'index.html'), recursive=True)):
+        t = open(f, encoding='utf-8').read()
+        for mm in re.finditer(r'آخر (فحص|تحديث): <bdi dir="ltr">(\d+) ([^<]*)</bdi>', t):
+            iso = iso_of(mm.group(2), mm.group(3))
+            if iso and iso > today:
+                problems.append('%s: «آخر %s» في المستقبل (%s)' % (os.path.relpath(f, ROOT), mm.group(1), iso))
+    return problems
 
 
 def main():
