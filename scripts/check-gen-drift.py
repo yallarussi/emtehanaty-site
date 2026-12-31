@@ -15,6 +15,46 @@ import os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL = os.path.join(ROOT, 'dates', 'gov', 'cairo', 'index.html')
+DATES = os.path.join(ROOT, 'dates', 'index.html')
+
+# /dates/index.html بيتعدّل بالإيد من ٢٦ ديسمبر، والمولّد build_dates.py بقى بيدوّر على
+# جملة عدّاد مش موجودة في الصفحة الحالية (بيقف بـ«العدّاد مش موجود»). فالبلوكات دي
+# المولّد مش بيعرفها، وأي إعادة كتابة للصفحة بتمسحها من غير ما حد ياخد باله.
+HAND_BLOCKS = [
+    ('بلوك جداول الصفوف (٨ لينكات /dates/<صف>/)',
+     ['href="/dates/p1-p3/"', 'href="/dates/p4/"', 'href="/dates/g5p-g6p/"',
+      'href="/dates/g1p/"', 'href="/dates/g2p/"', 'href="/dates/g3p/"',
+      'href="/dates/g1s/"', 'href="/dates/g2s/"']),
+    ('بانر ١٩ يناير', ['href="/dates/19jan/"']),
+]
+
+
+def dates_page_problems():
+    """سؤال /dates/: البلوكات اللي المولّد مش بيعرفها لسه موجودة؟ والتاريخ متولّد من البيانات؟"""
+    if not os.path.isfile(DATES):
+        return ['/dates/index.html مش موجود']
+    page = open(DATES, encoding='utf-8').read()
+    problems = []
+    for name, marks in HAND_BLOCKS:
+        missing = [m for m in marks if m not in page]
+        if missing:
+            problems.append('%s — ناقص: %s' % (name, ', '.join(missing[:3])))
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import importlib
+        bd = importlib.import_module('build_dates')
+        cwd = os.getcwd()
+        os.chdir(ROOT)
+        try:
+            iso = bd.last_data_edit()
+            want = bd.arabic_date(iso) if iso else None
+        finally:
+            os.chdir(cwd)
+        if want and ('آخر فحص: <bdi dir="ltr">%s</bdi>' % want) not in page:
+            problems.append('«آخر فحص» مش متولّد من sources_reviewed — لازم «%s»' % want)
+    except Exception as e:  # noqa: BLE001 — الفحص بيفشل بصوت عالي، مش بيسكت
+        problems.append('مش قادر أقرا sources_reviewed: %s' % e)
+    return problems
 
 
 def build_in_tmp():
@@ -67,9 +107,18 @@ def main():
             lost = a.count('<tr>') - b.count('<tr>')
             rows.append((slug, add, dele, a.count('<table'), b.count('<table'), lost))
             worst.append((abs(add) + abs(dele), slug))
-        if not rows:
-            print('OK: المولّد بيطلّع نفس الـ%d صفحة بالحرف' % len(os.listdir(os.path.join(tmp, 'dates', 'gov'))))
+        dp = dates_page_problems()
+        if not rows and not dp:
+            print('OK: المولّد بيطلّع نفس الـ%d صفحة بالحرف · /dates/ فيه بلوكاته وتاريخه متولّد من البيانات'
+                  % len(os.listdir(os.path.join(tmp, 'dates', 'gov'))))
             return 0
+        if dp:
+            print('FAIL check-gen-drift: /dates/index.html مش زي اللي المفروض')
+            for x in dp:
+                print('  - %s' % x)
+            print('  البلوكات دي بتتضاف بعد التوليد — إعادة كتابة الصفحة بتمسحها.')
+        if not rows:
+            return 1
         print('FAIL check-gen-drift: %d صفحة في الحيّ مش زي المولّد' % len(rows))
         print('  %-16s %6s %6s %10s %8s' % ('الصفحة', '+', '−', 'جداول حيّ→مولّد', 'صفوف ضايعة'))
         for slug, add, dele, ta, tb, lost in rows:
