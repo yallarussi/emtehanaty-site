@@ -39,8 +39,8 @@ say "٢) بناء staging من الشجرة (نسخة، مش نقل)"
 rm -rf dist && mkdir dist
 tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
         --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
-        --exclude=./.gitignore --exclude=./scripts . | tar -x -C dist
-for p in .git .github .assetsignore DECISIONS.md README.md scripts; do
+        --exclude=./.gitignore --exclude=./scripts --exclude=./gen . | tar -x -C dist
+for p in .git .github .assetsignore DECISIONS.md README.md scripts gen; do
   [ -e "dist/$p" ] && { echo "FAIL: $p دخل staging"; exit 1; }
 done
 [ -e dist/index.html ] || { echo "FAIL: index.html مش موجود"; exit 1; }
@@ -55,6 +55,9 @@ python3 scripts/build_gov_desc.py dist >/dev/null
 python3 scripts/build_gov_nonadded.py --apply dist >/dev/null
 python3 scripts/bump_asset_version.py dist >/dev/null
 python3 scripts/ad-slot.py apply dist --key "$AD_KEY" --insert-if-missing | tail -1
+
+say "٢ب) كانونيكال الـ١٨٣ صفحة /idx/ المكرّرة — كلها أو مفيش حاجة"
+python3 gen/run_idx_canonical.py --build-dir dist || { echo "FAIL: خطوة الكانونيكال وقفت — مفيش نشر"; exit 1; }
 
 say "٣) البوابات — أي واحدة تفشل بتوقف النشر"
 GATES=(
@@ -119,4 +122,10 @@ loc=$(curl -s "$DOMAIN/sitemap.xml?cb=$RANDOM" | grep -c '<loc>' || true)
 say "   sitemap: $loc رابط"
 say "   /dates/ سطر المصدر: $(curl -s "$DOMAIN/dates/?cb=$RANDOM" | grep -c 'كتاب الإحصاء السنوي' || true)"
 say "   /bac/: $(curl -s "$DOMAIN/bac/?cb=$RANDOM" | grep -o '<bdi dir="ltr">[٠-٩]*</bdi> ملف' | head -1)"
+say "٦) كانونيكال الـ١٨٣ على اللايف"
+if ! python3 gen/verify_idx_canonical.py; then
+  echo "FAIL: كانونيكال الـ١٨٣ مش مظبوط على اللايف"
+  exit 1
+fi
+
 say "خلص. لو الأرقام مش زي المتوقع، اللايف مش الشجرة — قول كده."

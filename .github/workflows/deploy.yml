@@ -77,8 +77,8 @@ jobs:
           rm -rf dist && mkdir dist
           tar -c --exclude=./.git --exclude=./dist --exclude=./.github \
                   --exclude=./.assetsignore --exclude=./DECISIONS.md --exclude=./README.md \
-                  --exclude=./.gitignore --exclude=./scripts . | tar -x -C dist
-          for p in .git .github .assetsignore DECISIONS.md README.md scripts; do
+                  --exclude=./.gitignore --exclude=./scripts --exclude=./gen . | tar -x -C dist
+          for p in .git .github .assetsignore DECISIONS.md README.md scripts gen; do
             if [ -e "dist/$p" ]; then
               echo "refusing to publish: $p is in the staging directory"
               exit 1
@@ -108,6 +108,15 @@ jobs:
           python3 scripts/build_published_dates.py dist
           python3 scripts/build_sitemap.py dist
           python3 scripts/build_search_index.py
+
+      - name: The 183 duplicated /idx/ pages point their canonical at the original
+        # ٣١ ديسمبر ٢٠٢٦: ٤٥٧ صفحة /idx/ كانت كلها canonical لنفسها، و١٨٣ منهم نسخ أرفع
+        # من صفحات أصلية (نفس مجموعة ملفات /w/ بالحرف، والأصل أوسع). الخريطة من مكتب
+        # نافذة يناير: data/idx_canonical_map.json — بيتنفّذ الـ١٨٣ اللي canonical مش null.
+        # كلها أو مفيش حاجة: أي صفحة تفشل (ملف ناقص · مفيش تاج · التاج برّه /idx/ ·
+        # القراءة بعد التعديل مختلفة) = خروج بـ1، صفر كتابة، والنشر كله يقف.
+        # مفيش noindex · مفيش ٣٠١ · الـsitemap مايتلمسش · إعادة التشغيل idempotent.
+        run: python3 gen/run_idx_canonical.py --build-dir dist
 
       - name: Every URL in every sitemap is ASCII-encoded
         # ٤٥٨ رابط عربي من ٣٢٤٥ كانوا مش مُرمّزين، وكلهم بيردوا ٤٠٠ لأي زاحف صارم
@@ -383,3 +392,8 @@ jobs:
         # بيقارن عدد روابط سيتماب اللايف بعدد الشجرة، وبعدين ٣ صفحات عيّنة بايت
         # ببايت بعد شيل سكربت Cloudflare من الطرفين.
         run: python3 scripts/check_live_tree.py https://emtehanaty.com dist 3
+
+      - name: The 183 /idx/ canonicals are live
+        # التحقق بعد الرفع على اللايف نفسه: ١٨٣ صفحة، كل واحدة canonical بتاعها بيشاور
+        # على الأصل. أي واحدة «still self» أو «wrong target» أو مش راجعة = فشل.
+        run: python3 gen/verify_idx_canonical.py
