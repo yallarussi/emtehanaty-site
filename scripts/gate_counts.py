@@ -316,17 +316,31 @@ FILE_EL = re.compile(r'<div class="file"')
 
 
 def items_of(root, rel, hub=None):
-    """عناصر الصفحة (أو شجرتها لو هاب): {مفتاح: نوع}.
+    """عناصر الصفحة: {مفتاح: نوع}.
 
-    العنصر = لينك `/w/` فريد **+ كل `<div class="file">` بلا أي لينك**. اللينك مش هو
-    العنصر الوحيد: `bac/italy` فيها ٣ عناصر و٢ لينك (واحد بلا رابط)، والهيدر
-    «٣ ملف · ٢ متاحين» صح — العدّ باللينكات كان بيعدّ العنصر اللي بلا رابط صفر.
+    **التعريف (قرار المستخدم، ٣١ ديسمبر ٢٠٢٦):** «العنصر» = `<div class="file">` جوه
+    ليستة الصفحة نفسها. **مش لينك، ومش أي `href="/w/"` في الصفحة** — اللينكات في أقسام
+    تانية (زي «صفحات الصف» أو «نماذج الإجابة» في ليستة منفصلة) مش عناصر.
 
-    الشكل القديم (لينكات فريدة) بيفضل هو الأساس عشان صفحات الصفوف ماتتغيّرش، وبيتضاف
-    عليه بس اللي مالوش لينك خالص.
+    السبب: تلات أدوات عدّت تلات حاجات مختلفة على نفس الصفحة (٤٤ لينك · ٢٦ عنصر ·
+    ١٩ عنصر)، والخلاف كان هيبقى تصليح غلط على ١٢ صفحة.
+
+    صفحة مفيهاش الماركب ده (`/g/` كلها كروت مواد): الأساس القديم بيفضل — لينك `/w/`
+    الفريد في الصفحة (أو شجرتها لو هاب) — عشان ماتبقاش الصفحات دي غير مرئية للعدّ.
     """
     kinds = kinds_map()
-    pages = [(rel, os.path.join(root, rel))]
+    own = os.path.join(root, rel)
+    s = open(own, encoding='utf-8', errors='replace').read()
+    pos = [m.start() for m in FILE_EL.finditer(s)]
+    out = {}
+    if pos:
+        for i, p in enumerate(pos):
+            seg = s[p:pos[i + 1] if i + 1 < len(pos) else len(s)]
+            h = re.search(r'href="(/w/[^"]+)"', seg)
+            key = h.group(1).rstrip('/') if h else '#%s#%d' % (rel, i)
+            out.setdefault(key, kinds.get(key, '?'))
+        return out
+    pages = [(rel, s)]
     if hub:
         base = os.path.dirname(rel)
         for dp, _, fn in os.walk(os.path.join(root, base)):
@@ -337,19 +351,11 @@ def items_of(root, rel, hub=None):
                 r2 = os.path.relpath(q, root)
                 if r2 == rel:
                     continue
-                pages.append((r2, q))
-    out = {}
-    for r2, q in pages:
-        s = open(q, encoding='utf-8', errors='replace').read()
-        for h in re.findall(r'href="(/w/[^"]+)"', s):
+                pages.append((r2, open(q, encoding='utf-8', errors='replace').read()))
+    for r2, txt in pages:
+        for h in re.findall(r'href="(/w/[^"]+)"', txt):
             key = h.rstrip('/')
             out.setdefault(key, kinds.get(key, '?'))
-        pos = [m.start() for m in FILE_EL.finditer(s)]
-        for i, p in enumerate(pos):
-            seg = s[p:pos[i + 1] if i + 1 < len(pos) else len(s)]
-            if re.search(r'href="', seg):
-                continue            # العنصر ده موصول — اتحسب بلينكه
-            out.setdefault('#%s#%d' % (r2, i), '?')
     return out
 
 
