@@ -53,6 +53,13 @@ def build(slug, t, index):
     kind = cell(t, 'الفئة')
     ext = [u for u in re.findall(r'href="(https?://[^"]+)"', t) if 'emtehanaty.com' not in u]
     host = re.sub(r'^https?://([^/]+).*', r'\1', ext[0]) if ext else ''
+    # خلية «اسم الملف» في الصفحة مبتورة («Christian_AR_Prep2_TR1_…»)، ف١٤ ورقة أسبوعية
+    # بتطلع بنفس الاسم ونفس بلوك «الورقة في سطر» بالحرف. الاسم الكامل في لينك المصدر.
+    if ext:
+        import urllib.parse as _up
+        full = _up.unquote(ext[0].split('?')[0].rstrip('/').rsplit('/', 1)[-1])
+        if full and (not fname or fname.rstrip('…').rstrip() != full):
+            fname = full
     ours = bool(re.search(r'href="/files/', t))
     bits = []
     if typ:
@@ -79,9 +86,16 @@ def build(slug, t, index):
             if os.path.exists(os.path.join(ROOT, lp)):
                 kb = os.path.getsize(os.path.join(ROOT, lp)) / 1024.0
                 where.append('وحجمه %.0f كيلوبايت' % kb if kb < 1024 else 'وحجمه %.1f ميجا' % (kb / 1024.0))
+    # حجم الورقة: عدد صفحاتها من الكارت، واللي معروض منها هنا من علامات الصفحات في بلوك النص
+    pages = re.search(r'<span class="pcard__pages">([^<]*)</span>', t)
+    pages = pages.group(1).strip() if pages else ''
+    shown = len(re.findall(r'<span class="pg">', t))
+    size = ''
+    if pages:
+        size = (' والملف %s، ومنهم %d معروضة هنا.' % (pages, shown)) if shown else (' والملف %s، ومفيش نص معروض هنا.' % pages)
     second = ('الملف نفسه مش مستضاف عندنا، فالصفحة بتوصلك لمصدره بدل ما تعرض نصه: '
-              + join(where) + '.') if not ours else (
-              'الملف عندنا على الموقع، والصفحة بتوصلك له مباشرة: ' + join(where) + '.')
+              + join(where) + '.' + size) if not ours else (
+              'الملف عندنا على الموقع، والصفحة بتوصلك له مباشرة: ' + join(where) + '.' + size)
     # لينكات الصفحة نفسها: المادة والصف والسنة اللي هي جوّاهم
     crumbs = re.findall(r'class="crumb[^"]*" href="(/[^"]+)"|href="(/g/[^"]+/)"', t)
     hub = ''

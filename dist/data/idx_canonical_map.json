@@ -1,0 +1,3658 @@
+[
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 7,
+"len": 2240,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-business-businessadministration/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+"n": 6,
+"len": 2271,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-engineering-computerscience-programming-artificial/",
+"bucket": "canonical",
+"detail": "same file set (6 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A/",
+"n": 3,
+"len": 1891,
+"canonical": "https://emtehanaty.com/bac/coresubjects-egyptianhistory/",
+"bucket": "canonical",
+"detail": "same file set (3 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 13,
+"len": 3193,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/bac/activities-financialliteracy/"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 15,
+"len": 3258,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/bac/activities-financialliteracy/"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/",
+"n": 7,
+"len": 2193,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-medicine-lifesciences-mathematics/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 7,
+"len": 2180,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-medicine-lifesciences-physics/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1/",
+"n": 8,
+"len": 2276,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-engineering-computerscience-chemistry/",
+"bucket": "canonical",
+"detail": "same file set (8 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 3,
+"len": 1896,
+"canonical": "https://emtehanaty.com/bac/german/",
+"bucket": "canonical",
+"detail": "same file set (3 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 2,
+"len": 1776,
+"canonical": "https://emtehanaty.com/bac/spanish/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 5,
+"len": 2134,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 5 files shared): https://emtehanaty.com/bac/coresubjects-firstforeignlanguage-english/"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 2,
+"len": 1776,
+"canonical": "https://emtehanaty.com/bac/italy/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 3,
+"len": 1808,
+"canonical": "https://emtehanaty.com/bac/chinese/",
+"bucket": "canonical",
+"detail": "same file set (3 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 4,
+"len": 1934,
+"canonical": "https://emtehanaty.com/bac/coresubjects-arabic/",
+"bucket": "canonical",
+"detail": "same file set (4 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 7,
+"len": 2339,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 7 files shared): https://emtehanaty.com/bac/coresubjects-firstforeignlanguage-french/"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9/",
+"n": 7,
+"len": 2180,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-business-accounting/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/bac2/%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%86%D9%81%D8%B3/",
+"n": 3,
+"len": 1779,
+"canonical": "https://emtehanaty.com/bac/specializedsubjects-arts-humanities-psychology/",
+"bucket": "canonical",
+"detail": "same file set (3 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 2982,
+"canonical": "https://emtehanaty.com/assessments/g1p/german/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3093,
+"canonical": "https://emtehanaty.com/assessments/g1p/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A/",
+"n": 1,
+"len": 1685,
+"canonical": "https://emtehanaty.com/g/g1p/media-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3093,
+"canonical": "https://emtehanaty.com/assessments/g1p/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3516,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/g/g1p/islamic-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3496,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/g/g1p/christian-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9/",
+"n": 1,
+"len": 1691,
+"canonical": "https://emtehanaty.com/g/g1p/theater-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 8,
+"len": 2604,
+"canonical": "https://emtehanaty.com/g/g1p/social-studies/",
+"bucket": "canonical",
+"detail": "same file set (8 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1757,
+"canonical": "https://emtehanaty.com/g/g1p/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1739,
+"canonical": "https://emtehanaty.com/g/g1p/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 2947,
+"canonical": "https://emtehanaty.com/assessments/g1p/chinese/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1739,
+"canonical": "https://emtehanaty.com/g/g1p/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1721,
+"canonical": "https://emtehanaty.com/g/g1p/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 2,
+"len": 1846,
+"canonical": "https://emtehanaty.com/g/g1p/science-french/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3283,
+"canonical": "https://emtehanaty.com/assessments/g1p/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 14,
+"len": 3302,
+"canonical": "https://emtehanaty.com/assessments/g1p/french-second/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3283,
+"canonical": "https://emtehanaty.com/assessments/g1p/ict-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1931,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3093,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g1p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1787,
+"canonical": "https://emtehanaty.com/g/g1p/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1793,
+"canonical": "https://emtehanaty.com/g/g1p/english-second/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1673,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1p/arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D9%88%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/",
+"n": 1,
+"len": 1727,
+"canonical": "https://emtehanaty.com/g/g1p/library-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D8%B9%D9%84%D9%88%D9%85/",
+"n": 1,
+"len": 1622,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D9%84%D8%BA%D8%A9-%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1670,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1769,
+"canonical": "https://emtehanaty.com/g/g1p/industry-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1/",
+"n": 1,
+"len": 1639,
+"canonical": "https://emtehanaty.com/g/g1s/biology/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 2,
+"len": 1889,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 2 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1762,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 2,
+"len": 1882,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 2 files shared): https://emtehanaty.com/g/g1s/weekly-italian-second-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 13,
+"len": 3433,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+"n": 15,
+"len": 3488,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 15 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE--%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9-%E2%80%94-%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9-%D9%85%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85/",
+"n": 1,
+"len": 1848,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE/",
+"n": 15,
+"len": 3144,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 15 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 16,
+"len": 3640,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 16 files shared): https://emtehanaty.com/g/g1s/weekly-islamic-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 16,
+"len": 3601,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 16 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%AC%D8%A8%D8%B1-%D9%88%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%AB%D9%84%D8%AB%D8%A7%D8%AA/",
+"n": 1,
+"len": 1693,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 13,
+"len": 3145,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/",
+"n": 17,
+"len": 3406,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 17 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 12,
+"len": 3145,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (12 of 12 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9/",
+"n": 14,
+"len": 3217,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (12 of 14 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 13,
+"len": 3145,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 12,
+"len": 3042,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (12 of 12 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1756,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 15,
+"len": 3288,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 15 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 2,
+"len": 1778,
+"canonical": "https://emtehanaty.com/g/g1s/physics/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1/",
+"n": 1,
+"len": 1645,
+"canonical": "https://emtehanaty.com/g/g1s/chemistry/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 16,
+"len": 3485,
+"canonical": "https://emtehanaty.com/g/g1s/weekly-german-second-language/",
+"bucket": "canonical",
+"detail": "same file set (16 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1794,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 3073,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1765,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 15,
+"len": 3453,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/g/g1s/weekly-english-first-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 13,
+"len": 3073,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9---%D9%82%D8%AF%D9%8A%D9%85/",
+"n": 1,
+"len": 1819,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1771,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/weekly-chinese-second-language-old/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 3037,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 24,
+"len": 4388,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (22 of 24 files shared): https://emtehanaty.com/g/g1s/weekly-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1753,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1787,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 3,
+"len": 1971,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/g/g1s/weekly-french-first-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%88%D9%84%D9%89-%D8%AB%D8%A7%D9%86%D9%88%D9%89/",
+"n": 1,
+"len": 1683,
+"canonical": "https://emtehanaty.com/g/g1s/geometry/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9/",
+"n": 1,
+"len": 1621,
+"canonical": "https://emtehanaty.com/g/g1s/geometry-languages/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%AC%D8%A8%D8%B1-%D9%88%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%AB%D9%84%D8%AB%D8%A7%D8%AA/",
+"n": 1,
+"len": 1694,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%AD%D8%AA%D8%A9-(%D8%AC%D8%A8%D8%B1-%D9%88%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9)/",
+"n": 1,
+"len": 1793,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%B9%D9%84%D9%88%D9%85-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1658,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D8%B9%D9%84%D9%88%D9%85-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 1,
+"len": 1642,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g1s/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1780,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g2p/german/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g2p/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g2p/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3535,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/g/g2p/islamic-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3515,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (15 of 15 files shared): https://emtehanaty.com/g/g2p/christian-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/social-studies/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 4,
+"len": 2067,
+"canonical": "https://emtehanaty.com/g/g2p/math-english/",
+"bucket": "canonical",
+"detail": "same file set (4 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1744,
+"canonical": "https://emtehanaty.com/g/g2p/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 5,
+"len": 2262,
+"canonical": "https://emtehanaty.com/g/g2p/math-french/",
+"bucket": "canonical",
+"detail": "same file set (5 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 2963,
+"canonical": "https://emtehanaty.com/assessments/g2p/chinese/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1744,
+"canonical": "https://emtehanaty.com/g/g2p/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1726,
+"canonical": "https://emtehanaty.com/g/g2p/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1732,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/science-french/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3301,
+"canonical": "https://emtehanaty.com/assessments/g2p/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 14,
+"len": 3320,
+"canonical": "https://emtehanaty.com/assessments/g2p/french-second/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3301,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g2p/ict-english/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1954,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/ict-english/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1936,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3111,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g2p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1792,
+"canonical": "https://emtehanaty.com/g/g2p/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1798,
+"canonical": "https://emtehanaty.com/g/g2p/english-second/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1792,
+"canonical": "https://emtehanaty.com/g/g2p/italian-second/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 2,
+"len": 1789,
+"canonical": "https://emtehanaty.com/g/g2p/arabic/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D9%88%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/",
+"n": 1,
+"len": 1732,
+"canonical": "https://emtehanaty.com/g/g2p/library-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1681,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/",
+"n": 1,
+"len": 1657,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%AC%D8%A8%D8%B1/",
+"n": 1,
+"len": 1621,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%AD%D8%A7%D8%B3%D8%A8-%D8%A2%D9%84%D9%8A/",
+"n": 1,
+"len": 1651,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1693,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D8%B9%D9%84%D9%88%D9%85/",
+"n": 1,
+"len": 1627,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+"n": 2,
+"len": 1961,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D9%84%D8%BA%D8%A9-%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1675,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D9%84%D8%BA%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1657,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1774,
+"canonical": "https://emtehanaty.com/g/g2p/agriculture-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1774,
+"canonical": "https://emtehanaty.com/g/g2p/industry-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE/",
+"n": 14,
+"len": 3038,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-history/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 14,
+"len": 3361,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 13,
+"len": 3218,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-christian-education/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 13,
+"len": 3270,
+"canonical": "https://emtehanaty.com/g/g2s/financial-literacy-english/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 13,
+"len": 3090,
+"canonical": "https://emtehanaty.com/g/g2s/financial-literacy/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7/",
+"n": 1,
+"len": 1650,
+"canonical": "https://emtehanaty.com/study/g2s/specs-geography/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AA%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3371,
+"canonical": "https://emtehanaty.com/g/g2s/math-pure-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AA%D8%A9-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AA%D8%A9/",
+"n": 15,
+"len": 3299,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 15 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3371,
+"canonical": "https://emtehanaty.com/g/g2s/math-general-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9/",
+"n": 15,
+"len": 3299,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 15 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 13,
+"len": 3162,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (13 of 13 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 12,
+"len": 3058,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (12 of 12 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 1,
+"len": 1683,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3221,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1666,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 15,
+"len": 3134,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 15 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 10,
+"len": 2742,
+"canonical": "https://emtehanaty.com/g/g2s/chemistry-english/",
+"bucket": "canonical",
+"detail": "same file set (10 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1666,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1/",
+"n": 11,
+"len": 2702,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (10 of 11 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 15,
+"len": 3371,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-german-second-language/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 15,
+"len": 3332,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-spanish-second-language/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 16,
+"len": 3464,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (16 of 16 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 15,
+"len": 3332,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-italian-second-language/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3236,
+"canonical": "https://emtehanaty.com/g/g2s/weekly-chinese-second-language/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D8%A9/",
+"n": 1,
+"len": 1685,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D9%86%D8%AD%D9%88-%D9%88%D8%A7%D9%84%D8%B5%D8%B1%D9%81/",
+"n": 1,
+"len": 1828,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 20,
+"len": 4074,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (20 of 20 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 7,
+"len": 2391,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 7 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9-%D9%88%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86/",
+"n": 2,
+"len": 1811,
+"canonical": "https://emtehanaty.com/g/g2s/specs-citizenship/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3390,
+"canonical": "https://emtehanaty.com/g/g2s/math-applied-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1720,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/",
+"n": 15,
+"len": 3319,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 15 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1810,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA/",
+"n": 1,
+"len": 1738,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/",
+"n": 14,
+"len": 3181,
+"canonical": "https://emtehanaty.com/g/g2s/geography-development/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%86%D9%81%D8%B3-%D9%88%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/",
+"n": 2,
+"len": 1800,
+"canonical": "https://emtehanaty.com/g/g2s/specs-psychology-sociology/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D8%B9%D9%84%D9%88%D9%85-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1647,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A)/",
+"n": 1,
+"len": 1725,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A)/",
+"n": 1,
+"len": 1725,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 8,
+"len": 2772,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (8 of 8 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A)/",
+"n": 1,
+"len": 1725,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 6,
+"len": 2521,
+"canonical": "https://emtehanaty.com/g/g2s/physics-french/",
+"bucket": "canonical",
+"detail": "same file set (6 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A)/",
+"n": 1,
+"len": 1752,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1760,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g2s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 1,
+"len": 1744,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g3p/german/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g3p/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%89/",
+"n": 1,
+"len": 1690,
+"canonical": "https://emtehanaty.com/g/g3p/media-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3111,
+"canonical": "https://emtehanaty.com/assessments/g3p/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 16,
+"len": 3658,
+"canonical": "https://emtehanaty.com/g/g3p/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (16 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 16,
+"len": 3637,
+"canonical": "https://emtehanaty.com/g/g3p/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (16 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9/",
+"n": 1,
+"len": 1696,
+"canonical": "https://emtehanaty.com/g/g3p/theater-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/social-studies/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1762,
+"canonical": "https://emtehanaty.com/g/g3p/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1744,
+"canonical": "https://emtehanaty.com/g/g3p/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1750,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/math-french/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3073,
+"canonical": "https://emtehanaty.com/assessments/g3p/chinese/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1744,
+"canonical": "https://emtehanaty.com/g/g3p/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1726,
+"canonical": "https://emtehanaty.com/g/g3p/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1732,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/science-french/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3301,
+"canonical": "https://emtehanaty.com/assessments/g3p/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 14,
+"len": 3320,
+"canonical": "https://emtehanaty.com/assessments/g3p/french-second/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 12,
+"len": 3057,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (12 of 12 files shared): https://emtehanaty.com/g/g3p/ict-english/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1954,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/ict-english/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1936,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3111,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g3p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1792,
+"canonical": "https://emtehanaty.com/g/g3p/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1798,
+"canonical": "https://emtehanaty.com/g/g3p/english-second/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1678,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1681,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D8%B9%D9%84%D9%88%D9%85/",
+"n": 1,
+"len": 1627,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3p/%D9%84%D8%BA%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 2,
+"len": 1814,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g3p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/Deutsch-als-2.-Fremdsprache/",
+"n": 1,
+"len": 1879,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 2,
+"len": 1792,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 1,
+"len": 1687,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A7%D8%AC%D9%84%D9%8A%D8%B2%D9%89/",
+"n": 1,
+"len": 1670,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1/",
+"n": 3,
+"len": 1858,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A3%D8%B3%D8%A8%D8%A7%D9%86%D9%89-%D9%84%D8%BA%D8%A9-%D8%AA%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1702,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%89-%D8%A7%D9%84%D9%84%D8%BA%D9%87-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D9%87/",
+"n": 1,
+"len": 1766,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87/",
+"n": 1,
+"len": 1724,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82-%D9%87/",
+"n": 1,
+"len": 1738,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 1,
+"len": 1724,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86/",
+"n": 1,
+"len": 1666,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1/",
+"n": 3,
+"len": 1838,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A5%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/",
+"n": 2,
+"len": 1764,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D8%AD%D9%8A%D8%A7%D8%A1/",
+"n": 1,
+"len": 1643,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%8A%D9%83%D8%A7/",
+"n": 4,
+"len": 1999,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 4 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/",
+"n": 2,
+"len": 1733,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 2 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1732,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%B3%D9%85%D8%B9%D9%89/",
+"n": 1,
+"len": 1667,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1/",
+"n": 10,
+"len": 2427,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 10 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-(%D8%AF%D9%85%D8%AC-%D8%B4%D9%84%D9%84)/",
+"n": 1,
+"len": 1767,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 4,
+"len": 2174,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 4 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1747,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1/",
+"n": 13,
+"len": 2964,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 13 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1710,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1/",
+"n": 3,
+"len": 1877,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1720,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1708,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%AD%D9%8A%D8%A7%D8%A1/",
+"n": 11,
+"len": 2899,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (11 of 11 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D9%87-%D8%AF%D9%88%D8%B1-%D8%AB%D8%A7%D9%86/",
+"n": 1,
+"len": 1700,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%8A%D9%83%D8%A7-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1734,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%8A%D9%83%D8%A7-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1732,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%8A%D9%83%D8%A7-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 4,
+"len": 2201,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 4 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%8A%D9%83%D8%A7/",
+"n": 11,
+"len": 2808,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (8 of 11 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%B3%D9%85%D8%B9%D9%89/",
+"n": 1,
+"len": 1673,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%85%D9%83%D9%81%D9%88%D9%81%D9%8A%D9%86/",
+"n": 1,
+"len": 1702,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%87/",
+"n": 1,
+"len": 1655,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/",
+"n": 18,
+"len": 3598,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (8 of 18 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%AA%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1718,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A7%D9%88%D9%84%D9%89/",
+"n": 4,
+"len": 2079,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 4 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE/",
+"n": 11,
+"len": 2718,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 11 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 5,
+"len": 2202,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 5 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 7,
+"len": 2558,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 7 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 5,
+"len": 2193,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 5 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 5,
+"len": 2223,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9/",
+"n": 12,
+"len": 2916,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 12 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D9%87-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%87/",
+"n": 3,
+"len": 1929,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2019-2020/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B6%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1766,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B6%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1764,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B6%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 3,
+"len": 2110,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B6%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84/",
+"n": 5,
+"len": 2219,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1805,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1803,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 3,
+"len": 2166,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9/",
+"n": 5,
+"len": 2289,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1688,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7/",
+"n": 14,
+"len": 3062,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 14 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1809,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1807,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D8%A9-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1861,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D8%A9/",
+"n": 6,
+"len": 2391,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 6 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D9%88%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9/",
+"n": 5,
+"len": 2143,
+"canonical": "https://emtehanaty.com/g/g3s/geology/",
+"bucket": "canonical",
+"detail": "same file set (5 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/",
+"n": 4,
+"len": 1984,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 4 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D9%85%D9%8A%D9%83%D8%A7-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 1,
+"len": 1734,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D9%85%D9%8A%D9%83%D8%A7-(%D9%81%D8%B1%D9%86%D8%B3%D8%A7%D9%88%D9%8A)/",
+"n": 1,
+"len": 1732,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D9%85%D9%8A%D9%83%D8%A7-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 4,
+"len": 2201,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 4 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D9%85%D9%8A%D9%83%D8%A7/",
+"n": 8,
+"len": 2465,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 8 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA/",
+"n": 2,
+"len": 1770,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%AA%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1708,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 14,
+"len": 3148,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (9 of 14 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D9%87-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 1,
+"len": 1696,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1--%D8%B6%D8%B9%D9%8A%D9%81/",
+"n": 1,
+"len": 1701,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D8%BA%D9%89/",
+"n": 1,
+"len": 1689,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89/",
+"n": 2,
+"len": 1813,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1688,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1736,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 18,
+"len": 3361,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (6 of 18 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1/",
+"n": 25,
+"len": 4281,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (10 of 25 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 3,
+"len": 1977,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9--%D9%84%D8%BA%D8%A9-%D8%A7%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 5,
+"len": 2384,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 8,
+"len": 2536,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (6 of 8 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 4,
+"len": 2010,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 4 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%A7%D9%88%D9%84%D9%8A/",
+"n": 5,
+"len": 2338,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1778,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 4,
+"len": 2023,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 4 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%A7%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 5,
+"len": 2399,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 8,
+"len": 2537,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 8 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 5,
+"len": 2328,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1673,
+"canonical": "https://emtehanaty.com/g/g3s/chinese2/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 16,
+"len": 3340,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 16 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%A7%D9%88%D9%84%D9%8A/",
+"n": 1,
+"len": 1761,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9---%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 5,
+"len": 2319,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1718,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1724,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 11,
+"len": 2757,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (7 of 11 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%87%D9%88%D9%84%D9%86%D8%AF%D9%8A%D8%A9/",
+"n": 1,
+"len": 1693,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D9%87-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D9%87-%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1744,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D9%87-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87-%D8%B3%D9%85%D8%B9%D9%89/",
+"n": 1,
+"len": 1708,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%84%D9%84%D8%BA%D9%87-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D9%87/",
+"n": 3,
+"len": 1888,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%E2%80%94-%D9%83%D9%84-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8/",
+"n": 8,
+"len": 2633,
+"canonical": "https://emtehanaty.com/g/g3s/answer-models/",
+"bucket": "canonical",
+"detail": "same file set (8 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%A7%D9%8A%D8%B7%D8%A7%D9%84%D9%89-%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 2,
+"len": 1824,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%85/",
+"n": 1,
+"len": 1670,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%AB%D8%A7%D9%86/",
+"n": 1,
+"len": 1651,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE/",
+"n": 8,
+"len": 2378,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 8 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 2,
+"len": 1803,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1681,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 3,
+"len": 1903,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 3 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B7%D9%86%D9%8A%D8%A9/",
+"n": 2,
+"len": 1775,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AA%D9%81%D8%A7%D8%B6%D9%84-%D9%88%D8%AA%D9%83%D8%A7%D9%85%D9%84/",
+"n": 10,
+"len": 2713,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (6 of 10 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AC%D8%A8%D8%B1-%D9%88%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9/",
+"n": 5,
+"len": 2206,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AC%D8%A8%D8%B1/",
+"n": 1,
+"len": 1616,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7/",
+"n": 7,
+"len": 2320,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 7 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A8%D8%B7%D8%A1-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%85/",
+"n": 1,
+"len": 1713,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/",
+"n": 2,
+"len": 1766,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 2 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AF%D9%8A%D9%86-%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89-%D8%B3%D9%85%D8%B9%D9%89/",
+"n": 1,
+"len": 1690,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AF%D9%8A%D9%86-%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%89/",
+"n": 3,
+"len": 1864,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AF%D9%8A%D9%86-%D9%85%D8%B3%D9%8A%D8%AD%D9%89-%D8%B3%D9%85%D8%B9%D9%89/",
+"n": 1,
+"len": 1684,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AF%D9%8A%D9%86-%D9%85%D8%B3%D9%8A%D8%AD%D9%89/",
+"n": 3,
+"len": 1874,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%AF%D9%8A%D9%86%D8%A7%D9%85%D9%8A%D9%83%D8%A7/",
+"n": 6,
+"len": 2253,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 6 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%AD%D8%AA%D8%A9-(%D8%AC%D8%A8%D8%B1-%D9%88%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%81%D8%B1%D8%A7%D8%BA%D9%8A%D8%A9)/",
+"n": 2,
+"len": 1872,
+"canonical": "https://emtehanaty.com/g/g3s/math_pure_alg/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%86%D9%81%D8%B3-%D9%88%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/",
+"n": 18,
+"len": 3708,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (9 of 18 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B9%D9%84%D9%85-%D9%86%D9%81%D8%B3-%D8%AF%D9%88%D8%B1-%D8%AB%D8%A7%D9%86%D9%89/",
+"n": 1,
+"len": 1694,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B9%D9%84%D9%85-%D9%86%D9%81%D8%B3-%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%AF%D9%88%D8%B1-%D8%AB%D8%A7%D9%86/",
+"n": 1,
+"len": 1743,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B9%D9%84%D9%85-%D9%86%D9%81%D8%B3-%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/",
+"n": 1,
+"len": 1691,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D8%B9%D9%84%D9%85-%D9%86%D9%81%D8%B3/",
+"n": 3,
+"len": 1879,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 3 files shared): https://emtehanaty.com/special-needs/hearing-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D9%85%D9%86%D8%B7%D9%82/",
+"n": 2,
+"len": 1774,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%84%D8%B3%D9%81%D9%87/",
+"n": 2,
+"len": 1727,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/year/2019-2020/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 5,
+"len": 2236,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 5 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 2,
+"len": 1809,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 2 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1-%D8%B4%D9%84-%D8%AF%D9%85%D8%A7%D8%BA%D9%8A/",
+"n": 1,
+"len": 1698,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 7,
+"len": 2307,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (4 of 7 files shared): https://emtehanaty.com/year/2022/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 2,
+"len": 1775,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-(%D9%81%D8%B1%D9%86%D8%B3%D9%8A)/",
+"n": 1,
+"len": 1676,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/en/papers/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%89/",
+"n": 1,
+"len": 1682,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1714,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1702,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%D9%86%D9%87%D8%A7%D8%A6%D9%89/",
+"n": 1,
+"len": 1675,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/cerebral-palsy/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1-%E2%80%94-%D8%AF%D9%88%D8%B1-%D8%AB%D8%A7%D9%86/",
+"n": 1,
+"len": 1676,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1/",
+"n": 6,
+"len": 2204,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (3 of 6 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%84%D8%BA%D8%A9-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 5,
+"len": 2165,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (5 of 5 files shared): https://emtehanaty.com/year/2018-2019/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%84%D8%BA%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1666,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%84%D8%BA%D9%87-%D8%A3%D9%88%D9%84%D9%89-%D8%A7%D8%AC%D9%84%D9%8A%D8%B2%D9%89/",
+"n": 1,
+"len": 1690,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/visual-impairment/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%85%D9%84%D9%81-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9/",
+"n": 1,
+"len": 1649,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g3s/%D9%88%D8%B1%D9%82%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%E2%80%94-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%AD%D8%B1%D9%83%D9%8A%D8%A9-%E2%80%94-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A/",
+"n": 1,
+"len": 1888,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/motor-disability/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 2964,
+"canonical": "https://emtehanaty.com/assessments/g5p/german/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3077,
+"canonical": "https://emtehanaty.com/assessments/g5p/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3077,
+"canonical": "https://emtehanaty.com/assessments/g5p/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3502,
+"canonical": "https://emtehanaty.com/g/g5p/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3482,
+"canonical": "https://emtehanaty.com/g/g5p/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9/",
+"n": 1,
+"len": 1649,
+"canonical": "https://emtehanaty.com/g/g5p/theater-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1667,
+"canonical": "https://emtehanaty.com/g/g5p/social-studies/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1715,
+"canonical": "https://emtehanaty.com/g/g5p/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1697,
+"canonical": "https://emtehanaty.com/g/g5p/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1703,
+"canonical": "https://emtehanaty.com/g/g5p/math-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1697,
+"canonical": "https://emtehanaty.com/g/g5p/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1679,
+"canonical": "https://emtehanaty.com/g/g5p/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1685,
+"canonical": "https://emtehanaty.com/g/g5p/science-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3267,
+"canonical": "https://emtehanaty.com/assessments/g5p/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 13,
+"len": 3162,
+"canonical": "https://emtehanaty.com/assessments/g5p/french-second/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3267,
+"canonical": "https://emtehanaty.com/assessments/g5p/ict-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3077,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g5p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1745,
+"canonical": "https://emtehanaty.com/g/g5p/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1631,
+"canonical": "https://emtehanaty.com/g/g5p/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D9%88%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/",
+"n": 1,
+"len": 1685,
+"canonical": "https://emtehanaty.com/g/g5p/library-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1634,
+"canonical": "https://emtehanaty.com/special-needs/integration/",
+"bucket": "canonical",
+"detail": "same file set (1 files); 2 pages share it"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1823,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g5p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1757,
+"canonical": "https://emtehanaty.com/g/g5p/family-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g5p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 7,
+"len": 2590,
+"canonical": "https://emtehanaty.com/g/g5p/agriculture-skills/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 13,
+"len": 2964,
+"canonical": "https://emtehanaty.com/assessments/g6p/german/",
+"bucket": "canonical",
+"detail": "same file set (13 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3077,
+"canonical": "https://emtehanaty.com/assessments/g6p/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%89/",
+"n": 1,
+"len": 1643,
+"canonical": "https://emtehanaty.com/g/g6p/media-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3077,
+"canonical": "https://emtehanaty.com/assessments/g6p/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3502,
+"canonical": "https://emtehanaty.com/g/g6p/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3482,
+"canonical": "https://emtehanaty.com/g/g6p/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1667,
+"canonical": "https://emtehanaty.com/g/g6p/social-studies/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1715,
+"canonical": "https://emtehanaty.com/g/g6p/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1697,
+"canonical": "https://emtehanaty.com/g/g6p/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1703,
+"canonical": "https://emtehanaty.com/g/g6p/math-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1697,
+"canonical": "https://emtehanaty.com/g/g6p/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1679,
+"canonical": "https://emtehanaty.com/g/g6p/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1685,
+"canonical": "https://emtehanaty.com/g/g6p/science-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3267,
+"canonical": "https://emtehanaty.com/assessments/g6p/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 14,
+"len": 3286,
+"canonical": "https://emtehanaty.com/assessments/g6p/french-second/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3267,
+"canonical": "https://emtehanaty.com/assessments/g6p/ict-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3077,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/g6p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 2,
+"len": 1853,
+"canonical": "https://emtehanaty.com/g/g6p/english-first/",
+"bucket": "canonical",
+"detail": "same file set (2 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1631,
+"canonical": "https://emtehanaty.com/g/g6p/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D9%88%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/",
+"n": 1,
+"len": 1685,
+"canonical": "https://emtehanaty.com/g/g6p/library-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1634,
+"canonical": "https://emtehanaty.com/special-needs/hearing-impairment/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1823,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g6p/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1646,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g6p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D8%B9%D9%84%D9%88%D9%85/",
+"n": 1,
+"len": 1580,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g6p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D9%84%D8%BA%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1610,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g6p/"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 7,
+"len": 2644,
+"canonical": "https://emtehanaty.com/g/g6p/family-skills/",
+"bucket": "canonical",
+"detail": "same file set (7 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/g6p/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1727,
+"canonical": "https://emtehanaty.com/g/g6p/agriculture-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+"n": 1,
+"len": 1705,
+"canonical": "https://emtehanaty.com/g/g1s/weekly-programming-ai-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE/",
+"n": 1,
+"len": 1597,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/weekly-history/"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 1,
+"len": 1699,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/weekly-christian-education/"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82/",
+"n": 1,
+"len": 1646,
+"canonical": "https://emtehanaty.com/study/g1s/weekly-philosophy-logic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1662,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/weekly-spanish-second-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1667,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g1s/weekly-english-first-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/other/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 2,
+"len": 1772,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g1s/weekly-french-first-language/"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3546,
+"canonical": "https://emtehanaty.com/g/p1/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 14,
+"len": 3400,
+"canonical": "https://emtehanaty.com/g/p1/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1787,
+"canonical": "https://emtehanaty.com/g/p1/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1769,
+"canonical": "https://emtehanaty.com/g/p1/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1775,
+"canonical": "https://emtehanaty.com/g/p1/math-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3285,
+"canonical": "https://emtehanaty.com/assessments/p1/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1817,
+"canonical": "https://emtehanaty.com/g/p1/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p1/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1703,
+"canonical": "https://emtehanaty.com/g/p1/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3566,
+"canonical": "https://emtehanaty.com/g/p2/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3546,
+"canonical": "https://emtehanaty.com/g/p2/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1793,
+"canonical": "https://emtehanaty.com/g/p2/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1775,
+"canonical": "https://emtehanaty.com/g/p2/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3303,
+"canonical": "https://emtehanaty.com/assessments/p2/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1823,
+"canonical": "https://emtehanaty.com/g/p2/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p2/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1709,
+"canonical": "https://emtehanaty.com/g/p2/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3566,
+"canonical": "https://emtehanaty.com/g/p3/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 15,
+"len": 3546,
+"canonical": "https://emtehanaty.com/g/p3/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1793,
+"canonical": "https://emtehanaty.com/g/p3/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1781,
+"canonical": "https://emtehanaty.com/g/p3/math-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3303,
+"canonical": "https://emtehanaty.com/assessments/p3/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1823,
+"canonical": "https://emtehanaty.com/g/p3/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p3/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1709,
+"canonical": "https://emtehanaty.com/g/p3/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 12,
+"len": 2889,
+"canonical": "https://emtehanaty.com/assessments/p4/german/",
+"bucket": "canonical",
+"detail": "same file set (12 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 14,
+"len": 3113,
+"canonical": "https://emtehanaty.com/assessments/p4/spanish/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9/",
+"n": 14,
+"len": 3113,
+"canonical": "https://emtehanaty.com/assessments/p4/italian/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 15,
+"len": 3566,
+"canonical": "https://emtehanaty.com/g/p4/islamic-education/",
+"bucket": "canonical",
+"detail": "same file set (15 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9/",
+"n": 14,
+"len": 3419,
+"canonical": "https://emtehanaty.com/g/p4/christian-education/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9/",
+"n": 1,
+"len": 1727,
+"canonical": "https://emtehanaty.com/g/p4/theater-education/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/",
+"n": 1,
+"len": 1768,
+"canonical": "https://emtehanaty.com/g/p4/social-studies/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1793,
+"canonical": "https://emtehanaty.com/g/p4/math-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1775,
+"canonical": "https://emtehanaty.com/g/p4/math-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/",
+"n": 1,
+"len": 1781,
+"canonical": "https://emtehanaty.com/g/p4/math-french/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9/",
+"n": 1,
+"len": 1775,
+"canonical": "https://emtehanaty.com/g/p4/science-english/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1757,
+"canonical": "https://emtehanaty.com/g/p4/science-arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%A3%D9%88%D9%84%D9%89)/",
+"n": 14,
+"len": 3303,
+"canonical": "https://emtehanaty.com/assessments/p4/french-first/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-(%D9%84%D8%BA%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9)/",
+"n": 14,
+"len": 3322,
+"canonical": "https://emtehanaty.com/assessments/p4/french-second/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-(%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A)/",
+"n": 14,
+"len": 3303,
+"canonical": "https://emtehanaty.com/assessments/p4/ict-english/",
+"bucket": "canonical",
+"detail": "same file set (14 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/",
+"n": 14,
+"len": 3113,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (14 of 14 files shared): https://emtehanaty.com/g/p4/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%A3%D9%88%D9%84%D9%89/",
+"n": 1,
+"len": 1823,
+"canonical": "https://emtehanaty.com/g/p4/english-first/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1709,
+"canonical": "https://emtehanaty.com/g/p4/arabic/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D9%88%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/",
+"n": 1,
+"len": 1763,
+"canonical": "https://emtehanaty.com/g/p4/library-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1901,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/p4/ict-arabic/"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D9%84%D8%BA%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1659,
+"canonical": "https://emtehanaty.com/g/p4/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1835,
+"canonical": "https://emtehanaty.com/g/p4/family-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/p4/%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%88%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/",
+"n": 1,
+"len": 1805,
+"canonical": "https://emtehanaty.com/g/p4/agriculture-skills/",
+"bucket": "canonical",
+"detail": "same file set (1 files)"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng1s/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/",
+"n": 1,
+"len": 1722,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1764,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/",
+"n": 1,
+"len": 1752,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng1s/%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/",
+"n": 1,
+"len": 1650,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g1s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng2s/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7/",
+"n": 1,
+"len": 1627,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng2s/%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1/",
+"n": 1,
+"len": 1621,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng2s/%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%86%D9%81%D8%B3-%D9%88%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/",
+"n": 1,
+"len": 1687,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/special-needs/integration/g2s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A1)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A2)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%AD%D8%B1%D9%83%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A1)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%AD%D8%B1%D9%83%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A2)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A1)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D8%B3%D9%85%D8%B9%D9%8A%D8%A9-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(%D9%A2)/",
+"n": 1,
+"len": 1671,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D8%B4%D9%84%D9%84-%D8%AF%D9%85%D8%A7%D8%BA%D9%8A/",
+"n": 2,
+"len": 1674,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (2 of 2 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D9%83%D9%81%D9%8A%D9%81-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(blind)/",
+"n": 1,
+"len": 1653,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+},
+{
+"idx": "https://emtehanaty.com/idx/sng3s/%D9%83%D9%81%D9%8A%D9%81-%D8%AD%D8%B2%D9%85%D8%A9-%D8%AF%D9%85%D8%AC-(blind2)/",
+"n": 1,
+"len": 1659,
+"canonical": null,
+"bucket": "not_duplicate",
+"detail": "related page has a different set (1 of 1 files shared): https://emtehanaty.com/g/g3s/"
+}
+]
