@@ -239,8 +239,47 @@ def strict_parts(header_html):
     return out
 
 
+_KINDS = None
+
+
+def kinds_map():
+    """نوع كل ورقة من data/doctype-verified.json — مقروء مرة واحدة."""
+    global _KINDS
+    if _KINDS is None:
+        _KINDS = {k.rstrip('/'): v for k, v in json.load(
+            open(os.path.join(ROOT, 'data/doctype-verified.json'), encoding='utf-8')).items()}
+    return _KINDS
+
+
+def analyze(rel, html, root='dist'):
+    """صفحة واحدة: أجزاء الهيدر مقابل عناصرها. {} لو مفيش هيدر أو مفيش عناصر تتعدّ.
+
+    القاعدة هنا وبس. gate_counts (اللايف) وcheck_counts/gate_h2sub (الـdist) بينادوا
+    الدالة دي — لو القاعدة اتغيّرت، تتغيّر في مكان واحد.
+    """
+    m = HEAD.search(html)
+    if not m:
+        return {}
+    w = links(root, rel, is_hub(root, rel))
+    if not w:
+        return {}
+    counts = Counter(kinds_map().get(x, '?') for x in w)
+    bare = BARE_MODEL.search(re.sub(r'<[^>]+>', '', m.group(2)))
+    wrong = []
+    for got, raw in strict_parts(m.group(2)):
+        unit = STRICT_ALIAS.get(raw, raw)
+        if unit not in UNIT_KINDS:
+            continue
+        want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else sum(counts.values())
+        if bare and unit in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
+            want -= counts.get('نموذج اختبار', 0)
+        if got != want:
+            wrong.append((unit, got, want))
+    return {'path': rel, 'header': re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(2))).strip(),
+            'items': len(w), 'types': dict(counts), 'wrong': wrong}
+
+
 def audit_strict(root='dist'):
-    kinds = {k.rstrip('/'): v for k, v in json.load(open(os.path.join(ROOT, 'data/doctype-verified.json'), encoding='utf-8')).items()}
     out = []
     for dp, _, fn in os.walk(root):
         for f in sorted(fn):
@@ -248,26 +287,9 @@ def audit_strict(root='dist'):
                 continue
             rel = os.path.relpath(os.path.join(dp, f), root)
             s = open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()
-            m = HEAD.search(s)
-            if not m:
-                continue
-            w = links(root, rel, is_hub(root, rel))
-            if not w:
-                continue
-            counts = Counter(kinds.get(x, '?') for x in w)
-            bare = BARE_MODEL.search(re.sub(r'<[^>]+>', '', m.group(2)))
-            wrong = []
-            for got, raw in strict_parts(m.group(2)):
-                unit = STRICT_ALIAS.get(raw, raw)
-                if unit not in UNIT_KINDS:
-                    continue
-                want = sum(counts.get(k, 0) for k in UNIT_KINDS[unit]) if UNIT_KINDS[unit] else sum(counts.values())
-                if bare and unit in ('ورق امتحان', 'ورقة', 'ورقة امتحان'):
-                    want -= counts.get('نموذج اختبار', 0)
-                if got != want:
-                    wrong.append((unit, got, want))
-            if wrong:
-                out.append((rel, wrong))
+            r = analyze(rel, s, root)
+            if r.get('wrong'):
+                out.append((rel, r['wrong']))
     return out
 
 

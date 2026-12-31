@@ -65,6 +65,8 @@ GATES=(
   "gate_subject_links.py dist"
   "gate_counts_idempotent.py dist"
   "gate_counts.py dist --strict"
+  # هيدر /g/: الرقم في الهيدر = عدد العناصر اللي تحته. القاعدة من check_counts (نفس قاعدة gate_counts).
+  "gate_h2sub.py --dist dist --strict"
   "gate_title_kind.py dist"
   "gate_paper_years.py dist"
   "check_years.py dist"

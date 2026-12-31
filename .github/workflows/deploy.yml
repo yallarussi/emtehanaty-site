@@ -148,6 +148,11 @@ jobs:
         # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
         run: python3 scripts/gate_counts.py dist --strict
 
+      - name: Every /g/ header number equals the items under it
+        # الجارد بيقرا dist من القرص (صفر طلبات)، والقاعدة من check_counts.analyze —
+        # نفس الدالة اللي gate_counts بتستخدمها، مش نسخة تانية.
+        run: python3 scripts/gate_h2sub.py --dist dist --strict
+
       - name: No paper title claims a type its own paper does not have
         # g/g2s: ورقة غلافها «نموذج اختبار شهر ... 2021-2020» ولافتتها «نموذج استرشادي».
         # أول جزء من العنوان لو بيبدأ بكلمة نوع، لازم يطابق نوع الورقة في البيانات.
