@@ -1,5 +1,5 @@
 {
-"source": "git log --diff-filter=AMR --name-only (630 commits)",
+"source": "git log --diff-filter=AMR --name-only (636 commits)",
 "paths": {
 "404.html": {
 "first": "2026-12-19",
@@ -327,7 +327,7 @@
 },
 "bac/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-31"
+"last": "2027-01-01"
 },
 "bac/italy/index.html": {
 "first": "2026-12-19",
@@ -371,7 +371,7 @@
 },
 "dates/19jan/index.html": {
 "first": "2026-12-31",
-"last": "2026-12-31"
+"last": "2027-01-01"
 },
 "dates/g1p/index.html": {
 "first": "2026-12-24",
@@ -835,7 +835,7 @@
 },
 "dist/bac/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-31"
+"last": "2027-01-01"
 },
 "dist/bac/italy/index.html": {
 "first": "2026-12-21",
@@ -879,7 +879,7 @@
 },
 "dist/dates/19jan/index.html": {
 "first": "2026-12-31",
-"last": "2026-12-31"
+"last": "2027-01-01"
 },
 "dist/dates/g1p/index.html": {
 "first": "2026-12-24",

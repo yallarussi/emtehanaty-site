@@ -49,6 +49,11 @@ jobs:
         # والمضيف ولينكات حقيقية) — مش جُمل عامة تتكرر على ألف صفحة.
         run: python3 scripts/render_block_only.py --apply
 
+      - name: FAQ block built from the page's own visible questions
+        # القاعدة: كل سؤال في FAQPage لازم يكون ظاهر على الصفحة بنصه. البلوك بيتولّد من
+        # الصفحة، وصفحة ملهاش أسئلة ظاهرة = مفيش بلوك.
+        run: python3 scripts/gen_faq_all.py --apply
+
       - name: Every source row for a governorate reaches its page
         # صفحات المحافظات بتتبني من مولّدات مختلفة، وصفوف المصدر مش بتوصلها كلها
         # (بورسعيد ٥ صفوف على الصفحة و١٤ على الهايب). السكربت بيقرا نفس مصدر
@@ -147,6 +152,9 @@ jobs:
         # العدّاد اللي فوق بيكتب، وده بيرفض ينشر لو حصل خلاف. اتجرّب بالسلب:
         # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
         run: python3 scripts/gate_counts.py dist --strict
+
+      - name: Every FAQ block matches the page it is on
+        run: python3 scripts/gate_faq_visible.py dist
 
       - name: Every /g/ header number equals the items under it
         # الجارد بيقرا dist من القرص (صفر طلبات)، والقاعدة من check_counts.analyze —

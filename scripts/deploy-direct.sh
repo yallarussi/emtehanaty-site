@@ -31,6 +31,7 @@ python3 scripts/build_page_dates.py >/dev/null
 python3 scripts/gov_notes.py --apply >/dev/null
 python3 scripts/render_paper_text.py --apply >/dev/null
 python3 scripts/render_block_only.py --apply >/dev/null
+python3 scripts/gen_faq_all.py --apply >/dev/null
 python3 scripts/gov_page_rows.py --apply >/dev/null
 python3 scripts/fix_paper_file_urls.py --write >/dev/null
 # الفهرس بيتكتب في الشجرة نفسها، فلازم يتعمل قبل نسخ staging
@@ -67,6 +68,7 @@ GATES=(
   "gate_counts.py dist --strict"
   # هيدر /g/: الرقم في الهيدر = عدد العناصر اللي تحته. القاعدة من check_counts (نفس قاعدة gate_counts).
   "gate_h2sub.py --dist dist --strict"
+  "gate_faq_visible.py dist"
   "gate_title_kind.py dist"
   "gate_paper_years.py dist"
   "check_years.py dist"

@@ -130,7 +130,7 @@
       countdownHTML(exams, id) +
       '<ul class="home__subs">';
     for (var i = 0; i < subs.length && i < 12; i++) {
-      // العدّاد عربي-هندي زي باقي الموقع (قاعدة باسل: اللي بيعدّ عربي-هندي)
+      // العدّاد عربي-هندي زي باقي الموقع (قاعدة المكتب: اللي بيعدّ عربي-هندي)
       h += '<li><a href="#" data-q="' + subs[i].s + '">' + subs[i].s +
            ' <span class="pill"><bdi dir="ltr">' + arNum(subs[i].n) + '</bdi></span></a></li>';
     }
