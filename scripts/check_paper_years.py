@@ -45,7 +45,8 @@ def check(html):
     if not chip and not value:
         return 'FAIL', 'مفيش سنة في الـchip ولا في الجدول'
     if value:
-        want = '/year/%s/' % value
+        # الرابط لاتيني دايماً، والنص المعروض عربي: «٢٠١٧-٢٠١٨» → «2017-2018»
+        want = '/year/%s/' % value.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
         if not link:
             problems.append('مفيش لينك سنة في الصف')
         elif link.group(1) != want:

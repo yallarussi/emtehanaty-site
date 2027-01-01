@@ -153,6 +153,12 @@ jobs:
         # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
         run: python3 scripts/gate_counts.py dist --strict
 
+      - name: Arabic digits in every piece of text a visitor reads
+        # النص المعروض بس: الـURL والـslug واسم الملف عند المصدر بتفضل لاتينية.
+        run: |
+          python3 scripts/apply_arabic_digits.py dist
+          python3 scripts/gate_latin_digits.py dist
+
       - name: Every FAQ block matches the page it is on
         run: python3 scripts/gate_faq_visible.py dist
 

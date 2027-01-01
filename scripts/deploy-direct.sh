@@ -56,6 +56,7 @@ python3 scripts/build_gov_desc.py dist >/dev/null
 python3 scripts/build_gov_nonadded.py --apply dist >/dev/null
 python3 scripts/bump_asset_version.py dist >/dev/null
 python3 scripts/ad-slot.py apply dist --key "$AD_KEY" --insert-if-missing | tail -1
+python3 scripts/apply_arabic_digits.py dist
 
 say "٢ب) كانونيكال الـ١٨٣ صفحة /idx/ المكرّرة — كلها أو مفيش حاجة"
 python3 gen/run_idx_canonical.py --build-dir dist || { echo "FAIL: خطوة الكانونيكال وقفت — مفيش نشر"; exit 1; }
@@ -69,6 +70,7 @@ GATES=(
   # هيدر /g/: الرقم في الهيدر = عدد العناصر اللي تحته. القاعدة من check_counts (نفس قاعدة gate_counts).
   "gate_h2sub.py --dist dist --strict"
   "gate_faq_visible.py dist"
+  "gate_latin_digits.py dist"
   "gate_title_kind.py dist"
   "gate_paper_years.py dist"
   "check_years.py dist"

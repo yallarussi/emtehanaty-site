@@ -56,6 +56,14 @@ def title_of(s):
     return m.group(1) if m else ''
 
 
+AR2EN = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def norm(s):
+    """الأرقام عربية في الصفحة ولاتينية في الحزمة — المقارنة بعد التطبيع."""
+    return (s or '').translate(AR2EN)
+
+
 def check(rows):
     """بوابة: كل صفحة اتغيّرت لازم عنوانها يكون من الحزمة، والـh1 ما اتغيّرش."""
     problems = []
@@ -75,7 +83,7 @@ def check(rows):
             continue
         s = open(p, encoding='utf-8', errors='replace').read()
         t = title_of(s)
-        if t not in (r['title'], esc(r['title'])):
+        if norm(t) not in (norm(r['title']), norm(esc(r['title']))):
             problems.append('%s — العنوان مش عنوان الحزمة' % slug)
             continue
         if 'امتحاناتي' in t:
@@ -87,15 +95,19 @@ def check(rows):
         if len(re.findall(r'<meta name="description"', s)) != 1:
             problems.append('%s — الوصف مش واحد' % slug)
         d = re.search(r'<meta name="description" content="([^"]*)"', s)
-        if not d or d.group(1) not in (r['desc'], esc(r['desc'])):
+        if not d or norm(d.group(1)) not in (norm(r['desc']), norm(esc(r['desc']))):
             problems.append('%s — الوصف مش وصف الحزمة' % slug)
     # الـh1: أي سطر اتغيّر وفيه <h1 = الصفحة اتلمست من مكان مش مسموح
     import subprocess
     diff = subprocess.run(['git', 'diff', '-U0', '--', 'w'], cwd=ROOT,
                           capture_output=True, text=True).stdout
-    for line in diff.splitlines():
-        if line[:1] in '+-' and '<h1' in line:
-            problems.append('h1 اتغيّر في سطر: %s' % line[:80])
+    # تحويل الأرقام لعربي بيلمس نص الـh1 — مسموح، لأنه مش تغيير محتوى. أي فرق تاني
+    # في الـh1 لسه فشل زي الأول (المقارنة بعد تطبيع الأرقام، مش بتجاهل السطر).
+    minus = [norm(l[1:]) for l in diff.splitlines() if l[:1] == '-' and '<h1' in l]
+    plus = [norm(l[1:]) for l in diff.splitlines() if l[:1] == '+' and '<h1' in l]
+    if sorted(minus) != sorted(plus):
+        for l in [l for l in diff.splitlines() if l[:1] in '+-' and '<h1' in l][:4]:
+            problems.append('h1 اتغيّر في سطر: %s' % l[:80])
     return len(applied), problems
 
 

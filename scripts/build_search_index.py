@@ -12,6 +12,8 @@ scripts/check_search_index.py بيفشل النشر لو واحدة غابت.
 """
 import json, os, re, glob, html, urllib.parse, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lib_render
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grademap import normalize_path  # noqa: E402
 
 ROOT = '.'
@@ -349,6 +351,12 @@ def main():
     if dup or dead:
         print('اتطبّع: %d مسار عربي · اتشال: %d مدخل (مش في الشجرة أو مكرر بعد التطبيع)' % (dup, dead))
 
+    # نص البحث والمعروض في الواجهة: أرقام عربية زي الصفحات (الروابط والـslug لاتينية)
+    for e in out:
+        if isinstance(e, dict) and e.get('t'):
+            e['t'] = lib_render.to_arabic_digits(e['t'])
+        if isinstance(e, dict) and e.get('s'):
+            e['s'] = lib_render.to_arabic_digits(e['s'])
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('sitemap pages: %d | index entries: %d | pages covered: %d | added this run: %d | titles refreshed: %d | kinds refreshed: %d'
           % (len(paths), len(out), len({e['p'] for e in out}), len(added), refreshed, kfixed))
