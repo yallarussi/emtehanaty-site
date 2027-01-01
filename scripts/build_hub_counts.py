@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """build_hub_counts — عدّاد صفحة الفهرس بيتحسب من الأوراق اللي جوّاها، مش مكتوب بالإيد.
-
 صفحة فهرس زي `/g/g2s/` هيدرها بيقول «٣٧ نموذج استرشادي · ٥ مواصفات · ٣٤ كتاب · ٣٠٠ تقييم
 أسبوعي». الأرقام دي كانت بتتكتب بالإيد، فأول ورقة تتضاف أو تتشال بيسيب الرقم غلط من غير
 ما حد ياخد باله.
@@ -13,6 +12,9 @@
 """
 import json, os, re, sys
 from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gate_counts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = os.path.join(ROOT, 'data/doctype-verified.json')
@@ -255,7 +257,10 @@ def plan(root='dist'):
             # «· نموذج اختبار» في آخر الهيدر لافتة من غير رقم: الرقم اللي قبلها مش
             # شامل النوع ده (g/g3s/chemistry: «٥ ورق امتحان · نموذج اختبار»).
             bare = re.search(r'·\s*نموذج اختبار\s*$', re.sub(r'<[^>]+>', '', head))
-            counts = Counter(kinds.get(l, '?') for l in page_links(root, rel, hub))
+            # قاعدة العدّ واحدة: gate_counts.items_of (عنصر = div.file في الصفحة،
+            # ولينك /w/ لصفحة مفيهاش الماركب؛ والهاب بيعدّ شجرته). قبل كده كان هنا
+            # عدّ باللينكات بس، فاتنين بيحسبوا حاجتين مختلفين على نفس الصفحة.
+            counts = Counter(gate_counts.items_of(root, rel, hub).values())
             pairs = []
             for pm in re.finditer(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)', head):
                 raw = pm.group(2).strip()
