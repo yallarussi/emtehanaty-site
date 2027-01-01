@@ -135,7 +135,7 @@ def main():
         if len(ids) > MAX_SHARED:
             shared[u] = ids
     # ٤. كل لينك ملف محلي لازم يكون ملف موجود على الشجرة (لينك ميت = ٤٠٤ للطالب).
-    # ٥. مفيش rar مستضاف عندنا — قاعدة باسل: مفيش rar على سيرفرنا.
+    # ٥. مفيش rar مستضاف عندنا — قاعدة المكتب: مفيش rar على سيرفرنا.
     # ٦+٧ (--strict، لسه مش مربوط: ٧ صفحات معروفة): صفحة ورقة لازم لينك، والملف لازم يكون كامل.
     big = {u: ids for u, ids in shared.items() if len(ids) > MAX_SHARED}
     for pid, said, shown in mism[:20]:
