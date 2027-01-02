@@ -1,38 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""هيدر صفحة الوحدة بيتولّد من العناصر اللي تحته، مش رقم مكتوب في الـHTML.
+"""هيدر الصفحة بيتولّد من العناصر اللي تحته — بشكل أجزاء، مش جملة.
 
-السبب (٢ يناير ٢٠٢٧): `special-needs/visual-impairment/g3s` كان هيدرها «١١٨ ورقة
-امتحان · ٣ نماذج إجابة · ٢ حزمة دمج» والليستة فيها ١٠٧ ورقة و٦ نماذج إجابة و١٢ نموذج
-استرشادي مش مذكورين. الطالب بيقرا ١١٨ ويلاقي ١٠٧ — رقم معروض مش متولّد من اللي تحته
-غلط حتى لو عدّى البوابة.
+التعريفان (قرار المكتب، ٢ يناير ٢٠٢٧):
+  - **الهاب** = عدد روابط `/w/` الفريدة في شجرته (بلا تكرار).
+  - **الوحدة** = عدد `<div class="file">` في ليستة صفحتها.
+الاتنين في `gate_counts.items_of`، ونوع الصفحة صريح في `data/page-types.json`.
+التصنيف من `scripts/lib_units.py` — مصدر واحد للبوابة والمولّد والمانيفست.
 
-القاعدة: العنصر = `<div class="file">` في ليستة الصفحة نفسها (تعريف gate_counts.items_of)،
-والأنواع بتتجمّع بقواعد الدمج UNIT_KINDS. اللافتات اللي على الصفحة بتفضل زي ما هي؛
-اللي بيتغيّر الأرقام. ونوع مالوش لافتة في الهيدر وموجود في الليستة بياخد لافتته من
-UNIT_KINDS نفسها.
+ليه أجزاء: الجملة اللي فيها أرقام («٥ ورق امتحان و٣ كتب · نموذج اختبار») مفيش بوابة
+تقدر تقارنها بالعناصر، فبترجع drift بعد شهر. الأجزاء ميكانيكية، فالبوابة بتمسكها.
 
-    python3 scripts/build_unit_header.py dist --apply [--only special-needs/]
-    python3 scripts/build_unit_header.py dist            # يقول الفرق بس
+    python3 scripts/build_unit_header.py dist [--apply] [--prose] [--only special-needs/]
 """
 import importlib.util
+import json
 import os
 import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import lib_units as LU                      # noqa: E402
+
 AR = '٠١٢٣٤٥٦٧٨٩'
 H2SUB = re.compile(r'(<p class="h2sub">)(.*?)(</p>)', re.S)
-NUM_SEG = re.compile(r'^([٠-٩0-9]+)\s+(.+)$')
-
-
-SINGULAR = {
-    'نماذج استرشادية': 'نموذج استرشادي',
-    'نماذج استرشادية (غير رسمي)': 'نموذج استرشادي (غير رسمي)',
-    'حزم ملفات': 'حزمة ملفات',
-    'نماذج إجابة': 'نموذج إجابة',
-    'ورق امتحان': 'ورقة امتحان',
-}
+NUM_SEG = re.compile(r'^(?:<bdi dir="ltr">)?([٠-٩0-9]+)(?:</bdi>)?\s+(.+)$')
 
 
 def ar(n):
@@ -46,135 +40,160 @@ def load(name, path):
     return mod
 
 
-def kinds_groups(bh):
-    """مجموعات الأنواع المميزة: (kinds, لافتة قانونية). نفس الـkinds تحت أكتر من اسم = مجموعة واحدة."""
-    seen = {}
-    for lab, kinds in bh.UNIT_KINDS.items():
-        if not kinds:
-            continue
-        seen.setdefault(frozenset(kinds), lab)
-    return list(seen.items())
-
-
 def header_parts(text):
-    """يقطّع الهيدر: [('n', عدد, لافتة)] و[('raw', نص)] مع الحفاظ على الترتيب."""
     out = []
     for seg in text.split(' · '):
         m = NUM_SEG.match(seg.strip())
         if m:
             n = int(m.group(1).translate(str.maketrans(AR, '0123456789')))
-            out.append(['n', n, m.group(2).strip()])
+            out.append(['n', n, m.group(2).strip(), seg])
         else:
             out.append(['raw', seg])
     return out
 
 
-def build(text, items, groups, bh):
-    """يرجّع الهيدر الجديد + تفصيل التغيير."""
+def phrase(lab, n):
+    word = LU.SINGULAR.get(lab, lab) if (n == 1 or n > 10) else lab
+    return '%s %s' % (ar(n), word)
+
+
+def segments(items):
+    """الأجزاء من العناصر، بترتيب ORDER. يرجّع (نص, عدد الأنواع المجهولة)."""
+    counts, unknown = {}, 0
+    for kind in items.values():
+        unit = LU.unit_of(kind)
+        if unit is None:
+            unknown += 1
+            continue
+        counts[unit] = counts.get(unit, 0) + 1
+    out = [phrase(lab, counts[lab]) for lab in LU.ORDER if counts.get(lab)]
+    return ' · '.join(out), unknown
+
+
+def is_prose(text):
+    for seg in text.split(' · '):
+        t = re.sub(r'<[^>]+>', '', seg).strip()
+        if not t or NUM_SEG.match(seg.strip()):
+            continue
+        if re.fullmatch(r'[٠-٩0-9/]+|[٠-٩0-9]+ [ء-ي]+ [٠-٩0-9]+', t):
+            continue
+        if re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', t):
+            continue          # مدى سنين، مش جملة
+        return True
+    return False
+
+
+def rewrite(text, items):
+    """يرجّع (نص جديد, تغييرات, حالة). الحالة: None أو 'unknown'.
+
+    الطريقة: بنمشي على الأجزاء بترتيبها. الجزء اللي لافتته وحدة معروفة بياخد رقمه من
+    العناصر (وبيفضل بنصه الأصلي لو الرقم زي ما هو). الجزء اللي مش وحدة (سنة، «N مادة»،
+    «N ملف») بيفضل في مكانه زي ما هو. أي وحدة موجودة في العناصر ومش في الهيدر بتتضاف
+    قبل الأجزاء الخام. مفيش حذف.
+    """
+    counts, unknown = {}, 0
+    for kind in items.values():
+        unit = LU.unit_of(kind)
+        if unit is None:
+            unknown += 1
+            continue
+        counts[unit] = counts.get(unit, 0) + 1
+    if unknown and '--skip-unknown' not in sys.argv:
+        return text, [], 'unknown'
+
     parts = header_parts(text)
-    types = {}
-    for k in items.values():
-        types[k] = types.get(k, 0) + 1
-    used = set()
-    catchall = False
-    specific = 0
+    catchall = any(p[0] == 'n' and p[2].strip() in ('ملف', 'ملفات') for p in parts)
+    if is_prose(text) and not catchall:
+        # جملة: الأرقام بتتحول لأجزاء، والنص اللي مش رقم بيتساب في آخره (مش بنحذف جملة)
+        out = [phrase(lab, counts[lab]) for lab in LU.ORDER if counts.get(lab)]
+        for p in parts:
+            if p[0] == 'raw' and p[1].strip() and not re.search(r'[٠-٩0-9]', p[1]):
+                out.append(p[1])
+        return ' · '.join(out), [], None
+
     changes = []
-    for p in parts:
-        if p[0] != 'n':
-            continue
-        lab = p[2]
-        kinds = bh.UNIT_KINDS.get(lab)
-        if not kinds:
-            # لافتة «ملف/ملفات» = كل الملفات الفريدة، ولافتات مش معروفة للقواعد:
-            # منسيبها زي ما هي. تحويلها لأنواع مفصّلة تغيير في المحتوى مش في العدّ.
-            if kinds == () or lab in ('ملف', 'ملفات'):
-                catchall = True
-            continue
-        specific += 1
-        kinds = [k for k in kinds if k not in used]
-        n = sum(types.get(k, 0) for k in kinds)
-        used |= set(kinds)
-        if n != p[1]:
-            changes.append((lab, p[1], n))
-        p[1] = n
-    # أنواع في الليستة ومالهاش لافتة على الصفحة
-    added = []
-    # مفيش إضافة سيجمنت لصفحة معندهاش هيدر عدد أصلاً: ده تغيير محتوى مش تصليح رقم.
-    for kinds, lab in ([] if (catchall or not specific) else groups):
-        if set(kinds) & used or not set(kinds) & set(types):
-            continue
-        n = sum(types.get(k, 0) for k in kinds)
-        if n:
-            used |= set(kinds)
-            added.append((lab, n))
-    out = []
+    seen = set()
+    head, tail = [], []
     for p in parts:
         if p[0] == 'raw':
-            if p[1].strip():
-                out.append(p[1])
-        elif p[1]:
-            out.append('%s %s' % (ar(p[1]), p[2]))
-    for lab, n in added:
-        word = lab
-        if (n == 1 or n > 10) and lab in SINGULAR:
-            word = SINGULAR[lab]
-        out.append('%s %s' % (ar(n), word))
-    # الجزء الخام (زي «من ٢٠١٨ لـ٢٠٢٢») يفضل آخر حاجة
-    raws = [x for x in out if ' · ' not in x and re.search(r'من\s', x)]
-    for r in raws:
-        if out and out[-1] != r:
-            out.remove(r)
-            out.append(r)
-    return ' · '.join(out), changes, added
+            tail.append(p[1])          # النص الخام (سنة/مدى) آخر الهيدر دايماً
+            continue
+        lab = LU.canon(p[2])
+        if lab is None:
+            head.append(p[3])          # مش وحدة: يفضل بنصه
+            continue
+        if lab in seen:
+            continue                   # لافتتين لنفس الوحدة: واحدة بس
+        seen.add(lab)
+        n = counts.get(lab, 0)
+        if n != p[1]:
+            changes.append((lab, p[1], n))
+            head.append(phrase(lab, n))
+        else:
+            head.append(p[3])
+    added = []
+    if not catchall:
+        for lab in LU.ORDER:
+            if lab in seen or not counts.get(lab):
+                continue
+            added.append((lab, counts[lab]))
+            head.append(phrase(lab, counts[lab]))
+    # السنة/المدى آخر حاجة
+    out = ' · '.join([x for x in head if x.strip()] + [x for x in tail if x.strip()])
+    return out, changes, None
 
 
 def main(argv):
     root = argv[0] if argv else 'dist'
     apply_ = '--apply' in argv
-    only = None
-    if '--only' in argv:
-        only = argv[argv.index('--only') + 1]
+    prose_ok = '--prose' in argv
+    only = argv[argv.index('--only') + 1] if '--only' in argv else None
     gc = load('gc', 'gate_counts.py')
-    bh = load('bh', 'build_hub_counts.py')
-    groups = kinds_groups(bh)
-    pages = 0
-    touched = 0
-    report = []
-    for dirpath, _, files in os.walk(root):
+    types = json.load(open(os.path.join(ROOT, 'data', 'page-types.json'), encoding='utf-8'))
+    pages = touched = 0
+    report, prose_skipped, unknown_pages, missing = [], [], [], []
+    for dirpath, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in ('dist', '.git', 'node_modules'))
         if 'index.html' not in files:
             continue
         rel = os.path.relpath(os.path.join(dirpath, 'index.html'), root)
         if only and not rel.startswith(only):
             continue
-        # المرحلة (أ): صفحات الوحدة بس. الهاب بيعدّ شجرته (قرار المكتب)، وتعريف
-        # items_of على هاب ليه كروت بيرجّع كروته — فالخلط هنا بيسفّر الرقم لصفر.
-        if bh.is_hub(root, rel):
+        if rel not in types:
+            missing.append(rel)
+            continue
+        pth = os.path.join(root, rel)
+        s = open(pth, encoding='utf-8', errors='replace').read()
+        m = H2SUB.search(s)
+        if not m:
             continue
         items = gc.items_of(root, rel)
         if not items:
             continue
-        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
-        m = H2SUB.search(s)
-        if not m:
-            continue
         pages += 1
-        new, changes, added = build(m.group(2), items, groups, bh)
-        if not changes and not added:
+        old = m.group(2)
+        new, changes, state = rewrite(old, items)
+        if state == 'unknown':
+            unknown_pages.append(rel)
             continue
-        total = sum(p[1] for p in header_parts(new) if p[0] == 'n')
-        report.append((rel, len(items), total, changes, added))
+        if is_prose(old) and not prose_ok:
+            prose_skipped.append(rel)
+            continue
+        if new == old:
+            continue
         touched += 1
+        report.append((rel, types[rel], len(items), old, new, changes))
         if apply_:
-            s2 = s[:m.start(2)] + new + s[m.end(2):]
-            open(os.path.join(root, rel), 'w', encoding='utf-8').write(s2)
-    print('%s: صفحات فيها عناصر %d · هيدرها اتغيّر %d' % ('APPLY' if apply_ else 'DRY', pages, touched))
-    for rel, n, total, changes, added in report[:25]:
-        bits = ', '.join('%s %d→%d' % (l, a, b) for l, a, b in changes)
-        if added:
-            bits += (' | اتضاف: ' + ', '.join('%s %d' % (l, c) for l, c in added))
-        print('  %s | عناصر %d · مجموع الهيدر بعد التعديل %d | %s' % (rel, n, total, bits))
-    if len(report) > 25:
-        print('  … و%d صفحة كمان' % (len(report) - 25))
+            open(pth, 'w', encoding='utf-8').write(s[:m.start(2)] + new + s[m.end(2):])
+    print('%s: صفحات %d · اتغيّر %d · جمل (محتاجة --prose) %d · نوع مش معروف %d · مش في page-types %d'
+          % ('APPLY' if apply_ else 'DRY', pages, touched, len(prose_skipped),
+             len(unknown_pages), len(missing)))
+    for rel in missing[:5]:
+        print('   مش في page-types: %s' % rel)
+    for rel, t, n, old, new, changes in report:
+        print('  %s [%s] عناصر %d' % (rel, t, n))
+        print('      قبل: %s' % old)
+        print('      بعد: %s' % new)
     return 0
 
 

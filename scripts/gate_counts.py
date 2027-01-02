@@ -27,38 +27,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 AR = '٠١٢٣٤٥٦٧٨٩'
 BASE = os.path.join(HERE, 'counts-baseline.txt')
-UNIT_KINDS = {
-    'ملف': (),            # كل الملفات الفريدة — الوحدة الموحّدة (٣٠ ديسمبر)
-    'ملفات': (),
-    # قواعد المكتب (٢٧ ديسمبر): الأنواع اللي الطالب مش بيفرّق بينها بتتدمج تحت لافتة
-    # واحدة، و«غير رسمي» لافتة لوحدها مش مع الرسمي.
-    'ورق امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
-    'نماذج اختبار شهري': ('نموذج اختبار شهري',),
-    'نموذج اختبار شهري': ('نموذج اختبار شهري',),
-    'نماذج اختبار': ('نموذج اختبار',),
-    'نموذج اختبار': ('نموذج اختبار',),
-    'ورقة امتحان': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
-    'ورقة': ('ورقة امتحان', 'امتحان', 'نموذج امتحان', 'امتحان تجريبي', 'نموذج اختبار'),
-    'نماذج استرشادية (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
-    'نموذج استرشادي (غير رسمي)': ('نموذج استرشادي (غير رسمي)',),
-    'نماذج استرشادية': ('نموذج استرشادي',),
-    'نموذج استرشادي': ('نموذج استرشادي',),
-    'نماذج إجابة': ('نموذج إجابة', 'كراسة إجابة'),
-    'نموذج إجابة': ('نموذج إجابة', 'كراسة إجابة'),
-    'مواصفات': ('مواصفات الورقة',),
-    'مواصفة': ('مواصفات الورقة',),
-    'مواصفات الورقة': ('مواصفات الورقة',),
-    'كتب': ('كتاب الطالب',),
-    'كتاب': ('كتاب الطالب',),
-    'كتاب الطالب': ('كتاب الطالب',),
-    'تقييم أسبوعي': ('تقييم أسبوعي',),
-    'تقييمات أسبوعية': ('تقييم أسبوعي',),
-    'حزم ملفات': ('حزمة ملفات',),
-    'حزمة دمج': ('حزمة ملفات',),
-    'أداءات وتقييمات': ('أداءات وتقييمات',),
-    'امتحان إدارة تعليمية': ('امتحان إدارة تعليمية',),
-    'امتحانات إدارة تعليمية': ('امتحان إدارة تعليمية',),
-}
+# التصنيف من مصدر واحد: scripts/lib_units.py. كان هنا نسخة تانية، واختلفت مع نسخة
+# build_hub_counts على «نموذج اختبار» (١٠٧ ضد ١٠٥) — رقمين لنفس الصفحة.
+import lib_units as _LU
+
+UNIT_KINDS = {}
+for _lab in ('ملف', 'ملفات'):
+    UNIT_KINDS[_lab] = ()          # كل الملفات الفريدة — الوحدة الموحّدة (٣٠ ديسمبر)
+for _lab, _kinds in _LU.UNIT_KINDS.items():
+    UNIT_KINDS[_lab] = _kinds
+for _alias, _lab in _LU.ALIAS.items():
+    if _lab in _LU.UNIT_KINDS:
+        UNIT_KINDS.setdefault(_alias, _LU.UNIT_KINDS[_lab])
 HEAD = re.compile(r'(<h1[^>]*>.*?</h1>\s*<p class="h2sub">)(.*?)(</p>)', re.S)
 PART = re.compile(r'<bdi dir="ltr">([٠-٩0-9]+)</bdi>\s*([ء-ي][ء-ي ]*)')
 # «· نموذج اختبار» في آخر الهيدر لافتة من غير رقم: الرقم اللي قبلها مش شامل النوع ده.
@@ -290,7 +270,9 @@ def strict_parts(header_html):
             continue
         unit = None
         # أطول عبارة تفوز: «نماذج استرشادية (غير رسمي)» مش «نماذج استرشادية».
-        for ph in sorted(PHRASES, key=len, reverse=True):
+        # كل لافتات الوحدات معروفة (من lib_units) مش PHRASES بس: «نموذج اختبار»
+        # كانت بتتقري «نموذج» وتتحوّل «نموذج استرشادي»، فالهيدر يبان غلط وهو صح.
+        for ph in sorted(set(PHRASES) | set(UNIT_KINDS), key=len, reverse=True):
             if rest.startswith(ph):
                 unit = ph
                 break
@@ -335,6 +317,19 @@ def type_from_title(seg):
     return '?'
 
 
+
+def page_type(rel):
+    """نوع الصفحة من data/page-types.json — صريح، ومفيش افتراضي."""
+    global _TYPES
+    try:
+        _TYPES
+    except NameError:
+        _TYPES = None
+    if _TYPES is None:
+        _TYPES = json.load(open(os.path.join(ROOT, 'data', 'page-types.json'), encoding='utf-8'))
+    return _TYPES.get(rel)
+
+
 def items_of(root, rel, hub=None):
     """عناصر الصفحة: {مفتاح: نوع}.
 
@@ -351,11 +346,35 @@ def items_of(root, rel, hub=None):
     kinds = kinds_map()
     own = os.path.join(root, rel)
     s = open(own, encoding='utf-8', errors='replace').read()
+    # نوع الصفحة صريح من data/page-types.json (قرار المكتب ٢ يناير ٢٠٢٧): الهاب بيعرض
+    # أبناء وبيععدّ روابط /w/ في شجرته، والوحدة بتعرض ملفات وبتعدّ div.file في صفحتها.
+    # التعريفين مختلفين لأن الحاجة المعروضة مختلفة — والاستنتاج هو اللي كان بيخلطهم.
+    if hub is None:
+        hub = page_type(rel) == 'hub'
+    if hub:
+        out = {}
+        pages = [(rel, s)]
+        base = os.path.dirname(os.path.join(root, rel))
+        for dp, dirs, files in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if d not in ('dist', '.git', 'node_modules'))
+            if 'index.html' not in files:
+                continue
+            child = os.path.relpath(os.path.join(dp, 'index.html'), root)
+            if child == rel:
+                continue
+            pages.append((child, open(os.path.join(dp, 'index.html'),
+                                      encoding='utf-8', errors='replace').read()))
+        for _r, txt in pages:
+            for h in re.findall(r'href="(/w/[^"]+)"', txt):
+                key = h.rstrip('/')
+                out.setdefault(key, kinds.get(key, '?'))
+        return out
     pos = [m.start() for m in FILE_EL.finditer(s)]
     out = {}
     if pos:
         for i, p in enumerate(pos):
             seg = s[p:pos[i + 1] if i + 1 < len(pos) else len(s)]
+            h = re.search(r'href="(/w/[^"]+)"', seg)
             h = re.search(r'href="(/w/[^"]+)"', seg)
             key = h.group(1).rstrip('/') if h else '#%s#%d' % (rel, i)
             out.setdefault(key, kinds.get(key, '?'))
@@ -712,8 +731,9 @@ KNOWN_UNITS = set(UNIT_ALIAS) | set(UNIT_KINDS) | {'ملف', 'ملفات'}
 
 def manifest_key(unit):
     """لافتة الهيدر → مفتاح المانيفست. None يعني مش عدّاد ملفات (وحدات/بند/مادة)."""
-    if unit.startswith('نماذج استرشادية (غير رسمي)'):
-        return 'نماذج استرشادية (غير رسمي)'
+    canon = _LU.canon(unit)
+    if canon:
+        unit = canon          # «غير رسمي» صفة جوه «نماذج استرشادية» (قرار ٢ يناير)
     u = re.split(r'\s+و(?=[ء-ي])', unit)[0].strip()
     u = UNIT_ALIAS.get(u, u)
     if u not in UNIT_NORM:

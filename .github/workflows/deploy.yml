@@ -167,6 +167,13 @@ jobs:
           python3 scripts/apply_arabic_digits.py dist
           python3 scripts/gate_latin_digits.py dist
 
+      - name: Every page's type is explicit, and its header comes from its elements
+        # ٢ يناير ٢٠٢٧: الهاب بيعدّ روابط /w/ في شجرته، والوحدة بتعدّ div.file في صفحتها.
+        # النوع مكتوب في data/page-types.json — مش مستنتج، وصفحة بلا نوع = فشل.
+        run: |
+          python3 scripts/build_page_types.py dist
+          python3 scripts/gate_header_counts.py dist
+
       - name: No internal link points at a page that does not exist
         run: python3 scripts/gate_internal_links.py dist
 

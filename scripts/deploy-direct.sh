@@ -64,6 +64,8 @@ python3 scripts/ad-slot.py apply dist --key "$AD_KEY" --insert-if-missing | tail
 # «آخر تحديث للبيانات» على /dates/ بيتولّد من sources_reviewed. قبل التحويل عشان
 # الأرقام تطلع عربية-هندية من المولّد نفسه، والبوابة (check-gen-drift) بتقارن بالداتا.
 python3 scripts/build_dates.py | tail -1
+# نوع كل صفحة صريح (هاب/وحدة) — البوابات بتقراه، ومفيش افتراضي (قرار ٢ يناير ٢٠٢٧)
+python3 scripts/build_page_types.py dist | tail -1
 python3 scripts/apply_arabic_digits.py dist
 
 say "٢ب) كانونيكال الـ١٨٣ صفحة /idx/ المكرّرة — كلها أو مفيش حاجة"
@@ -79,6 +81,7 @@ GATES=(
   "gate_h2sub.py --dist dist --strict"
   "gate_faq_visible.py dist"
   "gate_latin_digits.py dist"
+  "gate_header_counts.py dist"
   "gate_internal_links.py dist"
   "gate_title_kind.py dist"
   "gate_paper_years.py dist"
