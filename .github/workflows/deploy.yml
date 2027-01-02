@@ -113,6 +113,9 @@ jobs:
           python3 scripts/build_published_dates.py dist
           python3 scripts/build_sitemap.py dist
           python3 scripts/build_search_index.py
+          # صفحات sng3s بتتولّد في build_subject_index فوق، والفهرس اللي قبله مايعرفهاش،
+          # ومش في الـsitemap. من غير الخطوة دي ٦ صفحات /idx/ موجودة ومش في البحث.
+          python3 scripts/append_idx_to_index.py dist
 
       - name: The 183 duplicated /idx/ pages point their canonical at the original
         # ٣١ ديسمبر ٢٠٢٦: ٤٥٧ صفحة /idx/ كانت كلها canonical لنفسها، و١٨٣ منهم نسخ أرفع
