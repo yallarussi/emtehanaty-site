@@ -66,6 +66,9 @@ python3 scripts/ad-slot.py apply dist --key "$AD_KEY" --insert-if-missing | tail
 python3 scripts/build_dates.py | tail -1
 # نوع كل صفحة صريح (هاب/وحدة) — البوابات بتقراه، ومفيش افتراضي (قرار ٢ يناير ٢٠٢٧)
 python3 scripts/build_page_types.py dist | tail -1
+# هيدر الوحدة من عناصرها، أجزاء مش جملة (قرار ٢ يناير ٢٠٢٧) — بعد آخر مولّد
+# محتوى وقبل تحويل الأرقام، عشان الأرقام تطلع عربية من المولّد نفسه.
+python3 scripts/build_unit_header.py dist --prose --apply | tail -1
 python3 scripts/apply_arabic_digits.py dist
 # BreadcrumbList من نفس مصفوفة الكرامب الظاهر (قرار ٢ يناير ٢٠٢٧)
 python3 scripts/build_breadcrumbs.py dist --apply | tail -1
@@ -80,7 +83,8 @@ GATES=(
   "gate_counts_idempotent.py dist"
   "gate_counts.py dist --strict"
   # هيدر /g/: الرقم في الهيدر = عدد العناصر اللي تحته. القاعدة من check_counts (نفس قاعدة gate_counts).
-  "gate_h2sub.py --dist dist --strict"
+  # gate_h2sub اتقاعدت ٢ يناير ٢٠٢٧: gate_header_counts بتشوف كل اللي بتشوفه وزيادة
+  # (٤ عيوب من ٤ مقابل ٢ من ٤ على نفس الـbase) — ومتعرفش «أوراق رسمية».
   "gate_faq_visible.py dist"
   "gate_latin_digits.py dist"
   "gate_header_counts.py dist"

@@ -70,6 +70,24 @@ def segments(items):
     return ' · '.join(out), unknown
 
 
+def is_clean_parts(text):
+    """أجزاء ميكانيكية سليمة: كل جزء رقم + لافتة وحدة، واللافتة مفيهاش أرقام ولا HTML."""
+    if not text.strip():
+        return False
+    for seg in text.split(' · '):
+        m = NUM_SEG.match(seg.strip())
+        if not m:
+            return False
+        lab = m.group(2)
+        if re.search(r'[٠-٩0-9]', lab) or '<' in lab:
+            return False
+        # «٦ نموذج اختبار شهري وكتاب واحد» رقم + كلام، مش جزء ميكانيكي: اللافتة
+        # لازم تكون وحدة معروفة، وإلا يبقى الهيدر جملة بتتولّد من الأول.
+        if not (LU.canon(lab) or LU.unit_of(lab)):
+            return False
+    return True
+
+
 def is_prose(text):
     for seg in text.split(' · '):
         t = re.sub(r'<[^>]+>', '', seg).strip()
@@ -98,12 +116,16 @@ def rewrite(text, items):
             unknown += 1
             continue
         counts[unit] = counts.get(unit, 0) + 1
-    if unknown and '--skip-unknown' not in sys.argv:
+    # هيدر «N ملف» بيعدّ كل الملفات، فمش محتاج نوع كل عنصر — ينفع يتصلّح حتى مع
+    # عناصر نوعها مش معروف. غيره لأ: التصنيف لازم يبقى معروف.
+    _catch = any(p[0] == 'n' and p[2].strip() in ('ملف', 'ملفات')
+                 for p in header_parts(text))
+    if unknown and not _catch and '--skip-unknown' not in sys.argv:
         return text, [], 'unknown'
 
     parts = header_parts(text)
     catchall = any(p[0] == 'n' and p[2].strip() in ('ملف', 'ملفات') for p in parts)
-    if is_prose(text) and not catchall:
+    if (is_prose(text) or not is_clean_parts(text)) and not catchall:
         # جملة: الأرقام بتتحول لأجزاء، والنص اللي مش رقم بيتساب في آخره (مش بنحذف جملة)
         out = [phrase(lab, counts[lab]) for lab in LU.ORDER if counts.get(lab)]
         for p in parts:      # سنة/مدى سنين بس بتفضل؛ أي كلام تاني بيتشال
@@ -129,7 +151,8 @@ def rewrite(text, items):
             if re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', t) or re.fullmatch(r'[٠-٩0-9/]+', t):
                 tail.append(p[1])
             continue
-        lab = LU.canon(p[2])
+        # اللافتة ممكن تكون مفرد («ورقة رسمية») — canon بيقبل الجمع بس، فنكمّل بـunit_of
+        lab = LU.canon(p[2]) or LU.unit_of(p[2])
         if lab is None:
             head.append(p[3])          # مش وحدة: يفضل بنصه
             continue

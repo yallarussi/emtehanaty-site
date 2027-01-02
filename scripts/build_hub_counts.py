@@ -418,8 +418,17 @@ def main(argv):
             n = fix_desc(root, rel, kinds)
             if n is not None:
                 desc_changed.append((rel, n))
+    # ٢ يناير ٢٠٢٧ — مصدر واحد لنص الهيدر: المولّد (`build_unit_header.rewrite`).
+    # الكاتب ده كان بيكتب الهيدر بطريقته، فـ13 صفحة كانت بتتبدّل بين شكلين في كل
+    # بناء (`gate_counts_idempotent`). الهيدر بقى بيتولّد من نفس الدالة اللي
+    # المولّد بيستخدمها؛ الهاب بيفضل على قاعدته (بيعدّ شجرته).
+    import build_unit_header as _buh
     for rel, head, pairs, books, units in rows:
-        new_head = rewrite(head, pairs, books)
+        if is_hub(root, rel):
+            new_head = rewrite(head, pairs, books)
+        else:
+            _new, _ch, _st = _buh.rewrite(head, gate_counts.items_of(root, rel))
+            new_head = rewrite(head, pairs, books) if _st == 'unknown' else _new
         if new_head == head:
             continue
         p = os.path.join(root, rel)
@@ -494,10 +503,15 @@ def main(argv):
             links = sorted(items)
             units = {'ملف': len(items)}
             for _kind in items.values():
+                # النوع من التصنيف الموحّد الأول (lib_units)، وبعده خريطة الملف
                 lab = KIND_TO_LABEL.get(_kind)
                 if lab:
                     lab = canon_unit(lab)
                     units[lab] = units.get(lab, 0) + 1
+                else:
+                    _u = _LU.unit_of(_kind)
+                    if _u:
+                        units[_u] = units.get(_u, 0) + 1
             # الكروت اللي بتفتح ملف الوزارة (مش /w/) ملفات بتقدّمها الصفحة برضه،
             # والهيدر بيعدّها. نوعها من عنوان القسم اللي هي تحته (قرار المكتب ٣٠ ديسمبر:
             # «الكارت اللي بيفتح ملف الوزارة لسه ملف بتقدّمه»).
@@ -508,13 +522,10 @@ def main(argv):
                 # «ملف» في الهيدر = كروت الصفحة نفسها. صفحة الباب اللي ليها كروت
                 # (bac: ٧٦ كارت، شجرتها ١٠٢) هيدرها بيعدّ كروتها مش شجرتها.
                 units['ملف'] = own_cards
-            for lab, n in ({} if is_hub(root, rel) else ext_card_units(page)).items():
-                # «ملف» = عدد كروت الصفحة. كارت الوزارة كارت، فميتضافش تاني.
-                if lab == 'ملف' and own_cards:
-                    continue
-                units[lab] = units.get(lab, 0) + n
-                if lab != 'ملف' and not own_cards:
-                    units['ملف'] = units.get('ملف', 0) + n
+            # ٢ يناير ٢٠٢٧: العدّ المزدوج اتشال. `items_of` بقت بتقرا نوع الكارت
+            # من لافتة قسمه (SECTION_KIND)، فإضافة `ext_card_units` فوقها كانت
+            # بتعدّ نفس الكارت مرتين (abroad-specs: ٤٠ في المانيفست مقابل ٢٠ عنصر).
+            # مصدر واحد للعدّ: items_of.
             nu = {}
             for k, v in units.items():
                 k2 = UNIT_NORM.get(k, k)

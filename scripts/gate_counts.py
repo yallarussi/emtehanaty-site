@@ -369,15 +369,59 @@ def items_of(root, rel, hub=None):
                 key = h.rstrip('/')
                 out.setdefault(key, kinds.get(key, '?'))
         return out
-    pos = [m.start() for m in FILE_EL.finditer(s)]
+    # ٢ يناير ٢٠٢٧: القسم هو اللي بيحدّد نوع الكارت. قبل كده كان بياخد نص من
+    # الكارت لحد الكارت اللي بعده، فكارت كتب الوزارة في `rel_christian` كان بياخد
+    # «الأوراق الرسمية» من القسم اللي بعده ويتحسب ورقة رسمية — والكتب كانت تختفي
+    # من العدّ. دلوقتي: نقطع الصفحة على `<h2>`، وكل كارت جوّه قسمه.
     out = {}
-    if pos:
+    idx = 0
+    cur_kind = '?'
+    last_kind = '?'
+    for chunk in re.split(r'(<h2[^>]*>.*?</h2>)', s, flags=re.S):
+        m2 = re.match(r'<h2[^>]*>(.*?)</h2>', chunk, re.S)
+        if m2:
+            label = re.sub('<[^>]+>', ' ', m2.group(1))
+            cur_kind = '?'
+            for word, k in _LU.SECTION_KIND:
+                if word in label:
+                    cur_kind = k
+                    break
+            if cur_kind != '?':
+                last_kind = cur_kind
+            continue
+        pos = [mm.start() for mm in FILE_EL.finditer(chunk)]
         for i, p in enumerate(pos):
-            seg = s[p:pos[i + 1] if i + 1 < len(pos) else len(s)]
+            seg = chunk[p:pos[i + 1] if i + 1 < len(pos) else len(chunk)]
+            # ترتيب الأولوية: لافتة الكارت (doc) الملزوقة بيه → لافتة القسم → تصنيف
+            # اللينك. القسم قبل التصنيف لأن «الأوراق الرسمية» نوع لوحده بقرار المستخدم
+            # (٢ يناير ٢٠٢٧)، والتصنيف بيقول «امتحان» على نفس الملف.
+            kind = '?'
+            docs = re.findall(r'<div class="doc">(.*?)</div>', seg, re.S)
+            if not docs:
+                near = chunk[:p][-200:]
+                if re.search(r'<div class="doc">[^<]*(<[^>]+>[^<]*)*$', near, re.S):
+                    docs = re.findall(r'<div class="doc">(.*?)</div>', near, re.S)
+            if docs:
+                lab = re.sub('<[^>]+>', ' ', docs[-1])
+                for word, k in _LU.SECTION_KIND:
+                    if word in lab:
+                        kind = k
+                        break
+            if kind == '?':
+                kind = cur_kind
+            if kind == '?':
+                kind = last_kind   # قسم زي «ملفات» بيكمّل نوع القسم اللي قبله
             h = re.search(r'href="(/w/[^"]+)"', seg)
-            h = re.search(r'href="(/w/[^"]+)"', seg)
-            key = h.group(1).rstrip('/') if h else '#%s#%d' % (rel, i)
-            out.setdefault(key, kinds.get(key, '?'))
+            if h:
+                key = h.group(1).rstrip('/')
+                if kind == '?':
+                    kind = kinds.get(key, '?')
+                out.setdefault(key, kind)
+                idx += 1
+                continue
+            out.setdefault('#%s#%d' % (rel, idx), kind)
+            idx += 1
+    if out:
         return out
     pages = [(rel, s)]
     if hub:

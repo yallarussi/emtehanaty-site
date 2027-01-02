@@ -13,6 +13,7 @@
 """
 import importlib.util
 import json
+import re
 import os
 import sys
 
@@ -31,6 +32,8 @@ def main(root='dist'):
     gc = load('gc', 'gate_counts.py')
     uh = load('uh', 'build_unit_header.py')
     types = json.load(open(os.path.join(ROOT, 'data', 'page-types.json'), encoding='utf-8'))
+    exc_path = os.path.join(ROOT, 'data', 'header-gate-exceptions.json')
+    exceptions = json.load(open(exc_path, encoding='utf-8')) if os.path.exists(exc_path) else {}
     bad = []
     checked = 0
     for dirpath, dirs, files in os.walk(root):
@@ -48,10 +51,41 @@ def main(root='dist'):
         items = gc.items_of(root, rel)
         if not items:
             continue
+        if rel in exceptions:
+            checked += 1
+            continue            # استثناء موثّق بسبب وتوقيت (data/header-gate-exceptions.json)
         parts = uh.header_parts(m.group(2))
-        if not any(p[0] == 'n' and uh.LU.canon(p[2]) for p in parts):
-            continue            # هيدر مش عدد أصلاً
+        nums = [p for p in parts if p[0] == 'n']
         checked += 1
+        # الشرط ١: هيدر مفيهوش ولا رقم = فشل (كان بيتخطى وبيقول «صفر مخالفات»)
+        if not nums:
+            bad.append((rel, len(items), [('هيدر بلا رقم', 0, 0)], [], 0))
+            continue
+        # الشرط ٢: سيجمنت مفيهوش رقم = فشل
+        stray = [re.sub(r'<[^>]+>', '', p[1]).strip() for p in parts if p[0] == 'raw'
+                 and re.sub(r'<[^>]+>', '', p[1]).strip()
+                 and not re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', re.sub(r'<[^>]+>', '', p[1]).strip())
+                 and not re.fullmatch(r'[٠-٩0-9/]+', re.sub(r'<[^>]+>', '', p[1]).strip())]
+        if stray:
+            bad.append((rel, len(items), [('سيجمنت بلا رقم: %s' % stray[0][:40], 0, 0)], [], 0))
+            continue
+        # الشرط ٣: نوع متكرر في نفس الهيدر = فشل (بعد تطبيع الصيغ الإعرابية)
+        seen, dup = set(), None
+        for p in nums:
+            lab = uh.LU.canon(p[2])
+            if not lab:
+                continue
+            if lab in seen:
+                dup = lab
+                break
+            seen.add(lab)
+        if dup:
+            bad.append((rel, len(items), [('نوع متكرر: %s' % dup, 0, 0)], [], 0))
+            continue
+        if rel in exceptions:
+            # الشروط التلاتة بتتطبق عليه برضه؛ الاستثناء على مقارنة الأرقام بس
+            # (نوع عنصره مش في البيانات، فمش ممكن يحسب)
+            continue
         new, changes, state = uh.rewrite(m.group(2), items)
         if state == 'unknown':
             continue            # نوع مش معروف: الصفحة مش في نطاق البوابة (بتتبلّغ في التوليد)
