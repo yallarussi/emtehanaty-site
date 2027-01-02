@@ -106,17 +106,28 @@ def rewrite(text, items):
     if is_prose(text) and not catchall:
         # جملة: الأرقام بتتحول لأجزاء، والنص اللي مش رقم بيتساب في آخره (مش بنحذف جملة)
         out = [phrase(lab, counts[lab]) for lab in LU.ORDER if counts.get(lab)]
-        for p in parts:
-            if p[0] == 'raw' and p[1].strip() and not re.search(r'[٠-٩0-9]', p[1]):
+        for p in parts:      # سنة/مدى سنين بس بتفضل؛ أي كلام تاني بيتشال
+            t = re.sub(r'<[^>]+>', '', p[1]).strip() if p[0] == 'raw' else ''
+            if t and (re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', t)
+                      or re.fullmatch(r'[٠-٩0-9/]+', t)):
                 out.append(p[1])
         return ' · '.join(out), [], None
+
+    if not any(p[0] == 'n' for p in parts):
+        # هيدر مفيهوش ولا رقم (أو فاضي): بيتولّد من العناصر
+        new, _ = segments(items)
+        tail = [p[1] for p in parts if p[0] == 'raw' and re.sub(r'<[^>]+>', '', p[1]).strip()
+                and re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', re.sub(r'<[^>]+>', '', p[1]).strip())]
+        return ' · '.join([x for x in [new] + tail if x]), [], None
 
     changes = []
     seen = set()
     head, tail = [], []
     for p in parts:
         if p[0] == 'raw':
-            tail.append(p[1])          # النص الخام (سنة/مدى) آخر الهيدر دايماً
+            t = re.sub(r'<[^>]+>', '', p[1]).strip()
+            if re.fullmatch(r'من\s+[٠-٩0-9]{4}\s+لـ[٠-٩0-9]{4}', t) or re.fullmatch(r'[٠-٩0-9/]+', t):
+                tail.append(p[1])
             continue
         lab = LU.canon(p[2])
         if lab is None:

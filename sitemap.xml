@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://emtehanaty.com/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/about/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/app/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://emtehanaty.com/assessments/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://emtehanaty.com/about/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/app/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/assessments/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/assessments/g1p/chinese/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/assessments/g1p/french-first/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/assessments/g1p/french-second/</loc><lastmod>2027-01-01</lastmod></url>
@@ -63,7 +63,7 @@
   <url><loc>https://emtehanaty.com/bac/specializedsubjects-engineering-computerscience-programming-artificial/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/bac/specializedsubjects-medicine-lifesciences-mathematics/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/bac/specializedsubjects-medicine-lifesciences-physics/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/contact/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://emtehanaty.com/contact/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/19jan/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/g1p/</loc><lastmod>2027-01-01</lastmod></url>
@@ -72,36 +72,36 @@
   <url><loc>https://emtehanaty.com/dates/g2s/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/g3p/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/g5p-g6p/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/alexandria/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/aswan/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/asyut/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/beheira/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/benisuef/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/cairo/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/dakahlia/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/fayoum/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/gharbia/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/giza/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/ismailia/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/kafrelsheikh/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/luxor/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/matrouh/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/minya/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/newvalley/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/portsaid/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/qalyubia/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/qena/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/redsea/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/sharqia/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/sohag/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/southsinai/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/gov/suez/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/alexandria/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/aswan/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/asyut/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/beheira/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/benisuef/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/cairo/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/dakahlia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/fayoum/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/gharbia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/giza/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/ismailia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/kafrelsheikh/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/luxor/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/matrouh/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/minya/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/newvalley/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/portsaid/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/qalyubia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/qena/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/redsea/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/sharqia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/sohag/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/southsinai/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/gov/suez/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/p1-p3/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/p4/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/en/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://emtehanaty.com/en/papers/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/en/rights/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://emtehanaty.com/en/papers/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/en/rights/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/abroad-specs/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1p/</loc><lastmod>2027-01-01</lastmod></url>
@@ -315,7 +315,7 @@
   <url><loc>https://emtehanaty.com/g/p4/social-studies/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/p4/theater-education/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/prep/specs/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/rights/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://emtehanaty.com/rights/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/special-needs/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/special-needs/blind/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/special-needs/blind/g3s/</loc><lastmod>2027-01-02</lastmod></url>
@@ -2753,12 +2753,12 @@
   <url><loc>https://emtehanaty.com/w/emt2-0020/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/w/emt2-0021/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/w/emt2-0022/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2016-2017/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2017-2018/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2018-2019/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2019-2020/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2019/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2022-2023/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/year/2022/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2016-2017/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2017-2018/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2018-2019/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2019-2020/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2019/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2022-2023/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/year/2022/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

@@ -1,5 +1,5 @@
 {
-"source": "git log --diff-filter=AMR --name-only (654 commits)",
+"source": "git log --diff-filter=AMR --name-only (655 commits)",
 "paths": {
 "404.html": {
 "first": "2026-12-19",
@@ -7,11 +7,11 @@
 },
 "about/index.html": {
 "first": "2026-12-19",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "app/index.html": {
 "first": "2026-12-26",
-"last": "2026-12-26"
+"last": "2027-01-02"
 },
 "assessments/bac2/financial-literacy-english/index.html": {
 "first": "2026-12-21",
@@ -215,7 +215,7 @@
 },
 "assessments/index.html": {
 "first": "2026-12-22",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "assessments/p1/christian-education/index.html": {
 "first": "2026-12-21",
@@ -367,7 +367,7 @@
 },
 "contact/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-26"
+"last": "2027-01-02"
 },
 "dates/19jan/index.html": {
 "first": "2026-12-31",
@@ -399,103 +399,103 @@
 },
 "dates/gov/alexandria/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/aswan/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/asyut/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/beheira/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/benisuef/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/cairo/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/dakahlia/index.html": {
 "first": "2026-12-29",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/fayoum/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/gharbia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/giza/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/ismailia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/kafrelsheikh/index.html": {
 "first": "2026-12-27",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/luxor/index.html": {
 "first": "2026-12-27",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/matrouh/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/minya/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/newvalley/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/portsaid/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/qalyubia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/qena/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/redsea/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/sharqia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/sohag/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/southsinai/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/gov/suez/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dates/index.html": {
 "first": "2026-12-19",
@@ -515,11 +515,11 @@
 },
 "dist/about/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/app/index.html": {
 "first": "2026-12-26",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "dist/assessments/bac2/financial-literacy-english/index.html": {
 "first": "2026-12-21",
@@ -531,7 +531,7 @@
 },
 "dist/assessments/g1p/chinese/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/christian-education/index.html": {
 "first": "2026-12-21",
@@ -539,15 +539,15 @@
 },
 "dist/assessments/g1p/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -555,7 +555,7 @@
 },
 "dist/assessments/g1p/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -563,15 +563,15 @@
 },
 "dist/assessments/g1p/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g1p/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/chinese/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/christian-education/index.html": {
 "first": "2026-12-21",
@@ -579,15 +579,15 @@
 },
 "dist/assessments/g2p/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -603,15 +603,15 @@
 },
 "dist/assessments/g2p/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g2p/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/chinese/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/christian-education/index.html": {
 "first": "2026-12-21",
@@ -619,15 +619,15 @@
 },
 "dist/assessments/g3p/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -643,11 +643,11 @@
 },
 "dist/assessments/g3p/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g3p/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/christian-education/index.html": {
 "first": "2026-12-21",
@@ -655,15 +655,15 @@
 },
 "dist/assessments/g5p/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -671,7 +671,7 @@
 },
 "dist/assessments/g5p/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -679,11 +679,11 @@
 },
 "dist/assessments/g5p/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g5p/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/christian-education/index.html": {
 "first": "2026-12-21",
@@ -691,15 +691,15 @@
 },
 "dist/assessments/g6p/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -707,7 +707,7 @@
 },
 "dist/assessments/g6p/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -715,15 +715,15 @@
 },
 "dist/assessments/g6p/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/g6p/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/index.html": {
 "first": "2026-12-22",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "dist/assessments/p1/christian-education/index.html": {
 "first": "2026-12-21",
@@ -731,7 +731,7 @@
 },
 "dist/assessments/p1/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p1/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -743,7 +743,7 @@
 },
 "dist/assessments/p2/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p2/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -755,7 +755,7 @@
 },
 "dist/assessments/p3/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p3/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -767,15 +767,15 @@
 },
 "dist/assessments/p4/french-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p4/french-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p4/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p4/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -783,7 +783,7 @@
 },
 "dist/assessments/p4/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p4/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -791,47 +791,47 @@
 },
 "dist/assessments/p4/italian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/assessments/p4/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/activities-financialliteracy/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/chinese/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/coresubjects-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/coresubjects-egyptianhistory/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/coresubjects-firstforeignlanguage-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/coresubjects-firstforeignlanguage-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/german/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/index.html": {
 "first": "2026-12-21",
@@ -839,171 +839,171 @@
 },
 "dist/bac/italy/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/spanish/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-arts-humanities-psychology/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-business-accounting/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-business-businessadministration/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-engineering-computerscience-chemistry/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-engineering-computerscience-programming-artificial/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-medicine-lifesciences-mathematics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/specializedsubjects-medicine-lifesciences-physics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/contact/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "dist/dates/19jan/index.html": {
 "first": "2026-12-31",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g1p/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g1s/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g2p/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g2s/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g3p/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/g5p-g6p/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/alexandria/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/aswan/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/asyut/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/beheira/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/benisuef/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/cairo/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/dakahlia/index.html": {
 "first": "2026-12-30",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/fayoum/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/gharbia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/giza/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/ismailia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/kafrelsheikh/index.html": {
 "first": "2026-12-27",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/luxor/index.html": {
 "first": "2026-12-27",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/matrouh/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/minya/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/newvalley/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/portsaid/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/qalyubia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/qena/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/redsea/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/sharqia/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/sohag/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/southsinai/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/gov/suez/index.html": {
 "first": "2026-12-26",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/index.html": {
 "first": "2026-12-21",
@@ -1011,11 +1011,11 @@
 },
 "dist/dates/p1-p3/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/dates/p4/index.html": {
 "first": "2026-12-24",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/en/index.html": {
 "first": "2026-12-21",
@@ -1023,99 +1023,99 @@
 },
 "dist/en/papers/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/en/rights/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "dist/g/abroad-specs/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/english-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/english-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/ict-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/industry-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/japanese/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/library-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/math-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/media-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/physical-education/index.html": {
 "first": "2026-12-30",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/science-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/science-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/social-studies/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1p/theater-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/biology/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/chemistry/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/geometry-languages/index.html": {
 "first": "2026-12-21",
@@ -1123,7 +1123,7 @@
 },
 "dist/g/g1s/geometry/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/index.html": {
 "first": "2026-12-21",
@@ -1131,19 +1131,19 @@
 },
 "dist/g/g1s/integrated-science/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/math-pure/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/physics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-chinese-second-language-old/index.html": {
 "first": "2026-12-21",
@@ -1151,19 +1151,19 @@
 },
 "dist/g/g1s/weekly-christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-english-first-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-french-first-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-german-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-history/index.html": {
 "first": "2026-12-21",
@@ -1171,15 +1171,15 @@
 },
 "dist/g/g1s/weekly-islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-italian-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-philosophy-logic/index.html": {
 "first": "2026-12-21",
@@ -1187,91 +1187,91 @@
 },
 "dist/g/g1s/weekly-programming-ai-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g1s/weekly-spanish-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/agriculture-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/english-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/english-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/ict-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/industry-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/italian-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/library-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/math-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/math-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/science-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/science-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2p/social-studies/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/arabic-history-math-1/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/books/index.html": {
 "first": "2026-12-21",
@@ -1279,23 +1279,23 @@
 },
 "dist/g/g2s/chemistry-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/chemistry/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/financial-literacy-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/financial-literacy/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/geography-development/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/index.html": {
 "first": "2026-12-21",
@@ -1303,31 +1303,31 @@
 },
 "dist/g/g2s/math-applied-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/math-applied/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/math-general-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/math-general/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/math-pure-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/math-pure/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/physics-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/specs-citizenship/index.html": {
 "first": "2026-12-21",
@@ -1339,7 +1339,7 @@
 },
 "dist/g/g2s/specs-philosophy-logic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/specs-psychology-sociology/index.html": {
 "first": "2026-12-21",
@@ -1347,7 +1347,7 @@
 },
 "dist/g/g2s/weekly-chinese-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/weekly-christian-education/index.html": {
 "first": "2026-12-21",
@@ -1355,15 +1355,15 @@
 },
 "dist/g/g2s/weekly-english-first-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/weekly-french-first-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/weekly-german-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/weekly-history/index.html": {
 "first": "2026-12-21",
@@ -1375,7 +1375,7 @@
 },
 "dist/g/g2s/weekly-italian-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g2s/weekly-physics-english/index.html": {
 "first": "2026-12-21",
@@ -1383,7 +1383,7 @@
 },
 "dist/g/g2s/weekly-spanish-second-language/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/arabic/index.html": {
 "first": "2026-12-21",
@@ -1399,7 +1399,7 @@
 },
 "dist/g/g3p/english-second/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/ict-arabic/index.html": {
 "first": "2026-12-21",
@@ -1407,11 +1407,11 @@
 },
 "dist/g/g3p/ict-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/islamic-education/index.html": {
 "first": "2026-12-21",
@@ -1423,15 +1423,15 @@
 },
 "dist/g/g3p/math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/math-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/media-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/science-arabic/index.html": {
 "first": "2026-12-21",
@@ -1439,11 +1439,11 @@
 },
 "dist/g/g3p/science-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3p/social-studies/index.html": {
 "first": "2026-12-21",
@@ -1451,7 +1451,7 @@
 },
 "dist/g/g3p/theater-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/answer-models/index.html": {
 "first": "2026-12-21",
@@ -1459,11 +1459,11 @@
 },
 "dist/g/g3s/arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/biology/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/chemistry/index.html": {
 "first": "2026-12-21",
@@ -1475,7 +1475,7 @@
 },
 "dist/g/g3s/dynamics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/economics/index.html": {
 "first": "2026-12-21",
@@ -1483,19 +1483,19 @@
 },
 "dist/g/g3s/english2/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/french1/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/french2/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/geography/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/geology/index.html": {
 "first": "2026-12-21",
@@ -1507,15 +1507,15 @@
 },
 "dist/g/g3s/german2/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/history/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/ict/index.html": {
 "first": "2026-12-30",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/index.html": {
 "first": "2026-12-21",
@@ -1523,11 +1523,11 @@
 },
 "dist/g/g3s/italian2/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/math_pure_alg/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/math_pure_calc/index.html": {
 "first": "2026-12-21",
@@ -1535,11 +1535,11 @@
 },
 "dist/g/g3s/national-exams-all-sections/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/national/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/philosophy/index.html": {
 "first": "2026-12-21",
@@ -1547,175 +1547,175 @@
 },
 "dist/g/g3s/physics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/psychology/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/rel_christian/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/rel_islamic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/spanish2/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/statics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/statistics/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/agriculture-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/english-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/family-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/ict-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/library-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/math-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/math-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/science-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/science-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/social-studies/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g5p/theater-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/agriculture-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/english-first/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/family-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/ict-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/library-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/math-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/math-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/math-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/media-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/science-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/science-english/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g6p/social-studies/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/index.html": {
 "first": "2026-12-25",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/library-skills/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/music-primary/index.html": {
 "first": "2026-12-21",
@@ -1727,7 +1727,7 @@
 },
 "dist/g/p1/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p1/english-first/index.html": {
 "first": "2026-12-21",
@@ -1739,7 +1739,7 @@
 },
 "dist/g/p1/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p1/math-arabic/index.html": {
 "first": "2026-12-21",
@@ -1759,7 +1759,7 @@
 },
 "dist/g/p2/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p2/english-first/index.html": {
 "first": "2026-12-21",
@@ -1771,7 +1771,7 @@
 },
 "dist/g/p2/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p2/math-arabic/index.html": {
 "first": "2026-12-21",
@@ -1787,7 +1787,7 @@
 },
 "dist/g/p3/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p3/english-first/index.html": {
 "first": "2026-12-21",
@@ -1799,11 +1799,11 @@
 },
 "dist/g/p3/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p3/math-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p3/math-english/index.html": {
 "first": "2026-12-21",
@@ -1823,7 +1823,7 @@
 },
 "dist/g/p4/christian-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p4/english-first/index.html": {
 "first": "2026-12-21",
@@ -1835,7 +1835,7 @@
 },
 "dist/g/p4/ict-arabic/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p4/index.html": {
 "first": "2026-12-21",
@@ -1843,7 +1843,7 @@
 },
 "dist/g/p4/islamic-education/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p4/library-skills/index.html": {
 "first": "2026-12-21",
@@ -1871,7 +1871,7 @@
 },
 "dist/g/p4/science-french/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/p4/social-studies/index.html": {
 "first": "2026-12-21",
@@ -1903,11 +1903,11 @@
 },
 "dist/prep/specs/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/rights/index.html": {
 "first": "2026-12-21",
-"last": "2026-12-30"
+"last": "2027-01-02"
 },
 "dist/special-needs/blind/g3s/index.html": {
 "first": "2026-12-21",
@@ -1915,7 +1915,7 @@
 },
 "dist/special-needs/blind/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/cerebral-palsy/g3s/index.html": {
 "first": "2026-12-21",
@@ -1931,11 +1931,11 @@
 },
 "dist/special-needs/disability/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/hearing-impairment/g1s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/hearing-impairment/g3s/index.html": {
 "first": "2026-12-21",
@@ -1951,11 +1951,11 @@
 },
 "dist/special-needs/integration/g1s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/integration/g2s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/integration/g3s/index.html": {
 "first": "2026-12-21",
@@ -1987,11 +1987,11 @@
 },
 "dist/special-needs/slow-learning/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/visual-impairment/g1s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/visual-impairment/g3s/index.html": {
 "first": "2026-12-21",
@@ -3079,11 +3079,11 @@
 },
 "dist/w/emt-g1p-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g1p-s02/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g1s-0226b6/index.html": {
 "first": "2026-12-21",
@@ -3135,15 +3135,15 @@
 },
 "dist/w/emt-g1s-0359/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g1s-0360/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g1s-0361/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g1s-03c50f/index.html": {
 "first": "2026-12-21",
@@ -4775,47 +4775,47 @@
 },
 "dist/w/emt-g2p-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s02/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s03/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s04/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s05/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s06/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s07/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s08/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s09/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2p-s10/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0362/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0363/index.html": {
 "first": "2026-12-21",
@@ -4895,31 +4895,31 @@
 },
 "dist/w/emt-g2s-0381/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0382/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0383/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0384/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0385/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0386/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0387/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0388/index.html": {
 "first": "2026-12-21",
@@ -4927,7 +4927,7 @@
 },
 "dist/w/emt-g2s-0389/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0390/index.html": {
 "first": "2026-12-21",
@@ -4935,35 +4935,35 @@
 },
 "dist/w/emt-g2s-0391/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0392/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0393/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0394/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0395/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0396/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0397/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-0398/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g2s-041dd1/index.html": {
 "first": "2026-12-21",
@@ -6923,19 +6923,19 @@
 },
 "dist/w/emt-g3p-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3p-s02/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3p-s03/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3p-s04/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0141/index.html": {
 "first": "2026-12-22",
@@ -7019,111 +7019,111 @@
 },
 "dist/w/emt-g3s-0298/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0299/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0300/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0301/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0302/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0303/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0304/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0305/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0307/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0308/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0309/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0310/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0311/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0312/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0313/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0314/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0315/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0316/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0317/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0318/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0319/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0320/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0321/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0322/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0323/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0324/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0325/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0326/index.html": {
 "first": "2026-12-21",
@@ -7135,7 +7135,7 @@
 },
 "dist/w/emt-g3s-0328/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0329/index.html": {
 "first": "2026-12-21",
@@ -7147,7 +7147,7 @@
 },
 "dist/w/emt-g3s-0331/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0332/index.html": {
 "first": "2026-12-21",
@@ -7155,11 +7155,11 @@
 },
 "dist/w/emt-g3s-0333/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0334/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0335/index.html": {
 "first": "2026-12-21",
@@ -7167,39 +7167,39 @@
 },
 "dist/w/emt-g3s-0336/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0337/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0338/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0339/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0340/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0341/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0342/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0343/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0344/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0345/index.html": {
 "first": "2026-12-21",
@@ -7215,51 +7215,51 @@
 },
 "dist/w/emt-g3s-0348/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0349/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0350/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0351/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0352/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0353/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0354/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0355/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0356/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0357/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0358/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0359/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0360/index.html": {
 "first": "2026-12-21",
@@ -7275,23 +7275,23 @@
 },
 "dist/w/emt-g3s-0363/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0364/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0365/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0366/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-0367/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g3s-06defa/index.html": {
 "first": "2026-12-21",
@@ -8075,7 +8075,7 @@
 },
 "dist/w/emt-g5p-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g6p-023ef8/index.html": {
 "first": "2026-12-21",
@@ -8671,19 +8671,19 @@
 },
 "dist/w/emt-g6p-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g6p-s02/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g6p-s03/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-g6p-s04/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-p1-05e118/index.html": {
 "first": "2026-12-21",
@@ -9815,7 +9815,7 @@
 },
 "dist/w/emt-p4-s01/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt-sng1s-1398e6/index.html": {
 "first": "2026-12-21",
@@ -11603,123 +11603,123 @@
 },
 "dist/w/emt2-0001/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0002/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0003/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0004/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0005/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0006/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0007/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0008/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0009/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0010/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0011/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0012/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0013/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0014/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0015/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0016/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0017/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0018/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0019/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0020/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0021/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/w/emt2-0022/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2016-2017/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2017-2018/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2018-2019/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2019-2020/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2019/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2022-2023/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/2022/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/year/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "en/index.html": {
 "first": "2026-12-19",
@@ -11727,11 +11727,11 @@
 },
 "en/papers/index.html": {
 "first": "2026-12-19",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "en/rights/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-26"
+"last": "2027-01-02"
 },
 "g/abroad-specs/index.html": {
 "first": "2026-12-19",
@@ -13411,7 +13411,7 @@
 },
 "rights/index.html": {
 "first": "2026-12-19",
-"last": "2026-12-26"
+"last": "2027-01-02"
 },
 "scripts/beacon.html": {
 "first": "2026-12-28",
@@ -23199,35 +23199,35 @@
 },
 "year/2016-2017/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2017-2018/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2018-2019/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2019-2020/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2019/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2022-2023/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/2022/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "year/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 }
 }
 }
