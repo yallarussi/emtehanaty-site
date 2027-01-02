@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://emtehanaty.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/about/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/app/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/assessments/</loc><lastmod>2027-01-02</lastmod></url>
@@ -66,12 +66,13 @@
   <url><loc>https://emtehanaty.com/contact/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/19jan/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/g1p/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/g1s/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/g2p/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/g2s/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/g1p/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/g1s/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/g2p/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/g2s/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/g3p/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/g5p-g6p/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/g3s/</loc></url>
+  <url><loc>https://emtehanaty.com/dates/g5p-g6p/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/gov/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/gov/alexandria/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/gov/aswan/</loc><lastmod>2027-01-02</lastmod></url>
@@ -97,14 +98,14 @@
   <url><loc>https://emtehanaty.com/dates/gov/sohag/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/gov/southsinai/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/dates/gov/suez/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/p1-p3/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/dates/p4/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/p1-p3/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://emtehanaty.com/dates/p4/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/en/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/en/papers/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/en/rights/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/abroad-specs/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/g/g1p/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/g/g1p/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1p/arabic/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1p/christian-education/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1p/english-first/</loc><lastmod>2027-01-02</lastmod></url>
@@ -144,7 +145,7 @@
   <url><loc>https://emtehanaty.com/g/g1s/weekly-philosophy-logic/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1s/weekly-programming-ai-arabic/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g1s/weekly-spanish-second-language/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/g/g2p/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/g/g2p/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g2p/agriculture-skills/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g2p/arabic/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g2p/christian-education/</loc><lastmod>2027-01-02</lastmod></url>
@@ -192,7 +193,7 @@
   <url><loc>https://emtehanaty.com/g/g2s/weekly-italian-second-language/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g2s/weekly-physics-english/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g2s/weekly-spanish-second-language/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://emtehanaty.com/g/g3p/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://emtehanaty.com/g/g3p/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g3p/arabic/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g3p/christian-education/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://emtehanaty.com/g/g3p/english-first/</loc><lastmod>2027-01-02</lastmod></url>
