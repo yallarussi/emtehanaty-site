@@ -1,0 +1,236 @@
+{
+ "bac/italy/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "en/papers/index.html": {
+  "elements": 228,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 185
+ },
+ "g/abroad-specs/index.html": {
+  "elements": 20,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 20
+ },
+ "g/g1p/japanese/index.html": {
+  "elements": 5,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 5
+ },
+ "g/g1p/physical-education/index.html": {
+  "elements": 1,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/integrated-science/index.html": {
+  "elements": 30,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 6
+ },
+ "g/g1s/weekly-arabic/index.html": {
+  "elements": 61,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/weekly-christian-education/index.html": {
+  "elements": 15,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/weekly-english-first-language/index.html": {
+  "elements": 57,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 2
+ },
+ "g/g1s/weekly-french-first-language/index.html": {
+  "elements": 35,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 4
+ },
+ "g/g1s/weekly-german-second-language/index.html": {
+  "elements": 17,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/weekly-islamic-education/index.html": {
+  "elements": 15,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/weekly-italian-second-language/index.html": {
+  "elements": 15,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g1s/weekly-math-english/index.html": {
+  "elements": 4,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g1s/weekly-programming-ai-arabic/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 2
+ },
+ "g/g1s/weekly-spanish-second-language/index.html": {
+  "elements": 15,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/arabic/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/biology/index.html": {
+  "elements": 8,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/chemistry/index.html": {
+  "elements": 9,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/dynamics/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/english2/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 2
+ },
+ "g/g3s/french1/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/french2/index.html": {
+  "elements": 4,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/geography/index.html": {
+  "elements": 4,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/german2/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/history/index.html": {
+  "elements": 4,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/ict/index.html": {
+  "elements": 2,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 2
+ },
+ "g/g3s/italian2/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/math_pure_alg/index.html": {
+  "elements": 5,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/national/index.html": {
+  "elements": 8,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/physics/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/psychology/index.html": {
+  "elements": 9,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/rel_christian/index.html": {
+  "elements": 3,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/rel_islamic/index.html": {
+  "elements": 2,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/spanish2/index.html": {
+  "elements": 2,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "g/g3s/statics/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/g3s/statistics/index.html": {
+  "elements": 8,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 3
+ },
+ "g/library-skills/index.html": {
+  "elements": 6,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 1
+ },
+ "prep/specs/index.html": {
+  "elements": 20,
+  "expires": "2027-02-01",
+  "reason": "نوع العنصر مش في data/doctype-verified.json",
+  "unknown": 20
+ }
+}
