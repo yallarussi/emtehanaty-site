@@ -49,6 +49,11 @@ say "   ملفات: $(find dist -type f | wc -l)"
 
 python3 scripts/build_bac_page.py --apply >/dev/null
 python3 scripts/build_subject_index.py dist | tail -1
+# الفهرس بيتولّد من الشجرة النهائية: صفحات /idx/ بتتكتب في الخطوة اللي فوق، فالفهرس
+# اللي اتعمل قبلها كان ناقصها (٦ صفحات sng3s). الترتيب هنا جزء من القاعدة.
+python3 scripts/build_search_index.py >/dev/null
+cp assets/data/search-index.json dist/assets/data/search-index.json
+python3 scripts/append_idx_to_index.py dist
 python3 scripts/build_published_dates.py dist
 python3 scripts/build_sitemap.py dist | head -1
 python3 scripts/build_hub_counts.py dist | tail -1
@@ -71,6 +76,7 @@ GATES=(
   "gate_h2sub.py --dist dist --strict"
   "gate_faq_visible.py dist"
   "gate_latin_digits.py dist"
+  "gate_internal_links.py dist"
   "gate_title_kind.py dist"
   "gate_paper_years.py dist"
   "check_years.py dist"

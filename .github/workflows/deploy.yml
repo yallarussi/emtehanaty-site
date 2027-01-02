@@ -159,6 +159,9 @@ jobs:
           python3 scripts/apply_arabic_digits.py dist
           python3 scripts/gate_latin_digits.py dist
 
+      - name: No internal link points at a page that does not exist
+        run: python3 scripts/gate_internal_links.py dist
+
       - name: Every FAQ block matches the page it is on
         run: python3 scripts/gate_faq_visible.py dist
 

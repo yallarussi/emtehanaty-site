@@ -73,8 +73,13 @@ def main(root='dist'):
     for (g, s), items in sorted(pairs.items()):
         items.sort()
         url = '/idx/%s/%s/' % (g, slug(s))
-        body = ['<nav><a href="/">الرئيسية</a> › <a href="/g/%s/">%s</a> › %s</nav>'
-                % (g, esc(GRADE_NAME.get(g, g)), esc(s))]
+        # الكرامب من الشجرة: صف ملهوش صفحة /g/<g>/ (bac2 · other · sng*) كان بيطلع
+        # لينك لصفحة ٤٠٤. بدلها بنروح على فهرس الصفوف /g/.
+        if os.path.isfile(os.path.join(root, 'g', g, 'index.html')):
+            crumb = '<a href="/g/%s/">%s</a>' % (g, esc(GRADE_NAME.get(g, g)))
+        else:
+            crumb = '<a href="/g/">كل الصفوف</a> › %s' % esc(GRADE_NAME.get(g, g))
+        body = ['<nav><a href="/">الرئيسية</a> › %s › %s</nav>' % (crumb, esc(s))]
         body.append('<h1>%s — %s</h1>' % (esc(s), esc(GRADE_NAME.get(g, g))))
         # «ملف» = كل اللي الصفحة بتعرضه، مش نوع واحد — عشان بوابة العدّاد تقارنه
         # بعدد لينكات الصفحة نفسها (كل الأنواع).
