@@ -15,9 +15,13 @@ AR = '٠١٢٣٤٥٦٧٨٩'
 
 
 def ar(n):
-    """أرقام الصفحة لاتينية كلها — زي الجداول. الأرقام العربية كانت بتخلط الصفحة
-    (نفس الرقم بشكله الاتنين في نفس البلوك)، والقرار: صفر استثناء."""
-    return str(n)
+    """أرقام الصفحة عربية-هندية زي باقي الموقع.
+
+    ١ يناير ٢٠٢٧: قرار الموقع كله إن الأرقام المعروضة عربية-هندية (٣٢١٣ صفحة)،
+    والقرار القديم هنا (لاتيني على /dates/ بس) بقى استثناء بيخلط الصفحة مع نفسها:
+    السطر اللي بيتولّد كان بيطلع «30 ديسمبر 2026» جنب «٣٠ ديسمبر ٢٠٢٦» في نفس البلوك.
+    """
+    return str(n).translate(str.maketrans('0123456789', AR))
 
 
 def counter_from_data():
@@ -40,7 +44,7 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 
 def arabic_date(iso):
     y, m, d = (int(x) for x in iso.split('-'))
-    return '%d %s %d' % (d, MONTHS[m - 1], y)
+    return '%s %s %s' % (ar(d), MONTHS[m - 1], ar(y))
 
 
 def last_data_edit():
@@ -71,9 +75,16 @@ def main(argv):
     # الجزء اللي بعد كده من الجملة بيتساب زي ما هو (النص) — الأرقام بس هي اللي بتتغيّر
     m = pat.search(out)
     if not m:
-        print('FAIL: العدّاد مش موجود في %s' % PAGE)
-        return 1
-    seg = m.group(0)
+        # ٢ يناير ٢٠٢٧: جملة العدّاد اتغيّرت شكلها («٢٧ محافظة. تحت جدول واحد: …») والمولّد
+        # وقف يشتغل خالص، فسطر «آخر تحديث» فضل تاريخ مكتوب بالإيد. الشكل الجديد بيتقبل
+        # كبديل، والشرط الجوهري زي ما هو: الرقم بيتولّد من الداتا مش من الـHTML.
+        alt = re.search(r'[٠-٩0-9]+ محافظة\. تحت جدول واحد', out)
+        if alt:
+            out = out.replace(alt.group(0), '%s محافظة. تحت جدول واحد' % ar(total), 1)
+        else:
+            print('FAIL: العدّاد مش موجود في %s' % PAGE)
+            return 1
+    seg = m.group(0) if m else ''
     spans = [(x.start(), x.end()) for x in re.finditer(r'[٠-٩0-9]+', seg)]
     if len(spans) >= 5:
         # الاستبدال بالمكان، مش بالنص: «٢٧» بتتكرر في الجملة، والاستبدال النصي بيحط الرقم في الخانة الغلط
@@ -91,6 +102,11 @@ def main(argv):
     # سطر «آخر فحص» الظاهر + سطر «آخر فحص للصفحة» في بلوك الثقة — الاتنين من نفس المصدر
     out = re.sub(r'(آخر فحص: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), out)
     out = re.sub(r'(آخر فحص للصفحة: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), out)
+    # «آخر تحديث» كان مكتوب بالإيد (٣١ ديسمبر ٢٠٢٦) ومش متولّد من حاجة، وفضل يقول
+    # تاريخ بعد ما الداتا اتغيّرت. بقى بيتولّد من sources_reviewed، واسمه بقى بيقول
+    # هو بيقيس إيه: تاريخ الداتا، مش تاريخ تعديل الصفحة (ده «آخر فحص للصفحة»).
+    out = re.sub(r'آخر تحديث: (<bdi dir="ltr">)[^<]*(</bdi>)',
+                 lambda m: 'آخر تحديث للبيانات: ' + m.group(1) + want + m.group(2), out)
     # الوصف في الميتا الثلاثة (description / og / twitter)
     out = re.sub(r'(محدّث )\d+ [ء-ي]+', lambda m: m.group(1) + short, out)
     if '--check' in argv:
@@ -101,6 +117,8 @@ def main(argv):
             d_out = d
             d_out = re.sub(r'(آخر فحص: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), d_out)
             d_out = re.sub(r'(آخر فحص للصفحة: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), d_out)
+            d_out = re.sub(r'آخر تحديث: (<bdi dir="ltr">)[^<]*(</bdi>)',
+                           lambda m: 'آخر تحديث للبيانات: ' + m.group(1) + want + m.group(2), d_out)
             if d_out != d:
                 print('FAIL: %s فيه تاريخ مش متولّد من sources_reviewed (لازم «%s»)' % (dist_page, want))
                 return 1
@@ -118,6 +136,8 @@ def main(argv):
         d = open(dist_page, encoding='utf-8').read()
         d2 = re.sub(r'(آخر فحص: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), d)
         d2 = re.sub(r'(آخر فحص للصفحة: <bdi dir="ltr">)[^<]*(</bdi>)', lambda m: m.group(1) + want + m.group(2), d2)
+        d2 = re.sub(r'آخر تحديث: (<bdi dir="ltr">)[^<]*(</bdi>)',
+                    lambda m: 'آخر تحديث للبيانات: ' + m.group(1) + want + m.group(2), d2)
         if d2 != d:
             open(dist_page, 'w', encoding='utf-8').write(d2)
             print('fixed %s too' % dist_page)

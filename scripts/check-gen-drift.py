@@ -10,13 +10,14 @@
 اللي بتفحصه دلوقتي — /dates/index.html:
   ١. بلوك «جداول الصفوف» (٨ لينكات /dates/<صف>/) لسه موجود. المولّد مش بيعرفه.
   ٢. بانر ١٩ يناير لسه موجود.
-  ٣. «آخر تحديث» = آخر كوميت لمس الصفحة (من git)، مش رقم مكتوب بالإيد.
+  ٣. «آخر تحديث للبيانات» = `sources_reviewed` في بيانات المواعيد، مش رقم مكتوب
+     بالإيد ومش تاريخ كوميت الصفحة. الاسم بيقول هو بيقيس إيه: تاريخ الداتا.
   ٤. مفيش «آخر فحص»/«آخر تحديث» في المستقبل على أي صفحة مواعيد.
 
     python3 scripts/check-gen-drift.py
 Exit 0 = الصفحة زي ما هي، Exit 1 = حد غيّر حاجة والرسالة بتقول إيه بالاسم.
 """
-import glob, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATES = os.path.join(ROOT, 'dates', 'index.html')
@@ -33,9 +34,14 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
 def arabic_date(iso):
     y, m, d = (int(x) for x in iso.split('-'))
-    return '%d %s %d' % (d, MONTHS[m - 1], y)
+    return '%s %s %s' % (str(d).translate(str.maketrans('0123456789', AR)),
+                         MONTHS[m - 1],
+                         str(y).translate(str.maketrans('0123456789', AR)))
 
 
 def iso_of(day, rest):
@@ -62,14 +68,21 @@ def main():
         missing = [m for m in marks if m not in page]
         if missing:
             problems.append('%s — ناقص: %s' % (name, ', '.join(missing[:3])))
-    m = re.search(r'آخر تحديث: <bdi dir="ltr">([^<]*)</bdi>', page)
+    # السطر بيقيس الداتا مش الصفحة. المقارنة بالداتا (sources_reviewed) — لو اتقارن
+    # بالكوميت، أي كوميت بيلمس الصفحة بيخلّيه غلط، والبوابة بتفضل حمرا على حاجة مش عيب.
+    m = re.search(r'آخر تحديث للبيانات: <bdi dir="ltr">([^<]*)</bdi>', page)
+    try:
+        reviewed = json.load(open(os.path.join(ROOT, 'assets/data/dates-2027.json'),
+                                  encoding='utf-8')).get('sources_reviewed')
+    except Exception:
+        reviewed = None
     if not m:
-        problems.append('مفيش «آخر تحديث» على الصفحة — التاريخ اللي بيقول للزائر امتى اتعدّلت اختفى')
-    else:
-        last = git_date(DATES)
-        if last and m.group(1).strip() != arabic_date(last):
-            problems.append('«آخر تحديث» مكتوب «%s» وآخر كوميت للصفحة %s — لازم «%s»'
-                            % (m.group(1).strip(), last, arabic_date(last)))
+        problems.append('مفيش سطر «آخر تحديث للبيانات» على الصفحة — التاريخ اللي بيقول للزائر امتى اتغيّرت البيانات اختفى')
+    elif not reviewed:
+        problems.append('مفيش sources_reviewed في بيانات المواعيد — مفيش حاجة يتقاس عليها السطر')
+    elif m.group(1).strip() != arabic_date(reviewed):
+        problems.append('«آخر تحديث للبيانات» مكتوب «%s» والبيانات بتقول «%s» (sources_reviewed = %s)'
+                        % (m.group(1).strip(), arabic_date(reviewed), reviewed))
     today = git_date('.') or '9999-12-31'
     for f in sorted(glob.glob(os.path.join(ROOT, 'dates', '**', 'index.html'), recursive=True)):
         t = open(f, encoding='utf-8').read()
@@ -84,7 +97,7 @@ def main():
             print('  - %s' % x)
         print('  البلوكات دي بتتضاف بعد التوليد — إعادة كتابة الصفحة بتمسحها.')
         return 1
-    print('OK: /dates/ فيه بلوكاته، و«آخر تحديث» = آخر كوميت للصفحة، ومفيش تاريخ في المستقبل')
+    print('OK: /dates/ فيه بلوكاته، و«آخر تحديث للبيانات» = sources_reviewed، ومفيش تاريخ في المستقبل')
     return 0
 
 

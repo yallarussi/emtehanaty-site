@@ -156,6 +156,11 @@ jobs:
         # رجّعت ٩ على صفحة علم النفس والفشل ظهر.
         run: python3 scripts/gate_counts.py dist --strict
 
+      - name: The dates page's «آخر تحديث للبيانات» comes from the data
+        # السطر ده كان مكتوب بالإيد (٣١ ديسمبر) والداتا بتقول ٣٠ — والبوابة كانت بتقارنه
+        # بالكوميت فتفضل حمرا على كوميت مش عيب. بقى بيتولّد من sources_reviewed.
+        run: python3 scripts/build_dates.py
+
       - name: Arabic digits in every piece of text a visitor reads
         # النص المعروض بس: الـURL والـslug واسم الملف عند المصدر بتفضل لاتينية.
         run: |

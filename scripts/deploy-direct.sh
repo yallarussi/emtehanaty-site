@@ -61,6 +61,9 @@ python3 scripts/build_gov_desc.py dist >/dev/null
 python3 scripts/build_gov_nonadded.py --apply dist >/dev/null
 python3 scripts/bump_asset_version.py dist >/dev/null
 python3 scripts/ad-slot.py apply dist --key "$AD_KEY" --insert-if-missing | tail -1
+# «آخر تحديث للبيانات» على /dates/ بيتولّد من sources_reviewed. قبل التحويل عشان
+# الأرقام تطلع عربية-هندية من المولّد نفسه، والبوابة (check-gen-drift) بتقارن بالداتا.
+python3 scripts/build_dates.py | tail -1
 python3 scripts/apply_arabic_digits.py dist
 
 say "٢ب) كانونيكال الـ١٨٣ صفحة /idx/ المكرّرة — كلها أو مفيش حاجة"
