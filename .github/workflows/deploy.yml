@@ -162,6 +162,20 @@ jobs:
           python3 scripts/apply_arabic_digits.py dist
           python3 scripts/gate_latin_digits.py dist
 
+      - name: تشخيص مؤقت — مسارات فيها أرقام عربية داخل dist
+        # ٢ يناير ٢٠٢٧: صفحتين /idx/sng3s/ بيرجعوا ٢٠٠ على اللايف بأرقام عربية في المسار،
+        # ومش موجودين في الريبو ولا في البيلد المحلي. الخطوة دي بتطبع اللي في dist بتاع CI
+        # عشان نعرف إذا كانوا بيتولّدوا هنا. تتشال بعد ما السؤال يتجاوب.
+        run: |
+          python3 - <<'PY'
+          import glob
+          hits = [p for p in glob.glob('dist/**/*', recursive=True)
+                  if any('\u0660' <= c <= '\u0669' for c in p)]
+          print('ARABIC-DIGIT PATHS IN DIST:', len(hits))
+          for h in hits[:40]:
+              print(' ', h)
+          PY
+
       - name: No internal link points at a page that does not exist
         run: python3 scripts/gate_internal_links.py dist
 
