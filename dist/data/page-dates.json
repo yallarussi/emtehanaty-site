@@ -1,5 +1,5 @@
 {
-"source": "git log --diff-filter=AMR --name-only (643 commits)",
+"source": "git log --diff-filter=AMR --name-only (649 commits)",
 "paths": {
 "404.html": {
 "first": "2026-12-19",
@@ -327,7 +327,7 @@
 },
 "bac/index.html": {
 "first": "2026-12-19",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "bac/italy/index.html": {
 "first": "2026-12-19",
@@ -835,7 +835,7 @@
 },
 "dist/bac/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/bac/italy/index.html": {
 "first": "2026-12-21",
@@ -1519,7 +1519,7 @@
 },
 "dist/g/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/g/g3s/italian2/index.html": {
 "first": "2026-12-21",
@@ -1911,7 +1911,7 @@
 },
 "dist/special-needs/blind/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/blind/index.html": {
 "first": "2026-12-21",
@@ -1919,7 +1919,7 @@
 },
 "dist/special-needs/cerebral-palsy/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/cerebral-palsy/index.html": {
 "first": "2026-12-21",
@@ -1927,7 +1927,7 @@
 },
 "dist/special-needs/disability/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/disability/index.html": {
 "first": "2026-12-21",
@@ -1939,7 +1939,7 @@
 },
 "dist/special-needs/hearing-impairment/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/hearing-impairment/index.html": {
 "first": "2026-12-21",
@@ -1959,7 +1959,7 @@
 },
 "dist/special-needs/integration/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/integration/index.html": {
 "first": "2026-12-21",
@@ -1975,7 +1975,7 @@
 },
 "dist/special-needs/motor-disability/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/motor-disability/index.html": {
 "first": "2026-12-21",
@@ -1983,7 +1983,7 @@
 },
 "dist/special-needs/slow-learning/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/slow-learning/index.html": {
 "first": "2026-12-21",
@@ -1995,7 +1995,7 @@
 },
 "dist/special-needs/visual-impairment/g3s/index.html": {
 "first": "2026-12-21",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "dist/special-needs/visual-impairment/index.html": {
 "first": "2026-12-21",
@@ -12687,7 +12687,7 @@
 },
 "g/g3s/index.html": {
 "first": "2026-12-19",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "g/g3s/italian/index.html": {
 "first": "2026-12-19",
@@ -12939,7 +12939,7 @@
 },
 "g/index.html": {
 "first": "2026-12-25",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "g/library-skills/index.html": {
 "first": "2026-12-20",
@@ -13419,7 +13419,7 @@
 },
 "special-needs/blind/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/blind/index.html": {
 "first": "2026-12-20",
@@ -13427,7 +13427,7 @@
 },
 "special-needs/cerebral-palsy/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/cerebral-palsy/index.html": {
 "first": "2026-12-20",
@@ -13435,7 +13435,7 @@
 },
 "special-needs/disability/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/disability/index.html": {
 "first": "2026-12-20",
@@ -13447,7 +13447,7 @@
 },
 "special-needs/hearing-impairment/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/hearing-impairment/index.html": {
 "first": "2026-12-20",
@@ -13467,7 +13467,7 @@
 },
 "special-needs/integration/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/integration/index.html": {
 "first": "2026-12-20",
@@ -13483,7 +13483,7 @@
 },
 "special-needs/motor-disability/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/motor-disability/index.html": {
 "first": "2026-12-20",
@@ -13491,7 +13491,7 @@
 },
 "special-needs/slow-learning/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/slow-learning/index.html": {
 "first": "2026-12-20",
@@ -13503,7 +13503,7 @@
 },
 "special-needs/visual-impairment/g3s/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "special-needs/visual-impairment/index.html": {
 "first": "2026-12-20",
@@ -21699,7 +21699,7 @@
 },
 "w/emt-sng3s-2c45a6/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-2c5cca/index.html": {
 "first": "2026-12-20",
@@ -21775,7 +21775,7 @@
 },
 "w/emt-sng3s-36ae79/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-36e38c/index.html": {
 "first": "2026-12-20",
@@ -21811,7 +21811,7 @@
 },
 "w/emt-sng3s-3ac162/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-3b7ac8/index.html": {
 "first": "2026-12-20",
@@ -22251,7 +22251,7 @@
 },
 "w/emt-sng3s-7ee9f4/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-7ffdae/index.html": {
 "first": "2026-12-20",
@@ -22263,7 +22263,7 @@
 },
 "w/emt-sng3s-8072b8/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-80ae94/index.html": {
 "first": "2026-12-20",
@@ -22791,7 +22791,7 @@
 },
 "w/emt-sng3s-d2073a/index.html": {
 "first": "2026-12-20",
-"last": "2027-01-01"
+"last": "2027-01-02"
 },
 "w/emt-sng3s-d38e1c/index.html": {
 "first": "2026-12-20",
