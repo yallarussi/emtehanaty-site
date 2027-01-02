@@ -67,6 +67,8 @@ python3 scripts/build_dates.py | tail -1
 # نوع كل صفحة صريح (هاب/وحدة) — البوابات بتقراه، ومفيش افتراضي (قرار ٢ يناير ٢٠٢٧)
 python3 scripts/build_page_types.py dist | tail -1
 python3 scripts/apply_arabic_digits.py dist
+# BreadcrumbList من نفس مصفوفة الكرامب الظاهر (قرار ٢ يناير ٢٠٢٧)
+python3 scripts/build_breadcrumbs.py dist --apply | tail -1
 
 say "٢ب) كانونيكال الـ١٨٣ صفحة /idx/ المكرّرة — كلها أو مفيش حاجة"
 python3 gen/run_idx_canonical.py --build-dir dist || { echo "FAIL: خطوة الكانونيكال وقفت — مفيش نشر"; exit 1; }

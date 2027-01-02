@@ -166,6 +166,8 @@ jobs:
         run: |
           python3 scripts/apply_arabic_digits.py dist
           python3 scripts/gate_latin_digits.py dist
+          # بعد تحويل الأرقام: الـschema بيقرا الـh1 الظاهر زي ما هو
+          python3 scripts/build_breadcrumbs.py dist --apply
 
       - name: Every page's type is explicit, and its header comes from its elements
         # ٢ يناير ٢٠٢٧: الهاب بيعدّ روابط /w/ في شجرته، والوحدة بتعدّ div.file في صفحتها.
